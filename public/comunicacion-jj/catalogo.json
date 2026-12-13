@@ -1,5 +1,90 @@
 [
   {
+    "id": "promptfoo-evaluaciones",
+    "nombre": "Promptfoo",
+    "editor": "Promptfoo",
+    "tipo": "Agentes",
+    "funcion": "Compara modelos con los mismos casos de prueba. Esta versión incluye ejemplos para evaluar audio, imágenes y video.",
+    "prueba": "Graba tres avisos ficticios con un folio, un andén y una hora. Usa el ejemplo de evaluación de Qwen Audio y comprueba qué campos conserva la transcripción en cada caso. Necesitas acceso al modelo elegido.",
+    "url": "https://github.com/promptfoo/promptfoo",
+    "accion": "Abrir el evaluador",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-13",
+      "version": "0.128.0",
+      "cambio": "Publicó ejemplos de evaluación de modelos de voz Qwen Audio 3.1 y de imagen y video FLUX 3.1.",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0"
+    }
+  },
+  {
+    "id": "openai-python-multimedia",
+    "nombre": "OpenAI para Python",
+    "editor": "OpenAI",
+    "tipo": "Desarrollo",
+    "funcion": "Permite que una aplicación propia analice audio y video por API. Sirve para revisar una grabación de capacitación y convertirla en material de trabajo.",
+    "prueba": "Con el SDK actualizado, una cuenta con acceso a la API y un modelo compatible, envía un video breve de capacitación. Pide los pasos que aparecen en pantalla y compáralos con el guion.",
+    "url": "https://github.com/openai/openai-python",
+    "accion": "Abrir el SDK",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-11",
+      "version": "v3.67.0",
+      "cambio": "Añadió lectura de video y entradas de audio en Responses, además de soporte para GPT-6.3 Astra. Son funciones del SDK para desarrolladores.",
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0"
+    }
+  },
+  {
+    "id": "gemini-plugins-negocios",
+    "nombre": "Complementos de Gemini para el trabajo",
+    "editor": "Google",
+    "tipo": "Plataformas",
+    "funcion": "Agrupa habilidades y aplicaciones conectadas dentro de Gemini. El complemento de negocios ayuda a preparar reuniones con clientes y el de productividad a identificar pendientes.",
+    "prueba": "Activa el complemento de negocios en tu cuenta de Gemini, menciónalo en un chat y pídele una ficha para preparar la visita a un prospecto. Indícale qué vendes y qué pregunta debe resolver la reunión.",
+    "url": "https://gemini.google.com/",
+    "accion": "Abrir Gemini",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-10",
+      "version": "Primeros tres complementos",
+      "cambio": "Google anunció complementos de productividad, viajes y negocios. El usuario los habilita en Gemini. Están disponibles para mayores de 18 años con cuentas personales o de Workspace.",
+      "url": "https://workspaceupdates.googleblog.com/2026/12/get-more-out-of-gemini-app-with-new-plugins.html"
+    }
+  },
+  {
+    "id": "gemini-transcribe-1",
+    "nombre": "Gemini Transcribe 1",
+    "editor": "Google",
+    "tipo": "Audio y video",
+    "funcion": "Convierte grabaciones en texto con tiempos por palabra. Puedes probarlo en Google AI Studio para preparar los subtítulos de un curso o revisar una conversación de muestra.",
+    "prueba": "Sube una grabación ficticia de dos voces con tres nombres de ruta. Añade esos nombres al vocabulario y revisa la identificación de los hablantes y las marcas de tiempo antes de preparar los subtítulos.",
+    "url": "https://aistudio.google.com/",
+    "accion": "Abrir Google AI Studio",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-10",
+      "version": "Transcribe 1 y Transcribe Live 1",
+      "cambio": "El modelo para archivos admite grabaciones de hasta ocho horas y reconoce hasta ocho hablantes en grabaciones menores de quince minutos. Hay una variante independiente para audio en tiempo real.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    }
+  },
+  {
+    "id": "langchain-busqueda-herramientas",
+    "nombre": "LangChain · búsqueda de herramientas",
+    "editor": "LangChain",
+    "tipo": "Agentes",
+    "funcion": "Permite que un agente busque la herramienta que necesita entre las disponibles para ese usuario. Sirve para organizar acciones de cotización, seguimiento y atención a clientes.",
+    "prueba": "En un agente de muestra, registra tres herramientas con funciones distintas. Pide consultar el estatus de un envío y revisa si selecciona la consulta de seguimiento en lugar de la cotización.",
+    "url": "https://github.com/langchain-ai/langchain",
+    "accion": "Abrir el proyecto",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-10",
+      "version": "1.6.0",
+      "cambio": "Incorporó búsqueda nativa de herramientas y búsqueda sobre las que se agregan a cada usuario, además de recuperación por similitud.",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0"
+    }
+  },
+  {
     "id": "skill-creator",
     "nombre": "Skill Creator",
     "editor": "Anthropic",

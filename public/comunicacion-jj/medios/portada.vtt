@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.400
+Compara las tarifas pactadas y facturadas de cuatro folios de ejemplo.
+
+00:00:05.400 --> 00:00:10.600
+El importe facturado menos el pactado da la diferencia. Aplica la fórmula a las cuatro filas.
+
+00:00:10.600 --> 00:00:14.600
+Filtra los folios cuya diferencia sea distinta de cero.
+
+00:00:14.600 --> 00:00:24.000
+MX-042 supera la tarifa por 1,100 pesos. MX-043 queda 200 pesos por debajo. El saldo neto es de 900 pesos.

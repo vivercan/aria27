@@ -1,0 +1,856 @@
+[
+  {
+    "desde": "2026-12-07",
+    "hasta": "2026-12-13",
+    "entradas": [
+      {
+        "nombre": "Promptfoo · pruebas de flujos con Claude Managed Agents",
+        "fecha": "2026-12-13",
+        "uso": "El proveedor incorpora soporte de flujos de Claude Managed Agents. Puedes someter una secuencia de tareas a casos repetibles para detectar en qué paso cambia su comportamiento.",
+        "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
+        "editor": "Promptfoo",
+        "version": "0.128.0"
+      },
+      {
+        "nombre": "Nano Banana 3 · edición de imágenes desde la búsqueda",
+        "fecha": "2026-12-08",
+        "uso": "Google incorporó la creación y edición de imágenes con Nano Banana 3 a Search. Puedes preparar una imagen de producto para una propuesta e iterar el encuadre con indicaciones de texto.",
+        "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+        "editor": "Google"
+      },
+      {
+        "nombre": "Google y Kaggle · inscripción a capacitación en evaluación de IA",
+        "fecha": "2026-12-07",
+        "uso": "El anuncio abre una capacitación sobre cómo evaluar sistemas de IA, programada para enero de 2027. Interesa si vas a definir criterios de calidad para un curso, un agente o una biblioteca de habilidades.",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+        "editor": "Google"
+      }
+    ]
+  },
+  {
+    "desde": "2026-11-30",
+    "hasta": "2026-12-06",
+    "entradas": [
+      {
+        "nombre": "Microsoft MarkItDown · salida estructurada para documentos",
+        "fecha": "2026-12-03",
+        "uso": "La integración con Document Intelligence expone modelos, campos de consulta y salida estructurada. Puedes pedir campos concretos de una cotización y contrastarlos con la página fuente.",
+        "url": "https://github.com/microsoft/markitdown/releases/tag/v0.1.10",
+        "editor": "Microsoft",
+        "version": "v0.1.10"
+      },
+      {
+        "nombre": "Gemini API · instrucciones durante la conversación",
+        "fecha": "2026-12-03",
+        "uso": "La API permite actualizar indicaciones durante un intercambio. Puedes comprobar si un asistente adapta su siguiente respuesta cuando cambia la prioridad de atención.",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+        "editor": "Google"
+      }
+    ]
+  },
+  {
+    "desde": "2026-11-23",
+    "hasta": "2026-11-29",
+    "entradas": [
+      {
+        "nombre": "Open WebUI · instrucciones y skills por proyecto",
+        "fecha": "2026-11-25",
+        "uso": "Cada conversación nueva de una carpeta de proyecto puede leer su archivo de instrucciones. Permite mantener el mismo formato de reporte para un cliente sin volver a especificarlo en cada chat.",
+        "url": "https://github.com/open-webui/open-webui/releases/tag/v0.13.5",
+        "editor": "Open WebUI",
+        "version": "v0.13.5"
+      }
+    ]
+  },
+  {
+    "desde": "2026-11-16",
+    "hasta": "2026-11-22",
+    "entradas": [
+      {
+        "nombre": "Gemini API · selección de herramientas bajo demanda",
+        "fecha": "2026-11-19",
+        "uso": "La API incorpora recuperación de herramientas. Si tu asistente tiene un catálogo grande de acciones, puedes probar cuáles recupera ante una consulta concreta y si elige la adecuada.",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
+        "editor": "Google"
+      },
+      {
+        "nombre": "Remotion · intercambio de la línea de tiempo de un video",
+        "fecha": "2026-11-16",
+        "uso": "La skill de renderizado incorpora exportación a OpenTimelineIO. Así puedes pasar la estructura temporal de una lección a un editor compatible y continuar ahí el montaje.",
+        "url": "https://github.com/remotion-dev/remotion/releases/tag/v4.0.544",
+        "editor": "Remotion",
+        "version": "v4.0.544"
+      }
+    ]
+  },
+  {
+    "desde": "2026-11-09",
+    "hasta": "2026-11-15",
+    "entradas": [
+      {
+        "nombre": "Playwright MCP · formularios con controles personalizados",
+        "fecha": "2026-11-09",
+        "uso": "Las herramientas reconocen por etiqueta controles personalizados asociados a formularios. Permite probar que un agente encuentre un campo por el nombre que ve el usuario aunque el componente no sea nativo.",
+        "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.85",
+        "editor": "Microsoft",
+        "version": "v0.0.85"
+      }
+    ]
+  },
+  {
+    "desde": "2026-11-02",
+    "hasta": "2026-11-08",
+    "entradas": [
+      {
+        "nombre": "CrewAI · lectura de hojas de cálculo por agentes",
+        "fecha": "2026-11-07",
+        "uso": "La biblioteca de archivos permite que los agentes lean hojas de cálculo. Puedes ensayar con un Excel de tarifas y comprobar si el asistente identifica correctamente moneda y unidad.",
+        "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.37",
+        "editor": "CrewAI",
+        "version": "1.15.37"
+      }
+    ]
+  },
+  {
+    "desde": "2026-10-26",
+    "hasta": "2026-11-01",
+    "entradas": [
+      {
+        "nombre": "Docling · texto escaneado y texto nativo dentro de tablas",
+        "fecha": "2026-10-27",
+        "uso": "El procesamiento de tablas añade las celdas detectadas por OCR junto a las palabras nativas. Es útil en documentos híbridos que combinan columnas digitales e imágenes escaneadas.",
+        "url": "https://github.com/docling-project/docling/releases/tag/v2.143.1",
+        "editor": "Docling",
+        "version": "v2.143.1"
+      }
+    ]
+  },
+  {
+    "desde": "2026-10-19",
+    "hasta": "2026-10-25",
+    "entradas": [
+      {
+        "nombre": "Dify · agentes que enrutan flujos y aplicaciones portátiles",
+        "fecha": "2026-10-23",
+        "uso": "La versión 1.18 incorpora enrutamiento de flujos con agentes y paquetes de aplicación portátiles. Puedes preparar un flujo de atención en pruebas y trasladar su definición a otro entorno.",
+        "url": "https://github.com/langgenius/dify/releases/tag/1.18.0",
+        "editor": "Dify",
+        "version": "1.18.0"
+      },
+      {
+        "nombre": "Gemini Notebook · dirección creativa de videos y diapositivas",
+        "fecha": "2026-10-19",
+        "uso": "El flujo de creación ofrece más control sobre las presentaciones y los videos hechos con tus fuentes. Puedes pedir un guion comercial y dirigir su adaptación a una secuencia visual.",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/co-create-slides-videos/",
+        "editor": "Google"
+      }
+    ]
+  },
+  {
+    "desde": "2026-10-12",
+    "hasta": "2026-10-18",
+    "entradas": [
+      {
+        "nombre": "Google ADK · delegación y reanudación de tareas",
+        "fecha": "2026-10-13",
+        "uso": "Los flujos admiten encargar una tarea a un subagente y reanudar el trabajo. Sirve para separar la recopilación de información de la revisión final de una propuesta.",
+        "url": "https://github.com/google/adk-python/releases/tag/v2.12.0",
+        "editor": "Google",
+        "version": "v2.12.0"
+      }
+    ]
+  },
+  {
+    "desde": "2026-10-05",
+    "hasta": "2026-10-11",
+    "entradas": [
+      {
+        "nombre": "Microsoft 365 · CRM dentro del trabajo de ventas y servicio",
+        "fecha": "2026-10-08",
+        "uso": "Microsoft presenta integraciones de CRM y agentes para ventas y servicio. Sirve para evaluar cuánto contexto de una cuenta puede recuperar el equipo mientras prepara su seguimiento.",
+        "url": "https://www.microsoft.com/en-us/copilot/blog/2026/10/08/bringing-crm-into-the-flow-of-work-and-agents-into-business-process-for-sales-and-service-teams/",
+        "editor": "Microsoft"
+      },
+      {
+        "nombre": "CrewAI · informe de evaluación en Markdown",
+        "fecha": "2026-10-07",
+        "uso": "La herramienta de evaluación puede devolver un informe en Markdown al ejecutarse desde un agente. Facilita compartir el resultado de una ronda de pruebas junto con las acciones que faltan.",
+        "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.24",
+        "editor": "CrewAI",
+        "version": "1.15.24"
+      }
+    ]
+  },
+  {
+    "desde": "2026-09-28",
+    "hasta": "2026-10-04",
+    "entradas": [
+      {
+        "nombre": "Open TTS Leaderboard · comparación de voces multilingües",
+        "fecha": "2026-09-30",
+        "uso": "El tablero permite comparar síntesis de voz en varios idiomas. Ayuda a seleccionar candidatos para narrar un curso antes de escuchar sus resultados en el español de tu audiencia.",
+        "url": "https://huggingface.co/blog/open-tts-leaderboard",
+        "editor": "Hugging Face"
+      },
+      {
+        "nombre": "RAGFlow · búsqueda limitada a documentos elegidos",
+        "fecha": "2026-09-29",
+        "uso": "El nodo de recuperación y su herramienta admiten identificadores de documentos. Puedes restringir una respuesta al tarifario autorizado para el ejercicio y comprobar de dónde salió la cifra.",
+        "url": "https://github.com/infiniflow/ragflow/releases/tag/v1.0.0-rc1",
+        "editor": "RAGFlow",
+        "version": "v1.0.0-rc1"
+      }
+    ]
+  },
+  {
+    "desde": "2026-09-21",
+    "hasta": "2026-09-27",
+    "entradas": [
+      {
+        "nombre": "Claude Code · revisión de instrucciones que envejecieron",
+        "fecha": "2026-09-25",
+        "uso": "El comando de diagnóstico examina archivos de instrucciones, skills y agentes en busca de patrones escritos para modelos anteriores. Ayuda a decidir qué reglas de un procedimiento conviene volver a probar.",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.283",
+        "editor": "Anthropic",
+        "version": "v2.1.283"
+      }
+    ]
+  },
+  {
+    "desde": "2026-09-14",
+    "hasta": "2026-09-20",
+    "entradas": [
+      {
+        "nombre": "Playwright MCP · revisión de una interfaz en modo oscuro",
+        "fecha": "2026-09-18",
+        "uso": "La herramienta de emulación permite cambiar el esquema de color durante la sesión. Revisa una página en claro y oscuro para detectar texto ilegible o botones que pierden contraste.",
+        "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.82",
+        "editor": "Microsoft",
+        "version": "v0.0.82"
+      },
+      {
+        "nombre": "ElevenLabs MCP · producción multimedia desde el asistente",
+        "fecha": "2026-09-14",
+        "uso": "La integración reúne generación de voz, transcripciones, doblaje, música, imágenes y video. Permite preparar los elementos de una lección desde un asistente conectado y encontrarlos en el espacio de ElevenCreative.",
+        "url": "https://elevenlabs.io/blog/introducing-voice-music-image-and-video-generation-in-the-elevenlabs-mcp",
+        "editor": "ElevenLabs"
+      }
+    ]
+  },
+  {
+    "desde": "2026-09-07",
+    "hasta": "2026-09-13",
+    "entradas": [
+      {
+        "nombre": "RAGFlow · conexión de canales de chat a agentes",
+        "fecha": "2026-09-10",
+        "uso": "Los canales de conversación se pueden vincular a agentes. Puedes probar un canal de atención con una base documental y revisar qué respuestas produce antes de ampliar su uso.",
+        "url": "https://github.com/infiniflow/ragflow/releases/tag/v0.27.2",
+        "editor": "RAGFlow",
+        "version": "v0.27.2"
+      },
+      {
+        "nombre": "Copilot Cowork y Studio · creación de aplicaciones",
+        "fecha": "2026-09-10",
+        "uso": "Microsoft presenta la creación de aplicaciones con Copilot Cowork y Copilot Studio. Puedes prototipar la captura de una solicitud comercial y revisar qué datos necesita para funcionar.",
+        "url": "https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/build-apps-in-copilot-cowork-and-copilot-studio/",
+        "editor": "Microsoft"
+      }
+    ]
+  },
+  {
+    "desde": "2026-08-31",
+    "hasta": "2026-09-06",
+    "entradas": [
+      {
+        "nombre": "Skills CLI · instalación fijada a una versión exacta",
+        "fecha": "2026-09-06",
+        "uso": "Ahora se puede anclar la instalación al identificador de una revisión del repositorio. Si una habilidad funciona en un proceso, puedes conservar esa misma copia mientras evalúas la siguiente.",
+        "url": "https://github.com/vercel-labs/skills/releases/tag/v1.5.24",
+        "editor": "Vercel Labs",
+        "version": "v1.5.24"
+      }
+    ]
+  },
+  {
+    "desde": "2026-08-24",
+    "hasta": "2026-08-30",
+    "entradas": [
+      {
+        "nombre": "Dify · archivos de imagen como entrada de un nodo",
+        "fecha": "2026-08-25",
+        "uso": "Los nodos de modelo y los agentes pueden enviar archivos de imagen directamente a modelos multimodales. Prueba que un flujo lea una fotografía de una etiqueta antes de completar sus campos.",
+        "url": "https://github.com/langgenius/dify/releases/tag/1.17.0",
+        "editor": "Dify",
+        "version": "1.17.0"
+      }
+    ]
+  },
+  {
+    "desde": "2026-08-17",
+    "hasta": "2026-08-23",
+    "entradas": [
+      {
+        "nombre": "LiveKit Agents · voz expresiva según la conversación",
+        "fecha": "2026-08-20",
+        "uso": "El modo expresivo usa indicaciones de emoción derivadas del contexto para ajustar la prosodia. Sirve para evaluar si un asistente distingue una bienvenida de una explicación delicada.",
+        "url": "https://github.com/livekit/agents/releases/tag/livekit-agents%401.7.0",
+        "editor": "LiveKit",
+        "version": "livekit-agents@1.7.0"
+      }
+    ]
+  },
+  {
+    "desde": "2026-08-10",
+    "hasta": "2026-08-16",
+    "entradas": [
+      {
+        "nombre": "OpenAI Agents SDK · pruebas de agentes sin llamadas al proveedor",
+        "fecha": "2026-08-15",
+        "uso": "El SDK añade utilidades para pruebas deterministas de agentes, voz y tiempo real. Puedes verificar que un bot siga la ruta esperada con entradas controladas antes de gastar en pruebas en vivo.",
+        "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.21.0",
+        "editor": "OpenAI",
+        "version": "v0.21.0"
+      }
+    ]
+  },
+  {
+    "desde": "2026-08-03",
+    "hasta": "2026-08-09",
+    "entradas": [
+      {
+        "nombre": "Skills CLI · detección de nuevas habilidades en una colección",
+        "fecha": "2026-08-05",
+        "uso": "Durante la actualización, la utilidad muestra las skills que el editor añadió a fuentes conocidas. Facilita revisar qué apareció en una colección que ya utilizas y decidir qué instalar.",
+        "url": "https://github.com/vercel-labs/skills/releases/tag/v1.5.22",
+        "editor": "Vercel Labs",
+        "version": "v1.5.22"
+      }
+    ]
+  },
+  {
+    "desde": "2026-07-27",
+    "hasta": "2026-08-02",
+    "entradas": [
+      {
+        "nombre": "Dify · selección múltiple al configurar herramientas",
+        "fecha": "2026-07-28",
+        "uso": "Los nodos de herramientas aceptan listas de selección múltiple. Un mismo flujo puede recibir varias regiones o categorías predefinidas y procesarlas sin pedir una solicitud por cada una.",
+        "url": "https://github.com/langgenius/dify/releases/tag/1.16.1",
+        "editor": "Dify",
+        "version": "1.16.1"
+      }
+    ]
+  },
+  {
+    "desde": "2026-07-20",
+    "hasta": "2026-07-26",
+    "entradas": [
+      {
+        "nombre": "LiveKit Agents · aislamiento de voz para telefonía",
+        "fecha": "2026-07-25",
+        "uso": "El complemento de Krisp incorpora un modo de aislamiento de voz para llamadas telefónicas. Puedes comparar una misma muestra con ruido para comprobar si ayuda al reconocimiento.",
+        "url": "https://github.com/livekit/agents/releases/tag/livekit-agents%401.6.7",
+        "editor": "LiveKit",
+        "version": "livekit-agents@1.6.7"
+      }
+    ]
+  },
+  {
+    "desde": "2026-07-13",
+    "hasta": "2026-07-19",
+    "entradas": [
+      {
+        "nombre": "VoiceEQ · calidad percibida de la voz sintetizada",
+        "fecha": "2026-07-15",
+        "uso": "Este marco propone evaluar cualidades humanas de una voz. Puedes complementar las pruebas técnicas de un asistente con una revisión de qué tan natural se percibe al hablar.",
+        "url": "https://huggingface.co/blog/real-world-voiceeq",
+        "editor": "Hugging Face"
+      },
+      {
+        "nombre": "Docling · extracción de gráficos de PowerPoint con sus datos",
+        "fecha": "2026-07-14",
+        "uso": "El lector de presentaciones interpreta gráficos nativos como imágenes clasificadas con datos. Pruébalo en un reporte comercial y coteja cada serie con la diapositiva original.",
+        "url": "https://github.com/docling-project/docling/releases/tag/v2.113.0",
+        "editor": "Docling",
+        "version": "v2.113.0"
+      }
+    ]
+  },
+  {
+    "desde": "2026-07-06",
+    "hasta": "2026-07-12",
+    "entradas": [
+      {
+        "nombre": "Docling · gráficos de Excel como imágenes",
+        "fecha": "2026-07-11",
+        "uso": "El lector de Excel puede renderizar gráficos nativos como imágenes. Es útil cuando una presentación necesita mostrar la tendencia dibujada en el archivo además de sus filas de datos.",
+        "url": "https://github.com/docling-project/docling/releases/tag/v2.112.0",
+        "editor": "Docling",
+        "version": "v2.112.0"
+      }
+    ]
+  },
+  {
+    "desde": "2026-06-29",
+    "hasta": "2026-07-05",
+    "entradas": [
+      {
+        "nombre": "Browser Use · skill instalable para asistentes de programación",
+        "fecha": "2026-07-01",
+        "uso": "El proyecto añade una habilidad para integrar Browser Use con un agente de código. Puedes darle un flujo de prueba en el navegador y conservar las instrucciones reutilizables con el proyecto.",
+        "url": "https://github.com/browser-use/browser-use/releases/tag/0.13.3",
+        "editor": "Browser Use",
+        "version": "0.13.3"
+      }
+    ]
+  },
+  {
+    "desde": "2026-06-22",
+    "hasta": "2026-06-28",
+    "entradas": [
+      {
+        "nombre": "Dify · ejecutar flujos desde la terminal",
+        "fecha": "2026-06-25",
+        "uso": "El cliente difyctl permite invocar aplicaciones y flujos de Dify desde un script. Puedes encadenar la clasificación de solicitudes con tu proceso de trabajo y revisar el resultado de cada ejecución.",
+        "url": "https://github.com/langgenius/dify/releases/tag/1.15.0",
+        "editor": "Dify",
+        "version": "1.15.0"
+      },
+      {
+        "nombre": "Copilot en Excel · análisis orientado a finanzas",
+        "fecha": "2026-06-25",
+        "uso": "Microsoft presenta avances para trabajar con datos y modelos financieros en Excel. Un uso comercial concreto es pedir un análisis de supuestos de una proyección y revisar sus fórmulas en el libro.",
+        "url": "https://www.microsoft.com/en-us/copilot/blog/2026/06/25/copilot-in-excel-built-for-the-era-of-frontier-finance/",
+        "editor": "Microsoft"
+      },
+      {
+        "nombre": "PP-OCRv6 · reconocimiento de texto en 50 idiomas",
+        "fecha": "2026-06-22",
+        "uso": "La familia de modelos de OCR permite elegir distintos tamaños. Prueba dos variantes con la misma imagen de un documento para comparar legibilidad, latencia y recursos necesarios.",
+        "url": "https://huggingface.co/blog/PaddlePaddle/pp-ocrv6",
+        "editor": "Hugging Face"
+      }
+    ]
+  },
+  {
+    "desde": "2026-06-15",
+    "hasta": "2026-06-21",
+    "entradas": [
+      {
+        "nombre": "Google ADK · herramientas para Google Cloud Storage",
+        "fecha": "2026-06-18",
+        "uso": "El kit suma un conjunto oficial de herramientas para acceder a Cloud Storage. Permite construir un asistente que trabaje con los archivos de un depósito autorizado y comprobar qué objetos utiliza.",
+        "url": "https://github.com/google/adk-python/releases/tag/v2.3.0",
+        "editor": "Google",
+        "version": "v2.3.0"
+      }
+    ]
+  },
+  {
+    "desde": "2026-06-08",
+    "hasta": "2026-06-14",
+    "entradas": [
+      {
+        "nombre": "RAGFlow · incorporación de archivos por lote",
+        "fecha": "2026-06-11",
+        "uso": "La acción masiva asocia varios archivos a un conjunto de datos. Ahorra trabajo al preparar un asistente que debe consultar decenas de manuales o documentos de producto.",
+        "url": "https://github.com/infiniflow/ragflow/releases/tag/v0.26.0",
+        "editor": "RAGFlow",
+        "version": "v0.26.0"
+      }
+    ]
+  },
+  {
+    "desde": "2026-06-01",
+    "hasta": "2026-06-07",
+    "entradas": [
+      {
+        "nombre": "Remotion Studio · importación de archivos de audio",
+        "fecha": "2026-06-05",
+        "uso": "El estudio incorporó la importación de recursos de audio. Puedes preparar una lección con narración ya grabada y revisarla en el mismo proyecto que los elementos visuales.",
+        "url": "https://github.com/remotion-dev/remotion/releases/tag/v4.0.473",
+        "editor": "Remotion",
+        "version": "v4.0.473"
+      }
+    ]
+  },
+  {
+    "desde": "2026-05-25",
+    "hasta": "2026-05-31",
+    "entradas": [
+      {
+        "nombre": "RAGFlow · navegador incorporado al flujo del agente",
+        "fecha": "2026-05-27",
+        "uso": "El nuevo componente permite al agente navegar e interactuar con páginas. Pruébalo en un portal público de muestra y comprueba si sigue una consulta hasta el dato solicitado.",
+        "url": "https://github.com/infiniflow/ragflow/releases/tag/v0.25.6",
+        "editor": "RAGFlow",
+        "version": "v0.25.6"
+      }
+    ]
+  },
+  {
+    "desde": "2026-05-18",
+    "hasta": "2026-05-24",
+    "entradas": [
+      {
+        "nombre": "Google ADK 2.0 · coordinación de varios agentes",
+        "fecha": "2026-05-19",
+        "uso": "La versión 2.0 del kit de agentes alcanzó disponibilidad general. Ofrece una base para dividir una tarea entre agentes que investigan, preparan un entregable y revisan el resultado.",
+        "url": "https://github.com/google/adk-python/releases/tag/v2.0.0",
+        "editor": "Google",
+        "version": "v2.0.0"
+      }
+    ]
+  },
+  {
+    "desde": "2026-05-11",
+    "hasta": "2026-05-17",
+    "entradas": [
+      {
+        "nombre": "Claude Code · configuración compartida en sesiones de trabajo",
+        "fecha": "2026-05-15",
+        "uso": "El panel de agentes acepta carpetas, ajustes, configuración MCP y directorios de complementos para sus sesiones en segundo plano. Puedes arrancar dos revisiones con los mismos recursos y comparar los resultados.",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.143",
+        "editor": "Anthropic",
+        "version": "v2.1.143"
+      }
+    ]
+  },
+  {
+    "desde": "2026-05-04",
+    "hasta": "2026-05-10",
+    "entradas": [
+      {
+        "nombre": "Playwright MCP · manejo de varias pestañas desde la extensión",
+        "fecha": "2026-05-06",
+        "uso": "Un agente conectado mediante la extensión puede trabajar con varias pestañas. Pídele comparar los datos visibles en una solicitud y una cotización de muestra y revisa qué campo difiere.",
+        "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.74",
+        "editor": "Microsoft",
+        "version": "v0.0.74"
+      }
+    ]
+  },
+  {
+    "desde": "2026-04-27",
+    "hasta": "2026-05-03",
+    "entradas": [
+      {
+        "nombre": "LiveKit Agents · transcripción con tiempos en JSON",
+        "fecha": "2026-04-30",
+        "uso": "La salida de transcripción temporizada se puede entregar en JSON. Sirve para encontrar el momento de una llamada en que se confirmó un compromiso y enlazarlo con la grabación.",
+        "url": "https://github.com/livekit/agents/releases/tag/livekit-agents%401.5.7",
+        "editor": "LiveKit",
+        "version": "livekit-agents@1.5.7"
+      }
+    ]
+  },
+  {
+    "desde": "2026-04-20",
+    "hasta": "2026-04-26",
+    "entradas": [
+      {
+        "nombre": "RAGFlow · siete plantillas de procesamiento documental",
+        "fecha": "2026-04-21",
+        "uso": "Las nuevas plantillas están alineadas con los lectores nativos de documentos. Puedes partir de una configuración existente para preparar un archivo de manuales que después consultará un asistente.",
+        "url": "https://github.com/infiniflow/ragflow/releases/tag/v0.25.0",
+        "editor": "RAGFlow",
+        "version": "v0.25.0"
+      }
+    ]
+  },
+  {
+    "desde": "2026-04-13",
+    "hasta": "2026-04-19",
+    "entradas": [
+      {
+        "nombre": "Docling · paquete de skills para convertir documentos",
+        "fecha": "2026-04-13",
+        "uso": "El paquete reúne instrucciones para agentes, flujos de conversión y evaluación. Permite probar una extracción sobre facturas de muestra y revisar la calidad antes de aplicarla a un lote.",
+        "url": "https://github.com/docling-project/docling/releases/tag/v2.88.0",
+        "editor": "Docling",
+        "version": "v2.88.0"
+      }
+    ]
+  },
+  {
+    "desde": "2026-04-06",
+    "hasta": "2026-04-12",
+    "entradas": [
+      {
+        "nombre": "Gemini CLI · límite de acciones por tarea web",
+        "fecha": "2026-04-08",
+        "uso": "El agente de navegador incorpora un ajuste que limita las acciones por tarea. Es útil al ensayar un trámite repetitivo y detectar cuándo el agente se atasca antes de que siga navegando.",
+        "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.37.0",
+        "editor": "Google",
+        "version": "v0.37.0"
+      }
+    ]
+  },
+  {
+    "desde": "2026-03-30",
+    "hasta": "2026-04-05",
+    "entradas": [
+      {
+        "nombre": "Playwright MCP · capítulos en una grabación",
+        "fecha": "2026-03-30",
+        "uso": "La herramienta permite añadir marcas de capítulo con una tarjeta a pantalla completa. Puedes dividir una demo de un sistema en captura, validación y cierre para convertirla en material de capacitación.",
+        "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.69",
+        "editor": "Microsoft",
+        "version": "v0.0.69"
+      }
+    ]
+  },
+  {
+    "desde": "2026-03-23",
+    "hasta": "2026-03-29",
+    "entradas": [
+      {
+        "nombre": "Promptfoo · evaluación de skills en SDK de agentes",
+        "fecha": "2026-03-24",
+        "uso": "La integración añade evaluaciones de habilidades para asistentes desarrollados con SDK. Sirve para ejecutar el mismo grupo de casos tras cambiar una skill y revisar si pierde precisión.",
+        "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.121.3",
+        "editor": "Promptfoo",
+        "version": "0.121.3"
+      },
+      {
+        "nombre": "EVA · evaluación de asistentes de voz",
+        "fecha": "2026-03-24",
+        "uso": "El marco propone medir cómo se desempeña un agente durante una conversación. Puedes organizar pruebas comparables de atención telefónica y revisar sus puntos débiles antes de desplegarlo.",
+        "url": "https://huggingface.co/blog/ServiceNow-AI/eva",
+        "editor": "Hugging Face"
+      }
+    ]
+  },
+  {
+    "desde": "2026-03-16",
+    "hasta": "2026-03-22",
+    "entradas": [
+      {
+        "nombre": "LiveKit Agents · medición de consumo por modelo",
+        "fecha": "2026-03-19",
+        "uso": "El agente de voz puede emitir datos estructurados sobre texto y audio consumidos por modelo. Eso permite comparar dos configuraciones de atención usando la misma llamada de prueba.",
+        "url": "https://github.com/livekit/agents/releases/tag/livekit-agents%401.5.0",
+        "editor": "LiveKit",
+        "version": "livekit-agents@1.5.0"
+      }
+    ]
+  },
+  {
+    "desde": "2026-03-09",
+    "hasta": "2026-03-15",
+    "entradas": [
+      {
+        "nombre": "Docling · comprobación de estructura en las tablas",
+        "fecha": "2026-03-12",
+        "uso": "El modelo de tablas incorpora una revisión de consistencia. Para digitalizar una cotización, puedes comprobar si la herramienta identifica bien la relación entre columnas, filas y encabezados.",
+        "url": "https://github.com/docling-project/docling/releases/tag/v2.79.0",
+        "editor": "Docling",
+        "version": "v2.79.0"
+      }
+    ]
+  },
+  {
+    "desde": "2026-03-02",
+    "hasta": "2026-03-08",
+    "entradas": [
+      {
+        "nombre": "Promptfoo · una skill para evaluar asistentes",
+        "fecha": "2026-03-06",
+        "uso": "La skill de evaluación funciona con Claude Code y Codex. Puedes pedir al asistente que prepare pruebas para un bot de servicio y revisar si distingue una respuesta correcta de una inventada.",
+        "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.120.27",
+        "editor": "Promptfoo",
+        "version": "0.120.27"
+      },
+      {
+        "nombre": "NotebookLM · resúmenes de video cinematográficos",
+        "fecha": "2026-03-04",
+        "uso": "Google presentó una modalidad para transformar fuentes de NotebookLM en una explicación audiovisual. Prueba con un manual de inducción y contrasta las escenas y la narración con el material del curso.",
+        "url": "https://blog.google/innovation-and-ai/products/notebooklm/generate-your-own-cinematic-video-overviews-in-notebooklm/",
+        "editor": "Google"
+      }
+    ]
+  },
+  {
+    "desde": "2026-02-23",
+    "hasta": "2026-03-01",
+    "entradas": [
+      {
+        "nombre": "Browser Use · exportación de páginas a PDF",
+        "fecha": "2026-02-25",
+        "uso": "La acción de guardar como PDF permite a un agente conservar una página abierta en un navegador compatible. Úsala para adjuntar evidencia del contenido que revisó en un recorrido.",
+        "url": "https://github.com/browser-use/browser-use/releases/tag/0.11.13",
+        "editor": "Browser Use",
+        "version": "0.11.13"
+      }
+    ]
+  },
+  {
+    "desde": "2026-02-16",
+    "hasta": "2026-02-22",
+    "entradas": [
+      {
+        "nombre": "MarkItDown · tablas PDF alineadas en Markdown",
+        "fecha": "2026-02-20",
+        "uso": "La extracción de tablas incorpora Markdown alineado. Ayuda a pasar una tabla de un reporte al asistente y cotejar encabezados, montos y columnas contra el PDF.",
+        "url": "https://github.com/microsoft/markitdown/releases/tag/v0.1.5",
+        "editor": "Microsoft",
+        "version": "v0.1.5"
+      }
+    ]
+  },
+  {
+    "desde": "2026-02-09",
+    "hasta": "2026-02-15",
+    "entradas": [
+      {
+        "nombre": "RAGFlow · historial de conversaciones con agentes",
+        "fecha": "2026-02-10",
+        "uso": "La nueva interfaz conserva sesiones e historial de diálogo. Un equipo puede retomar una consulta documental y revisar qué preguntó antes sin reconstruir el intercambio.",
+        "url": "https://github.com/infiniflow/ragflow/releases/tag/v0.24.0",
+        "editor": "RAGFlow",
+        "version": "v0.24.0"
+      }
+    ]
+  },
+  {
+    "desde": "2026-02-02",
+    "hasta": "2026-02-08",
+    "entradas": [
+      {
+        "nombre": "Dify · resúmenes que incorporan texto e imágenes",
+        "fecha": "2026-02-03",
+        "uso": "Un modelo con visión puede resumir conjuntamente el texto y las imágenes de un fragmento documental. Pruébalo con la página de un manual que solo se entiende al ver su diagrama.",
+        "url": "https://github.com/langgenius/dify/releases/tag/1.12.0",
+        "editor": "Dify",
+        "version": "1.12.0"
+      },
+      {
+        "nombre": "Codex · aplicación para coordinar agentes de desarrollo",
+        "fecha": "2026-02-02",
+        "uso": "La aplicación reúne varias tareas de programación en un mismo espacio. Puedes asignar cambios independientes del sitio y revisar cada propuesta antes de integrarla. Llegó primero a macOS; el anuncio registra la incorporación de Windows en marzo.",
+        "url": "https://openai.com/index/introducing-the-codex-app/",
+        "editor": "OpenAI"
+      }
+    ]
+  },
+  {
+    "desde": "2026-01-26",
+    "hasta": "2026-02-01",
+    "entradas": [
+      {
+        "nombre": "PaddleOCR · tablas que continúan en otra página",
+        "fecha": "2026-01-29",
+        "uso": "El lector une tablas repartidas entre páginas y reconstruye jerarquías de títulos. Es útil al extraer una lista de tarifas de un PDF largo y revisar que cada fila conserve su encabezado.",
+        "url": "https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.4.0",
+        "editor": "PaddlePaddle",
+        "version": "v3.4.0"
+      }
+    ]
+  },
+  {
+    "desde": "2026-01-19",
+    "hasta": "2026-01-25",
+    "entradas": [
+      {
+        "nombre": "Playwright · línea de comandos para agentes con skills",
+        "fecha": "2026-01-25",
+        "uso": "Microsoft presentó un modo CLI pensado para agentes que usan skills. Puedes encargar la revisión de un formulario y comparar cuánto contexto necesita para completar el recorrido.",
+        "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.59",
+        "editor": "Microsoft",
+        "version": "v0.0.59"
+      }
+    ]
+  },
+  {
+    "desde": "2026-01-12",
+    "hasta": "2026-01-18",
+    "entradas": [
+      {
+        "nombre": "Browser Use · grabación de varias pestañas",
+        "fecha": "2026-01-16",
+        "uso": "Puedes grabar un recorrido que pasa de una pestaña a otra. Sirve para revisar cómo un agente cruzó información entre dos páginas y localizar el punto donde perdió el contexto.",
+        "url": "https://github.com/browser-use/browser-use/releases/tag/0.11.3",
+        "editor": "Browser Use",
+        "version": "0.11.3"
+      },
+      {
+        "nombre": "Claude Cowork · delegación de tareas de escritorio",
+        "fecha": "2026-01-12",
+        "uso": "La presentación oficial muestra Cowork, que lleva el trabajo con archivos locales al escritorio. Puedes darle una carpeta de muestra, encargarle ordenar el contenido y revisar los archivos resultantes.",
+        "url": "https://www.youtube.com/watch?v=UAmKyyZ-b9E",
+        "editor": "Anthropic"
+      }
+    ]
+  },
+  {
+    "desde": "2026-01-05",
+    "hasta": "2026-01-11",
+    "entradas": [
+      {
+        "nombre": "Remotion · control del audio al exportar",
+        "fecha": "2026-01-07",
+        "uso": "El renderizador web incorpora opciones de códec y tasa de bits de audio. Permite comparar dos exportaciones de una lección narrada y elegir el equilibrio entre claridad y peso.",
+        "url": "https://github.com/remotion-dev/remotion/releases/tag/v4.0.403",
+        "editor": "Remotion",
+        "version": "v4.0.403"
+      }
+    ]
+  },
+  {
+    "desde": "2025-12-29",
+    "hasta": "2026-01-04",
+    "entradas": [
+      {
+        "nombre": "RAGFlow · Asana como fuente de conocimiento",
+        "fecha": "2025-12-31",
+        "uso": "El nuevo conector incorpora Asana como fuente de datos. Sirve para consultar desde un asistente acuerdos de un proyecto y contrastar sus respuestas con las tareas originales.",
+        "url": "https://github.com/infiniflow/ragflow/releases/tag/v0.23.1",
+        "editor": "RAGFlow",
+        "version": "v0.23.1"
+      }
+    ]
+  },
+  {
+    "desde": "2025-12-22",
+    "hasta": "2025-12-28",
+    "entradas": [
+      {
+        "nombre": "RAGFlow · conversación por voz con un agente",
+        "fecha": "2025-12-27",
+        "uso": "La aplicación de agentes incorpora diálogo por voz. Puedes montar una prueba con un manual de servicio y evaluar si el asistente entiende una consulta hablada sobre sus condiciones.",
+        "url": "https://github.com/infiniflow/ragflow/releases/tag/v0.23.0",
+        "editor": "RAGFlow",
+        "version": "v0.23.0"
+      }
+    ]
+  },
+  {
+    "desde": "2025-12-15",
+    "hasta": "2025-12-21",
+    "entradas": [
+      {
+        "nombre": "Open WebUI · video dentro de un canal",
+        "fecha": "2025-12-21",
+        "uso": "Los mensajes de canal ya reproducen archivos de video con controles integrados. Un equipo puede revisar una demostración del producto y dejar sus observaciones en la misma conversación.",
+        "url": "https://github.com/open-webui/open-webui/releases/tag/v0.6.42",
+        "editor": "Open WebUI",
+        "version": "v0.6.42"
+      }
+    ]
+  },
+  {
+    "desde": "2025-12-13",
+    "hasta": "2025-12-14",
+    "entradas": [
+      {
+        "nombre": "Remotion · audio continuo en el video",
+        "fecha": "2025-12-14",
+        "uso": "Corrige silencios involuntarios al renderizar audio en el navegador. Si produces cápsulas de capacitación con narración, vuelve a exportar un tramo con voz y escucha las transiciones.",
+        "url": "https://github.com/remotion-dev/remotion/releases/tag/v4.0.390",
+        "editor": "Remotion",
+        "version": "v4.0.390"
+      }
+    ]
+  }
+]

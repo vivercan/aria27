@@ -13,7 +13,7 @@
   --panel: #191919;
   --line: #414141;
   --muted: #c2c2c2;
-  --hot: #ff955d;
+  --hot: #2783de;
 }
 * {
   box-sizing: border-box;
@@ -113,7 +113,7 @@ small {
   max-width: 70ch;
 }
 a {
-  color: #ffb28b;
+  color: #9bceff;
   text-underline-offset: 4px;
 }
 .seccion {
@@ -143,7 +143,7 @@ button {
   padding: 0.42rem 0.85rem;
 }
 button[aria-pressed="true"] {
-  color: #20150e;
+  color: #101922;
   background: var(--hot);
   border-color: var(--hot);
 }
@@ -202,12 +202,12 @@ button[aria-pressed="true"] {
 .prueba {
   margin: 0.85rem 0;
   padding-left: 0.75rem;
-  border-left: 2px solid #b36c46;
+  border-left: 2px solid #4388c5;
 }
 .prueba b,
 summary {
   font-size: 0.9rem;
-  color: #ffc4a4;
+  color: #a1d2ff;
 }
 .prueba p {
   color: #cecece;
@@ -262,7 +262,7 @@ footer span {
   --panel: #191919;
   --line: #404040;
   --muted: #bcbcbc;
-  --hot: #ffa16e;
+  --hot: #2783de;
 }
 body {
   color: #f4f4f4;
@@ -289,7 +289,7 @@ header {
   width: 40px;
   height: 40px;
   background: #080808;
-  color: #ff9f66;
+  color: #98cfff;
   font:
     700 1.55rem/40px Space,
     sans-serif;
@@ -319,7 +319,7 @@ header {
 .intro h1 em {
   font-family: Georgia, serif;
   font-weight: 400;
-  color: #ffa16e;
+  color: #2783de;
   letter-spacing: -0.065em;
 }
 .intro p {
@@ -359,7 +359,7 @@ header {
   display: none;
 }
 #portada small {
-  color: #ffc79d;
+  color: #9dccff;
 }
 .principal h2 {
   font-size: clamp(2.5rem, 5vw, 4.5rem) !important;
@@ -375,24 +375,24 @@ header {
   text-decoration: none;
   padding: 0.5rem 0.85rem;
   border-radius: 6px;
-  background: #ffc191;
+  background: #68b6ff;
   color: #202020;
   font-weight: 700;
   margin-top: 0.55rem;
 }
 .papel {
-  background: #f6eee0;
+  background: #212c38;
   color: #262626;
   position: relative;
   border-radius: 2px 2px 14px 2px;
   box-shadow:
-    7px 7px 0 #d4c7ab,
+    7px 7px 0 #465464,
     13px 13px 0 #00000085;
   padding: clamp(1rem, 2vw, 1.8rem);
   transform: rotate(-1.5deg);
 }
 #portada .papel small {
-  color: #884019;
+  color: #9bceff;
 }
 .papel p {
   font:
@@ -402,7 +402,7 @@ header {
 }
 .papel b {
   display: block;
-  border-top: 1px solid #b9b6af;
+  border-top: 1px solid #495c70;
   padding-top: 0.4rem;
   font-size: 0.8rem;
 }
@@ -425,14 +425,14 @@ header {
 }
 .prueba b,
 summary {
-  color: #ffbf98;
+  color: #a9d8ff;
 }
 .prueba p {
   color: #dedede;
 }
 .acciones a,
 a {
-  color: #ffb38b;
+  color: #9bceff;
 }
 .acciones {
   padding-top: 0.65rem;
@@ -462,7 +462,7 @@ a {
 .acciones button[aria-pressed="true"] {
   color: white;
   background: #080808;
-  border-color: #ffa16e;
+  border-color: #2783de;
 }
 @media (max-width: 640px) {
   .intro {
@@ -524,5 +524,5 @@ a {
   }
 }
 
-.nav-skill {font-weight:700; color:#ffb38b; text-underline-offset:.25em; padding:.35em;}
+.nav-skill {font-weight:700; color:#9bceff; text-underline-offset:.25em; padding:.35em;}
 @media(max-width:680px){.bar{height:auto; padding-block:.75rem}.bar nav{flex-wrap:wrap}}

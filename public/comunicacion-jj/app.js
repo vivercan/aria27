@@ -37,7 +37,7 @@ const enlace = (url, label) =>
   "</a>";
 function accionPrincipal(h) {
   if (h.id === "skill-creator" || h.id === "xlsx") {
-    return '<a href="skills.html#' + h.id + '">Ver y descargar el skill</a>';
+    return '<a href="descargas/' + h.id + '.zip" download>Descargar ZIP</a>';
   }
   return enlace(h.url, h.accion);
 }
@@ -116,7 +116,7 @@ function ficha(h) {
 function render() {
   if (!items.length) return;
   const h = items[0],
-    esBase = h.incorporada === "2026-12-13";
+    esBase = h.incorporada === "2026-12-13" && !h.novedad;
   $("#portada").innerHTML =
     '<div class="principal"><small>' +
     (esBase ? "Selección de apertura" : "Última incorporación") +

@@ -1,5 +1,90 @@
 <!doctype html>
-<html lang="es-MX"><head><base href="/comunicacion-jj/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101010"><title>Comunicación JJ · Herramientas de IA</title><meta name="description" content="Selección diaria de herramientas, skills y plataformas de inteligencia artificial, con una prueba concreta y su fuente oficial."><link rel="stylesheet" href="style.css?v=negro"><script type="application/json" id="seleccion-inicial">[
+<html lang="es-MX"><head><base href="/comunicacion-jj/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101010"><title>Comunicación JJ · Herramientas de IA</title><meta name="description" content="Selección diaria de herramientas, skills y plataformas de inteligencia artificial, con una prueba concreta y su fuente oficial."><link rel="stylesheet" href="style.css?v=estudio"><link rel="stylesheet" href="biblioteca.css?v=estudio"><script defer src="estudio.js?v=1"></script><script defer src="buscador.js"></script><script type="application/json" id="seleccion-inicial">[
+  {
+    "id": "promptfoo-evaluaciones",
+    "nombre": "Promptfoo",
+    "editor": "Promptfoo",
+    "tipo": "Agentes",
+    "funcion": "Compara modelos con los mismos casos de prueba. Esta versión incluye ejemplos para evaluar audio, imágenes y video.",
+    "prueba": "Graba tres avisos ficticios con un folio, un andén y una hora. Usa el ejemplo de evaluación de Qwen Audio y comprueba qué campos conserva la transcripción en cada caso. Necesitas acceso al modelo elegido.",
+    "url": "https://github.com/promptfoo/promptfoo",
+    "accion": "Abrir el evaluador",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-13",
+      "version": "0.128.0",
+      "cambio": "Publicó ejemplos de evaluación de modelos de voz Qwen Audio 3.1 y de imagen y video FLUX 3.1.",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0"
+    }
+  },
+  {
+    "id": "openai-python-multimedia",
+    "nombre": "OpenAI para Python",
+    "editor": "OpenAI",
+    "tipo": "Desarrollo",
+    "funcion": "Permite que una aplicación propia analice audio y video por API. Sirve para revisar una grabación de capacitación y convertirla en material de trabajo.",
+    "prueba": "Con el SDK actualizado, una cuenta con acceso a la API y un modelo compatible, envía un video breve de capacitación. Pide los pasos que aparecen en pantalla y compáralos con el guion.",
+    "url": "https://github.com/openai/openai-python",
+    "accion": "Abrir el SDK",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-11",
+      "version": "v3.67.0",
+      "cambio": "Añadió lectura de video y entradas de audio en Responses, además de soporte para GPT-6.3 Astra. Son funciones del SDK para desarrolladores.",
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0"
+    }
+  },
+  {
+    "id": "gemini-plugins-negocios",
+    "nombre": "Complementos de Gemini para el trabajo",
+    "editor": "Google",
+    "tipo": "Plataformas",
+    "funcion": "Agrupa habilidades y aplicaciones conectadas dentro de Gemini. El complemento de negocios ayuda a preparar reuniones con clientes y el de productividad a identificar pendientes.",
+    "prueba": "Activa el complemento de negocios en tu cuenta de Gemini, menciónalo en un chat y pídele una ficha para preparar la visita a un prospecto. Indícale qué vendes y qué pregunta debe resolver la reunión.",
+    "url": "https://gemini.google.com/",
+    "accion": "Abrir Gemini",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-10",
+      "version": "Primeros tres complementos",
+      "cambio": "Google anunció complementos de productividad, viajes y negocios. El usuario los habilita en Gemini. Están disponibles para mayores de 18 años con cuentas personales o de Workspace.",
+      "url": "https://workspaceupdates.googleblog.com/2026/12/get-more-out-of-gemini-app-with-new-plugins.html"
+    }
+  },
+  {
+    "id": "gemini-transcribe-1",
+    "nombre": "Gemini Transcribe 1",
+    "editor": "Google",
+    "tipo": "Audio y video",
+    "funcion": "Convierte grabaciones en texto con tiempos por palabra. Puedes probarlo en Google AI Studio para preparar los subtítulos de un curso o revisar una conversación de muestra.",
+    "prueba": "Sube una grabación ficticia de dos voces con tres nombres de ruta. Añade esos nombres al vocabulario y revisa la identificación de los hablantes y las marcas de tiempo antes de preparar los subtítulos.",
+    "url": "https://aistudio.google.com/",
+    "accion": "Abrir Google AI Studio",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-10",
+      "version": "Transcribe 1 y Transcribe Live 1",
+      "cambio": "El modelo para archivos admite grabaciones de hasta ocho horas y reconoce hasta ocho hablantes en grabaciones menores de quince minutos. Hay una variante independiente para audio en tiempo real.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    }
+  },
+  {
+    "id": "langchain-busqueda-herramientas",
+    "nombre": "LangChain · búsqueda de herramientas",
+    "editor": "LangChain",
+    "tipo": "Agentes",
+    "funcion": "Permite que un agente busque la herramienta que necesita entre las disponibles para ese usuario. Sirve para organizar acciones de cotización, seguimiento y atención a clientes.",
+    "prueba": "En un agente de muestra, registra tres herramientas con funciones distintas. Pide consultar el estatus de un envío y revisa si selecciona la consulta de seguimiento en lugar de la cotización.",
+    "url": "https://github.com/langchain-ai/langchain",
+    "accion": "Abrir el proyecto",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-10",
+      "version": "1.6.0",
+      "cambio": "Incorporó búsqueda nativa de herramientas y búsqueda sobre las que se agregan a cada usuario, además de recuperación por similitud.",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0"
+    }
+  },
   {
     "id": "skill-creator",
     "nombre": "Skill Creator",
@@ -152,8 +237,9 @@
     }
   }
 ]
-</script><script defer src="app.js?v=skills-1"></script></head>
-<body><header><div class="bar"><a class="brand" href="/comunicacion-jj#inicio" aria-label="Comunicación JJ, inicio"><i aria-hidden="true">JJ</i><span>Comunicación <strong>JJ</strong></span></a><nav aria-label="Secciones"><a class="nav-skill" href="skills.html">Skills descargables</a><button data-view="catalogo" aria-pressed="true">Explorar</button><button data-view="novedades" aria-pressed="false">Lanzamientos</button><button data-view="guardadas" aria-pressed="false">Para mí</button></nav></div></header>
-<main id="inicio"><div class="intro"><div><small>Edición diaria de IA aplicada</small><h1>Qué vale la pena <em>probar.</em></h1></div><p>Herramientas, plataformas y skills. Una aplicación concreta y la fuente original en cada ficha.</p></div>
+</script><script defer src="app.js?v=estudio"></script></head>
+<body class="studio studio-home"><header><div class="bar"><a class="brand" href="/comunicacion-jj#inicio"><i aria-hidden="true">JJ</i><span>Comunicación <strong>JJ</strong></span></a><nav aria-label="Navegación principal"><a class="nav-skill" href="skills.html">Descargar skills</a><a href="archivo.html">Archivo semanal</a><a href="curso.html">Crear un curso</a></nav></div></header>
+<main id="inicio"><section class="cabecera"><div class="intro"><small>Inteligencia aplicada</small><h1>Qué vale la pena <em>probar</em></h1><p>Herramientas que convierten una tarea en un resultado. Encuentra qué usar, mira cómo funciona y llévatelo a tu trabajo.</p><div class="quick-links"><a class="link-key" href="skills.html">Explorar habilidades</a><a class="link-key" href="archivo.html">Buscar en el historial</a></div></div><div id="avance"></div></section>
+<section class="finder-panel entrada"><form id="consulta-global" role="search"><label for="busca-global">¿Qué quieres resolver?</label><div class="searchbar"><input type="search" id="busca-global" placeholder="Busca un skill, un lanzamiento o cómo hacer un curso…"><button class="link-key" type="submit">Buscar</button></div></form><div class="rutas"><a href="skills.html?q=ventas">Preparar una venta</a><a href="skills.html?q=Excel">Conciliar un Excel</a><a href="skills.html?q=agente">Probar un agente</a><a href="curso.html">Diseñar un curso</a></div><div id="global-resultados" aria-live="polite"></div></section><section class="quick-section"><h2>Descarga en un clic</h2><div class="quick-links"><a class="quick-item" href="descargas/xlsx.zip" download>↓ XLSX · Conciliar tarifas</a><a class="quick-item" href="descargas/skill-creator.zip" download>↓ Skill Creator · Crear habilidades</a><a class="quick-item" href="descargas/frontend-slides.zip" download>↓ Frontend Slides · Presentaciones</a><a class="quick-item" href="descargas/humanizer.zip" download>↓ Humanizer · Editar mensajes</a></div></section>
 <aside id="portada" aria-label="Selección destacada"><small>Selección inicial · 13 dic 2026</small><h2>Skill Creator</h2><p>Convierte un procedimiento que repites en una habilidad reutilizable y prueba cómo responde con casos distintos.</p><a href="skills.html#skill-creator">Ver y descargar el skill</a></aside>
-<section aria-labelledby="heading"><div class="seccion"><h2 id="heading">Catálogo</h2><label class="busca">Buscar <input type="search" id="buscar" placeholder="Herramienta, uso o editor" autocomplete="off"></label></div><div id="filtros" class="filtros" aria-label="Filtrar por categoría"></div><p id="estado" role="status"></p><div id="lista"></div><noscript>Activa JavaScript para explorar el catálogo completo o <a href="https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/catalogo.json">abre los datos de la selección inicial</a>.</noscript></section></main><footer>Comunicación JJ <span>Inteligencia artificial aplicada</span></footer></body></html>
+<section aria-labelledby="heading"><div id="hallazgos" class="filtros" aria-label="Vistas"><button data-view="catalogo" aria-pressed="true">Herramientas</button><button data-view="novedades" aria-pressed="false">Lanzamientos</button><button data-view="guardadas" aria-pressed="false">Mis guardados</button></div><div class="seccion"><h2 id="heading">Catálogo</h2><label class="busca">Buscar <input type="search" id="buscar" placeholder="Herramienta, uso o editor" autocomplete="off"></label></div><div id="filtros" class="filtros" aria-label="Filtrar por categoría"></div><p id="estado" role="status"></p><div id="lista"></div><noscript>Activa JavaScript para explorar el catálogo completo o <a href="https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/catalogo.json">abre los datos de la selección inicial</a>.</noscript></section></main><footer>Comunicación JJ <span>Inteligencia artificial aplicada</span></footer></body></html>

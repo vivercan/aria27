@@ -1,45 +1,66 @@
 "use strict";
 const list = document.querySelector("#skills");
 const orderButtons = [...document.querySelectorAll("[data-order]")];
-let library = [];
-let order = "votes";
-const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const count = n => n.toLocaleString("es-MX");
-const score = item => item.checks.length ? item.checks.filter(check => check[1]).length / item.checks.length : -1;
-function card(item) {
-  const e = escapeHTML;
-  const date = new Intl.DateTimeFormat("es-MX",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(item.date+"T12:00:00Z"));
-  const votes = item.votes === null ? "Sin conteo individual de estrellas" : count(item.votes)+" estrellas en GitHub";
-  const passes = item.checks.filter(check => check[1]).length;
-  const test = item.checks.length ? passes+" de "+item.checks.length+" criterios cumplidos" : "Pendiente de prueba";
-  const checks = item.checks.map(([label, passed]) => "<li>"+(passed?"Cumplió":"No cumplió")+" · "+e(label)+"</li>").join("");
-  const video = item.video && /^[\w-]{11}$/.test(item.video[0]) ? '<details class="video" data-video="'+e(item.video[0])+'"><summary>Ver video · '+e(item.video[1])+'</summary><div></div><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+e(item.video[0])+'">Abrir en YouTube</a></details>' : "";
-  return '<article class="skill-card" id="'+e(item.id)+'"><div class="byline">'+e(item.author)+'</div><h2>'+e(item.name)+'</h2><p>'+e(item.desc)+'</p><blockquote>'+e(item.task)+'</blockquote><p>'+e(item.how)+'</p><p class="metric">'+e(order==="votes"?votes:test)+'</p><a class="download" href="descargas/'+e(item.id)+'.zip" download>Descargar ZIP</a><details><summary>Ver prueba y fuente</summary><p><b>'+e(test)+'</b> · '+e(date)+'</p><p>'+e(item.scope)+'</p><ul>'+checks+'</ul><p>'+e(votes)+' · '+e(date)+'</p><a href="'+e(item.source)+'" target="_blank" rel="noopener">Consultar versión original</a></details>'+video+'</article>';
+const e = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const score = item => item.checks.length ? item.checks.filter(check=>check[1]).length/item.checks.length : -1;
+const dateLabel = value => new Intl.DateTimeFormat("es-MX",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(value+"T12:00:00Z"));
+let library = [], order = "utilidad", limit = 16;
+const norm = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function card(h) {
+  const id=e(h.id), m=h.estudio || {}, checks=h.checks || [];
+  const passes=checks.filter(c=>c[1]).length;
+  const stars=h.votes==null?"Sin cifra individual":h.votes.toLocaleString("es-MX");
+  const tests=checks.length?passes+" de "+checks.length:"Pendiente";
+  const title=e(h.name), author=e(h.author);
+  const img=m.imagen ? '<img src="medios/'+e(m.imagen)+'" alt="" width="120" height="68">' : '<span class="file-mark" aria-hidden="true">ZIP</span>';
+  const localVideos=(m.clips||[]).map(([slug,label])=>'<button data-clip="'+e(slug)+'" aria-pressed="false">'+e(label)+'</button>').join("");
+  const extras=(m.tutoriales||[]).filter(v=>/^[\w-]{11}$/.test(v[0])).map(([key,label])=>'<button data-canal="'+e(key)+'" aria-pressed="false">'+e(label)+'</button>').join("");
+  const films=localVideos||extras?'<details class="media-panel"><summary>Ver videos <span>('+((m.clips||[]).length+(m.tutoriales||[]).length)+')</span></summary><div class="video-options">'+localVideos+extras+'</div><div class="viewer"></div></details>':'';
+  return `<article class="skill-card" id="${id}"><div class="skill-row"><div class="skill-identity">${img}<div><span class="byline">${author}</span><h3>${title}</h3></div></div><div class="skill-use"><p>${e(m.uso||h.desc)}</p></div><div class="metrics"><div><b>${e(stars)}</b><span>Estrellas en GitHub</span></div><div><b>${e(tests)}</b><span>Criterios cumplidos</span></div></div><a class="download" download href="descargas/${id}.zip" aria-label="Descargar ZIP de ${title}"><span aria-hidden="true">↓</span> Descargar ZIP</a></div><div class="skill-links"><details><summary>Uso y evidencia</summary><div class="detalle"><p>${e(h.desc)}</p><blockquote>${e(h.task)}</blockquote><p>${e(h.how)}</p><p><strong>${checks.length?"Prueba del":"Incorporación del"} ${e(dateLabel(h.date))}</strong><br>${e(m.alcance||h.scope)}</p><ul>${checks.map(([label,ok])=>'<li><b>'+(ok?'Cumplió':'No cumplió')+'</b> · '+e(label)+'</li>').join("")}</ul><p>Licencia: ${e(h.licencia||"Consulta el paquete")} ${h.fechaInstantanea?"· Versión verificada: "+e(dateLabel(h.fechaInstantanea)):""}</p><a href="${e(h.source)}" target="_blank" rel="noopener">Fuente de esta versión</a></div></details>${films}</div></article>`;
 }
-function render() {
-  const votes = order === "votes";
-  const sorted = [...library].sort((a,b) => (votes ? (b.votes ?? -1)-(a.votes ?? -1) : score(b)-score(a)) || a.name.localeCompare(b.name,"es"));
-  list.innerHTML = sorted.map(card).join("");
-  document.querySelector("#criterio").textContent = votes ? "Orden por estrellas públicas de GitHub. Solo contamos repositorios dedicados a un skill. Los de colecciones aparecen al final, sin cifra individual." : "Orden por proporción de criterios cumplidos en las pruebas de Comunicación JJ. Cada ficha muestra el ejercicio, el resultado y sus límites. Los empates se ordenan por nombre.";
-  orderButtons.forEach(button => button.setAttribute("aria-pressed",String(order === button.dataset.order)));
+function render(){
+  const byVotes=order==="votes";
+  const terms=norm(document.querySelector("#skill-buscar").value.trim()).split(/\s+/).filter(Boolean);
+  const cat=document.querySelector("#skill-categoria").value;
+  const rows=library.filter(row=>(!cat || row.categoria===cat) && terms.every(t=>norm([row.name,row.author,row.desc,row.task,row.categoria].join(" ")).includes(t)));
+  if(order==="votes" || order==="checks") rows.sort((a,b)=>(byVotes?(b.votes??-1)-(a.votes??-1):score(b)-score(a))||a.name.localeCompare(b.name,"es"));
+  list.innerHTML=rows.slice(0,limit).map(card).join("") || "<p>Prueba con otra palabra o con todos los usos.</p>";
+  document.querySelector("#skill-total").textContent=rows.length+" de "+library.length+" skills · "+Math.min(limit,rows.length)+" visibles";
+  document.querySelector("#skill-mas").hidden=rows.length<=limit;
+  document.querySelector("#criterio").textContent=order==="utilidad"?"Selección por aplicación práctica en ventas, operación, datos, formación y desarrollo. Cada ZIP incluye su fuente y licencia.":byVotes?"Estrellas públicas de GitHub cuando el repositorio corresponde a un solo skill.":"Primero las habilidades con resultados medidos. Las demás aparecen como pendientes de prueba.";
+  orderButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.order===order)));
 }
-orderButtons.forEach(button => button.addEventListener("click",() => {order=button.dataset.order;render();}));
-list.addEventListener("toggle",event => {
-  const details=event.target;
-  if (!details.open || !details.matches("details.video") || details.querySelector("iframe")) return;
-  const player=document.createElement("iframe");
-  player.title=details.querySelector("summary").textContent;
-  player.src="https://www.youtube-nocookie.com/embed/"+details.dataset.video;
-  player.referrerPolicy="strict-origin-when-cross-origin";
-  player.allowFullscreen=true;
-  details.querySelector("div").append(player);
-},true);
-async function init() {
+orderButtons.forEach(b=>b.addEventListener("click",()=>{order=b.dataset.order;limit=16;render();}));
+function showFilm(button){
+  const panel=button.closest(".media-panel");
+  panel.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+  const viewer=panel.querySelector(".viewer"), title=button.textContent;
+  const local=button.dataset.clip;
+  if(local){
+    const v=document.createElement("video");
+    v.src="medios/"+local+".mp4";v.controls=true;v.playsInline=true;v.setAttribute("aria-label",title);
+    viewer.replaceChildren(v);v.play().catch(()=>{});
+  } else {
+    const key=button.dataset.canal, frame=document.createElement("iframe");
+    frame.title=title;frame.src="https://www.youtube-nocookie.com/embed/"+key+"?hl=es&cc_lang_pref=es&autoplay=1";frame.referrerPolicy="strict-origin-when-cross-origin";frame.allow="autoplay; encrypted-media; fullscreen";frame.allowFullscreen=true;
+    const link=document.createElement("a");link.href="https://www.youtube.com/watch?v="+key;link.target="_blank";link.rel="noopener";link.textContent="Abrir en YouTube";
+    viewer.replaceChildren(frame,link);
+  }
+}
+list.addEventListener("click",ev=>{const b=ev.target.closest("[data-clip],[data-canal]");if(b)showFilm(b);});
+list.addEventListener("toggle",ev=>{const d=ev.target;if(!d.matches(".media-panel"))return;if(d.open){const b=d.querySelector("button");if(b)showFilm(b);}else{d.querySelector(".viewer").replaceChildren();}},true);
+document.querySelector("#skill-buscar").addEventListener("input",()=>{limit=16;render()});
+document.querySelector("#skill-categoria").addEventListener("change",()=>{limit=16;render()});
+document.querySelector("#skill-mas").addEventListener("click",()=>{limit+=32;render()});
+async function init(){
   const response=await fetch("biblioteca.json",{cache:"no-cache"});
-  if (!response.ok) throw Error();
-  library=await response.json();
+  if(!response.ok)throw Error();library=await response.json();
+  const category=document.querySelector("#skill-categoria");
+  [...new Set(library.map(r=>r.categoria).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es")).forEach(c=>category.add(new Option(c,c)));
+  document.querySelector("#skill-buscar").value=new URLSearchParams(location.search).get("q")||"";
+  const position=library.findIndex(r=>r.id===location.hash.slice(1));
+  if(position>=limit)limit=position+1;
   render();
-  const id=location.hash.slice(1);
-  if (id) document.getElementById(id)?.scrollIntoView();
+  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
-init().catch(() => {list.textContent="No se pudo cargar la biblioteca. Actualiza la página para volver a intentarlo.";});
+init().catch(()=>{list.textContent="No se pudo cargar la biblioteca. Actualiza la página para volver a intentarlo.";});
