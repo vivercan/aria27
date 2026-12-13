@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="es-MX"><head><base href="/comunicacion-jj/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101010"><title>Comunicación JJ · Herramientas de IA</title><meta name="description" content="Selección diaria de herramientas, skills y plataformas de inteligencia artificial, con una prueba concreta y su fuente oficial."><link rel="stylesheet" href="style.css?v=estudio"><link rel="stylesheet" href="biblioteca.css?v=medios2"><script type="application/json" id="seleccion-inicial">[
+  {
+    "id": "promptfoo-evaluaciones",
+    "nombre": "Promptfoo",
+    "editor": "Promptfoo",
+    "tipo": "Agentes",
+    "funcion": "Compara modelos con los mismos casos de prueba. Esta versión incluye ejemplos para evaluar audio, imágenes y video.",
+    "prueba": "Graba tres avisos ficticios con un folio, un andén y una hora. Usa el ejemplo de evaluación de Qwen Audio y comprueba qué campos conserva la transcripción en cada caso. Necesitas acceso al modelo elegido.",
+    "url": "https://github.com/promptfoo/promptfoo",
+    "accion": "Abrir el evaluador",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-13",
+      "version": "0.128.0",
+      "cambio": "Publicó ejemplos de evaluación de modelos de voz Qwen Audio 3.1 y de imagen y video FLUX 3.1.",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0"
+    }
+  },
+  {
+    "id": "openai-python-multimedia",
+    "nombre": "OpenAI para Python",
+    "editor": "OpenAI",
+    "tipo": "Desarrollo",
+    "funcion": "Permite que una aplicación propia analice audio y video por API. Sirve para revisar una grabación de capacitación y convertirla en material de trabajo.",
+    "prueba": "Con el SDK actualizado, una cuenta con acceso a la API y un modelo compatible, envía un video breve de capacitación. Pide los pasos que aparecen en pantalla y compáralos con el guion.",
+    "url": "https://github.com/openai/openai-python",
+    "accion": "Abrir el SDK",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-11",
+      "version": "v3.67.0",
+      "cambio": "Añadió lectura de video y entradas de audio en Responses, además de soporte para GPT-6.3 Astra. Son funciones del SDK para desarrolladores.",
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0"
+    }
+  },
+  {
+    "id": "gemini-plugins-negocios",
+    "nombre": "Complementos de Gemini para el trabajo",
+    "editor": "Google",
+    "tipo": "Plataformas",
+    "funcion": "Agrupa habilidades y aplicaciones conectadas dentro de Gemini. El complemento de negocios ayuda a preparar reuniones con clientes y el de productividad a identificar pendientes.",
+    "prueba": "Activa el complemento de negocios en tu cuenta de Gemini, menciónalo en un chat y pídele una ficha para preparar la visita a un prospecto. Indícale qué vendes y qué pregunta debe resolver la reunión.",
+    "url": "https://gemini.google.com/",
+    "accion": "Abrir Gemini",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-10",
+      "version": "Primeros tres complementos",
+      "cambio": "Google anunció complementos de productividad, viajes y negocios. El usuario los habilita en Gemini. Están disponibles para mayores de 18 años con cuentas personales o de Workspace.",
+      "url": "https://workspaceupdates.googleblog.com/2026/12/get-more-out-of-gemini-app-with-new-plugins.html"
+    }
+  },
+  {
+    "id": "gemini-transcribe-1",
+    "nombre": "Gemini Transcribe 1",
+    "editor": "Google",
+    "tipo": "Audio y video",
+    "funcion": "Convierte grabaciones en texto con tiempos por palabra. Puedes probarlo en Google AI Studio para preparar los subtítulos de un curso o revisar una conversación de muestra.",
+    "prueba": "Sube una grabación ficticia de dos voces con tres nombres de ruta. Añade esos nombres al vocabulario y revisa la identificación de los hablantes y las marcas de tiempo antes de preparar los subtítulos.",
+    "url": "https://aistudio.google.com/",
+    "accion": "Abrir Google AI Studio",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-10",
+      "version": "Transcribe 1 y Transcribe Live 1",
+      "cambio": "El modelo para archivos admite grabaciones de hasta ocho horas y reconoce hasta ocho hablantes en grabaciones menores de quince minutos. Hay una variante independiente para audio en tiempo real.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    }
+  },
+  {
+    "id": "langchain-busqueda-herramientas",
+    "nombre": "LangChain · búsqueda de herramientas",
+    "editor": "LangChain",
+    "tipo": "Agentes",
+    "funcion": "Permite que un agente busque la herramienta que necesita entre las disponibles para ese usuario. Sirve para organizar acciones de cotización, seguimiento y atención a clientes.",
+    "prueba": "En un agente de muestra, registra tres herramientas con funciones distintas. Pide consultar el estatus de un envío y revisa si selecciona la consulta de seguimiento en lugar de la cotización.",
+    "url": "https://github.com/langchain-ai/langchain",
+    "accion": "Abrir el proyecto",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-10",
+      "version": "1.6.0",
+      "cambio": "Incorporó búsqueda nativa de herramientas y búsqueda sobre las que se agregan a cada usuario, además de recuperación por similitud.",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0"
+    }
+  },
+  {
+    "id": "skill-creator",
+    "nombre": "Skill Creator",
+    "editor": "Anthropic",
+    "tipo": "Skills",
+    "funcion": "Crea y evalúa habilidades reutilizables para Claude.",
+    "prueba": "Convierte tu formato de cotización en una skill. Pruébala con tres rutas y revisa si conserva los recargos y condiciones.",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+    "accion": "Ver la skill",
+    "incorporada": "2026-12-13"
+  },
+  {
+    "id": "pruebas",
+    "nombre": "Agent Testing",
+    "editor": "ElevenLabs",
+    "tipo": "Agentes",
+    "funcion": "Simula conversaciones de varios turnos y comprueba cuándo el agente llama una herramienta.",
+    "prueba": "En un agente de prueba, simula que un cliente pide la ubicación de una unidad sin reporte reciente. Evalúa si reconoce la falta de datos y escala el caso.",
+    "url": "https://elevenlabs.io/docs/eleven-agents/customization/agent-testing",
+    "accion": "Abrir guía de pruebas",
+    "incorporada": "2026-12-13"
+  },
+  {
+    "id": "docling",
+    "nombre": "Docling",
+    "editor": "Docling Project",
+    "tipo": "Documentos",
+    "funcion": "Convierte PDFs y tablas en datos estructurados que puedes revisar o pasar a una IA.",
+    "prueba": "Toma una confirmación de tarifa de muestra. Extrae folio, moneda y total y compáralos con el documento original.",
+    "url": "https://github.com/docling-project/docling",
+    "accion": "Abrir herramienta",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-08",
+      "version": "v2.157.0",
+      "cambio": "Incorpora un clasificador para identificar campos en formularios.",
+      "url": "https://github.com/docling-project/docling/releases/tag/v2.157.0"
+    }
+  },
+  {
+    "id": "freehand",
+    "nombre": "Freehand · versión preliminar",
+    "editor": "Microsoft",
+    "tipo": "Desarrollo",
+    "funcion": "Agente de desarrollo que recibe un objetivo breve y muestra el tiempo y el costo de la tarea. En Windows se usa con WSL2.",
+    "prueba": "En un entorno aislado con un proyecto de muestra, pídele reparar una prueba que falla. Revisa el cambio, el costo y el tiempo antes de considerar su uso en un proyecto real.",
+    "url": "https://github.com/microsoft/FreeHand",
+    "accion": "Abrir guía de inicio",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-06",
+      "version": "v0.1.3",
+      "cambio": "Añade configuraciones de proveedores como Azure OpenAI o Amazon Bedrock para probar el agente.",
+      "url": "https://github.com/microsoft/FreeHand/releases/tag/v0.1.3"
+    }
+  },
+  {
+    "id": "spec",
+    "nombre": "Spec Kit",
+    "editor": "GitHub",
+    "tipo": "Desarrollo",
+    "funcion": "Organiza una solicitud de desarrollo en especificación, plan y tareas para un agente de código.",
+    "prueba": "Define una mejora de tu ERP en una frase y tres condiciones de aceptación. Revisa el plan antes de pedir el cambio.",
+    "url": "https://github.github.com/spec-kit/installation.html",
+    "accion": "Ver instalación",
+    "incorporada": "2026-12-13"
+  },
+  {
+    "id": "xlsx",
+    "nombre": "XLSX",
+    "editor": "Anthropic",
+    "tipo": "Skills",
+    "funcion": "Habilidad para crear, limpiar y modificar hojas de cálculo con Claude.",
+    "prueba": "Dale una muestra de viajes y dos tarifas por folio. Pídele un Excel filtrable que marque diferencias de monto y moneda.",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+    "accion": "Ver la skill",
+    "incorporada": "2026-12-13"
+  },
+  {
+    "id": "flows",
+    "nombre": "n8n",
+    "editor": "n8n",
+    "tipo": "Plataformas",
+    "funcion": "Conecta aplicaciones y pasos de IA en un flujo visual.",
+    "prueba": "Arma una prueba que lea una solicitud ficticia, extraiga origen y destino y te deje un borrador de cotización para revisar.",
+    "url": "https://github.com/n8n-io/n8n",
+    "accion": "Ver cómo empezar",
+    "incorporada": "2026-12-13"
+  },
+  {
+    "id": "playwright",
+    "nombre": "Playwright MCP",
+    "editor": "Microsoft",
+    "tipo": "Desarrollo",
+    "funcion": "Permite que un asistente recorra una página y compruebe lo que aparece después de cada acción.",
+    "prueba": "En una versión de pruebas de tu ERP, pídele abrir una requisición de ejemplo y verificar que se muestre el estado esperado.",
+    "url": "https://playwright.dev/docs/getting-started-mcp",
+    "accion": "Ver cómo conectarlo",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-10",
+      "version": "v0.0.87",
+      "cambio": "Ahora puedes comprobar qué cambió en una página después de un clic.",
+      "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.87"
+    }
+  },
+  {
+    "id": "skills",
+    "nombre": "Skills CLI",
+    "editor": "Vercel Labs",
+    "tipo": "Skills",
+    "funcion": "Busca e instala habilidades reutilizables para agentes de código.",
+    "prueba": "Busca una habilidad para revisar interfaces, lee su definición y evalúala con una pantalla de prueba.",
+    "url": "https://github.com/vercel-labs/skills",
+    "accion": "Explorar la utilidad",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-02",
+      "version": "v1.10.0",
+      "cambio": "Su API permite buscar habilidades y consultar cuáles están instaladas.",
+      "url": "https://github.com/vercel-labs/skills/releases/tag/v1.10.0"
+    }
+  },
+  {
+    "id": "notebook",
+    "nombre": "Gemini Notebook",
+    "editor": "Google",
+    "tipo": "Plataformas",
+    "funcion": "Consulta documentos que tú eliges y genera materiales de trabajo a partir de esas fuentes.",
+    "prueba": "Carga un folleto comercial y una licitación de muestra. Pide una tabla de requisitos y comprueba cada respuesta contra su fuente.",
+    "url": "https://notebook.google/",
+    "accion": "Abrir plataforma",
+    "incorporada": "2026-12-13"
+  },
+  {
+    "id": "agents",
+    "nombre": "Agents SDK",
+    "editor": "OpenAI",
+    "tipo": "Agentes",
+    "funcion": "Crea agentes con herramientas y registra sus llamadas para revisar lo ocurrido.",
+    "prueba": "En un prototipo, conecta una consulta de estatus a datos de muestra. Comprueba qué herramienta llamó el agente antes de responder.",
+    "url": "https://github.com/openai/openai-agents-python",
+    "accion": "Abrir SDK",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-09",
+      "version": "v0.27.0",
+      "cambio": "Permite relacionar el inicio y el fin de una llamada de herramienta con su identificador.",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0"
+    }
+  }
+]
+</script><script type="application/json" id="medios-iniciales">{
+  "agents": {
+    "imagen": "fuentes/agents.webp",
+    "imagenFuente": "https://openai.github.io/openai-agents-python/quickstart/",
+    "credito": "OpenAI · captura del inicio rápido del SDK de agentes en Python.",
+    "evidenciaUrl": "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0",
+    "mp4": "demos-catalogo/agents.mp4",
+    "subtitulos": "demos-catalogo/agents.vtt",
+    "titulo": "Revisar la llamada que hizo un agente",
+    "youtube": "-PnFK1GTx9I",
+    "tituloTutorial": "Cómo Diseñar de Agentes IA como un PRO - Orquestación: Tools vs. Handoff | Expe Avomo #aiengineer",
+    "canal": "Expe Avomo |AI Security Engineering",
+    "tipoVideo": "Tutorial",
+    "inicio": 65,
+    "fin": null
+  },
+  "docling": {
+    "imagen": "fuentes/docling.webp",
+    "imagenFuente": "https://docling-project.github.io/docling/",
+    "credito": "Docling · diagrama de procesamiento de documentos de su documentación.",
+    "evidenciaUrl": "https://github.com/docling-project/docling/releases/tag/v2.157.0",
+    "mp4": "demos-catalogo/docling.mp4",
+    "subtitulos": "demos-catalogo/docling.vtt",
+    "titulo": "Extraer los campos de una confirmación de tarifa",
+    "youtube": "fPQYqR-LC3w",
+    "tituloTutorial": "Tutorial Docling: OCR, extracción de tablas, y estructuración de datos para la IA de tu empresa",
+    "canal": "Liorant - by Ricardo Mendoza Castro",
+    "tipoVideo": "Tutorial",
+    "inicio": null,
+    "fin": null
+  },
+  "flows": {
+    "imagen": "fuentes/flows.webp",
+    "imagenFuente": "https://github.com/n8n-io/n8n",
+    "credito": "n8n · captura de su editor visual de automatizaciones en el README oficial.",
+    "evidenciaUrl": "https://github.com/n8n-io/n8n",
+    "mp4": "demos-catalogo/flows.mp4",
+    "subtitulos": "demos-catalogo/flows.vtt",
+    "titulo": "De un correo a un borrador de cotización",
+    "youtube": "AJfd-eVf5eU",
+    "tituloTutorial": "Tutorial de n8n para Principiantes 2026: Crea Agentes de IA Paso a Paso",
+    "canal": "Metics Media | Español",
+    "tipoVideo": "Tutorial",
+    "inicio": null,
+    "fin": null
+  },
+  "freehand": {
+    "imagen": "fuentes/freehand.webp",
+    "imagenFuente": "https://github.com/microsoft/FreeHand",
+    "credito": "Microsoft · fotograma de la demostración de escritorio de Freehand.",
+    "evidenciaUrl": "https://github.com/microsoft/FreeHand/releases/tag/v0.1.3",
+    "mp4": "demos-catalogo/freehand.mp4",
+    "subtitulos": "demos-catalogo/freehand.vtt",
+    "titulo": "Del objetivo de desarrollo a una revisión",
+    "youtube": "FdDC_craIJ0",
+    "tituloTutorial": "El arnés que menos decide: Freehand, MolmoWeb y Bedrock | Código e IA — 3 de diciembre de 2026",
+    "canal": "saaswai",
+    "tipoVideo": "Introducción al proyecto",
+    "inicio": 80,
+    "fin": 225
+  },
+  "gemini-plugins-negocios": {
+    "imagen": "fuentes/gemini-plugins-negocios.webp",
+    "imagenFuente": "https://workspaceupdates.googleblog.com/2026/12/get-more-out-of-gemini-app-with-new-plugins.html",
+    "credito": "Google Workspace · imagen de los complementos de Gemini del anuncio oficial.",
+    "evidenciaUrl": "https://workspaceupdates.googleblog.com/2026/12/get-more-out-of-gemini-app-with-new-plugins.html",
+    "mp4": "demos-catalogo/gemini-plugins-negocios.mp4",
+    "subtitulos": "demos-catalogo/gemini-plugins-negocios.vtt",
+    "titulo": "Preparar una reunión con un prospecto",
+    "youtube": "xvhoCQqcUwQ",
+    "tituloTutorial": "Plugins de Gemini: crea el tuyo y planifica tu día de clase",
+    "canal": "EdTrainer Tv",
+    "tipoVideo": "Tutorial de complementos en Gemini",
+    "inicio": null,
+    "fin": null
+  },
+  "gemini-transcribe-1": {
+    "imagen": "fuentes/gemini-transcribe-1.webp",
+    "imagenFuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+    "credito": "Google · portada oficial del anuncio de Gemini Transcribe 1 y Transcribe Live 1.",
+    "evidenciaUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+    "mp4": "demos-catalogo/gemini-transcribe-1.mp4",
+    "subtitulos": "demos-catalogo/gemini-transcribe-1.vtt",
+    "titulo": "Subtitular un aviso con nombres de ruta",
+    "youtube": "Ry4a3Y6ggRc",
+    "tituloTutorial": "¡GOOGLE LANZA GEMINI TRANSCRIBE 1 Y LIVE 1! Audio 8h, 1.000 Términos y #1 Voice Arena",
+    "canal": "Pulso Artificial | IA",
+    "tipoVideo": "Guía de funciones",
+    "inicio": 27,
+    "fin": 68
+  },
+  "langchain-busqueda-herramientas": {
+    "imagen": "fuentes/langchain-busqueda-herramientas.webp",
+    "imagenFuente": "https://docs.langchain.com/oss/python/langchain/tools",
+    "credito": "LangChain · captura de la documentación oficial sobre herramientas para agentes.",
+    "evidenciaUrl": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0",
+    "mp4": "demos-catalogo/langchain-busqueda-herramientas.mp4",
+    "subtitulos": "demos-catalogo/langchain-busqueda-herramientas.vtt",
+    "titulo": "Elegir la consulta de seguimiento correcta"
+  },
+  "notebook": {
+    "imagen": "fuentes/notebook.webp",
+    "imagenFuente": "https://notebook.google/",
+    "credito": "Google · vista oficial de la función Mapas mentales de Gemini Notebook.",
+    "evidenciaUrl": "https://notebook.google/",
+    "mp4": "demos-catalogo/notebook.mp4",
+    "subtitulos": "demos-catalogo/notebook.vtt",
+    "titulo": "De una licitación a su evidencia documental",
+    "youtube": "g9fwgx54dEo",
+    "tituloTutorial": "Cómo usar NotebookLM en español | Tutorial completo de la IA de Google",
+    "canal": "Joanini IA",
+    "tipoVideo": "Tutorial",
+    "inicio": 37,
+    "fin": null
+  },
+  "openai-python-multimedia": {
+    "imagen": "fuentes/openai-python-multimedia.webp",
+    "imagenFuente": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
+    "credito": "OpenAI · captura de las notas de la versión 3.67.0 del cliente de Python.",
+    "evidenciaUrl": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
+    "mp4": "demos-catalogo/openai-python-multimedia.mp4",
+    "subtitulos": "demos-catalogo/openai-python-multimedia.vtt",
+    "titulo": "Revisar un video de capacitación desde una aplicación",
+    "youtube": "zhFYCmaxnVE",
+    "tituloTutorial": "GPT-6.3 Astra: cómo revisar un tramo de video desde la API",
+    "canal": "Kitotsu",
+    "tipoVideo": "Demostración breve",
+    "inicio": null,
+    "fin": null
+  },
+  "playwright": {
+    "imagen": "fuentes/playwright.webp",
+    "imagenFuente": "https://github.com/microsoft/playwright.dev/blob/main/mcp/installation.mdx",
+    "credito": "Microsoft · paso de instalación de Playwright MCP tal como aparece en su guía oficial.",
+    "evidenciaUrl": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.87",
+    "mp4": "demos-catalogo/playwright.mp4",
+    "subtitulos": "demos-catalogo/playwright.vtt",
+    "titulo": "Comprobar el estado de una requisición",
+    "youtube": "mb_2Ry4o_bQ",
+    "tituloTutorial": "Automatiza Cualquier Web con Claude Code y Playwright MCP (Sin Código)",
+    "canal": "Augmented Humans",
+    "tipoVideo": "Tutorial",
+    "inicio": null,
+    "fin": null
+  },
+  "promptfoo-evaluaciones": {
+    "imagen": "fuentes/promptfoo-evaluaciones.webp",
+    "imagenFuente": "https://github.com/promptfoo/promptfoo",
+    "credito": "Promptfoo · captura de su matriz de evaluación del repositorio oficial.",
+    "evidenciaUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
+    "mp4": "demos-catalogo/promptfoo-evaluaciones.mp4",
+    "subtitulos": "demos-catalogo/promptfoo-evaluaciones.vtt",
+    "titulo": "Comparar dos modelos con el mismo aviso",
+    "youtube": "nGaHoH9HHu0",
+    "tituloTutorial": "Curso evaluacion LLM con Promptfoo - episodio 1",
+    "canal": "La Hora Maker",
+    "tipoVideo": "Tutorial",
+    "inicio": null,
+    "fin": null
+  },
+  "pruebas": {
+    "imagen": "fuentes/pruebas.webp",
+    "imagenFuente": "https://elevenlabs.io/docs/eleven-agents/customization/agent-testing",
+    "credito": "ElevenLabs · captura de su interfaz para configurar pruebas de simulación.",
+    "evidenciaUrl": "https://elevenlabs.io/docs/eleven-agents/customization/agent-testing",
+    "mp4": "demos-catalogo/pruebas.mp4",
+    "subtitulos": "demos-catalogo/pruebas.vtt",
+    "titulo": "Evaluar una conversación sin ubicación reciente"
+  },
+  "skill-creator": {
+    "imagen": "fuentes/skill-creator.webp",
+    "imagenFuente": "https://claude.com/resources/articles/improving-skill-creator-test-measure-and-refine-agent-skills",
+    "credito": "Anthropic · tabla de resultados publicada en su guía de evaluación de Skill Creator.",
+    "evidenciaUrl": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+    "mp4": "medios/skill-creator-uso.mp4",
+    "titulo": "Cómo convertir un procedimiento en una habilidad",
+    "youtube": "EtB5reIga4M",
+    "tituloTutorial": "Claude Skills: qué son y cómo crear las tuyas (paso a paso, 2026)",
+    "canal": "Javier Sáez Hurtado",
+    "tipoVideo": "Tutorial",
+    "inicio": 173,
+    "fin": 261
+  },
+  "skills": {
+    "imagen": "fuentes/skills.webp",
+    "imagenFuente": "https://skills.sh/docs/cli",
+    "credito": "Vercel Labs · captura de la guía oficial de la utilidad de línea de comandos.",
+    "evidenciaUrl": "https://github.com/vercel-labs/skills/releases/tag/v1.10.0",
+    "mp4": "demos-catalogo/skills.mp4",
+    "subtitulos": "demos-catalogo/skills.vtt",
+    "titulo": "Buscar una habilidad antes de instalarla",
+    "youtube": "_TuS5MPNJV4",
+    "tituloTutorial": "CÓMO usar los VERCEL SKILLS en nuestros proyectos con AI (skills.sh)",
+    "canal": "Vida MRR - Programacion web",
+    "tipoVideo": "Tutorial",
+    "inicio": null,
+    "fin": null
+  },
+  "spec": {
+    "imagen": "fuentes/spec.webp",
+    "imagenFuente": "https://github.github.com/spec-kit/installation.html",
+    "credito": "GitHub · captura de la guía de instalación de Spec Kit.",
+    "evidenciaUrl": "https://github.github.com/spec-kit/installation.html",
+    "mp4": "demos-catalogo/spec.mp4",
+    "subtitulos": "demos-catalogo/spec.vtt",
+    "titulo": "De una mejora del ERP a tareas verificables",
+    "youtube": "eXPpnZG81Bw",
+    "tituloTutorial": "🚀 GitHub Spec Kit y SDD: deja de pedir código a ciegas #SpecKit",
+    "canal": "Alex Astudillo",
+    "tipoVideo": "Tutorial",
+    "inicio": null,
+    "fin": null
+  },
+  "xlsx": {
+    "imagen": "fuentes/xlsx.webp",
+    "imagenFuente": "https://github.com/anthropics/skills/blob/main/skills/xlsx/SKILL.md",
+    "credito": "Anthropic · captura del archivo SKILL.md de XLSX en el repositorio oficial.",
+    "evidenciaUrl": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+    "mp4": "medios/portada.mp4",
+    "subtitulos": "medios/portada.vtt",
+    "titulo": "Conciliación de tarifas: sigue cuatro folios y detecta dos diferencias",
+    "youtube": "VMoUINZTR1I",
+    "tituloTutorial": "Cómo Usar Claude con Excel: Análisis de Datos Paso a Paso",
+    "canal": "HubSpot Español",
+    "tipoVideo": "Ejemplo práctico con Excel",
+    "inicio": 190,
+    "fin": 217
+  }
+}
+</script><script defer src="app.js?v=medios2"></script></head>
+<body class="studio studio-home"><header><div class="bar"><a class="brand" href="/comunicacion-jj#inicio"><i aria-hidden="true">JJ</i><span>Comunicación <strong>JJ</strong></span></a><nav aria-label="Navegación principal"><a class="nav-skill" href="skills.html">Descargar skills</a><a href="archivo.html">Archivo semanal</a><a href="curso.html">Crear un curso</a></nav></div></header>
+<main id="inicio"><p style="margin:2rem 0"><a href="index.html">← Edición del día</a></p><aside id="portada" aria-label="Selección destacada"><small>Selección inicial · 13 dic 2026</small><h2>Skill Creator</h2><p>Convierte un procedimiento que repites en una habilidad reutilizable y prueba cómo responde con casos distintos.</p><a href="skills.html#skill-creator">Ver y descargar el skill</a></aside>
+<section aria-labelledby="heading"><div id="hallazgos" class="filtros" aria-label="Vistas"><button data-view="catalogo" aria-pressed="true">Herramientas</button><button data-view="novedades" aria-pressed="false">Lanzamientos</button><button data-view="guardadas" aria-pressed="false">Mis guardados</button></div><div class="seccion"><h2 id="heading">Catálogo</h2><label class="busca">Buscar <input type="search" id="buscar" placeholder="Herramienta, uso o editor" autocomplete="off"></label></div><div id="filtros" class="filtros" aria-label="Filtrar por categoría"></div><p id="estado" role="status"></p><div id="lista"></div><noscript>Activa JavaScript para explorar el catálogo completo o <a href="https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/catalogo.json">abre los datos de la selección inicial</a>.</noscript></section></main><footer>Comunicación JJ <span>Inteligencia artificial aplicada</span></footer></body></html>
+
