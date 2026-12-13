@@ -1,114 +1,153 @@
 import seleccion from "./seleccion.json";
 
-export type Video = Omit<(typeof seleccion)[number], "about" | "why"> & {
-  about?: string;
-  why?: string;
+export const herramientas = seleccion;
+export type Herramienta = (typeof seleccion)[number];
+export const tipos = [...new Set(seleccion.map((h) => h.tipo))];
+
+export type Novedad = {
+  id: string;
+  version: string;
+  fecha: string;
+  cambio: string;
+  enlace: string;
 };
-export const portada = seleccion[0];
-export const temas = [
-  "IA y agentes",
-  "Automatización",
-  "Ventas",
-  "Transporte",
-  "Ciencia",
-  "Tecnología",
+export const verificadas: Novedad[] = [
+  {
+    id: "freehand",
+    version: "v0.1.3 · preliminar",
+    fecha: "2026-12-06",
+    cambio:
+      "Esta versión preliminar añadió configuraciones para conectar proveedores como Azure OpenAI o Amazon Bedrock. Permite probar un mismo encargo con la infraestructura que ya utilizas.",
+    enlace: "https://github.com/microsoft/FreeHand/releases/tag/v0.1.3",
+  },
+  {
+    id: "playwright",
+    version: "v0.0.87",
+    fecha: "2026-12-10",
+    cambio:
+      "Ahora identifica qué cambió en una página después de un clic. Sirve para comprobar si un formulario realmente pasó al siguiente estado.",
+    enlace: "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.87",
+  },
+  {
+    id: "agents",
+    version: "v0.27.0",
+    fecha: "2026-12-09",
+    cambio:
+      "Los eventos de inicio y fin de una herramienta en tiempo real incluyen el identificador de llamada. Puedes unir ambos registros al revisar una respuesta del agente.",
+    enlace:
+      "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0",
+  },
+  {
+    id: "docling",
+    version: "v2.157.0",
+    fecha: "2026-12-08",
+    cambio:
+      "Incorpora un clasificador para identificar campos de formularios. Es una mejora que vale la pena probar con los distintos formatos de confirmación de tarifa.",
+    enlace: "https://github.com/docling-project/docling/releases/tag/v2.157.0",
+  },
+  {
+    id: "skills",
+    version: "v1.10.0",
+    fecha: "2026-12-02",
+    cambio:
+      "La API permite buscar skills y consultar cuáles están instaladas. Puedes usarla para armar un inventario de las habilidades de tu equipo.",
+    enlace: "https://github.com/vercel-labs/skills/releases/tag/v1.10.0",
+  },
 ];
-export const iniciales = temas.slice(0, 4);
-export const hilo = (id: string) =>
-  "https://news.ycombinator.com/item?id=" + encodeURIComponent(id);
-export const youtube = (id: string) =>
-  "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
 
-const categorias: [RegExp, string][] = [
-  [
-    /\b(ai|llms?|gpt|agents?|agentic|karpathy|neural)\b|artificial intelligence/i,
-    "IA y agentes",
-  ],
-  [
-    /logistic|\b(truck|trucking|freight|warehouse|railway)\b|supply chain|shipping container/i,
-    "Transporte",
-  ],
-  [/\b(sales|selling|crm|marketing|customers?)\b/i, "Ventas"],
-  [/automat|robot|machining/i, "Automatización"],
-  [
-    /physics|quantum|black hole|spacecraft|nasa|mathematic|biolog|astronom/i,
-    "Ciencia",
-  ],
-];
+type Release = {
+  draft: boolean;
+  prerelease: boolean;
+  tag_name: string;
+  html_url: string;
+  body: string;
+  published_at: string;
+};
+const temasPracticos: Record<string, RegExp> = {
+  freehand: /model selection|cloud service|workspace|model provider/i,
+  playwright: /snapshot|accessibility|trace|session|recording|form/i,
+  agents: /handoff|tool call|voice|session|workflow|realtime|connector/i,
+  docling: /form field|classifier|tables?|OCR|PDF|spreadsheets?|xlsx/i,
+  skills:
+    /skill search|find skills|discover.+skills|installed skill|skill selectors/i,
+  spec: /integration|agent support|specification|workflow|checklist/i,
+};
 
-function youtubeId(value: string) {
-  try {
-    const url = new URL(value);
-    const host = url.hostname.replace(/^(www\.|m\.)/, "");
-    const id =
-      host === "youtu.be"
-        ? url.pathname.slice(1)
-        : host === "youtube.com"
-          ? url.searchParams.get("v") ||
-            url.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)?.[1]
-          : "";
-    return id && /^[\w-]{11}$/.test(id) ? id : null;
-  } catch {
-    return null;
+// Sólo cambios de funcionalidad del editor, nunca el título general de una noticia.
+function cambioAplicable(texto: string, tema: RegExp) {
+  let seccion = "";
+  for (const linea of texto.split(/\r?\n/)) {
+    if (/^#{1,6}\s/.test(linea)) {
+      seccion = linea;
+      continue;
+    }
+    if (!/^\s*[-*]\s/.test(linea) || !tema.test(linea)) continue;
+    const cambio = linea.replace(/^\s*[-*]\s*/, "");
+    const funcionalidad =
+      /^feat(?:ure)?[( :]/i.test(cambio) ||
+      /highlights|new features|\bfeatures?\b/i.test(seccion);
+    if (
+      !funcionalidad ||
+      /^(?:fix|docs?|chore|tests?|refactor|deps|perf|ci)(?:[:(])/i.test(
+        cambio,
+      ) ||
+      /deprecat|dependency|bump version/i.test(cambio)
+    )
+      continue;
+    const limpio = cambio
+      .split(/\(\[|\s\(#\d/)[0]
+      .replace(/[*`]/g, "")
+      .replace(/^feat(?:\([^)]*\))?:\s*/i, "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .trim();
+    if (limpio.length >= 16)
+      return limpio.split(/(?<=[.!?])\s/)[0].slice(0, 260);
   }
+  return null;
 }
 
-type Hit = {
-  objectID: string;
-  title: string;
-  author: string;
-  created_at: string;
-  points: number;
-  num_comments: number;
-  url: string;
-};
-export async function recientes(domain: string): Promise<Video[]> {
-  const end = Math.floor(Date.now() / 1000);
-  const params = new URLSearchParams({
-    query: domain,
-    tags: "story",
-    restrictSearchableAttributes: "url",
-    numericFilters: `points>2,created_at_i>${end - 90 * 86400},created_at_i<=${end}`,
-    hitsPerPage: "75",
-    attributesToRetrieve:
-      "objectID,title,url,author,points,num_comments,created_at",
-  });
-  const result = await fetch("https://hn.algolia.com/api/v1/search?" + params, {
-    signal: AbortSignal.timeout(12000),
-  });
-  if (!result.ok) throw new Error("HN no disponible");
-  const { hits }: { hits: Hit[] } = await result.json();
-  return hits.flatMap((h) => {
-    const vid = youtubeId(h.url);
-    if (!vid || !h.title || !/^\d+$/.test(h.objectID)) return [];
-    const title = h.title.replace(/\s*\[video\]\s*/gi, " ").trim();
-    return [
-      {
-        id: h.objectID,
-        vid,
-        title,
-        author: h.author,
-        date: h.created_at.slice(0, 10),
-        points: h.points || 0,
-        comments: h.num_comments || 0,
-        tag: categorias.find(([rx]) => rx.test(title))?.[1] || "Tecnología",
-      },
-    ];
-  });
+export async function novedadesDe(h: Herramienta): Promise<Novedad[]> {
+  const r = await fetch(
+    `https://api.github.com/repos/${h.repo}/releases?per_page=8`,
+    { signal: AbortSignal.timeout(8000) },
+  );
+  if (!r.ok) throw new Error("Fuente no disponible");
+  const releases: Release[] = await r.json();
+  const ahora = Date.now();
+  for (const v of releases) {
+    const edad = ahora - Date.parse(v.published_at);
+    if (
+      !Number.isFinite(edad) ||
+      edad < 0 ||
+      edad > 45 * 86400000 ||
+      v.draft ||
+      v.prerelease ||
+      !v.html_url.startsWith(`https://github.com/${h.repo}/releases/tag/`)
+    )
+      continue;
+    const curada = verificadas.find((n) => n.enlace === v.html_url);
+    if (curada) return [curada];
+    const cambio = cambioAplicable(v.body || "", temasPracticos[h.id]);
+    if (cambio)
+      return [
+        {
+          id: h.id,
+          fecha: v.published_at.slice(0, 10),
+          version: v.tag_name,
+          cambio,
+          enlace: v.html_url,
+        },
+      ];
+  }
+  return [];
 }
 
-export function catalogo(nuevos: Video[]) {
-  const videos = new Map<string, Video>();
-  for (const video of [...seleccion, ...nuevos]) {
-    const prior = videos.get(video.vid);
-    if (!prior || (!prior.about && video.points > prior.points))
-      videos.set(video.vid, video);
-    else if (prior.id === video.id)
-      videos.set(video.vid, {
-        ...prior,
-        points: video.points,
-        comments: video.comments,
-      });
+export function recientes(extra: Novedad[], ahora = Date.now()) {
+  const unicas = new Map<string, Novedad>();
+  for (const n of [...verificadas, ...extra]) {
+    const edad = ahora - Date.parse(n.fecha);
+    if (edad < 0 || edad > 45 * 86400000) continue;
+    if (!unicas.has(n.enlace)) unicas.set(n.enlace, n);
   }
-  return [...videos.values()];
+  return [...unicas.values()].sort((a, b) => b.fecha.localeCompare(a.fecha));
 }

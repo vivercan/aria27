@@ -1,307 +1,233 @@
 "use client";
-
 import { useCallback, useEffect, useState } from "react";
 import {
-  catalogo,
-  hilo,
-  iniciales,
-  portada,
+  herramientas,
+  novedadesDe,
   recientes,
-  temas,
-  youtube,
-  type Video,
+  tipos,
+  type Herramienta,
+  type Novedad,
 } from "./catalogo";
 import styles from "./senal.module.css";
 
-type Prefs = { intereses: string[]; afinidad: Record<string, string> };
-const base: Prefs = { intereses: iniciales, afinidad: {} };
-const externos = { target: "_blank", rel: "noopener noreferrer" };
-const numero = (n: number) => n.toLocaleString("es-MX");
-const imagen = (v: Video) => `https://i.ytimg.com/vi/${v.vid}/hqdefault.jpg`;
-const puntos = (v: Video) =>
-  `${numero(v.points)} puntos del hilo · ${numero(v.comments)} comentarios`;
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+const fuentes = herramientas.filter((h) => h.repo);
+type Preferencias = { intereses: string[]; marcadas: string[] };
+const inicial: Preferencias = { intereses: [], marcadas: [] };
+function fecha(d: string) {
+  return new Intl.DateTimeFormat("es-MX", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(d));
+}
 
 export default function Senal({ preferenceKey }: { preferenceKey: string }) {
-  const [prefs, setPrefs] = useState<Prefs>(base);
-  const [feed, setFeed] = useState<Video[]>([]);
-  const [personal, setPersonal] = useState(false);
-  const [tema, setTema] = useState("Todos");
-  const [orden, setOrden] = useState("puntos");
-  const [limite, setLimite] = useState(9);
-  const [cargando, setCargando] = useState(false);
-  const [estado, setEstado] = useState("Selección inicial");
-
+  const key = preferenceKey + ".herramientas";
+  const [vista, vistaA] = useState("Explorar");
+  const [tipo, tipoA] = useState("Todas");
+  const [prefs, guardarEstado] = useState<Preferencias>(inicial);
+  const [extra, extraA] = useState<Novedad[]>([]);
+  const [estado, estadoA] = useState("");
+  const [ocupado, ocupadoA] = useState(false);
   useEffect(() => {
     try {
-      const p = JSON.parse(localStorage.getItem(preferenceKey) || "null");
-      if (
-        p &&
-        Array.isArray(p.intereses) &&
-        p.afinidad &&
-        typeof p.afinidad === "object"
-      )
-        setPrefs(p);
-    } catch {
-      /* El catálogo también funciona sin almacenamiento local. */
-    }
-  }, [preferenceKey]);
-
+      const p = JSON.parse(localStorage.getItem(key) || "null");
+      if (Array.isArray(p?.intereses) && Array.isArray(p?.marcadas))
+        guardarEstado(p);
+    } catch {}
+  }, [key]);
+  function guardar(p: Preferencias) {
+    guardarEstado(p);
+    try {
+      localStorage.setItem(key, JSON.stringify(p));
+    } catch {}
+  }
   const actualizar = useCallback(async () => {
-    setCargando(true);
-    const consultas = await Promise.allSettled(
-      ["youtube.com", "youtu.be"].map(recientes),
+    ocupadoA(true);
+    const rs = await Promise.allSettled(fuentes.map(novedadesDe));
+    const ok = rs.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
+    const nuevas = ok.flat();
+    if (ok.length) {
+      extraA((prev) =>
+        ok.length === fuentes.length ? nuevas : [...prev, ...nuevas],
+      );
+    }
+    estadoA(
+      ok.length === fuentes.length
+        ? "Fuentes oficiales consultadas"
+        : ok.length
+          ? "Consulta parcial; se conserva la selección verificada."
+          : "Fuentes sin conexión; se conserva la selección verificada.",
     );
-    const buenas = consultas.flatMap((r) =>
-      r.status === "fulfilled" ? [r.value] : [],
-    );
-    if (buenas.length) {
-      setFeed((prev) =>
-        buenas.length === 2 ? buenas.flat() : [...prev, ...buenas.flat()],
-      );
-      setEstado(
-        buenas.length === 2
-          ? "Actualizado a las " +
-              new Date().toLocaleTimeString("es-MX", {
-                hour: "2-digit",
-                minute: "2-digit",
-              })
-          : "Actualización parcial",
-      );
-    } else
-      setEstado(
-        "Hacker News no respondió. Puedes consultar la selección disponible.",
-      );
-    setCargando(false);
+    ocupadoA(false);
   }, []);
   useEffect(() => {
     void actualizar();
   }, [actualizar]);
-
-  function guardar(p: Prefs) {
-    setPrefs(p);
-    try {
-      localStorage.setItem(preferenceKey, JSON.stringify(p));
-    } catch {
-      /* Solo durante esta sesión. */
-    }
-  }
-  function afinidad(v: Video) {
+  const novedades = recientes(extra);
+  const paraMi = vista === "Para mí";
+  const afinidad = (h: Herramienta) =>
+    (prefs.marcadas.includes(h.id) ? 10 : 0) +
+    (prefs.intereses.includes(h.tipo) ? 3 : 0);
+  const lista = herramientas
+    .filter((h) => tipo === "Todas" || h.tipo === tipo)
+    .sort((a, b) => (paraMi ? afinidad(b) - afinidad(a) : 0));
+  const visibles = novedades.filter((n) => lista.some((h) => h.id === n.id));
+  const esFiltrada = tipo !== "Todas";
+  function ficha(h: Herramienta) {
+    const marcada = prefs.marcadas.includes(h.id);
     return (
-      (prefs.intereses.includes(v.tag) ? 3 : 0) +
-      Math.min(
-        8,
-        Object.values(prefs.afinidad).filter((t) => t === v.tag).length * 2,
-      )
+      <article key={h.id}>
+        <small>
+          {h.tipo} · {h.editor}
+        </small>
+        <h3>{h.nombre}</h3>
+        <p>{h.funcion}</p>
+        <div className={styles.prueba}>
+          <strong>Primera prueba</strong>
+          <p>{h.prueba}</p>
+        </div>
+        <div className={styles.links}>
+          <a href={h.url} {...ext}>
+            {h.accion}
+          </a>
+          <button
+            aria-pressed={marcada}
+            onClick={() =>
+              guardar({
+                ...prefs,
+                marcadas: marcada
+                  ? prefs.marcadas.filter((id) => id !== h.id)
+                  : [...prefs.marcadas, h.id],
+              })
+            }
+          >
+            {marcada ? "✓ Me sirve" : "Me sirve"}
+          </button>
+        </div>
+      </article>
     );
   }
-  function botonAfinidad(v: Video) {
-    const marcada = Boolean(prefs.afinidad[v.vid]);
-    return (
-      <button
-        aria-pressed={marcada}
-        onClick={() => {
-          const cambio = { ...prefs.afinidad };
-          if (marcada) delete cambio[v.vid];
-          else cambio[v.vid] = v.tag;
-          guardar({ ...prefs, afinidad: cambio });
-        }}
-      >
-        {marcada ? "✓ Afinidad marcada" : "+ Más como este"}
-      </button>
-    );
-  }
-  function cambiarVista(value: boolean) {
-    setPersonal(value);
-    setTema("Todos");
-    setLimite(9);
-  }
-  const todos = catalogo(feed);
-  const destacado = personal
-    ? [...todos]
-        .filter((v) => v.about)
-        .sort((a, b) => afinidad(b) - afinidad(a) || b.points - a.points)[0]
-    : portada;
-  const videos = todos
-    .filter((v) =>
-      tema === "Todos" ? v.vid !== destacado.vid : v.tag === tema,
-    )
-    .sort(
-      (a, b) =>
-        (personal ? afinidad(b) - afinidad(a) : 0) ||
-        (orden === "fecha"
-          ? b.date.localeCompare(a.date)
-          : b.points - a.points),
-    );
-
   return (
     <div className={styles.page}>
-      <div className={styles.wrap}>
+      <main className={styles.wrap}>
         <header className={styles.head}>
           <h1>
             Señal<span>.</span>
           </h1>
           <nav aria-label="Vistas de Señal">
-            <button
-              aria-pressed={!personal}
-              onClick={() => cambiarVista(false)}
-            >
-              Explorar
-            </button>
-            <button aria-pressed={personal} onClick={() => cambiarVista(true)}>
-              Para mí
-            </button>
+            {["Explorar", "Para mí"].map((v) => (
+              <button
+                key={v}
+                aria-pressed={vista === v}
+                onClick={() => {
+                  vistaA(v);
+                  tipoA("Todas");
+                }}
+              >
+                {v}
+              </button>
+            ))}
           </nav>
         </header>
-        <section className={styles.hero}>
-          <div>
-            <small>
-              {personal ? "Para ti" : "En portada"} / {destacado.tag}
-            </small>
-            <h2>{destacado.title}</h2>
-            <p>{destacado.about}</p>
-            <div className={styles.links}>
-              <a
-                className={styles.ver}
-                href={youtube(destacado.vid)}
-                {...externos}
-              >
-                Ver en YouTube
-              </a>
-              <a href={hilo(destacado.id)} {...externos}>
-                Leer el hilo
-              </a>
-              {botonAfinidad(destacado)}
-            </div>
-            <p className={styles.meta}>
-              {puntos(destacado)} · {destacado.author}
-            </p>
-          </div>
-          <a
-            href={youtube(destacado.vid)}
-            {...externos}
-            aria-label={"Ver " + destacado.title}
-          >
-            <img src={imagen(destacado)} alt="" />
-          </a>
-        </section>
-        {destacado.id === portada.id && (
-          <div className={styles.fuentes}>
-            <a href={hilo("42954327")} {...externos}>
-              Karpathy explica para quién hizo la charla
-            </a>
-            <a href={hilo("47002572")} {...externos}>
-              Por qué la recomienda romanhn
-            </a>
-          </div>
-        )}
-        <section>
-          <div className={styles.cabecera}>
-            <h2>{personal ? "Para mí" : "Lo más recomendado"}</h2>
-            <button onClick={actualizar} disabled={cargando}>
-              {cargando ? "Consultando…" : "Actualizar"}
-            </button>
-          </div>
-          {personal && (
-            <fieldset>
-              <legend>Prioriza tus temas</legend>
-              {temas.map((t) => (
-                <button
-                  key={t}
-                  aria-pressed={prefs.intereses.includes(t)}
-                  onClick={() =>
-                    guardar({
-                      ...prefs,
-                      intereses: prefs.intereses.includes(t)
-                        ? prefs.intereses.filter((x) => x !== t)
-                        : [...prefs.intereses, t],
-                    })
-                  }
-                >
-                  {t}
-                </button>
-              ))}
-            </fieldset>
-          )}
-          <div className={styles.toolbar}>
-            <div role="group" aria-label="Filtrar por tema">
-              {["Todos", ...temas].map((t) => (
-                <button
-                  key={t}
-                  onClick={() => {
-                    setTema(t);
-                    setLimite(9);
-                  }}
-                  aria-pressed={tema === t}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-            <select
-              aria-label="Ordenar videos"
-              value={orden}
-              onChange={(e) => {
-                setOrden(e.target.value);
-                setLimite(9);
-              }}
-            >
-              <option value="puntos">Más votados</option>
-              <option value="fecha">Más recientes</option>
-            </select>
-          </div>
-          <p className={styles.meta} role="status">
-            {videos.length} videos en la lista · {estado}
+        <div className={styles.intro}>
+          <small>Inteligencia artificial aplicada</small>
+          <h2>Herramientas para probar</h2>
+          <p>
+            Skills, utilerías y plataformas con una prueba concreta para tu
+            trabajo.
           </p>
-          <div className={styles.grid}>
-            {videos.slice(0, limite).map((v) => (
-              <article key={v.vid}>
-                <a
-                  href={youtube(v.vid)}
-                  {...externos}
-                  aria-label={"Ver " + v.title}
-                >
-                  <img src={imagen(v)} alt="" loading="lazy" />
-                </a>
-                <div>
-                  <small>{v.tag}</small>
-                  <h3>
-                    <a href={youtube(v.vid)} {...externos}>
-                      {v.title}
-                    </a>
-                  </h3>
-                  {v.about && <p>{v.about}</p>}
-                  <details>
-                    <summary>Por qué aparece</summary>
-                    <p>
-                      {v.why ||
-                        `El hilo que compartió ${v.author} reunió ${numero(v.points)} puntos.`}
-                    </p>
-                  </details>
-                  <p className={styles.meta}>
-                    {puntos(v)}
-                    <br />
-                    {v.author} · {v.date}
-                  </p>
-                  <div className={styles.links}>
-                    <a href={hilo(v.id)} {...externos}>
-                      Leer hilo
-                    </a>
-                    {botonAfinidad(v)}
-                  </div>
-                </div>
-              </article>
+        </div>
+        {!paraMi && !esFiltrada && novedades.length > 0 && (
+          <aside className={styles.destacada}>
+            <small>Novedad para probar · {fecha(novedades[0].fecha)}</small>
+            <h3>
+              {herramientas.find((h) => h.id === novedades[0].id)?.nombre}{" "}
+              {novedades[0].version}
+            </h3>
+            <p>{novedades[0].cambio}</p>
+            <a href={novedades[0].enlace} {...ext}>
+              Ver el anuncio oficial
+            </a>
+          </aside>
+        )}
+        {paraMi && (
+          <fieldset>
+            <legend>Qué quieres priorizar</legend>
+            {tipos.map((t) => (
+              <button
+                key={t}
+                aria-pressed={prefs.intereses.includes(t)}
+                onClick={() =>
+                  guardar({
+                    ...prefs,
+                    intereses: prefs.intereses.includes(t)
+                      ? prefs.intereses.filter((x) => x !== t)
+                      : [...prefs.intereses, t],
+                  })
+                }
+              >
+                {t}
+              </button>
             ))}
-          </div>
-          {videos.length > limite && (
-            <button
-              className={styles.more}
-              onClick={() => setLimite(limite + 9)}
-            >
-              Ver más videos
+          </fieldset>
+        )}
+        <div
+          className={styles.toolbar}
+          role="group"
+          aria-label="Filtrar herramientas"
+        >
+          {["Todas", ...tipos].map((t) => (
+            <button key={t} aria-pressed={t === tipo} onClick={() => tipoA(t)}>
+              {t}
             </button>
+          ))}
+        </div>
+        <section aria-label="Herramientas">
+          <div className={styles.grid}>{lista.map(ficha)}</div>
+        </section>
+        <section className={styles.news}>
+          <div className={styles.head}>
+            <div>
+              <small>Últimos 45 días</small>
+              <h2>Lanzamientos con uso práctico</h2>
+            </div>
+            <button disabled={ocupado} onClick={actualizar}>
+              {ocupado ? "Consultando…" : "Actualizar"}
+            </button>
+          </div>
+          <p role="status" className={styles.meta}>
+            {estado || "Selección verificada"} · {fuentes.length} proyectos con
+            seguimiento de versiones
+          </p>
+          {visibles.map((n) => {
+            const h = herramientas.find((h) => h.id === n.id)!;
+            return (
+              <article key={n.enlace}>
+                <div>
+                  <small>{fecha(n.fecha)}</small>
+                  <h3>
+                    {h.nombre} <span>{n.version}</span>
+                  </h3>
+                  <p>{n.cambio}</p>
+                </div>
+                <a {...ext} href={n.enlace}>
+                  Notas oficiales
+                </a>
+              </article>
+            );
+          })}
+          {!visibles.length && (
+            <p>
+              {esFiltrada
+                ? "Sin lanzamientos relevantes recientes para este filtro."
+                : "Sin lanzamientos relevantes verificados en este periodo."}
+            </p>
           )}
         </section>
-      </div>
+      </main>
     </div>
   );
 }

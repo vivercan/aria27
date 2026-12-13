@@ -43,7 +43,7 @@ const SECCIONES: { titulo: string; items: Item[] }[] = [
     { href: "/dashboard/requisiciones/productos", t: "Productos", d: "Lista de materiales", icon: Package as unknown as Ico, color: "#0073ea", roles: ["admin", "compras", "direccion", "rh"] },
   ] },
   { titulo: "Para organizar el trabajo", items: [
-    { href: "/dashboard/comunicacion/senal", t: "Señal", d: "Videos recomendados en Hacker News", icon: Video as unknown as Ico, color: "#b85507" },
+    { href: "/dashboard/comunicacion/senal", t: "Señal", d: "Herramientas y novedades de IA", icon: Video as unknown as Ico, color: "#b85507" },
     { href: "/dashboard/domenica/plantillas", t: "Listas de pasos", d: "Ej. arranque de obra: crea todas las tareas de un jalón", icon: LayoutTemplate as unknown as Ico, color: "#7e3bdd" },
     { href: "/dashboard/domenica/recurrentes", t: "Lo que se repite", d: "Tareas que se crean solas cada semana o mes", icon: Repeat as unknown as Ico, color: "#0073ea" },
     { href: "/dashboard/domenica/carga", t: "Quién está muy cargado", d: "Antes de encargar, ve quién tiene menos", icon: BarChart3 as unknown as Ico, color: "#00873f", roles: ["admin", "rh", "direccion", "validador", "compras"] },
