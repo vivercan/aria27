@@ -81,7 +81,7 @@ function cambioAplicable(texto: string, tema: RegExp) {
       seccion = linea;
       continue;
     }
-    if (!/^\s*[-*]\s/.test(linea) || !tema.test(linea)) continue;
+    if (!/^\s*[-*]\s/.test(linea)) continue;
     const cambio = linea.replace(/^\s*[-*]\s*/, "");
     const funcionalidad =
       /^feat(?:ure)?[( :]/i.test(cambio) ||
@@ -91,7 +91,9 @@ function cambioAplicable(texto: string, tema: RegExp) {
       /^(?:fix|docs?|chore|tests?|refactor|deps|perf|ci)(?:[:(])/i.test(
         cambio,
       ) ||
-      /deprecat|dependency|bump version/i.test(cambio)
+      /deprecat|dependenc|bump version|\btips?\b|\btypos?\b|release notes|community integrations (?:catalog|directory)|\b(?:print|display|rename|reword)\b.{0,40}\b(?:hint|message|name|warning|notice)\b/i.test(
+        cambio,
+      )
     )
       continue;
     const limpio = cambio
@@ -100,7 +102,13 @@ function cambioAplicable(texto: string, tema: RegExp) {
       .replace(/^feat(?:\([^)]*\))?:\s*/i, "")
       .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
       .trim();
-    if (limpio.length >= 16)
+    if (
+      tema.test(limpio) &&
+      limpio.length >= 16 &&
+      /\b(add|enable|support|connect|extract|detect|export|import|search|evaluate|compare|convert|generate|simulate|resume|choose|capture|record|expose|introduce|allow|integrate|transcribe|classify|automate|see what changed)\b/i.test(
+        limpio,
+      )
+    )
       return limpio.split(/(?<=[.!?])\s/)[0].slice(0, 260);
   }
   return null;
