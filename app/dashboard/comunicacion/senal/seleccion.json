@@ -72,8 +72,8 @@
     "tipo": "Plataformas",
     "funcion": "Conecta aplicaciones y pasos de IA en un flujo visual.",
     "prueba": "Arma una prueba que lea una solicitud ficticia, extraiga origen y destino y te deje un borrador de cotización para revisar.",
-    "url": "https://docs.n8n.io/advanced-ai/intro-tutorial/",
-    "accion": "Abrir tutorial",
+    "url": "https://github.com/n8n-io/n8n",
+    "accion": "Ver cómo empezar",
     "repo": ""
   },
   {
