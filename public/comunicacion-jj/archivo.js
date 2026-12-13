@@ -1,13 +1,14 @@
 "use strict";
 const elem=id=>document.getElementById(id);
+const claves = s => s.replace(/\bcotiz\w*/g,"cotiz").replace(/\b(?:ventas?|vender)\b/g,"venta").replace(/\b(curso|agente|tarifa|folio|factura|reunion|presentacion)(?:es|s)?\b/g,"$1");
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const fecha=(s,opts)=>new Intl.DateTimeFormat("es-MX",{timeZone:"UTC",...opts}).format(new Date(s+"T12:00:00Z"));
 let archivo=[],limit=8;
 function render(){
-  const terms=norm(elem("consulta").value).trim().split(/\s+/).filter(Boolean);
+  const terms=claves(norm(elem("consulta").value)).trim().split(/\s+/).filter(Boolean);
   const groups=archivo.map(w=>({...w,entradas:w.entradas.filter(x=>{
-    const corpus=norm([x.nombre,x.fecha,x.editor,x.uso,x.version||"",w.desde,w.hasta].join(" "));
+    const corpus=claves(norm([x.nombre,x.fecha,x.editor,x.uso,x.version||"",w.desde,w.hasta].join(" ")));
     return terms.every(t=>corpus.includes(t)) && x.fecha.startsWith(elem("mes").value) && (!elem("editor").value||x.editor===elem("editor").value);
   })})).filter(w=>w.entradas.length);
   const n=groups.reduce((sum,w)=>sum+w.entradas.length,0);

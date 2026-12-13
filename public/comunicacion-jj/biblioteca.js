@@ -5,6 +5,7 @@ const e = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 const score = item => item.checks.length ? item.checks.filter(check=>check[1]).length/item.checks.length : -1;
 const dateLabel = value => new Intl.DateTimeFormat("es-MX",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(value+"T12:00:00Z"));
 let library = [], order = "utilidad", limit = 16;
+const claves = s => s.replace(/\bcotiz\w*/g,"cotiz").replace(/\b(?:ventas?|vender)\b/g,"venta").replace(/\b(curso|agente|tarifa|folio|factura|reunion|presentacion)(?:es|s)?\b/g,"$1");
 const norm = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function card(h) {
   const id=e(h.id), m=h.estudio || {}, checks=h.checks || [];
@@ -20,9 +21,9 @@ function card(h) {
 }
 function render(){
   const byVotes=order==="votes";
-  const terms=norm(document.querySelector("#skill-buscar").value.trim()).split(/\s+/).filter(Boolean);
+  const terms=claves(norm(document.querySelector("#skill-buscar").value.trim())).split(/\s+/).filter(Boolean);
   const cat=document.querySelector("#skill-categoria").value;
-  const rows=library.filter(row=>(!cat || row.categoria===cat) && terms.every(t=>norm([row.name,row.author,row.desc,row.task,row.categoria].join(" ")).includes(t)));
+  const rows=library.filter(row=>(!cat || row.categoria===cat) && terms.every(t=>claves(norm([row.name,row.author,row.desc,row.task,row.categoria].join(" "))).includes(t)));
   if(order==="votes" || order==="checks") rows.sort((a,b)=>(byVotes?(b.votes??-1)-(a.votes??-1):score(b)-score(a))||a.name.localeCompare(b.name,"es"));
   list.innerHTML=rows.slice(0,limit).map(card).join("") || "<p>Prueba con otra palabra o con todos los usos.</p>";
   document.querySelector("#skill-total").textContent=rows.length+" de "+library.length+" skills · "+Math.min(limit,rows.length)+" visibles";
