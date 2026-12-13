@@ -9,7 +9,7 @@ function link(text,href) {const a=el("a",text);a.href=href;return a;}
 function safeUrl(value) {try{return new URL(value).protocol==="https:";}catch{return false;}}
 function asset(path){return typeof path==="string" && /^(?:fuentes|descargas|demos-catalogo|medios)\/[\w.-]+$/.test(path);}
 let editions=JSON.parse(byId("initial").textContent), media=JSON.parse(byId("media").textContent);
-let archive=false,limit=20,library=[],weekly=[],searchLoaded=false,partial=false;
+let archive=false,limit=20,library=[],weekly=[],news=[],searchLoaded=false,partial=false;
 let date=editions[0].fecha;
 function picked(rows){return rows.filter(i=>i.nivel==="A"&&[i.nombre,i.titulo,i.resuelve,i.prueba,i.limite,i.categoria,i.idioma,i.region].every(v=>typeof v==="string"&&v.trim())&&safeUrl(i.url)).slice(0,6);}
 function options(){const day=byId("day");day.replaceChildren(...editions.map(d=>new Option(fmt(d.fecha),d.fecha)));day.value=date;}
@@ -45,13 +45,33 @@ async function json(path){const r=await fetch(path,{cache:"no-cache",signal:Abor
 function search(){
  const q=norm(byId("q").value.trim()), words=q.split(/\s+/);byId("results").hidden=!q;byId("daily").hidden=Boolean(q);if(!q)return;
  const entries=editions.flatMap(d=>d.entradas.map(i=>({title:i.nombre,body:[i.titulo,i.resuelve,i.categoria,i.nivel,i.limite,i.prueba,d.fecha].join(" "),label:"Edición · "+d.fecha,open:()=>openItem(i,d.fecha)})));
- const all=[...entries,...library,...weekly,{title:"Crear un curso con IA",body:"Formación capacitación guion video evaluación",label:"Curso guiado",url:"curso.html"}];
+ const all=[...entries,...news,...library,...weekly,{title:"Crear un curso con IA",body:"Formación capacitación guion video evaluación",label:"Curso guiado",url:"curso.html"}];
  const hits=all.filter(i=>words.every(w=>norm(i.title+" "+i.body+" "+i.label).includes(w)));
  byId("match").textContent=hits.length+" coincidencias"+(!searchLoaded?" · cargando biblioteca e historial…":partial?" · índice parcial":"");
  byId("hits").replaceChildren(...hits.slice(0,limit).map(i=>{const node=el("article",null,"row"),copy=el("div",null,"copy"),t=i.open?el("button",i.title,"title"):link(i.title,i.url);if(i.open)t.onclick=i.open;copy.append(t,el("p",i.label,"sub"));node.append(copy);return node;}));byId("next").hidden=hits.length<=limit;
 }
 let indexes;
-function loadIndexes(){if(indexes)return indexes;indexes=Promise.allSettled([json("biblioteca.json"),json("historial.json")]).then(([b,h])=>{if(b.status==="fulfilled")library=b.value.map(i=>({title:i.name,body:[i.desc,i.task,i.categoria].join(" "),label:"Skill descargable",url:"skills.html#"+encodeURIComponent(i.id)}));if(h.status==="fulfilled")weekly=h.value.flatMap(w=>w.entradas.map(i=>({title:i.nombre,body:i.uso+" "+i.editor,label:"Archivo semanal · "+i.fecha,url:"archivo.html?q="+encodeURIComponent(i.nombre)})));partial=b.status!=="fulfilled"||h.status!=="fulfilled";searchLoaded=true;search();});return indexes;}
+async function newsIndex() {
+  const response = await fetch("noticias.html", {signal: AbortSignal.timeout(10000)});
+  if (!response.ok) throw Error("Noticias no disponibles");
+  const html = new DOMParser().parseFromString(await response.text(), "text/html");
+  return [...html.querySelectorAll("#titulares article[id]")].map(article => ({
+    title: article.querySelector("h2").textContent, body: article.textContent,
+    label: "Noticias mundiales", url: "noticias.html#" + encodeURIComponent(article.id)
+  }));
+}
+function loadIndexes() {
+ if (indexes) return indexes;
+ indexes = Promise.allSettled([json("biblioteca.json"), json("historial.json"), newsIndex()]).then(([b,h,n]) => {
+   if (b.status === "fulfilled") library = b.value.map(i => ({title:i.name, body:[i.desc,i.task,i.categoria].join(" "), label:"Skill descargable", url:"skills.html#"+encodeURIComponent(i.id)}));
+   if (h.status === "fulfilled") weekly = h.value.flatMap(w => w.entradas.map(i => ({title:i.nombre, body:i.uso+" "+i.editor, label:"Archivo semanal · "+i.fecha, url:"archivo.html?q="+encodeURIComponent(i.nombre)})));
+   if (n.status === "fulfilled") news = n.value;
+   partial = [b,h,n].some(result => result.status === "rejected");
+   searchLoaded = true;
+   search();
+ });
+ return indexes;
+}
 byId("q").oninput=()=>{limit=20;search();if(byId("q").value)loadIndexes();};byId("next").onclick=()=>{limit+=20;search();};
 byId("day").onchange=e=>{date=e.target.value;byId("level").value="";render();};
 byId("archive").onclick=()=>{archive=!archive;byId("level").value="";render();};byId("level").onchange=render;

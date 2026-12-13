@@ -1,0 +1,15 @@
+.news { max-width: 1000px; }
+.news .cut, .news fieldset p, .news article small { color: var(--muted); }
+.news fieldset { border: 1px solid var(--line); padding: 12px 16px; margin: 22px 0 8px; }
+.news legend { color: var(--blue); font-weight: 700; padding: 0 5px; }
+.news fieldset p { margin: 0 0 6px; }
+.news .options { display: inline-flex; flex-wrap: wrap; gap: 8px 16px; margin-right: 16px; }
+.news .options label { cursor: pointer; padding-block: 6px; }
+.news input { accent-color: #2783de; }
+.news article { padding: 15px 0 18px; border-top: 1px solid var(--line); }
+.news h2 { line-height: 1.15; letter-spacing: -.025em; margin: 6px 0; font-size: clamp(20px, 3vw, 29px); }
+.news article p { max-width: 78ch; margin: 5px 0 8px; }
+.news article a, .capsula a { display: inline-block; margin: 4px 18px 4px 0; }
+.capsula { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 15px; padding: 18px 0; border-top: 2px solid #2783de; }
+.capsula video { width: 100%; border-radius: 6px; background: #080d14; }
+@media(max-width: 680px) { .capsula { grid-template-columns: 1fr; } }
