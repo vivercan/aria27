@@ -9,10 +9,10 @@
 }
 :root {
   color-scheme: dark;
-  --bg: #121514;
-  --panel: #1b201e;
-  --line: #383f3a;
-  --muted: #bec4be;
+  --bg: #101010;
+  --panel: #191919;
+  --line: #414141;
+  --muted: #c2c2c2;
   --hot: #ff955d;
 }
 * {
@@ -21,7 +21,7 @@
 body {
   margin: 0;
   background: var(--bg);
-  color: #f3f5ed;
+  color: #f5f5f5;
   font:
     1rem/1.55 DM,
     Arial,
@@ -101,7 +101,7 @@ small {
   border-left: 4px solid var(--hot);
   border-radius: 0 14px 14px 0;
   padding: 1.1rem 1.35rem;
-  background: linear-gradient(105deg, #312920, #252824 65%, #202621);
+  background: linear-gradient(105deg, #282828, #202020 65%, #161616);
 }
 #portada h2 {
   font-size: clamp(1.65rem, 3vw, 2.45rem);
@@ -154,7 +154,7 @@ button[aria-pressed="true"] {
 .busca input {
   margin-left: 0.3rem;
   padding: 0.45rem 0.7rem;
-  border: 1px solid #586159;
+  border: 1px solid #626262;
   border-radius: 6px;
   background: var(--panel);
   color: inherit;
@@ -210,7 +210,7 @@ summary {
   color: #ffc4a4;
 }
 .prueba p {
-  color: #cbd0ca;
+  color: #cecece;
 }
 summary {
   cursor: pointer;
@@ -257,19 +257,19 @@ footer span {
   }
 }
 :root {
-  color-scheme: light;
-  --bg: #f5f4ef;
-  --panel: #fffefa;
-  --line: #c7c8bf;
-  --muted: #505953;
-  --hot: #a33b0f;
+  color-scheme: dark;
+  --bg: #101010;
+  --panel: #191919;
+  --line: #404040;
+  --muted: #bcbcbc;
+  --hot: #ffa16e;
 }
 body {
-  color: #16241e;
+  color: #f4f4f4;
 }
 header {
-  border-top: 5px solid #1b3228;
-  background: #fffefa;
+  border-top: 5px solid #080808;
+  background: #191919;
 }
 .brand {
   display: flex;
@@ -283,12 +283,12 @@ header {
 }
 .brand span,
 .brand strong {
-  color: #19372a;
+  color: #f1f1f1;
 }
 .brand i {
   width: 40px;
   height: 40px;
-  background: #19372a;
+  background: #080808;
   color: #ff9f66;
   font:
     700 1.55rem/40px Space,
@@ -319,12 +319,12 @@ header {
 .intro h1 em {
   font-family: Georgia, serif;
   font-weight: 400;
-  color: #a3421c;
+  color: #ffa16e;
   letter-spacing: -0.065em;
 }
 .intro p {
   max-width: 32ch;
-  border-left: 1px solid #aeb5ac;
+  border-left: 1px solid #575757;
   padding-left: 1rem;
   margin-bottom: 0.35rem;
 }
@@ -338,9 +338,9 @@ header {
   overflow: hidden;
   border: 0;
   border-radius: 14px;
-  color: #f2f6ed;
+  color: #f8f8f8;
   background:
-    radial-gradient(ellipse at top right, #406148 0, transparent 52%), #172d23;
+    radial-gradient(ellipse at top right, #303030 0, transparent 52%), #080808;
   padding: clamp(1.6rem, 3.5vw, 3.3rem);
 }
 #portada:before {
@@ -351,7 +351,7 @@ header {
   background: repeating-linear-gradient(
     128deg,
     transparent 0 23px,
-    #cfddbf0a 24px 25px
+    #ffffff0a 24px 25px
   );
   mask-image: linear-gradient(90deg, transparent, #000);
 }
@@ -368,7 +368,7 @@ header {
   margin: 0.55rem 0 !important;
 }
 .principal p {
-  color: #e0e8df;
+  color: #e2e2e2;
 }
 .principal a {
   display: inline-block;
@@ -376,18 +376,18 @@ header {
   padding: 0.5rem 0.85rem;
   border-radius: 6px;
   background: #ffc191;
-  color: #24241b;
+  color: #202020;
   font-weight: 700;
   margin-top: 0.55rem;
 }
 .papel {
   background: #f6eee0;
-  color: #233226;
+  color: #262626;
   position: relative;
   border-radius: 2px 2px 14px 2px;
   box-shadow:
     7px 7px 0 #d4c7ab,
-    13px 13px 0 #0f201a85;
+    13px 13px 0 #00000085;
   padding: clamp(1rem, 2vw, 1.8rem);
   transform: rotate(-1.5deg);
 }
@@ -402,7 +402,7 @@ header {
 }
 .papel b {
   display: block;
-  border-top: 1px solid #b9bcaa;
+  border-top: 1px solid #b9b6af;
   padding-top: 0.4rem;
   font-size: 0.8rem;
 }
@@ -411,28 +411,28 @@ header {
 }
 .grid article {
   border-radius: 10px;
-  box-shadow: 0 3px 10px #1d2f2208;
+  box-shadow: 0 3px 10px #00000020;
 }
 .datos {
-  border-bottom: 1px solid #e3e3d8;
+  border-bottom: 1px solid #383838;
   padding-bottom: 0.6rem;
 }
 .prueba {
-  background: #eef1e9;
+  background: #252525;
   border: 0;
   border-radius: 4px;
   padding: 0.7rem 0.85rem;
 }
 .prueba b,
 summary {
-  color: #7d3d18;
+  color: #ffbf98;
 }
 .prueba p {
-  color: #35473c;
+  color: #dedede;
 }
 .acciones a,
 a {
-  color: #82401d;
+  color: #ffb38b;
 }
 .acciones {
   padding-top: 0.65rem;
@@ -444,25 +444,25 @@ a {
   font-size: clamp(1.7rem, 3.5vw, 2.8rem);
 }
 .busca input {
-  background: #fffefa;
+  background: #191919;
 }
 .fecha {
-  border-bottom: 1px solid #c8ccbf;
+  border-bottom: 1px solid #404040;
   padding-bottom: 0.5rem;
 }
 .bar nav button,
 .filtros button,
 .acciones button {
-  border-color: #bcc3b7;
-  color: #193124;
-  background: #fffefa;
+  border-color: #616161;
+  color: #ececec;
+  background: #191919;
 }
 .bar nav button[aria-pressed="true"],
 .filtros button[aria-pressed="true"],
 .acciones button[aria-pressed="true"] {
   color: white;
-  background: #214230;
-  border-color: #214230;
+  background: #080808;
+  border-color: #ffa16e;
 }
 @media (max-width: 640px) {
   .intro {
@@ -523,3 +523,6 @@ a {
     line-height: 30px;
   }
 }
+
+.nav-skill {font-weight:700; color:#ffb38b; text-underline-offset:.25em; padding:.35em;}
+@media(max-width:680px){.bar{height:auto; padding-block:.75rem}.bar nav{flex-wrap:wrap}}

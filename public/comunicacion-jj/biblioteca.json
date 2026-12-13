@@ -1,0 +1,116 @@
+[
+  {
+    "id": "skill-creator",
+    "name": "Skill Creator",
+    "author": "Anthropic",
+    "source": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator",
+    "desc": "Convierte un procedimiento que repites en un skill que puedes guardar, probar y volver a utilizar.",
+    "task": "“Crea un skill para cotizar una ruta. Debe pedir origen, destino y recargos antes de escribir la propuesta.”",
+    "how": "Úsalo con Claude y dale un ejemplo de entrada y del resultado que esperas.",
+    "checks": [
+      [
+        "Aceptó una skill de cotización con nombre y descripción válidos.",
+        true
+      ],
+      [
+        "Rechazó un paquete al que le faltaba la descripción.",
+        true
+      ],
+      [
+        "Rechazó un nombre con espacios.",
+        true
+      ]
+    ],
+    "scope": "Validación del formato de un paquete, con un caso válido y dos errores deliberados.",
+    "votes": null,
+    "date": "2026-12-13",
+    "video": [
+      "kS1MJFZWMq4",
+      "Anthropic crea un skill paso a paso"
+    ]
+  },
+  {
+    "id": "xlsx",
+    "name": "XLSX",
+    "author": "Anthropic",
+    "source": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx",
+    "desc": "Crea o modifica un Excel que puedes entregar. Sirve para conciliar importes, filtrar pendientes y conservar fórmulas.",
+    "task": "“Cruza estas dos listas por folio y entrégame un Excel con las diferencias de monto y moneda.”",
+    "how": "Adjunta copias de tus archivos a un agente con ejecución de Python. El recálculo de fórmulas requiere LibreOffice.",
+    "checks": [
+      [
+        "Generar una hoja con tres tarifas y conservar los importes base.",
+        true
+      ],
+      [
+        "Guardar y reabrir el filtro que cubre encabezados y tres operaciones.",
+        true
+      ],
+      [
+        "Recalcular las tres fórmulas con LibreOffice en este entorno (agotó el tiempo de espera).",
+        false
+      ]
+    ],
+    "scope": "Creación, filtro y recálculo de un libro de tres operaciones.",
+    "votes": null,
+    "date": "2026-12-13",
+    "video": null
+  },
+  {
+    "id": "frontend-slides",
+    "name": "Frontend Slides",
+    "author": "Zara Zhang",
+    "source": "https://github.com/zarazhangrui/frontend-slides/tree/9906a34d640d2111f724544cbc50f7f130569ae1",
+    "desc": "Convierte un guion o un PowerPoint en una presentación HTML que se abre en el navegador.",
+    "task": "“Convierte esta propuesta en cinco diapositivas. Conserva las tarifas y los plazos tal como aparecen.”",
+    "how": "Úsalo en un agente que pueda escribir archivos. Para importar PowerPoint necesita python-pptx.",
+    "checks": [
+      [
+        "Recuperación del título de una diapositiva.",
+        true
+      ],
+      [
+        "Recuperación del plazo escrito en el cuerpo.",
+        true
+      ],
+      [
+        "Recuperación de la tarifa dentro de una tabla.",
+        false
+      ]
+    ],
+    "scope": "Importación desde PowerPoint. Probamos un título, un plazo en el cuerpo y una tarifa en una tabla.",
+    "votes": 34389,
+    "date": "2026-12-13",
+    "video": [
+      "372Iksaz8b0",
+      "Zara Zhang muestra cómo hacer una presentación"
+    ]
+  },
+  {
+    "id": "humanizer",
+    "name": "Humanizer",
+    "author": "Blader",
+    "source": "https://github.com/blader/humanizer/tree/a7d8ee075f06e624024beac0d4485b179a5e16ab",
+    "desc": "Edita textos en inglés para quitar frases de relleno y conservar las cifras, compromisos y peticiones del original.",
+    "task": "“Acorta este aviso en inglés. Conserva la hora estimada y la solicitud de confirmar el andén.”",
+    "how": "Dale al agente el texto y dile a quién va dirigido. El paquete original está orientado al inglés.",
+    "checks": [
+      [
+        "Conservar la hora y el carácter estimado de la llegada.",
+        true
+      ],
+      [
+        "Conservar la petición y el número de andén.",
+        true
+      ],
+      [
+        "Eliminar la frase promocional que abría el aviso.",
+        true
+      ]
+    ],
+    "scope": "Una edición siguiendo las instrucciones del skill. Original: “We are thrilled to announce that the unit is expected to arrive at 5 p.m. Please confirm dock 3.” Resultado: “We expect the unit at 5 p.m. Please confirm dock 3.”",
+    "votes": 80054,
+    "date": "2026-12-13",
+    "video": null
+  }
+]

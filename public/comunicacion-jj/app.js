@@ -35,6 +35,12 @@ const enlace = (url, label) =>
   '" target="_blank" rel="noopener noreferrer">' +
   esc(label) +
   "</a>";
+function accionPrincipal(h) {
+  if (h.id === "skill-creator" || h.id === "xlsx") {
+    return '<a href="skills.html#' + h.id + '">Ver y descargar el skill</a>';
+  }
+  return enlace(h.url, h.accion);
+}
 let items = [],
   tema = "Todas",
   vista = "catalogo",
@@ -97,7 +103,7 @@ function ficha(h) {
         "</details>"
       : "") +
     '<div class="acciones">' +
-    enlace(h.url, h.accion) +
+    accionPrincipal(h) +
     '<button data-id="' +
     esc(h.id) +
     '" aria-pressed="' +
@@ -121,7 +127,7 @@ function render() {
     "</h2><p>" +
     esc(h.funcion) +
     "</p>" +
-    enlace(h.url, h.accion) +
+    accionPrincipal(h) +
     '</div><div class="papel"><small>Primera prueba</small><p>' +
     esc(h.prueba) +
     "</p><b>" +
