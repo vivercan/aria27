@@ -1,0 +1,153 @@
+[
+  {
+    "id": "skill-creator",
+    "nombre": "Skill Creator",
+    "editor": "Anthropic",
+    "tipo": "Skills",
+    "funcion": "Crea y evalúa habilidades reutilizables para Claude.",
+    "prueba": "Convierte tu formato de cotización en una skill. Pruébala con tres rutas y revisa si conserva los recargos y condiciones.",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+    "accion": "Ver la skill",
+    "incorporada": "2026-12-13"
+  },
+  {
+    "id": "pruebas",
+    "nombre": "Agent Testing",
+    "editor": "ElevenLabs",
+    "tipo": "Agentes",
+    "funcion": "Simula conversaciones de varios turnos y comprueba cuándo el agente llama una herramienta.",
+    "prueba": "En un agente de prueba, simula que un cliente pide la ubicación de una unidad sin reporte reciente. Evalúa si reconoce la falta de datos y escala el caso.",
+    "url": "https://elevenlabs.io/docs/eleven-agents/customization/agent-testing",
+    "accion": "Abrir guía de pruebas",
+    "incorporada": "2026-12-13"
+  },
+  {
+    "id": "docling",
+    "nombre": "Docling",
+    "editor": "Docling Project",
+    "tipo": "Documentos",
+    "funcion": "Convierte PDFs y tablas en datos estructurados que puedes revisar o pasar a una IA.",
+    "prueba": "Toma una confirmación de tarifa de muestra. Extrae folio, moneda y total y compáralos con el documento original.",
+    "url": "https://github.com/docling-project/docling",
+    "accion": "Abrir herramienta",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-08",
+      "version": "v2.157.0",
+      "cambio": "Incorpora un clasificador para identificar campos en formularios.",
+      "url": "https://github.com/docling-project/docling/releases/tag/v2.157.0"
+    }
+  },
+  {
+    "id": "freehand",
+    "nombre": "Freehand · versión preliminar",
+    "editor": "Microsoft",
+    "tipo": "Desarrollo",
+    "funcion": "Agente de desarrollo que recibe un objetivo breve y muestra el tiempo y el costo de la tarea. En Windows se usa con WSL2.",
+    "prueba": "En un entorno aislado con un proyecto de muestra, pídele reparar una prueba que falla. Revisa el cambio, el costo y el tiempo antes de considerar su uso en un proyecto real.",
+    "url": "https://github.com/microsoft/FreeHand",
+    "accion": "Abrir guía de inicio",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-06",
+      "version": "v0.1.3",
+      "cambio": "Añade configuraciones de proveedores como Azure OpenAI o Amazon Bedrock para probar el agente.",
+      "url": "https://github.com/microsoft/FreeHand/releases/tag/v0.1.3"
+    }
+  },
+  {
+    "id": "spec",
+    "nombre": "Spec Kit",
+    "editor": "GitHub",
+    "tipo": "Desarrollo",
+    "funcion": "Organiza una solicitud de desarrollo en especificación, plan y tareas para un agente de código.",
+    "prueba": "Define una mejora de tu ERP en una frase y tres condiciones de aceptación. Revisa el plan antes de pedir el cambio.",
+    "url": "https://github.github.com/spec-kit/installation.html",
+    "accion": "Ver instalación",
+    "incorporada": "2026-12-13"
+  },
+  {
+    "id": "xlsx",
+    "nombre": "XLSX",
+    "editor": "Anthropic",
+    "tipo": "Skills",
+    "funcion": "Habilidad para crear, limpiar y modificar hojas de cálculo con Claude.",
+    "prueba": "Dale una muestra de viajes y dos tarifas por folio. Pídele un Excel filtrable que marque diferencias de monto y moneda.",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+    "accion": "Ver la skill",
+    "incorporada": "2026-12-13"
+  },
+  {
+    "id": "flows",
+    "nombre": "n8n",
+    "editor": "n8n",
+    "tipo": "Plataformas",
+    "funcion": "Conecta aplicaciones y pasos de IA en un flujo visual.",
+    "prueba": "Arma una prueba que lea una solicitud ficticia, extraiga origen y destino y te deje un borrador de cotización para revisar.",
+    "url": "https://github.com/n8n-io/n8n",
+    "accion": "Ver cómo empezar",
+    "incorporada": "2026-12-13"
+  },
+  {
+    "id": "playwright",
+    "nombre": "Playwright MCP",
+    "editor": "Microsoft",
+    "tipo": "Desarrollo",
+    "funcion": "Permite que un asistente recorra una página y compruebe lo que aparece después de cada acción.",
+    "prueba": "En una versión de pruebas de tu ERP, pídele abrir una requisición de ejemplo y verificar que se muestre el estado esperado.",
+    "url": "https://playwright.dev/docs/getting-started-mcp",
+    "accion": "Ver cómo conectarlo",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-10",
+      "version": "v0.0.87",
+      "cambio": "Ahora puedes comprobar qué cambió en una página después de un clic.",
+      "url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.87"
+    }
+  },
+  {
+    "id": "skills",
+    "nombre": "Skills CLI",
+    "editor": "Vercel Labs",
+    "tipo": "Skills",
+    "funcion": "Busca e instala habilidades reutilizables para agentes de código.",
+    "prueba": "Busca una habilidad para revisar interfaces, lee su definición y evalúala con una pantalla de prueba.",
+    "url": "https://github.com/vercel-labs/skills",
+    "accion": "Explorar la utilidad",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-02",
+      "version": "v1.10.0",
+      "cambio": "Su API permite buscar habilidades y consultar cuáles están instaladas.",
+      "url": "https://github.com/vercel-labs/skills/releases/tag/v1.10.0"
+    }
+  },
+  {
+    "id": "notebook",
+    "nombre": "Gemini Notebook",
+    "editor": "Google",
+    "tipo": "Plataformas",
+    "funcion": "Consulta documentos que tú eliges y genera materiales de trabajo a partir de esas fuentes.",
+    "prueba": "Carga un folleto comercial y una licitación de muestra. Pide una tabla de requisitos y comprueba cada respuesta contra su fuente.",
+    "url": "https://notebook.google/",
+    "accion": "Abrir plataforma",
+    "incorporada": "2026-12-13"
+  },
+  {
+    "id": "agents",
+    "nombre": "Agents SDK",
+    "editor": "OpenAI",
+    "tipo": "Agentes",
+    "funcion": "Crea agentes con herramientas y registra sus llamadas para revisar lo ocurrido.",
+    "prueba": "En un prototipo, conecta una consulta de estatus a datos de muestra. Comprueba qué herramienta llamó el agente antes de responder.",
+    "url": "https://github.com/openai/openai-agents-python",
+    "accion": "Abrir SDK",
+    "incorporada": "2026-12-13",
+    "novedad": {
+      "fecha": "2026-12-09",
+      "version": "v0.27.0",
+      "cambio": "Permite relacionar el inicio y el fin de una llamada de herramienta con su identificador.",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0"
+    }
+  }
+]
