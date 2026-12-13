@@ -31,6 +31,30 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/comunicacion-jj/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'none'",
+              "script-src 'self'",
+              "style-src 'self'",
+              "img-src 'self'",
+              "font-src 'self'",
+              "media-src 'self'",
+              "connect-src 'self' https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/",
+              "frame-src https://www.youtube-nocookie.com",
+              "frame-ancestors 'none'",
+              "base-uri 'self'",
+              "form-action 'none'",
+              "object-src 'none'",
+              "upgrade-insecure-requests",
+            ].join("; "),
+          },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+        ],
+      },
+      {
         source: "/sw.js",
         headers: [
           { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },

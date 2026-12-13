@@ -30,7 +30,7 @@ const https = (s) => {
 const dia = (s) =>
   /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s));
 const enlace = (url, label) =>
-  '<a href="' +
+  !https(url) ? esc(label) : '<a href="' +
   esc(url) +
   '" target="_blank" rel="noopener noreferrer">' +
   esc(label) +
@@ -84,7 +84,7 @@ function audiovisual(h) {
   const miniatura = '<img src="'+img+'" width="640" height="360" loading="lazy" decoding="async" alt="'+esc(m.credito)+'">';
   const portada = m.mp4
     ? '<button type="button" class="reproducir" data-demo="'+esc(h.id)+'" aria-label="Ver video de '+nombre+'">'+miniatura+'<span class="sello-play"><i aria-hidden="true">▶</i> Ver demo JJ</span></button>'
-    : '<a href="'+esc(m.imagenFuente)+'" target="_blank" rel="noopener">'+miniatura+'</a>';
+    : https(m.imagenFuente) ? '<a href="'+esc(m.imagenFuente)+'" target="_blank" rel="noopener">'+miniatura+'</a>' : miniatura;
   return '<figure class="medio"><div class="pantalla">'+portada+'</div><figcaption>Imagen · '+enlace(m.imagenFuente,m.credito)+'</figcaption></figure>';
 }
 function fuentes(h) {
