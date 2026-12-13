@@ -6,7 +6,7 @@
  * OJO: app/layout.tsx (script antes de React) usa estas mismas listas vía JSON.stringify.
  */
 export const RUTAS_TEL = [
-  "/dashboard/campo", "/dashboard/actividades", "/dashboard/domenica", "/dashboard/domingo",
+  "/dashboard/comunicacion/senal", "/dashboard/campo", "/dashboard/actividades", "/dashboard/domenica", "/dashboard/domingo",
   "/dashboard/requisiciones/requisiciones/nuevo", "/dashboard/requisiciones/requisiciones/estatus", "/dashboard/requisiciones/requisiciones/entrega",
   "/dashboard/talento/usuarios", "/dashboard/talento/personal", "/dashboard/talento/checadas", "/dashboard/requisiciones/proveedores", "/dashboard/requisiciones/productos",
   "/dashboard/obras/catalogo", "/dashboard/obras/tareas", "/dashboard/talento/tareas",

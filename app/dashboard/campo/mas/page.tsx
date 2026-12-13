@@ -8,7 +8,7 @@ import { rutaPermitida } from "@/lib/acceso";
 import type { UserPermissions } from "@/lib/permissions";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Fingerprint } from "lucide-react";
+import { Fingerprint, Video } from "lucide-react";
 import { huellaDisponible, huellaActivada, activarHuella, olvidarHuellaLocal } from "@/lib/huella-client";
 import { Sun, Moon, BellRing, LogOut, ChevronRight, Smartphone, UserCog, LayoutTemplate, Repeat, BarChart3, Zap, Package } from "lucide-react";
 import { Ficha, IcoCalendario, IcoCamion, IcoObra, IcoRevision, IcoPlano, IcoCasco, IcoBodega, IcoEquipo, IcoChecada, IcoOrganizar, IcoSello, IcoPregunta, type Ico } from "@/components/domenica/IconosObra";
@@ -43,6 +43,7 @@ const SECCIONES: { titulo: string; items: Item[] }[] = [
     { href: "/dashboard/requisiciones/productos", t: "Productos", d: "Lista de materiales", icon: Package as unknown as Ico, color: "#0073ea", roles: ["admin", "compras", "direccion", "rh"] },
   ] },
   { titulo: "Para organizar el trabajo", items: [
+    { href: "/dashboard/comunicacion/senal", t: "Señal", d: "Videos recomendados en Hacker News", icon: Video as unknown as Ico, color: "#b85507" },
     { href: "/dashboard/domenica/plantillas", t: "Listas de pasos", d: "Ej. arranque de obra: crea todas las tareas de un jalón", icon: LayoutTemplate as unknown as Ico, color: "#7e3bdd" },
     { href: "/dashboard/domenica/recurrentes", t: "Lo que se repite", d: "Tareas que se crean solas cada semana o mes", icon: Repeat as unknown as Ico, color: "#0073ea" },
     { href: "/dashboard/domenica/carga", t: "Quién está muy cargado", d: "Antes de encargar, ve quién tiene menos", icon: BarChart3 as unknown as Ico, color: "#00873f", roles: ["admin", "rh", "direccion", "validador", "compras"] },

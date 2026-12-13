@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  MessageCircle, Inbox, Upload, Bell, ChevronRight,
+  MessageCircle, Inbox, Upload, Bell, ChevronRight, Video,
 } from "lucide-react";
 import Link from "next/link";
 import React from "react";
@@ -23,6 +23,7 @@ const grupos: { label: string; modulos: ModuleItem[] }[] = [
     modulos: [
       { title: "WhatsApp Log",  description: "Historial de mensajes enviados por el sistema.",     href: "/dashboard/whatsapp/log", icon: MessageCircle, accent: GREEN, hero: true },
       { title: "Inbox",         description: "Bandeja de entrada de correo corporativo.",          href: "/dashboard/inbox",        icon: Inbox,         accent: GREEN },
+      { title: "Señal", description: "Videos de YouTube recomendados en Hacker News.", href: "/dashboard/comunicacion/senal", icon: Video, accent: GREEN },
       { title: "Importar CSV",  description: "Importación masiva de datos desde archivo CSV.",     href: "/dashboard/import",       icon: Upload,        accent: GREEN },
       { title: "Alertas",       description: "Configuración de alertas y notificaciones.",         href: "/dashboard/configuracion/alertas", icon: Bell, accent: GREEN },
     ],
