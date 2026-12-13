@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.946
+En n ocho n, diseña un flujo para un correo de muestra: cotizar de Aguascalientes a Monterrey.
+
+00:00:05.076 --> 00:00:07.932
+Conecta la entrada con la extracción de origen y destino.
+
+00:00:08.062 --> 00:00:11.510
+Si el mensaje omite el equipo, deja ese campo pendiente.
+
+00:00:11.640 --> 00:00:16.145
+El borrador debe preguntar qué equipo necesita el cliente antes de proponer un precio.

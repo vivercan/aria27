@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.307
+Graba un aviso de muestra: folio cuarenta y dos, andén tres, a las cinco.
+
+00:00:04.437 --> 00:00:08.338
+En Promptfoo, usa el mismo audio con dos modelos compatibles.
+
+00:00:08.468 --> 00:00:11.626
+Define tres criterios antes de comparar las salidas.
+
+00:00:11.756 --> 00:00:14.159
+Marca por separado folio, andén y hora.
+
+00:00:14.289 --> 00:00:17.540
+El objetivo es localizar exactamente cuál dato se perdió.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.956
+Un agente tiene tres herramientas autorizadas: cotizar, consultar estatus y registrar incidencias.
+
+00:00:06.086 --> 00:00:09.546
+Al preguntar por un envío, la selección esperada es seguimiento.
+
+00:00:09.676 --> 00:00:11.858
+Revisa la llamada y sus parámetros.
+
+00:00:11.988 --> 00:00:16.899
+Con un folio inexistente, el agente debería pedir confirmación en vez de inventar una ubicación.

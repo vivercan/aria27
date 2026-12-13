@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.146
+Abre una requisición ficticia en tu ambiente de pruebas.
+
+00:00:03.276 --> 00:00:07.444
+Con Playwright, pide al asistente localizar el folio y guardar el borrador.
+
+00:00:07.574 --> 00:00:10.860
+Después del clic, compara el estado visible con el esperado.
+
+00:00:10.990 --> 00:00:16.679
+Si aparece pendiente en lugar de borrador, conserva el texto observado para reproducir la diferencia.

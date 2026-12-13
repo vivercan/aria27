@@ -76,11 +76,43 @@ function validar(rows) {
     .slice()
     .sort((a, b) => b.incorporada.localeCompare(a.incorporada));
 }
+let recursos = {};
+function audiovisual(h) {
+  const m = recursos[h.id] || h.multimedia;
+  if (!m) return '';
+  const img = esc(m.imagen), nombre = esc(h.nombre);
+  const miniatura = '<img src="'+img+'" width="640" height="360" loading="lazy" decoding="async" alt="'+esc(m.credito)+'">';
+  const portada = m.mp4
+    ? '<button type="button" class="reproducir" data-demo="'+esc(h.id)+'" aria-label="Ver video de '+nombre+'">'+miniatura+'<span class="sello-play"><i aria-hidden="true">▶</i> Ver demo JJ</span></button>'
+    : '<a href="'+esc(m.imagenFuente)+'" target="_blank" rel="noopener">'+miniatura+'</a>';
+  return '<figure class="medio"><div class="pantalla">'+portada+'</div><figcaption>Imagen · '+enlace(m.imagenFuente,m.credito)+'</figcaption></figure>';
+}
+function fuentes(h) {
+  const m = recursos[h.id] || h.multimedia || {};
+  const url = m.evidenciaUrl || h.novedad?.url || h.url;
+  const tutorial = m.youtube && /^[\w-]{11}$/.test(m.youtube)
+    ? '<button class="tutorial-link" data-tutorial="'+esc(h.id)+'">Ver video complementario</button>' : '';
+  return '<div class="origen">'+enlace(url,'Fuente de la información · '+h.editor)+tutorial+'</div>';
+}
+function reproducir(button, id, externo) {
+  const h=items.find(i=>i.id===id), m=recursos[id] || h?.multimedia;
+  const caja=button.closest('article')?.querySelector('.pantalla');
+  if (!m || !caja) return;
+  if (externo) {
+    const frame=document.createElement('iframe');frame.title=m.tituloTutorial || 'Video en español';frame.src='https://www.youtube-nocookie.com/embed/'+m.youtube+'?hl=es&cc_lang_pref=es&autoplay=1'+(Number.isInteger(m.inicio)?'&start='+m.inicio:'')+(Number.isInteger(m.fin)?'&end='+m.fin:'');frame.allow='autoplay; encrypted-media; fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;
+    const respaldo=document.createElement('a');respaldo.href='https://www.youtube.com/watch?v='+m.youtube;respaldo.target='_blank';respaldo.rel='noopener';respaldo.textContent=(m.canal ? m.canal+' · ' : '')+(m.tituloTutorial || 'Abrir en YouTube');respaldo.className='alternativa';caja.replaceChildren(frame,respaldo);
+  } else {
+    const video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='metadata';video.poster=m.imagen;video.src=m.mp4;video.setAttribute('aria-label',m.titulo || ('Video de '+h.nombre));
+    if(m.subtitulos){const cc=document.createElement('track');cc.kind='captions';cc.srclang='es';cc.label='Español';cc.src=m.subtitulos;video.append(cc);}
+    caja.replaceChildren(video);video.play().catch(()=>{});
+  }
+}
+
 function ficha(h) {
   const n = h.novedad,
     guardada = favoritos.has(h.id);
   return (
-    '<article><div class="datos"><small>' +
+    '<article id="herr-'+esc(h.id)+'">'+audiovisual(h)+'<div class="datos"><small>' +
     esc(h.tipo) +
     "</small><span>" +
     esc(h.editor) +
@@ -88,7 +120,7 @@ function ficha(h) {
     esc(h.nombre) +
     "</h3><p>" +
     esc(h.funcion) +
-    '</p><div class="prueba"><b>Primera prueba</b><p>' +
+    '</p>'+fuentes(h)+'<div class="prueba"><b>Prueba sugerida por Comunicación JJ</b><p>' +
     esc(h.prueba) +
     "</p></div>" +
     (n
@@ -214,6 +246,7 @@ function render() {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
+  if (b.dataset.demo || b.dataset.tutorial) { reproducir(b,b.dataset.demo || b.dataset.tutorial,Boolean(b.dataset.tutorial));return; }
   if (b.dataset.id) {
     const id = b.dataset.id;
     if (favoritos.has(id)) favoritos.delete(id);
@@ -250,17 +283,25 @@ async function cargar(url) {
   return validar(await r.json());
 }
 async function inicio() {
-  try {
-    items = validar(
-      JSON.parse(localStorage.getItem("senal.catalogo-diario") || "null"),
-    );
+  try { recursos = JSON.parse($("#medios-iniciales").textContent); } catch {}
+  let inicial = [];
+  let guardado = [];
+  try { inicial = validar(JSON.parse($("#seleccion-inicial").textContent)); } catch {}
+  try { guardado = validar(JSON.parse(localStorage.getItem("senal.catalogo-diario") || "null")); } catch {}
+  const conocidos = new Map(inicial.map(h => [h.id,h]));
+  for (const h of guardado) if (!conocidos.has(h.id) || h.incorporada > conocidos.get(h.id).incorporada) conocidos.set(h.id,h);
+  items = [...conocidos.values()].sort((a,b) => b.incorporada.localeCompare(a.incorporada));
+  if (items.length) {
     render();
-  } catch {}
-  if (!items.length)
+    const target=location.hash.slice(1);
+    if (target.startsWith("herr-")) document.getElementById(target)?.scrollIntoView();
+  }
+  const refrescarMedios = (async () => {
     try {
-      items = validar(JSON.parse($("#seleccion-inicial").textContent));
-      render();
+      const response = await fetch("catalogo-medios.json", {cache:"no-cache",signal:AbortSignal.timeout(3500)});
+      if(response.ok) recursos = await response.json();
     } catch {}
+  })();
   try {
     items = await cargar(feed);
     try {
@@ -269,8 +310,10 @@ async function inicio() {
   } catch {
     aviso = "Mostrando la última copia disponible";
   }
-  if (items.length) render();
-  else
+  await refrescarMedios;
+  if (items.length) {
+    if (!$("#lista").querySelector("video,iframe")) render();
+  } else
     $("#estado").textContent =
       "El catálogo no se pudo cargar. Vuelve a abrir la página.";
 }

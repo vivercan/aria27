@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.677
+En un proyecto de muestra, pídele al agente corregir una prueba que falla al recibir un folio vacío.
+
+00:00:05.807 --> 00:00:08.652
+Define el resultado esperado antes de empezar.
+
+00:00:08.782 --> 00:00:11.789
+Revisa el cambio propuesto y ejecuta ambos casos.
+
+00:00:11.919 --> 00:00:16.981
+Consulta también el tiempo y el costo reportados para decidir si te conviene repetir este flujo.

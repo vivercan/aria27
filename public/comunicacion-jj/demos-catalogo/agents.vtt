@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.750
+Conecta al agente una consulta de estatus que sólo lea datos de muestra.
+
+00:00:03.880 --> 00:00:07.781
+Pregunta por el envío cuarenta y dos y abre el registro de la ejecución.
+
+00:00:07.911 --> 00:00:12.683
+Comprueba que usó el folio correcto y que su respuesta coincide con el último evento disponible.
+
+00:00:12.813 --> 00:00:16.017
+Ese registro permite investigar cualquier diferencia.
