@@ -170,7 +170,6 @@ const searchableItems = [
   { name: "Maestros Nómina", icon: ChevronRight, href: "/dashboard/configuracion/maestros/nomina" },
   // Admin y Comunicación
   { name: "Restaurar Sistema", icon: ChevronRight, href: "/dashboard/admin/restore" },
-  { name: "Señal · Herramientas y novedades de IA", icon: ChevronRight, href: "/dashboard/comunicacion/senal" },
   { name: "Hub Comunicación", icon: ChevronRight, href: "/dashboard/comunicacion" },
 ];
 

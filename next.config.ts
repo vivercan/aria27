@@ -2,8 +2,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // 11-Oct-2026: versión del build para que el celular se actualice solo al publicar cambios
   env: { NEXT_PUBLIC_BUILD: process.env.VERCEL_GIT_COMMIT_SHA || "dev" },
+  async redirects() {
+    return [{ source: "/dashboard/comunicacion/senal", destination: "/comunicacion-jj", permanent: false }];
+  },
   async rewrites() {
     return [
+      { source: "/comunicacion-jj", destination: "/comunicacion-jj/index.html" },
       {
         source: "/d:token([a-f0-9-]{36})",
         destination: "/autorizar/:token",
