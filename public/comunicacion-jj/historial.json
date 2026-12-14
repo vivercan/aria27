@@ -1,5 +1,27 @@
 [
   {
+    "desde": "2026-12-14",
+    "hasta": "2026-12-20",
+    "entradas": [
+      {
+        "nombre": "DeepSeek Flash · Consulta precio y disponibilidad en paralelo",
+        "fecha": "2026-12-14",
+        "uso": "La versión 1214 mejora las llamadas paralelas a herramientas. La API conserva el nombre deepseek-flash. Un agente puede pedir datos a dos herramientas independientes antes de redactar una propuesta.",
+        "url": "https://api-docs.deepseek.com/updates/",
+        "editor": "DeepSeek",
+        "version": "V4.1-Flash-1214"
+      },
+      {
+        "nombre": "ACE Music V1 Flash · Diseña una entrada musical para un curso",
+        "fecha": "2026-12-14",
+        "uso": "La versión 0.2.0 incorpora ajustes de inferencia para GPU Intel, incluido el uso de una sola copia de los modelos de audio en gráficos integrados. Genera música a partir de una descripción y compara dos propuestas para abrir una lección.",
+        "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.2.0",
+        "editor": "ACE Music",
+        "version": "v0.2.0"
+      }
+    ]
+  },
+  {
     "desde": "2026-12-07",
     "hasta": "2026-12-13",
     "entradas": [
@@ -10,6 +32,22 @@
         "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
         "editor": "Promptfoo",
         "version": "0.128.0"
+      },
+      {
+        "nombre": "Qwen Code · Compara dos soluciones sin mezclar sus cambios",
+        "fecha": "2026-12-13",
+        "uso": "Las sesiones locales secundarias pueden editar copias separadas del mismo proyecto con Git worktree. Deja que dos sesiones de código ensayen distintas reglas para importar el mismo archivo.",
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0",
+        "editor": "Qwen",
+        "version": "0.30.0"
+      },
+      {
+        "nombre": "Dify · Pon un tope a las consultas de un agente",
+        "fecha": "2026-12-11",
+        "uso": "Permite fijar un máximo de llamadas por herramienta en cada ejecución de un agente. Limita cuántas veces un agente consulta una misma herramienta al preparar una cotización.",
+        "url": "https://github.com/langgenius/dify/releases/tag/1.21.0",
+        "editor": "LangGenius",
+        "version": "1.21.0"
       },
       {
         "nombre": "Nano Banana 3 · edición de imágenes desde la búsqueda",
@@ -24,6 +62,14 @@
         "uso": "El anuncio abre una capacitación sobre cómo evaluar sistemas de IA, programada para enero de 2027. Interesa si vas a definir criterios de calidad para un curso, un agente o una biblioteca de habilidades.",
         "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
         "editor": "Google"
+      },
+      {
+        "nombre": "Cohere Transcribe 2 · Localiza una cifra en una grabación de ventas",
+        "fecha": "2026-12-07",
+        "uso": "Añade marcas de tiempo por palabra y permite elegir una transcripción literal o limpia. Transcribe una llamada en español y vuelve al segundo en que se mencionó la cantidad.",
+        "url": "https://docs.cohere.com/changelog/transcribe-2",
+        "editor": "Cohere",
+        "version": "2.0"
       }
     ]
   },

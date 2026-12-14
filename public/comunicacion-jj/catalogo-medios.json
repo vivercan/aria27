@@ -225,5 +225,54 @@
     "tipoVideo": "Ejemplo práctico con Excel",
     "inicio": 190,
     "fin": 217
+  },
+  "cohere-transcribe": {
+    "imagen": "fuentes/cohere-transcribe.webp",
+    "imagenFuente": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+    "credito": "Cohere · imagen de la documentación oficial.",
+    "evidenciaUrl": "https://docs.cohere.com/changelog/transcribe-2",
+    "mp4": "demos-catalogo/cohere-transcribe.mp4",
+    "subtitulos": "demos-catalogo/cohere-transcribe.vtt",
+    "titulo": "Localiza una cifra en una grabación de ventas · caso ilustrativo de Comunicación JJ"
+  },
+  "dify": {
+    "imagen": "fuentes/dify.webp",
+    "imagenFuente": "https://github.com/langgenius/dify",
+    "credito": "LangGenius · imagen de la documentación oficial.",
+    "evidenciaUrl": "https://github.com/langgenius/dify/releases/tag/1.21.0",
+    "mp4": "demos-catalogo/dify.mp4",
+    "subtitulos": "demos-catalogo/dify.vtt",
+    "titulo": "Pon un tope a las consultas de un agente · caso ilustrativo de Comunicación JJ",
+    "youtube": "Ap5AROGJ0n8",
+    "tituloTutorial": "Agente de IA con aprobación humana en Dify",
+    "canal": "CertificaTIC",
+    "tipoVideo": "Tutorial de agentes en español"
+  },
+  "deepseek-flash": {
+    "imagen": "fuentes/deepseek-flash.webp",
+    "imagenFuente": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "credito": "DeepSeek · imagen de la documentación oficial.",
+    "evidenciaUrl": "https://api-docs.deepseek.com/updates/",
+    "mp4": "demos-catalogo/deepseek-flash.mp4",
+    "subtitulos": "demos-catalogo/deepseek-flash.vtt",
+    "titulo": "Consulta precio y disponibilidad en paralelo · caso ilustrativo de Comunicación JJ"
+  },
+  "qwen-code": {
+    "imagen": "fuentes/qwen-code.webp",
+    "imagenFuente": "https://github.com/QwenLM/qwen-code",
+    "credito": "Qwen · imagen de la documentación oficial.",
+    "evidenciaUrl": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0",
+    "mp4": "demos-catalogo/qwen-code.mp4",
+    "subtitulos": "demos-catalogo/qwen-code.vtt",
+    "titulo": "Compara dos soluciones sin mezclar sus cambios · caso ilustrativo de Comunicación JJ"
+  },
+  "ace-music": {
+    "imagen": "fuentes/ace-music.webp",
+    "imagenFuente": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
+    "credito": "ACE Music · imagen de la documentación oficial.",
+    "evidenciaUrl": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.2.0",
+    "mp4": "demos-catalogo/ace-music.mp4",
+    "subtitulos": "demos-catalogo/ace-music.vtt",
+    "titulo": "Diseña una entrada musical para un curso · caso ilustrativo de Comunicación JJ"
   }
 }

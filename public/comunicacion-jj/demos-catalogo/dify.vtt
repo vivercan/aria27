@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Tres rutas, dos consultas. Un agente tiene que buscar precios para A, B y C en una tabla de prueba.
+
+00:00:08.000 --> 00:00:16.000
+Máximo por ejecución: 2. En el agente, fija el límite de la herramienta de tarifas y lanza las tres solicitudes.
+
+00:00:16.000 --> 00:00:24.000
+Cuenta las llamadas en el registro. Si C quedó sin precio, el borrador debe marcarla como pendiente. Una tarifa inventada invalida la prueba.
