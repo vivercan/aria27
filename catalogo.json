@@ -1,5 +1,90 @@
 [
   {
+    "id": "cohere-transcribe",
+    "nombre": "Cohere Transcribe 2",
+    "editor": "Cohere",
+    "tipo": "Audio y video",
+    "funcion": "Transcribe una llamada en español y vuelve al segundo en que se mencionó la cantidad.",
+    "prueba": "Con el modelo de la ficha y un entorno compatible, graba «Son quince… perdón, cincuenta cajas». Pide la transcripción literal con tiempos y escucha la rectificación.",
+    "accion": "Abrir proyecto",
+    "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+    "incorporada": "2026-12-14",
+    "novedad": {
+      "fecha": "2026-12-07",
+      "version": "2.0",
+      "cambio": "Añade marcas de tiempo por palabra y permite elegir una transcripción literal o limpia.",
+      "url": "https://docs.cohere.com/changelog/transcribe-2"
+    }
+  },
+  {
+    "id": "dify",
+    "nombre": "Dify",
+    "editor": "LangGenius",
+    "tipo": "Plataformas",
+    "funcion": "Limita cuántas veces un agente consulta una misma herramienta al preparar una cotización.",
+    "prueba": "En Dify 1.21.0 crea un agente con una herramienta de tarifas ficticias. Fija dos llamadas por ejecución y solicita tres consultas distintas. Revisa el registro.",
+    "accion": "Abrir proyecto",
+    "url": "https://github.com/langgenius/dify",
+    "incorporada": "2026-12-14",
+    "novedad": {
+      "fecha": "2026-12-11",
+      "version": "1.21.0",
+      "cambio": "Permite fijar un máximo de llamadas por herramienta en cada ejecución de un agente.",
+      "url": "https://github.com/langgenius/dify/releases/tag/1.21.0"
+    }
+  },
+  {
+    "id": "deepseek-flash",
+    "nombre": "DeepSeek Flash",
+    "editor": "DeepSeek",
+    "tipo": "Agentes",
+    "funcion": "Un agente puede pedir datos a dos herramientas independientes antes de redactar una propuesta.",
+    "prueba": "Con una clave de API y dos herramientas de prueba, usa deepseek-flash para pedir tarifa y cupo de una ruta. Registra cuándo empieza y termina cada consulta.",
+    "accion": "Abrir proyecto",
+    "url": "https://api-docs.deepseek.com/",
+    "incorporada": "2026-12-14",
+    "novedad": {
+      "fecha": "2026-12-14",
+      "version": "V4.1-Flash-1214",
+      "cambio": "La versión 1214 mejora las llamadas paralelas a herramientas. La API conserva el nombre deepseek-flash.",
+      "url": "https://api-docs.deepseek.com/updates/"
+    }
+  },
+  {
+    "id": "qwen-code",
+    "nombre": "Qwen Code",
+    "editor": "Qwen",
+    "tipo": "Desarrollo",
+    "funcion": "Deja que dos sesiones de código ensayen distintas reglas para importar el mismo archivo.",
+    "prueba": "En un repositorio de prueba guarda un commit inicial. Con Qwen Code 0.30.0 inicia dos sesiones secundarias con aislamiento worktree y encarga a cada una una regla de importación. Compara las diferencias.",
+    "accion": "Abrir proyecto",
+    "url": "https://github.com/QwenLM/qwen-code",
+    "incorporada": "2026-12-14",
+    "novedad": {
+      "fecha": "2026-12-13",
+      "version": "0.30.0",
+      "cambio": "Las sesiones locales secundarias pueden editar copias separadas del mismo proyecto con Git worktree.",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0"
+    }
+  },
+  {
+    "id": "ace-music",
+    "nombre": "ACE Music V1 Flash",
+    "editor": "ACE Music",
+    "tipo": "Audio y video",
+    "funcion": "Genera música a partir de una descripción y compara dos propuestas para abrir una lección.",
+    "prueba": "Instala la aplicación y los pesos compatibles con tu equipo. Pide una entrada instrumental suave y otra con percusión. Recorta ocho segundos y mézclalos con tu narración de prueba.",
+    "accion": "Abrir proyecto",
+    "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+    "incorporada": "2026-12-14",
+    "novedad": {
+      "fecha": "2026-12-14",
+      "version": "v0.2.0",
+      "cambio": "La versión 0.2.0 incorpora ajustes de inferencia para GPU Intel, incluido el uso de una sola copia de los modelos de audio en gráficos integrados.",
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.2.0"
+    }
+  },
+  {
     "id": "promptfoo-evaluaciones",
     "nombre": "Promptfoo",
     "editor": "Promptfoo",
