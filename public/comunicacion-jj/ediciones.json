@@ -81,6 +81,22 @@
         "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
         "lanzamiento": "2026-12-14",
         "fuente": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.2.0"
+      },
+      {
+        "id": "gemini-transcribe-1",
+        "nombre": "Gemini Transcribe 1",
+        "titulo": "Consulta la alternativa de Google para transcribir reuniones",
+        "resuelve": "Convierte audio en texto con marcas de tiempo.",
+        "breve": "Referencia del 10 de diciembre ya incluida el día 13.",
+        "prueba": "Sin probar. Se cotejó el anuncio con la ficha del catálogo.",
+        "limite": "Descartada como alta nueva porque corresponde a la misma versión ya registrada.",
+        "nivel": "C",
+        "categoria": "Audio y video",
+        "idioma": "Ficha en español · anuncio en inglés",
+        "region": "Disponibilidad regional sin verificar",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+        "lanzamiento": "2026-12-10",
+        "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
       }
     ]
   },
