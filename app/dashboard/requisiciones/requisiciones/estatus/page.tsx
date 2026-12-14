@@ -10,6 +10,7 @@ import { useListFilter } from "@/hooks/useListFilter";
 import RequiStepper from "@/components/RequiStepper";
 import { statusLabel, accionPara, puedeRegistrarEntrega, queSigue, ACCION_TXT, meToca } from "@/lib/requi-stepper";
 import { supabase } from "@/lib/supabase";
+import { traerTodo } from "@/lib/traer-todo";
 import { handlePrint, handleDownloadPDF, cargarFirmas } from "@/components/RequisicionPrint";
 import FlashBanner from "@/components/FlashBanner";
 import { useFlashMessage } from "@/hooks/useFlashMessage";
@@ -220,7 +221,7 @@ export default function RequisicionesStatusPage() {
   async function loadData(email: string) {
     setLoading(true);
 
-    let query = supabase
+    const armarQuery = () => supabase
       .from("Requisiciones")
       .select("*")
       .order("created_at", { ascending: false });
@@ -231,19 +232,28 @@ export default function RequisicionesStatusPage() {
     // 12-Nov-2026 (JJ): Administración/tesorería (rol "usuario") ve todas, igual que Compras y RH: paga los gastos en efectivo
     // y lleva las cuentas por pagar de lo que se compra a crédito. Borrar sigue siendo solo de admin y RH, y autorizar/pagar
     // lo sigue mandando el rol (accionPara). Los residentes siguen viendo solo lo suyo.
-    if (!["admin", "compras", "rh", "direccion", "validador", "usuario"].includes(uRole)) {
-      query = query.or(`user_email.eq.${email},responsable_email.eq.${email}`);
-    }
 
-    const { data, error } = await query;
-    // 23-Oct-2026: antes un error de red se mostraba como "No hay requisiciones". Ahora se dice qué pasó y se reintenta.
-    if (error) { setErrorCarga(`No se pudieron cargar las requisiciones: ${error.message}. Reintentando…`); setLoading(false); setTimeout(() => loadData(email), 4000); return; }
+    // 14-Dic-2026: PostgREST corta en 1000 filas y ya hay 1,240 requisiciones.
+    // La pantalla decía "Mostrando 1000 de 1000" y las 240 más viejas no salían.
+    // Mismo fix que proveedores: leer por páginas hasta completar.
+    let data: Requisition[] = [];
+    try {
+      const conFiltroDeRol = !["admin", "compras", "rh", "direccion", "validador", "usuario"].includes(uRole);
+      data = await traerTodo<Requisition>(desde => {
+        let q = armarQuery();
+        if (conFiltroDeRol) q = q.or(`user_email.eq.${email},responsable_email.eq.${email}`);
+        return q.range(desde, desde + 999);
+      });
+    } catch (e) {
+      const msg = (e as Error).message;
+      setErrorCarga(`No se pudieron cargar las requisiciones: ${msg}. Reintentando…`); setLoading(false); setTimeout(() => loadData(email), 4000); return;
+    }
     setErrorCarga(null);
-    setRequisiciones((data || []) as Requisition[]);
+    setRequisiciones(data);
 
     // 04-Jun-2026 — batch lookup nombres completos por email
     const emailsUnicos = Array.from(
-      new Set(((data || []) as Requisition[]).map((r) => r.user_email).filter(Boolean))
+      new Set(data.map((r) => r.user_email).filter(Boolean))
     );
     if (emailsUnicos.length > 0) {
       try {
@@ -452,6 +462,46 @@ export default function RequisicionesStatusPage() {
     finally { setRespSaving(false); }
   }
 
+  // 14-Dic-2026 Deya: "¿cuál es la opción para sacar esto a Excel?" — exportar
+  // lo que está en pantalla (con los filtros puestos) y un rango de fechas opcional.
+  const [expDesde, setExpDesde] = useState("");
+  const [expHasta, setExpHasta] = useState("");
+  const [exportando, setExportando] = useState(false);
+  const exportarExcel = async () => {
+    setExportando(true);
+    try {
+      const XLSX = await import("xlsx");
+      const dentroDeRango = (r: Requisition) => {
+        const f = String(r.created_at || "").slice(0, 10);
+        if (expDesde && f < expDesde) return false;
+        if (expHasta && f > expHasta) return false;
+        return true;
+      };
+      const filas = visibles.filter(dentroDeRango).map(r => ({
+        "Folio": r.folio,
+        "Obra": r.cost_center_name || "",
+        "Solicitante": nombresPorEmail[(r.user_email || "").toLowerCase()] || r.user_email || "",
+        "Proveedor": r.proveedor || "",
+        "Concepto": r.descripcion_compra || r.motivo_solicitud || "",
+        "F. Requerida": r.required_date ? String(r.required_date).slice(0, 10) : "",
+        "Total": typeof r.total === "number" ? r.total : (r.total ? Number(r.total) : ""),
+        "Estado": statusLabel(r.status || ""),
+        "Forma de pago": r.forma_pago || "",
+        "Creada": String(r.created_at || "").slice(0, 10),
+      }));
+      const ws = XLSX.utils.json_to_sheet(filas);
+      ws["!cols"] = [{ wch: 16 }, { wch: 28 }, { wch: 24 }, { wch: 28 }, { wch: 34 }, { wch: 12 }, { wch: 12 }, { wch: 22 }, { wch: 14 }, { wch: 11 }];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Estatus");
+      const rango = expDesde || expHasta ? `_${expDesde || "inicio"}_a_${expHasta || "hoy"}` : "";
+      XLSX.writeFile(wb, `Estatus_Requisiciones${rango}_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      flash("ok", `Excel descargado: ${filas.length} requisiciones.`);
+    } catch (e) {
+      flash("err", "No se pudo generar el Excel: " + (e as Error).message);
+    }
+    setExportando(false);
+  };
+
   // CV 18-Abr: formatDate/formatCurrency migrados a fmtDate/fmtMoney canon
   const formatDate = (date: string) => fmtDate(date);
 
@@ -482,6 +532,25 @@ export default function RequisicionesStatusPage() {
           </div>
         )}
       </div>
+
+      {/* 14-Dic-2026 Deya: exportar a Excel lo filtrado, con rango de fechas opcional */}
+      {!loading && requisiciones.length > 0 && (
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <label className="text-xs text-[var(--d-muted)]">Desde</label>
+          <input type="date" aria-label="Exportar desde" value={expDesde} onChange={e => setExpDesde(e.target.value)}
+            className="rounded-lg border border-[var(--d-border)] bg-[var(--d-input)] px-2 py-1.5 text-xs text-[var(--d-text)] outline-none focus:border-aria-accent" />
+          <label className="text-xs text-[var(--d-muted)]">Hasta</label>
+          <input type="date" aria-label="Exportar hasta" value={expHasta} onChange={e => setExpHasta(e.target.value)}
+            className="rounded-lg border border-[var(--d-border)] bg-[var(--d-input)] px-2 py-1.5 text-xs text-[var(--d-text)] outline-none focus:border-aria-accent" />
+          <button type="button" onClick={exportarExcel} disabled={exportando}
+            className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
+            style={{ background: "rgba(16,185,129,0.10)", color: "#34d399", border: "1px solid rgba(16,185,129,0.25)" }}>
+            <FileDown className="w-3.5 h-3.5" />
+            {exportando ? "Generando…" : "Exportar Excel"}
+          </button>
+          <span className="text-[11px] text-[var(--d-faint)]">Sale lo que ves con los filtros puestos{(expDesde || expHasta) ? " y el rango de fechas" : ""}.</span>
+        </div>
+      )}
 
       {/* Barra de selección — solo RH */}
       {canDelete && selectedIds.length > 0 && (
