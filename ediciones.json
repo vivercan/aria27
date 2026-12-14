@@ -1,5 +1,106 @@
 [
   {
+    "fecha": "2026-12-14",
+    "entradas": [
+      {
+        "id": "cohere-transcribe",
+        "nombre": "Cohere Transcribe 2",
+        "titulo": "Localiza una cifra en una grabación de ventas",
+        "resuelve": "Transcribe una llamada en español y vuelve al segundo en que se mencionó la cantidad.",
+        "breve": "Añade marcas de tiempo por palabra y permite elegir una transcripción literal o limpia.",
+        "prueba": "Sin probar. Con el modelo de la ficha y un entorno compatible, graba «Son quince… perdón, cincuenta cajas». Pide la transcripción literal con tiempos y escucha la rectificación.",
+        "limite": "Si necesitas acreditar una cifra, conserva la grabación y verifica el pasaje. La versión limpia puede omitir vacilaciones.",
+        "nivel": "A",
+        "categoria": "Audio y video",
+        "idioma": "Ficha en español · documentación en inglés",
+        "region": "Repositorio público internacional",
+        "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+        "lanzamiento": "2026-12-07",
+        "fuente": "https://docs.cohere.com/changelog/transcribe-2"
+      },
+      {
+        "id": "dify",
+        "nombre": "Dify",
+        "titulo": "Pon un tope a las consultas de un agente",
+        "resuelve": "Limita cuántas veces un agente consulta una misma herramienta al preparar una cotización.",
+        "breve": "Permite fijar un máximo de llamadas por herramienta en cada ejecución de un agente.",
+        "prueba": "Sin probar. En Dify 1.21.0 crea un agente con una herramienta de tarifas ficticias. Fija dos llamadas por ejecución y solicita tres consultas distintas. Revisa el registro.",
+        "limite": "El límite cuenta llamadas a esa herramienta. Un presupuesto total requiere controlar también los demás consumos.",
+        "nivel": "A",
+        "categoria": "Plataformas",
+        "idioma": "Ficha en español · documentación en inglés",
+        "region": "Repositorio público internacional",
+        "url": "https://github.com/langgenius/dify",
+        "lanzamiento": "2026-12-11",
+        "fuente": "https://github.com/langgenius/dify/releases/tag/1.21.0"
+      },
+      {
+        "id": "deepseek-flash",
+        "nombre": "DeepSeek Flash",
+        "titulo": "Consulta precio y disponibilidad en paralelo",
+        "resuelve": "Un agente puede pedir datos a dos herramientas independientes antes de redactar una propuesta.",
+        "breve": "La versión 1214 mejora las llamadas paralelas a herramientas. La API conserva el nombre deepseek-flash.",
+        "prueba": "Sin probar. Con una clave de API y dos herramientas de prueba, usa deepseek-flash para pedir tarifa y cupo de una ruta. Registra cuándo empieza y termina cada consulta.",
+        "limite": "Si el cupo depende de la tarifa elegida, ejecuta esa consulta después. Solo las búsquedas independientes pueden solaparse.",
+        "nivel": "B",
+        "categoria": "Agentes",
+        "idioma": "Ficha en español · documentación en inglés",
+        "region": "Disponibilidad regional sin verificar",
+        "url": "https://api-docs.deepseek.com/",
+        "lanzamiento": "2026-12-14",
+        "fuente": "https://api-docs.deepseek.com/updates/"
+      },
+      {
+        "id": "qwen-code",
+        "nombre": "Qwen Code",
+        "titulo": "Compara dos soluciones sin mezclar sus cambios",
+        "resuelve": "Deja que dos sesiones de código ensayen distintas reglas para importar el mismo archivo.",
+        "breve": "Las sesiones locales secundarias pueden editar copias separadas del mismo proyecto con Git worktree.",
+        "prueba": "Sin probar. En un repositorio de prueba guarda un commit inicial. Con Qwen Code 0.30.0 inicia dos sesiones secundarias con aislamiento worktree y encarga a cada una una regla de importación. Compara las diferencias.",
+        "limite": "Las copias parten del último commit. Guarda en Git los archivos que deban ver ambas sesiones.",
+        "nivel": "B",
+        "categoria": "Desarrollo",
+        "idioma": "Ficha en español · documentación en inglés",
+        "region": "Repositorio público internacional",
+        "url": "https://github.com/QwenLM/qwen-code",
+        "lanzamiento": "2026-12-13",
+        "fuente": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0"
+      },
+      {
+        "id": "ace-music",
+        "nombre": "ACE Music V1 Flash",
+        "titulo": "Diseña una entrada musical para un curso",
+        "resuelve": "Genera música a partir de una descripción y compara dos propuestas para abrir una lección.",
+        "breve": "La versión 0.2.0 incorpora ajustes de inferencia para GPU Intel, incluido el uso de una sola copia de los modelos de audio en gráficos integrados.",
+        "prueba": "Sin probar. Instala la aplicación y los pesos compatibles con tu equipo. Pide una entrada instrumental suave y otra con percusión. Recorta ocho segundos y mézclalos con tu narración de prueba.",
+        "limite": "Comprueba la compatibilidad de tu GPU y la licencia comunitaria antes de distribuir el resultado.",
+        "nivel": "B",
+        "categoria": "Audio y video",
+        "idioma": "Ficha en español · documentación en inglés",
+        "region": "Repositorio público internacional",
+        "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+        "lanzamiento": "2026-12-14",
+        "fuente": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.2.0"
+      },
+      {
+        "id": "gemini-transcribe-1",
+        "nombre": "Gemini Transcribe 1",
+        "titulo": "Consulta la alternativa de Google para transcribir reuniones",
+        "resuelve": "Convierte audio en texto con marcas de tiempo.",
+        "breve": "Referencia del 10 de diciembre ya incluida el día 13.",
+        "prueba": "Sin probar. Se cotejó el anuncio con la ficha del catálogo.",
+        "limite": "Descartada como alta nueva porque corresponde a la misma versión ya registrada.",
+        "nivel": "C",
+        "categoria": "Audio y video",
+        "idioma": "Ficha en español · anuncio en inglés",
+        "region": "Disponibilidad regional sin verificar",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+        "lanzamiento": "2026-12-10",
+        "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+      }
+    ]
+  },
+  {
     "fecha": "2026-12-13",
     "entradas": [
       {
