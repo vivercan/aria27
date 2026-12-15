@@ -1,5 +1,74 @@
 [
   {
+    "fecha": "2026-12-15",
+    "entradas": [
+      {
+        "id": "claude-widgets",
+        "nombre": "Widgets de Claude",
+        "titulo": "Ve qué pedidos siguen sin cotización desde el teléfono",
+        "resuelve": "Consulta los folios pendientes en la pantalla de inicio sin abrir la hoja.",
+        "breve": "El widget puede consultar una aplicación conectada y suele refrescarse cada 15 a 60 minutos.",
+        "prueba": "Sin probar",
+        "limite": "Descártalo para alertas en tiempo real. Requiere un plan individual Pro, Max o Ultra y la app actualizada en iOS 26.4 o Android 12 en adelante.",
+        "nivel": "A",
+        "categoria": "Plataformas",
+        "idioma": "Ficha en español · guía en inglés",
+        "region": "Disponibilidad regional sin verificar",
+        "url": "https://claude.com/resources/articles/make-widgets",
+        "lanzamiento": "2026-12-14",
+        "fuente": "https://claude.com/changelog/home-screen-widgets-from-claude"
+      },
+      {
+        "id": "sakana-code",
+        "nombre": "Sakana Code",
+        "titulo": "Compara dos semanas de ventas y localiza qué cliente cambió",
+        "resuelve": "Compara los importes por cliente en dos hojas y rastrea cada diferencia hasta su archivo de origen.",
+        "breve": "El agente lee archivos seleccionados y puede guardar el informe en una carpeta. Fugu Max v2 es su modelo predeterminado.",
+        "prueba": "Sin probar",
+        "limite": "Requiere una cuenta de Sakana y acceso al modelo. La interfaz gráfica requiere macOS. La terminal admite macOS y Linux; Windows queda pendiente.",
+        "nivel": "A",
+        "categoria": "Agentes",
+        "idioma": "Ficha en español · anuncio en japonés e inglés",
+        "region": "Distribución pública del cliente · acceso al servicio en México sin verificar",
+        "url": "https://sakana.ai/code/",
+        "fuente": "https://sakana.ai/sakana-code-release/",
+        "lanzamiento": "2026-12-15"
+      },
+      {
+        "id": "skydive-mac",
+        "nombre": "Skydive",
+        "titulo": "Ordena una hoja de cálculo por voz en el Mac",
+        "resuelve": "Pide a ChatGPT que opere la aplicación a la vista y supervisa los cambios mientras trabaja.",
+        "breve": "Útil para tareas entre aplicaciones en macOS. El despliegue a cuentas elegibles es gradual.",
+        "prueba": "Sin probar",
+        "limite": "Descártalo para Windows o si tu cuenta aún no muestra Skydive.",
+        "nivel": "B",
+        "categoria": "Agentes",
+        "idioma": "Ficha en español · documentación disponible en español",
+        "region": "Pro fuera del EEE, Reino Unido y Suiza; Business Premium global según el anuncio",
+        "url": "https://help.openai.com/es-419/articles/20001745-using-skydive-on-your-mac",
+        "fuente": "https://openai.com/index/meet-skydive/",
+        "lanzamiento": "2026-12-14"
+      },
+      {
+        "id": "gemini-agent-personal",
+        "nombre": "Gemini Agent personal",
+        "titulo": "Consulta qué correos y citas requieren atención",
+        "resuelve": "Reúne pendientes de Gmail y Calendar en una conversación continua.",
+        "breve": "El primer despliegue de la pestaña Agent cubre cuatro países. México queda fuera de esta primera fase.",
+        "prueba": "Sin probar",
+        "limite": "Descartado para probar hoy con una cuenta personal en México por la cobertura anunciada.",
+        "nivel": "D",
+        "categoria": "Agentes",
+        "idioma": "Ficha en español · anuncio en inglés",
+        "region": "Estados Unidos, Canadá, Australia y Corea del Sur",
+        "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+        "fuente": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+        "lanzamiento": "2026-12-14"
+      }
+    ]
+  },
+  {
     "fecha": "2026-12-14",
     "entradas": [
       {
