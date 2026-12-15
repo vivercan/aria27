@@ -292,5 +292,14 @@
     "mp4": "medios/claude-widget-pedidos.mp4",
     "subtitulos": "demos-catalogo/claude-widgets.vtt",
     "titulo": "Encuentra los pedidos sin precio desde el teléfono · caso ilustrado de Comunicación JJ"
+  },
+  "skydive-mac": {
+    "imagen": "fuentes/skydive-mac.webp",
+    "imagenFuente": "https://openai.com/index/meet-skydive/",
+    "credito": "OpenAI · captura de la barra lateral de ChatGPT que muestra dónde abrir Skydive en macOS.",
+    "evidenciaUrl": "https://openai.com/index/meet-skydive/",
+    "mp4": "medios/skydive-ordenar-filas.mp4",
+    "subtitulos": "demos-catalogo/skydive-mac.vtt",
+    "titulo": "Ordena tres cotizaciones sin separar los importes de sus proveedores · ejemplo ilustrado de Comunicación JJ"
   }
 }
