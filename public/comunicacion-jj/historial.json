@@ -4,6 +4,30 @@
     "hasta": "2026-12-20",
     "entradas": [
       {
+        "nombre": "Sakana Code · Reúne dos hojas de cálculo en un informe con fuentes",
+        "fecha": "2026-12-15",
+        "uso": "Selecciona dos hojas de ejemplo y pide comparar los totales por cliente con una referencia a cada archivo. Fugu Max v2 es el modelo predeterminado. Hay aplicación para macOS y terminal para macOS y Linux. El modelo se cobra por uso.",
+        "url": "https://sakana.ai/sakana-code-release/",
+        "editor": "Sakana AI",
+        "version": "Fugu Max v2"
+      },
+      {
+        "nombre": "Qwen Code · Localiza qué sesión de desarrollo necesita atención",
+        "fecha": "2026-12-15",
+        "uso": "El monitor de Web Shell reúne varias sesiones de trabajo. Abre dos sesiones de prueba en proyectos distintos, deja una en espera de aprobación y localízala en el panel antes de continuar.",
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.1",
+        "editor": "Qwen",
+        "version": "0.30.1"
+      },
+      {
+        "nombre": "Widgets de Claude · Consulta pedidos pendientes desde el teléfono",
+        "fecha": "2026-12-14",
+        "uso": "Pide un widget que muestre los pedidos sin cotizar de una hoja ficticia y autoriza la conexión. Las consultas consumen parte de tu plan. La beta requiere Pro, Max o Ultra y la aplicación actualizada en iOS 26.4 o Android 12 en adelante.",
+        "url": "https://claude.com/changelog/home-screen-widgets-from-claude",
+        "editor": "Anthropic",
+        "version": "Beta"
+      },
+      {
         "nombre": "DeepSeek Flash · Consulta precio y disponibilidad en paralelo",
         "fecha": "2026-12-14",
         "uso": "La versión 1214 mejora las llamadas paralelas a herramientas. La API conserva el nombre deepseek-flash. Un agente puede pedir datos a dos herramientas independientes antes de redactar una propuesta.",
