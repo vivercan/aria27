@@ -1,5 +1,56 @@
 [
   {
+    "id": "claude-widgets",
+    "nombre": "Widgets de Claude",
+    "editor": "Anthropic",
+    "tipo": "Plataformas",
+    "funcion": "Consulta los folios pendientes en la pantalla de inicio sin abrir la hoja.",
+    "prueba": "En un teléfono compatible con Claude Pro, Max o Ultra, prepara una hoja de prueba con tres folios, dos sin precio. Conecta la hoja y pide un widget que muestre solo esos dos. Cotiza uno y compara la hoja con la siguiente actualización del widget.",
+    "accion": "Abrir guía del widget",
+    "url": "https://claude.com/resources/articles/make-widgets",
+    "incorporada": "2026-12-15",
+    "novedad": {
+      "fecha": "2026-12-14",
+      "version": "Beta pública para planes individuales compatibles",
+      "cambio": "El widget puede consultar una aplicación conectada y suele refrescarse cada 15 a 60 minutos.",
+      "url": "https://claude.com/changelog/home-screen-widgets-from-claude"
+    }
+  },
+  {
+    "id": "sakana-code",
+    "nombre": "Sakana Code",
+    "editor": "Sakana AI",
+    "tipo": "Agentes",
+    "funcion": "Compara los importes por cliente en dos hojas y rastrea cada diferencia hasta su archivo de origen.",
+    "prueba": "Con una cuenta de Sakana en macOS o Linux, guarda ventas-semana-1.csv y ventas-semana-2.csv con tres clientes ficticios y sus importes. Pide la variación por cliente y una referencia a cada fila. Comprueba un cálculo a mano.",
+    "accion": "Abrir Sakana Code",
+    "url": "https://sakana.ai/code/",
+    "incorporada": "2026-12-15",
+    "novedad": {
+      "fecha": "2026-12-15",
+      "version": "Lanzamiento con Fugu Max v2",
+      "cambio": "El agente lee archivos seleccionados y puede guardar el informe en una carpeta. Fugu Max v2 es su modelo predeterminado.",
+      "url": "https://sakana.ai/sakana-code-release/"
+    }
+  },
+  {
+    "id": "skydive-mac",
+    "nombre": "Skydive",
+    "editor": "OpenAI",
+    "tipo": "Agentes",
+    "funcion": "Pide a ChatGPT que opere la aplicación a la vista y supervisa los cambios mientras trabaja.",
+    "prueba": "En la aplicación de ChatGPT para Mac con Skydive habilitado, abre una copia de prueba con tres folios e importes. Pide que los ordene de mayor a menor y detén la tarea antes de guardar. Revisa que cada importe siga junto a su folio.",
+    "accion": "Ver cómo se usa",
+    "url": "https://help.openai.com/es-419/articles/20001745-using-skydive-on-your-mac",
+    "incorporada": "2026-12-15",
+    "novedad": {
+      "fecha": "2026-12-14",
+      "version": "Lanzamiento para macOS",
+      "cambio": "Permite operar aplicaciones del Mac con instrucciones habladas o escritas y corregir la tarea mientras se ejecuta.",
+      "url": "https://openai.com/index/meet-skydive/"
+    }
+  },
+  {
     "id": "cohere-transcribe",
     "nombre": "Cohere Transcribe 2",
     "editor": "Cohere",
