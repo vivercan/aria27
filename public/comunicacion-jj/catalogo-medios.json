@@ -274,5 +274,23 @@
     "mp4": "demos-catalogo/ace-music.mp4",
     "subtitulos": "demos-catalogo/ace-music.vtt",
     "titulo": "Diseña una entrada musical para un curso · caso ilustrativo de Comunicación JJ"
+  },
+  "sakana-code": {
+    "imagen": "fuentes/sakana-code.webp",
+    "imagenFuente": "https://sakana.ai/sakana-code-release/",
+    "credito": "Sakana AI · ilustración oficial de Fugu Max v2 con Sakana Code.",
+    "evidenciaUrl": "https://sakana.ai/sakana-code-release/",
+    "mp4": "demos-catalogo/sakana-code.mp4",
+    "subtitulos": "demos-catalogo/sakana-code.vtt",
+    "titulo": "Compara las ventas de dos semanas · caso ilustrado de Comunicación JJ"
+  },
+  "claude-widgets": {
+    "imagen": "fuentes/claude-widgets.webp",
+    "imagenFuente": "https://claude.com/resources/articles/make-widgets",
+    "credito": "Anthropic · fotograma de su ejemplo de pedidos en un widget de Android.",
+    "evidenciaUrl": "https://claude.com/changelog/home-screen-widgets-from-claude",
+    "mp4": "medios/claude-widget-pedidos.mp4",
+    "subtitulos": "demos-catalogo/claude-widgets.vtt",
+    "titulo": "Encuentra los pedidos sin precio desde el teléfono · caso ilustrado de Comunicación JJ"
   }
 }
