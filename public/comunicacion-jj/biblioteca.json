@@ -1020,7 +1020,7 @@
     "id": "ai-seo",
     "name": "Visibilidad en buscadores de IA",
     "author": "Corey Haines",
-    "source": "https://github.com/coreyhaines31/marketingskills/tree/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/skills/ai-seo",
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/913b9028f33948979784d5fe012f604d42eb9b7c/skills/ai-seo",
     "desc": "Revisa cómo describir un servicio para que sea entendible y citable por sistemas de respuesta.",
     "task": "“Usa esta campaña de servicios B2B y su audiencia de compras. Revisa cómo describir un servicio para que sea entendible y citable por sistemas de respuesta. Incluye una variante que podamos probar y un indicador de resultado.”",
     "how": "Descomprime el ZIP en el directorio de habilidades de tu agente o súbelo como habilidad personalizada si tu plataforma lo admite. El ZIP incluye utilerías; los requisitos de ejecución se detallan en SKILL.md.",
@@ -1032,14 +1032,20 @@
     "categoria": "Marketing y comunicación",
     "seleccionAnual": 2026,
     "licencia": "MIT",
-    "revision": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
-    "fechaInstantanea": "2026-12-11",
+    "revision": "913b9028f33948979784d5fe012f604d42eb9b7c",
+    "fechaInstantanea": "2026-12-14",
     "nombreOriginal": "ai-seo",
     "repositorioOriginal": "coreyhaines31/marketingskills",
     "estadoPrueba": "Pendiente de prueba práctica",
     "criterioSeleccion": "Selección editorial por su aplicación a marketing y comunicación, resultado utilizable, fuente identificable y permiso de redistribución.",
-    "sha256": "153a8d7e6706f9f3cb530214d8f98312e45db006c9bbc1b405d20547570cf35e",
-    "bytes": 99651
+    "sha256": "f6f5182e594515cc480113391de9b251ec734a253f799c6f46d325a99e9cfeeb",
+    "bytes": 99943,
+    "revisionEditorial": {
+      "fecha": "2026-12-15",
+      "cambio": "Actualiza las recomendaciones de marcado para buscadores.",
+      "revisionAnterior": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "zipAnterior": "descargas/historico/ai-seo-64d38bd2.zip"
+    }
   },
   {
     "id": "video-beat-board",
@@ -1770,7 +1776,7 @@
     "id": "churn-prevention",
     "name": "Prevención de bajas",
     "author": "Corey Haines",
-    "source": "https://github.com/coreyhaines31/marketingskills/tree/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/skills/churn-prevention",
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/913b9028f33948979784d5fe012f604d42eb9b7c/skills/churn-prevention",
     "desc": "Identifica motivos de pérdida y prepara intervenciones específicas para conservar clientes.",
     "task": "“Usa esta campaña de servicios B2B y su audiencia de compras. Identifica motivos de pérdida y prepara intervenciones específicas para conservar clientes. Incluye una variante que podamos probar y un indicador de resultado.”",
     "how": "Descomprime el ZIP en el directorio de habilidades de tu agente o súbelo como habilidad personalizada si tu plataforma lo admite.",
@@ -1782,14 +1788,20 @@
     "categoria": "Marketing y comunicación",
     "seleccionAnual": 2026,
     "licencia": "MIT",
-    "revision": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
-    "fechaInstantanea": "2026-12-11",
+    "revision": "913b9028f33948979784d5fe012f604d42eb9b7c",
+    "fechaInstantanea": "2026-12-14",
     "nombreOriginal": "churn-prevention",
     "repositorioOriginal": "coreyhaines31/marketingskills",
     "estadoPrueba": "Pendiente de prueba práctica",
     "criterioSeleccion": "Selección editorial por su aplicación a marketing y comunicación, resultado utilizable, fuente identificable y permiso de redistribución.",
-    "sha256": "90fe42adb021eb049199ade4cf3f163180c41c7b9e15028698c4cc4d6500a7d6",
-    "bytes": 22965
+    "sha256": "2e304e9645e0cdb8277b49b8ac43458bee4c8e844ea36a8110526009ae0f2157",
+    "bytes": 23471,
+    "revisionEditorial": {
+      "fecha": "2026-12-15",
+      "cambio": "Revisa las referencias estadounidenses sobre cancelaciones de suscripción.",
+      "revisionAnterior": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "zipAnterior": "descargas/historico/churn-prevention-64d38bd2.zip"
+    }
   },
   {
     "id": "video-director",
@@ -3020,7 +3032,7 @@
     "id": "competitors",
     "name": "Páginas comparativas",
     "author": "Corey Haines",
-    "source": "https://github.com/coreyhaines31/marketingskills/tree/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/skills/competitors",
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/913b9028f33948979784d5fe012f604d42eb9b7c/skills/competitors",
     "desc": "Construye contenido que compare alternativas usando criterios que el comprador pueda verificar.",
     "task": "“Usa esta campaña de servicios B2B y su audiencia de compras. Construye contenido que compare alternativas usando criterios que el comprador pueda verificar. Incluye una variante que podamos probar y un indicador de resultado.”",
     "how": "Descomprime el ZIP en el directorio de habilidades de tu agente o súbelo como habilidad personalizada si tu plataforma lo admite.",
@@ -3032,14 +3044,20 @@
     "categoria": "Marketing y comunicación",
     "seleccionAnual": 2026,
     "licencia": "MIT",
-    "revision": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
-    "fechaInstantanea": "2026-12-11",
+    "revision": "913b9028f33948979784d5fe012f604d42eb9b7c",
+    "fechaInstantanea": "2026-12-14",
     "nombreOriginal": "competitors",
     "repositorioOriginal": "coreyhaines31/marketingskills",
     "estadoPrueba": "Pendiente de prueba práctica",
     "criterioSeleccion": "Selección editorial por su aplicación a marketing y comunicación, resultado utilizable, fuente identificable y permiso de redistribución.",
-    "sha256": "75f4f1e9cb9c1818189422474d8365c59dc4d2610a7ee042e45a1b66468c0479",
-    "bytes": 14864
+    "sha256": "71566ac92bceb329658a371cabee905739b7b3ad6354d97b04895d9aaf4b7b60",
+    "bytes": 15115,
+    "revisionEditorial": {
+      "fecha": "2026-12-15",
+      "cambio": "Corrige el uso de datos estructurados en comparativas comerciales.",
+      "revisionAnterior": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "zipAnterior": "descargas/historico/competitors-64d38bd2.zip"
+    }
   },
   {
     "id": "notebooklm",
@@ -3770,7 +3788,7 @@
     "id": "copy-editing",
     "name": "Edición de textos comerciales",
     "author": "Corey Haines",
-    "source": "https://github.com/coreyhaines31/marketingskills/tree/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/skills/copy-editing",
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/913b9028f33948979784d5fe012f604d42eb9b7c/skills/copy-editing",
     "desc": "Depura redundancias y términos ambiguos en un texto comercial ya redactado.",
     "task": "“Usa esta campaña de servicios B2B y su audiencia de compras. Depura redundancias y términos ambiguos en un texto comercial ya redactado. Incluye una variante que podamos probar y un indicador de resultado.”",
     "how": "Descomprime el ZIP en el directorio de habilidades de tu agente o súbelo como habilidad personalizada si tu plataforma lo admite.",
@@ -3782,14 +3800,20 @@
     "categoria": "Marketing y comunicación",
     "seleccionAnual": 2026,
     "licencia": "MIT",
-    "revision": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
-    "fechaInstantanea": "2026-12-11",
+    "revision": "913b9028f33948979784d5fe012f604d42eb9b7c",
+    "fechaInstantanea": "2026-12-14",
     "nombreOriginal": "copy-editing",
     "repositorioOriginal": "coreyhaines31/marketingskills",
     "estadoPrueba": "Pendiente de prueba práctica",
     "criterioSeleccion": "Selección editorial por su aplicación a marketing y comunicación, resultado utilizable, fuente identificable y permiso de redistribución.",
-    "sha256": "4cbb8dbe26d45aee9d17e474a12a7e523a85b79bba7c74f1d885c9557e924edd",
-    "bytes": 21675
+    "sha256": "d1985e073e24044259c38c822b65103c82be6edbd482fecc2879c76d9a859e24",
+    "bytes": 21928,
+    "revisionEditorial": {
+      "fecha": "2026-12-15",
+      "cambio": "Pide pruebas para justificar las cifras del texto comercial.",
+      "revisionAnterior": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "zipAnterior": "descargas/historico/copy-editing-64d38bd2.zip"
+    }
   },
   {
     "id": "research-synthesis",
@@ -4770,7 +4794,7 @@
     "id": "events",
     "name": "Marketing de eventos",
     "author": "Corey Haines",
-    "source": "https://github.com/coreyhaines31/marketingskills/tree/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/skills/events",
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/913b9028f33948979784d5fe012f604d42eb9b7c/skills/events",
     "desc": "Prepara convocatoria, contenido y seguimiento para un webinar o encuentro de clientes.",
     "task": "“Usa esta campaña de servicios B2B y su audiencia de compras. Prepara convocatoria, contenido y seguimiento para un webinar o encuentro de clientes. Incluye una variante que podamos probar y un indicador de resultado.”",
     "how": "Descomprime el ZIP en el directorio de habilidades de tu agente o súbelo como habilidad personalizada si tu plataforma lo admite.",
@@ -4782,14 +4806,20 @@
     "categoria": "Marketing y comunicación",
     "seleccionAnual": 2026,
     "licencia": "MIT",
-    "revision": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
-    "fechaInstantanea": "2026-12-11",
+    "revision": "913b9028f33948979784d5fe012f604d42eb9b7c",
+    "fechaInstantanea": "2026-12-14",
     "nombreOriginal": "events",
     "repositorioOriginal": "coreyhaines31/marketingskills",
     "estadoPrueba": "Pendiente de prueba práctica",
     "criterioSeleccion": "Selección editorial por su aplicación a marketing y comunicación, resultado utilizable, fuente identificable y permiso de redistribución.",
-    "sha256": "a76b443bfb1db024aea65b704e49a916162653f63504dbf84ba25b0c6196ea59",
-    "bytes": 25648
+    "sha256": "cc2e4a2ed8b8765626c2472db2f0b66fa15ce4ebddf145a16e73e6c504a03fd8",
+    "bytes": 25743,
+    "revisionEditorial": {
+      "fecha": "2026-12-15",
+      "cambio": "Añade indicaciones para trabajar con los datos de un webinar.",
+      "revisionAnterior": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "zipAnterior": "descargas/historico/events-64d38bd2.zip"
+    }
   },
   {
     "id": "design-handoff",
@@ -7795,7 +7825,7 @@
     "id": "sales-enablement",
     "name": "Material de apoyo a ventas",
     "author": "Corey Haines",
-    "source": "https://github.com/coreyhaines31/marketingskills/tree/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/skills/sales-enablement",
+    "source": "https://github.com/coreyhaines31/marketingskills/tree/913b9028f33948979784d5fe012f604d42eb9b7c/skills/sales-enablement",
     "desc": "Construye guiones, comparativos y recursos que un vendedor pueda usar en una conversación.",
     "task": "“Usa esta campaña de servicios B2B y su audiencia de compras. Construye guiones, comparativos y recursos que un vendedor pueda usar en una conversación. Incluye una variante que podamos probar y un indicador de resultado.”",
     "how": "Descomprime el ZIP en el directorio de habilidades de tu agente o súbelo como habilidad personalizada si tu plataforma lo admite.",
@@ -7807,14 +7837,20 @@
     "categoria": "Marketing y comunicación",
     "seleccionAnual": 2026,
     "licencia": "MIT",
-    "revision": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
-    "fechaInstantanea": "2026-12-11",
+    "revision": "913b9028f33948979784d5fe012f604d42eb9b7c",
+    "fechaInstantanea": "2026-12-14",
     "nombreOriginal": "sales-enablement",
     "repositorioOriginal": "coreyhaines31/marketingskills",
     "estadoPrueba": "Pendiente de prueba práctica",
     "criterioSeleccion": "Selección editorial por su aplicación a marketing y comunicación, resultado utilizable, fuente identificable y permiso de redistribución.",
-    "sha256": "465fd48ac83e9bcc9b79109354a797644c3a85ed2ca157fd169c466fb880ef4f",
-    "bytes": 35274
+    "sha256": "874d61ec90cd8bb56e6abb2e4fd343c8a9c4f9d2e17ae071f91dfbdf45af15ec",
+    "bytes": 35451,
+    "revisionEditorial": {
+      "fecha": "2026-12-15",
+      "cambio": "Exige respaldo para las cifras de ahorro en materiales de ventas.",
+      "revisionAnterior": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "zipAnterior": "descargas/historico/sales-enablement-64d38bd2.zip"
+    }
   },
   {
     "id": "arize-experiment",
