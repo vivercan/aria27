@@ -42,6 +42,13 @@
         "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.2.0",
         "editor": "ACE Music",
         "version": "v0.2.0"
+      },
+      {
+        "nombre": "Skydive · Ordena una tabla en el Mac con una instrucción de voz",
+        "fecha": "2026-12-14",
+        "uso": "Abre una hoja de prueba con tres pedidos y dicta que los ordene por importe. Observa los cambios y comprueba que cada folio conserve su precio. El despliegue comenzó en la aplicación de ChatGPT para macOS con Business Premium y con Pro fuera del Espacio Económico Europeo, Reino Unido y Suiza.",
+        "url": "https://openai.com/index/meet-skydive/",
+        "editor": "OpenAI"
       }
     ]
   },
