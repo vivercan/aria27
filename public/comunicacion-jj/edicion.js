@@ -29,6 +29,27 @@ function row(item,day){
   if(asset(m?.imagen)){const img=el("img",null,"thumb");img.alt="";img.src=m.imagen;r.append(img);}
   const btn=el("button",item.titulo,"title");btn.onclick=()=>openItem(item,day);
   copy.append(btn,el("p",item.nombre+" · "+(archive?item.nivel+" · "+niveles[item.nivel]:(item.breve||item.resuelve)),"sub"));r.append(copy);
+  if (asset(m?.mp4)) {
+    const panel = el("details"), toggle = el("summary", "Ver video en español");
+    const player = el("video");
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = "none";
+    player.src = m.mp4;
+    if (asset(m.imagen)) player.poster = m.imagen;
+    if (asset(m.subtitulos)) {
+      const captions = el("track");
+      captions.kind = "captions";
+      captions.srclang = "es";
+      captions.label = "Español";
+      captions.src = m.subtitulos;
+      player.append(captions);
+    }
+    panel.append(toggle, player, el("p", m.titulo, "sub"));
+    if (safeUrl(m.imagenFuente)) panel.append(link(m.credito || "Fuente de la imagen", m.imagenFuente));
+    panel.addEventListener("toggle", () => { if (!panel.open) player.pause(); });
+    copy.append(panel);
+  }
   if(asset(item.zip)){const a=link("Descargar ZIP ↓",item.zip);a.className="actions";a.download="";r.append(a);}
   else {const b=el("button","Ver ficha","tiny");b.onclick=btn.onclick;r.append(b);}return r;
 }

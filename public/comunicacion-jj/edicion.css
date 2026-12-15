@@ -4,3 +4,7 @@
 .signal-name strong { font-size: 12px; letter-spacing: .14em; color: #b8ddff; }
 .signal-name > span { font-size: clamp(17px, 2.5vw, 25px); font-weight: 800; letter-spacing: -.025em; }
 .signal-name small { font-weight: 450; font-size: 12px; color: #b8c8db; line-height: 1.25; }
+
+.row details { margin-top: 4px; font-size: 14px; }
+.row summary { color: var(--blue); cursor: pointer; }
+.row details video { display: block; width: min(100%, 32rem); height: auto; margin-top: 8px; }
