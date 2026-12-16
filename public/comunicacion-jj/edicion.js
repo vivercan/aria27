@@ -1,6 +1,6 @@
 "use strict";
 const byId = id => document.getElementById(id);
-const remote = "https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/ediciones.json";
+const remote = "https://raw.githubusercontent.com/vivercan/aria27/refs/heads/senal-catalogo/ediciones.json";
 const niveles = {A:"Probar hoy",B:"Guardar",C:"Referencia",D:"Descartada"};
 const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const fmt = s => new Date(s+"T12:00:00Z").toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
@@ -99,5 +99,5 @@ byId("archive").onclick=()=>{archive=!archive;byId("level").value="";render();};
 byId("close").onclick=()=>byId("detail").close();byId("detail").onclose=()=>byId("story").replaceChildren();
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName)&&!byId("detail").open){e.preventDefault();byId("q").focus();}});
 options();render();
-json(remote).then(days=>{if(!Array.isArray(days)||!days.length||!days.every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)&&Array.isArray(d.entradas)))throw Error();const newest=date===editions[0].fecha;editions=days.sort((a,b)=>b.fecha.localeCompare(a.fecha));if(newest||!editions.some(d=>d.fecha===date))date=editions[0].fecha;options();render();search();}).catch(()=>{byId("notice").textContent="Mostrando la edición guardada del "+fmt(date)+".";});
+json(remote).then(days=>{if(!Array.isArray(days)||!days.length||!days.every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)&&Array.isArray(d.entradas)))throw Error();days.sort((a,b)=>b.fecha.localeCompare(a.fecha));if(days[0].fecha<editions[0].fecha)return;const newest=date===editions[0].fecha;editions=days;if(newest||!editions.some(d=>d.fecha===date))date=editions[0].fecha;options();render();search();}).catch(()=>{byId("notice").textContent="Mostrando la edición guardada del "+fmt(date)+".";});
 json("catalogo-medios.json").then(m=>{media=m;render();}).catch(()=>{});
