@@ -1,5 +1,90 @@
 [
   {
+    "fecha": "2026-12-16",
+    "entradas": [
+      {
+        "id": "pixverse-v7",
+        "nombre": "PixVerse V7",
+        "titulo": "Marca los cortes de un anuncio de producto",
+        "resuelve": "Convierte una foto de producto y un guion con tiempos en un clip que puedes revisar plano por plano.",
+        "breve": "Admite instrucciones con marcas de tiempo en décimas de segundo y permite combinar referencias de imagen, audio y video.",
+        "prueba": "Sin probar",
+        "limite": "El modo de hasta 60 segundos está en beta. Descarta el clip si cambia el código del producto.",
+        "nivel": "A",
+        "categoria": "Audio y video",
+        "idioma": "Ficha y cápsula en español · documentación en inglés",
+        "region": "Disponibilidad regional sin verificar",
+        "url": "https://app.pixverse.ai/",
+        "fuente": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
+        "lanzamiento": "2026-12-15"
+      },
+      {
+        "id": "lyria-4",
+        "nombre": "Lyria 4 en Flow Music",
+        "titulo": "Cambia la percusión de la entrada de un curso",
+        "resuelve": "Prepara dos versiones de una cortinilla conservando la melodía que identifica el curso.",
+        "breve": "Permite subir audio de referencia y editar instrumentos o fragmentos de una canción por separado.",
+        "prueba": "Sin probar",
+        "limite": "Requiere tener al menos 18 años y acceso a Flow Music. Comprueba que tu cuenta admita la referencia de audio antes de empezar.",
+        "nivel": "A",
+        "categoria": "Audio y video",
+        "idioma": "Ficha y cápsula en español · documentación en inglés",
+        "region": "Disponibilidad regional sin verificar",
+        "url": "https://flowmusic.google/",
+        "fuente": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+        "lanzamiento": "2026-12-15"
+      },
+      {
+        "id": "diffusers-js",
+        "nombre": "Diffusers.js",
+        "titulo": "Diseña una portada sin enviar la instrucción a un servidor",
+        "resuelve": "Genera un boceto con la GPU de tu equipo y reserva espacio para el título.",
+        "breve": "Esta biblioteca de JavaScript ejecuta modelos seleccionados de imagen, video y música en el navegador con WebGPU.",
+        "prueba": "Sin probar",
+        "limite": "La primera ejecución descarga varios GB. Descártala para equipos sin WebGPU o sin memoria suficiente para el modelo elegido.",
+        "nivel": "A",
+        "categoria": "Desarrollo",
+        "idioma": "Ficha y cápsula en español · documentación en inglés",
+        "region": "Disponibilidad regional sin verificar",
+        "url": "https://huggingface.co/spaces/webgpu-kernels/diffusers.js",
+        "fuente": "https://huggingface.co/blog/diffusersjs",
+        "lanzamiento": "2026-12-15"
+      },
+      {
+        "id": "gemini-decision-2",
+        "nombre": "Gemini Decision 2",
+        "titulo": "Separa cotizaciones y consultas de seguimiento",
+        "resuelve": "Puntúa opciones definidas por tu equipo a partir de texto, audio o documentos.",
+        "breve": "Guárdalo para cuando tengas solicitudes etiquetadas con las que puedas comprobar los resultados.",
+        "prueba": "Sin probar",
+        "limite": "Descártalo si necesitas una respuesta abierta o si todavía no puedes evaluar los errores de clasificación.",
+        "nivel": "B",
+        "categoria": "Plataformas",
+        "idioma": "Documentación en inglés",
+        "region": "Disponibilidad regional sin verificar",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "lanzamiento": "2026-12-15",
+        "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+      },
+      {
+        "id": "n8n-3-6-5-editor",
+        "nombre": "n8n 3.6.5",
+        "titulo": "Mantén el texto en su sitio al editar un flujo",
+        "resuelve": "Corrige un salto visual al empezar a editar texto.",
+        "breve": "La nota de esta versión enumera una corrección del editor. No justifica una ficha de herramienta nueva.",
+        "prueba": "Sin probar",
+        "limite": "Descartada como alta de catálogo porque esta revisión no añade una tarea de automatización.",
+        "nivel": "D",
+        "categoria": "Plataformas",
+        "idioma": "Notas en inglés",
+        "region": "Repositorio público",
+        "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.6.5",
+        "lanzamiento": "2026-12-16",
+        "fuente": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.6.5"
+      }
+    ]
+  },
+  {
     "fecha": "2026-12-15",
     "entradas": [
       {
