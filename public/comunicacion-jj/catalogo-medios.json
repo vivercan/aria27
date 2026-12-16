@@ -301,5 +301,40 @@
     "mp4": "medios/skydive-ordenar-filas.mp4",
     "subtitulos": "demos-catalogo/skydive-mac.vtt",
     "titulo": "Ordena tres cotizaciones sin separar los importes de sus proveedores · ejemplo ilustrado de Comunicación JJ"
+  },
+  "pixverse-v7": {
+    "imagen": "fuentes/pixverse-v7.webp",
+    "imagenFuente": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
+    "credito": "PixVerse · portada del anuncio oficial de V7.",
+    "evidenciaUrl": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
+    "mp4": "medios/pixverse-v7-guion-por-segundos.mp4",
+    "subtitulos": "demos-catalogo/pixverse-v7.vtt",
+    "titulo": "Guion de un anuncio de seis segundos · animación propia de Comunicación JJ",
+    "youtube": "PEtMy9PJEfY",
+    "tituloTutorial": "Demostración de estilos de V7 · PixVerse (original del editor)",
+    "canal": "PixVerse",
+    "tipoVideo": "Video del editor"
+  },
+  "lyria-4": {
+    "imagen": "fuentes/lyria-4.webp",
+    "imagenFuente": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+    "credito": "Google · ilustración de lanzamiento de Lyria 4 en Flow Music.",
+    "evidenciaUrl": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+    "mp4": "demos-catalogo/lyria-4.mp4",
+    "subtitulos": "demos-catalogo/lyria-4.vtt",
+    "titulo": "Escucha una melodía sola y con percusión · audio y animación originales de Comunicación JJ",
+    "youtube": "7xRooahzm-8",
+    "tituloTutorial": "Sesión de Mathame con Lyria 4 · Google DeepMind (original del editor)",
+    "canal": "Google DeepMind",
+    "tipoVideo": "Video del editor"
+  },
+  "diffusers-js": {
+    "imagen": "fuentes/diffusers-js.webp",
+    "imagenFuente": "https://huggingface.co/blog/diffusersjs",
+    "credito": "Hugging Face · ejemplo de globo en acuarela generado con DreamLite en la documentación de Diffusers.js.",
+    "evidenciaUrl": "https://huggingface.co/blog/diffusersjs",
+    "mp4": "demos-catalogo/diffusers-js.mp4",
+    "subtitulos": "demos-catalogo/diffusers-js.vtt",
+    "titulo": "Prepara y revisa una portada · ejemplo ilustrado de Comunicación JJ"
   }
 }

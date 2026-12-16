@@ -21,7 +21,7 @@ function openItem(item,day){
   if(safeUrl(item.url))box.append(link("Abrir fuente oficial",item.url));
   if(safeUrl(item.fuente))box.append(link("Ver lanzamiento · "+item.lanzamiento,item.fuente));
   if(safeUrl(m.imagenFuente))box.append(link("Crédito de imagen",m.imagenFuente));
-  if(/^[\w-]{11}$/.test(m.youtube||""))box.append(link("Ver tutorial en español","https://www.youtube.com/watch?v="+m.youtube));
+  if(/^[\w-]{11}$/.test(m.youtube||""))box.append(link(m.tituloTutorial || "Ver video complementario","https://www.youtube.com/watch?v="+m.youtube));
   byId("detail").showModal();
 }
 function row(item,day){

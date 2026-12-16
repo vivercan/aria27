@@ -4,6 +4,38 @@
     "hasta": "2026-12-20",
     "entradas": [
       {
+        "nombre": "PixVerse V7 · Marca los cortes de un anuncio de producto",
+        "fecha": "2026-12-15",
+        "uso": "Convierte una foto de producto y un guion con tiempos en un clip que puedes revisar plano por plano. En la web de PixVerse selecciona V7 y usa una foto propia de una caja. Pide un plano general a 0 s, un acercamiento al código a 2 s y un cierre a 4 s. Pausa el resultado en cada marca y comprueba las letras de la etiqueta.",
+        "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
+        "editor": "PixVerse",
+        "version": "V7"
+      },
+      {
+        "nombre": "Lyria 4 en Flow Music · Cambia la percusión de la entrada de un curso",
+        "fecha": "2026-12-15",
+        "uso": "Prepara dos versiones de una cortinilla conservando la melodía que identifica el curso. Con una cuenta habilitada en Flow Music, sube cuatro notas tarareadas por ti. Pide «Conserva la melodía y el tempo; cambia solo la percusión». Alterna las dos versiones y comprueba si aún reconoces las cuatro notas.",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+        "editor": "Google DeepMind",
+        "version": "Lyria 4"
+      },
+      {
+        "nombre": "Diffusers.js · Diseña una portada sin enviar la instrucción a un servidor",
+        "fecha": "2026-12-15",
+        "uso": "Genera un boceto con la GPU de tu equipo y reserva espacio para el título. Abre la demo en un navegador con WebGPU. Elige un modelo de imagen compatible. Pide «Caja azul sobre una mesa, luz lateral, fondo neutro y espacio vacío a la derecha». Comprueba si el título cabe y si se distingue en miniatura.",
+        "url": "https://huggingface.co/blog/diffusersjs",
+        "editor": "Hugging Face",
+        "version": "Primera versión preliminar"
+      },
+      {
+        "nombre": "Gemini Decision 2 · Clasifica una solicitud con categorías propias",
+        "fecha": "2026-12-15",
+        "uso": "Puntúa opciones definidas por tu equipo a partir de texto, audio o documentos.",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "editor": "Google DeepMind",
+        "version": "Gemini Decision 2"
+      },
+      {
         "nombre": "Sakana Code · Reúne dos hojas de cálculo en un informe con fuentes",
         "fecha": "2026-12-15",
         "uso": "Selecciona dos hojas de ejemplo y pide comparar los totales por cliente con una referencia a cada archivo. Fugu Max v2 es el modelo predeterminado. Hay aplicación para macOS y terminal para macOS y Linux. El modelo se cobra por uso.",
