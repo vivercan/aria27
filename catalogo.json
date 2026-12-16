@@ -1,5 +1,56 @@
 [
   {
+    "id": "pixverse-v7",
+    "nombre": "PixVerse V7",
+    "editor": "PixVerse",
+    "tipo": "Audio y video",
+    "funcion": "Convierte una foto de producto y un guion con tiempos en un clip que puedes revisar plano por plano.",
+    "prueba": "En la web de PixVerse selecciona V7 y usa una foto propia de una caja. Pide un plano general a 0 s, un acercamiento al código a 2 s y un cierre a 4 s. Pausa el resultado en cada marca y comprueba las letras de la etiqueta.",
+    "accion": "Abrir PixVerse",
+    "url": "https://app.pixverse.ai/",
+    "incorporada": "2026-12-16",
+    "novedad": {
+      "fecha": "2026-12-15",
+      "version": "V7",
+      "cambio": "Admite instrucciones con marcas de tiempo en décimas de segundo y permite combinar referencias de imagen, audio y video.",
+      "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7"
+    }
+  },
+  {
+    "id": "lyria-4",
+    "nombre": "Lyria 4 en Flow Music",
+    "editor": "Google DeepMind",
+    "tipo": "Audio y video",
+    "funcion": "Prepara dos versiones de una cortinilla conservando la melodía que identifica el curso.",
+    "prueba": "Con una cuenta habilitada en Flow Music, sube cuatro notas tarareadas por ti. Pide «Conserva la melodía y el tempo; cambia solo la percusión». Alterna las dos versiones y comprueba si aún reconoces las cuatro notas.",
+    "accion": "Abrir Flow Music",
+    "url": "https://flowmusic.google/",
+    "incorporada": "2026-12-16",
+    "novedad": {
+      "fecha": "2026-12-15",
+      "version": "Lyria 4",
+      "cambio": "Permite subir audio de referencia y editar instrumentos o fragmentos de una canción por separado.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/"
+    }
+  },
+  {
+    "id": "diffusers-js",
+    "nombre": "Diffusers.js",
+    "editor": "Hugging Face",
+    "tipo": "Desarrollo",
+    "funcion": "Genera un boceto con la GPU de tu equipo y reserva espacio para el título.",
+    "prueba": "Abre la demo en un navegador con WebGPU. Elige un modelo de imagen compatible. Pide «Caja azul sobre una mesa, luz lateral, fondo neutro y espacio vacío a la derecha». Comprueba si el título cabe y si se distingue en miniatura.",
+    "accion": "Abrir demo local en el navegador",
+    "url": "https://huggingface.co/spaces/webgpu-kernels/diffusers.js",
+    "incorporada": "2026-12-16",
+    "novedad": {
+      "fecha": "2026-12-15",
+      "version": "Primera versión preliminar",
+      "cambio": "Esta biblioteca de JavaScript ejecuta modelos seleccionados de imagen, video y música en el navegador con WebGPU.",
+      "url": "https://huggingface.co/blog/diffusersjs"
+    }
+  },
+  {
     "id": "claude-widgets",
     "nombre": "Widgets de Claude",
     "editor": "Anthropic",
