@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Elige un modelo de imagen en la demo. Necesitas WebGPU y varios GB para los pesos.
+
+00:00:06.000 --> 00:00:12.000
+Pide una caja azul a la izquierda y espacio vacío a la derecha, sin letras.
+
+00:00:12.000 --> 00:00:18.000
+Revisa el espacio para el título. El ejemplo ilustra el proceso, sin ejecutar el modelo.
