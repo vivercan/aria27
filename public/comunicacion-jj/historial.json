@@ -4,6 +4,22 @@
     "hasta": "2026-12-20",
     "entradas": [
       {
+        "nombre": "Muse Video 2 · Cambia la luz de una toma sin perder la etiqueta del producto",
+        "fecha": "2026-12-16",
+        "uso": "Permite pedir un cambio visual en un punto concreto de un anuncio y revisar la continuidad del producto. En Muse abre un clip propio de una caja con etiqueta legible. Selecciona un fotograma y pide luz más cálida. Compara ese fotograma y los siguientes con el original. Revisa texto, color del empaque y encuadre.",
+        "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+        "editor": "Meta",
+        "version": "Muse Video 2"
+      },
+      {
+        "nombre": "Gemini Live Duplex 1 · Comprueba si un asistente de voz recoge una corrección",
+        "fecha": "2026-12-16",
+        "uso": "Permite corregir una instrucción por voz mientras el asistente está hablando y comprobar qué dato conserva. En Google AI Studio abre Gemini Live Duplex 1 y habilita el micrófono. Pide confirmar una cita a las diez. Mientras responde, cambia la hora a las once y media y pídele que repita la hora definitiva.",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "editor": "Google DeepMind",
+        "version": "Gemini Live Duplex 1"
+      },
+      {
         "nombre": "PixVerse V7 · Marca los cortes de un anuncio de producto",
         "fecha": "2026-12-15",
         "uso": "Convierte una foto de producto y un guion con tiempos en un clip que puedes revisar plano por plano. En la web de PixVerse selecciona V7 y usa una foto propia de una caja. Pide un plano general a 0 s, un acercamiento al código a 2 s y un cierre a 4 s. Pausa el resultado en cada marca y comprueba las letras de la etiqueta.",

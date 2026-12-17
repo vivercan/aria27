@@ -336,5 +336,27 @@
     "mp4": "demos-catalogo/diffusers-js.mp4",
     "subtitulos": "demos-catalogo/diffusers-js.vtt",
     "titulo": "Prepara y revisa una portada · ejemplo ilustrado de Comunicación JJ"
+  },
+  "gemini-live-duplex-1": {
+    "imagen": "fuentes/gemini-live-duplex-1.webp",
+    "imagenFuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+    "credito": "Google DeepMind · ilustración oficial del anuncio de Gemini Live 1 y Duplex 1.",
+    "evidenciaUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+    "mp4": "medios/duplex-prueba-cita.mp4",
+    "subtitulos": "demos-catalogo/gemini-live-duplex-1.vtt",
+    "titulo": "Corrige una cita durante la conversación · ejemplo ilustrado de Comunicación JJ",
+    "youtube": "zyLWGZQDfd8",
+    "tituloTutorial": "Adivinar una persona a partir de un dibujo · demostración oficial en inglés",
+    "canal": "Google DeepMind",
+    "tipoVideo": "Video del editor"
+  },
+  "muse-video-2": {
+    "imagen": "fuentes/muse-video-2.webp",
+    "imagenFuente": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+    "credito": "Meta · portada del anuncio conjunto de Muse Image 2 y Muse Video 2.",
+    "evidenciaUrl": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+    "mp4": "medios/muse-editar-fotograma.mp4",
+    "subtitulos": "demos-catalogo/muse-video-2.vtt",
+    "titulo": "Compara la iluminación y el encuadre · animación propia de Comunicación JJ"
   }
 }
