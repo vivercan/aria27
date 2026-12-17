@@ -1,5 +1,102 @@
 [
   {
+    "fecha": "2026-12-17",
+    "entradas": [
+      {
+        "id": "gemini-live-duplex-1",
+        "nombre": "Gemini Live Duplex 1",
+        "titulo": "Comprueba si un asistente de voz recoge una corrección",
+        "resuelve": "Permite corregir una instrucción por voz mientras el asistente está hablando y comprobar qué dato conserva.",
+        "breve": "El modelo puede seguir escuchando y viendo la cámara mientras responde. Google lo ofrece en AI Studio y Live Interactions API.",
+        "prueba": "Sin probar",
+        "limite": "Duplex está optimizado principalmente para inglés. Descarta su uso para citas si confunde la hora en español.",
+        "nivel": "A",
+        "categoria": "Audio y video",
+        "idioma": "Cápsula en español · documentación en inglés",
+        "region": "Disponibilidad regional sin verificar",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "lanzamiento": "2026-12-16"
+      },
+      {
+        "id": "muse-video-2",
+        "nombre": "Muse Video 2",
+        "titulo": "Cambia la luz de una toma sin perder la etiqueta del producto",
+        "resuelve": "Permite pedir un cambio visual en un punto concreto de un anuncio y revisar la continuidad del producto.",
+        "breve": "Meta ofrece edición por fotograma y generación de clips individuales de hasta 30 segundos, con audio sincronizado.",
+        "prueba": "Sin probar",
+        "limite": "El acceso depende de la cuenta y debe comprobarse en México. Descarta el resultado si deforma la etiqueta o altera la marca.",
+        "nivel": "A",
+        "categoria": "Audio y video",
+        "idioma": "Cápsula en español · documentación en inglés",
+        "region": "Disponibilidad regional sin verificar",
+        "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+        "fuente": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+        "lanzamiento": "2026-12-16"
+      },
+      {
+        "id": "evaldiff",
+        "nombre": "EvalDiff",
+        "titulo": "Encuentra qué respuestas empeoraron después de cambiar un prompt",
+        "resuelve": "Compara dos conjuntos de resultados por caso en el navegador.",
+        "breve": "El ejemplo muestra cómo la media puede mejorar aunque algunos casos empeoren.",
+        "prueba": "Abrí la demo y comprobé la presencia del ejemplo precargado. Comparación con archivos propios sin probar.",
+        "limite": "La vista previa muestra ocho filas. Descártala para una auditoría completa si necesitas ver todas en esa vista.",
+        "nivel": "B",
+        "categoria": "Desarrollo",
+        "idioma": "Interfaz en inglés",
+        "region": "Demo web pública · región sin verificar",
+        "url": "https://evaldiff.miaodui.workers.dev/try",
+        "fuente": "https://news.ycombinator.com/item?id=50934326"
+      },
+      {
+        "id": "skydive-mac",
+        "nombre": "Skydive",
+        "titulo": "Revisa si puedes ordenar una tabla con la voz en Mac",
+        "resuelve": "Permite dirigir tareas en una aplicación visible y supervisar los cambios.",
+        "breve": "El anuncio de OpenAI del 14 de diciembre detalla acceso por plan y región. Ya figura en el catálogo.",
+        "prueba": "Sin probar",
+        "limite": "Descarta esta opción para un puesto Windows o una cuenta sin acceso a Skydive.",
+        "nivel": "B",
+        "categoria": "Agentes",
+        "idioma": "Fuente en inglés · uso en español sin verificar",
+        "region": "Pro fuera del EEE, Reino Unido y Suiza · Business Premium global según OpenAI",
+        "url": "https://openai.com/index/meet-skydive/",
+        "lanzamiento": "2026-12-14"
+      },
+      {
+        "id": "anthropic-mhs-arm",
+        "nombre": "Model Hardware Standard",
+        "titulo": "Consulta cómo un agente puede pedir acceso a un dispositivo físico",
+        "resuelve": "Describe cómo conectar agentes con sensores y equipos autorizados.",
+        "breve": "Anthropic y Arm documentan la ampliación del estándar a redes de dispositivos. Sigue en fase de investigación.",
+        "prueba": "Sin probar",
+        "limite": "Guárdalo como referencia si necesitas hoy un paquete estable para instalar en tu equipo.",
+        "nivel": "C",
+        "categoria": "Agentes",
+        "idioma": "Documentación en inglés",
+        "region": "Disponibilidad regional sin verificar",
+        "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+        "lanzamiento": "2026-12-16"
+      },
+      {
+        "id": "vercel-ai-7-1-10",
+        "nombre": "Vercel AI SDK 7.1.10",
+        "titulo": "Revisa si la actualización cambia una tarea de tu aplicación",
+        "resuelve": "Identifica qué dependencias actualiza esta versión del SDK.",
+        "breve": "Las notas enumeran cambios de dependencias. No identifican una función nueva para el lector.",
+        "prueba": "Sin probar",
+        "limite": "Se descarta como alta de herramienta porque la nota no documenta una capacidad nueva.",
+        "nivel": "D",
+        "categoria": "Desarrollo",
+        "idioma": "Notas en inglés",
+        "region": "Repositorio público",
+        "url": "https://github.com/vercel/ai/releases/tag/ai%407.1.10",
+        "lanzamiento": "2026-12-17"
+      }
+    ]
+  },
+  {
     "fecha": "2026-12-16",
     "entradas": [
       {
