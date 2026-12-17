@@ -1,5 +1,39 @@
 [
   {
+    "id": "gemini-live-duplex-1",
+    "nombre": "Gemini Live Duplex 1",
+    "editor": "Google DeepMind",
+    "tipo": "Audio y video",
+    "funcion": "Permite corregir una instrucción por voz mientras el asistente está hablando y comprobar qué dato conserva.",
+    "prueba": "En Google AI Studio abre Gemini Live Duplex 1 y habilita el micrófono. Pide confirmar una cita a las diez. Mientras responde, cambia la hora a las once y media y pídele que repita la hora definitiva.",
+    "accion": "Abrir la ficha de Google",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+    "incorporada": "2026-12-17",
+    "novedad": {
+      "fecha": "2026-12-16",
+      "version": "Gemini Live Duplex 1",
+      "cambio": "El modelo puede seguir escuchando y viendo la cámara mientras responde. Google lo ofrece en AI Studio y Live Interactions API.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+    }
+  },
+  {
+    "id": "muse-video-2",
+    "nombre": "Muse Video 2",
+    "editor": "Meta",
+    "tipo": "Audio y video",
+    "funcion": "Permite pedir un cambio visual en un punto concreto de un anuncio y revisar la continuidad del producto.",
+    "prueba": "En Muse abre un clip propio de una caja con etiqueta legible. Selecciona un fotograma y pide luz más cálida. Compara ese fotograma y los siguientes con el original. Revisa texto, color del empaque y encuadre.",
+    "accion": "Abrir la guía de Meta",
+    "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+    "incorporada": "2026-12-17",
+    "novedad": {
+      "fecha": "2026-12-16",
+      "version": "Muse Video 2",
+      "cambio": "Meta ofrece edición por fotograma y generación de clips individuales de hasta 30 segundos, con audio sincronizado.",
+      "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+    }
+  },
+  {
     "id": "pixverse-v7",
     "nombre": "PixVerse V7",
     "editor": "PixVerse",
