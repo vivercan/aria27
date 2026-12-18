@@ -4,6 +4,14 @@
     "hasta": "2026-12-20",
     "entradas": [
       {
+        "nombre": "Norynta Agent Cost Audit · Revisa dos cobros de soporte sin contar dos veces el mismo caso",
+        "fecha": "2026-12-18",
+        "uso": "Detecta cobros por conversaciones que se reabrieron o terminaron con una persona. La demo acepta un CSV de resoluciones y muestra el importe que conviene revisar. Abre la demo, elige el formato de resoluciones Fin/Zendesk y carga el ejemplo. Prueba luego con dos filas ficticias: una reabierta y escalada de 4 USD y otra resuelta de 6 USD. Ejecuta la auditoría y comprueba que solo señala 4 USD.",
+        "url": "https://github.com/norynta/agent-cost-audit/releases/tag/v0.2.0",
+        "editor": "Norynta",
+        "version": "v0.2.0"
+      },
+      {
         "nombre": "Muse Video 2 · Cambia la luz de una toma sin perder la etiqueta del producto",
         "fecha": "2026-12-16",
         "uso": "Permite pedir un cambio visual en un punto concreto de un anuncio y revisar la continuidad del producto. En Muse abre un clip propio de una caja con etiqueta legible. Selecciona un fotograma y pide luz más cálida. Compara ese fotograma y los siguientes con el original. Revisa texto, color del empaque y encuadre.",
@@ -104,6 +112,14 @@
     "desde": "2026-12-07",
     "hasta": "2026-12-13",
     "entradas": [
+      {
+        "nombre": "Host Headroom · v1.3.0",
+        "fecha": "2026-12-09",
+        "uso": "Detecta navegadores de renderizado que quedaron activos tras finalizar el proceso que los abrió y muestra cuánta memoria ocupan. En macOS o Linux, con Python 3.9 o posterior y la utilidad instalada, ejecuta host-headroom --html informe.html. Abre el informe, identifica el proceso que más memoria ocupa y vuelve a medir al terminar esa tarea.",
+        "url": "https://github.com/workingBen/host-headroom/releases/tag/v1.3.0",
+        "editor": "workingBen",
+        "version": "v1.3.0"
+      },
       {
         "nombre": "Promptfoo · pruebas de flujos con Claude Managed Agents",
         "fecha": "2026-12-13",
