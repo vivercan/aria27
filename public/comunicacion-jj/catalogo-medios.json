@@ -358,5 +358,27 @@
     "mp4": "medios/muse-editar-fotograma.mp4",
     "subtitulos": "demos-catalogo/muse-video-2.vtt",
     "titulo": "Compara la iluminación y el encuadre · animación propia de Comunicación JJ"
+  },
+  "host-headroom": {
+    "imagen": "fuentes/host-headroom.webp",
+    "imagenFuente": "https://github.com/workingBen/host-headroom/blob/HEAD/docs/assets/shots/dashboard.png",
+    "credito": "workingBen · captura del panel de Host Headroom publicada en su repositorio.",
+    "evidenciaUrl": "https://github.com/workingBen/host-headroom/releases/tag/v1.3.0",
+    "mp4": "medios/host-headroom-margen-local.mp4",
+    "subtitulos": "demos-catalogo/host-headroom.vtt",
+    "titulo": "Cómo leer el margen antes de abrir otro agente · ejemplo ilustrado de Comunicación JJ",
+    "youtube": "hDuvSGx0rGE",
+    "tituloTutorial": "Host Headroom: is there room for one more AI coding agent?",
+    "canal": "Greensprings Longevity",
+    "tipoVideo": "Demostración del autor en inglés"
+  },
+  "norynta-audit": {
+    "imagen": "fuentes/norynta-audit.webp",
+    "imagenFuente": "https://norynta.github.io/agent-cost-audit/",
+    "credito": "Norynta · captura de su demostración pública de auditoría de costos.",
+    "evidenciaUrl": "https://github.com/norynta/agent-cost-audit/releases/tag/v0.2.0",
+    "mp4": "demos-catalogo/norynta-audit.mp4",
+    "subtitulos": "demos-catalogo/norynta-audit.vtt",
+    "titulo": "Audita dos cobros de soporte · prueba con datos ficticios de Comunicación JJ"
   }
 }

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Ya hay dos sesiones activas. Comprueba el margen antes de abrir otra.
+
+00:00:06.000 --> 00:00:12.000
+Genera un informe local con host-headroom --html informe.html.
+
+00:00:12.000 --> 00:00:18.000
+En este ejemplo faltan dos gigabytes. Identifica el proceso que ocupa memoria.
+
+00:00:18.000 --> 00:00:24.000
+Si ya terminó, ciérralo normalmente y vuelve a medir.
