@@ -4,6 +4,38 @@
     "hasta": "2026-12-20",
     "entradas": [
       {
+        "nombre": "Patchbay · Presentación pública del panel de sesiones locales",
+        "fecha": "2026-12-19",
+        "uso": "Localiza agentes que esperan permiso. La fecha corresponde a la presentación del autor en Hacker News. No se confirmó la fecha de primera disponibilidad del código.",
+        "url": "https://news.ycombinator.com/item?id=50964416",
+        "editor": "Ahmed Ktata",
+        "version": "Presentación pública"
+      },
+      {
+        "nombre": "GPT-Live-1.2 · Compara dos tarifas mientras cambias una cifra",
+        "fecha": "2026-12-18",
+        "uso": "Compara lo que aparece en tu pantalla mientras hablas con ChatGPT y actualiza la comparación cuando cambian las cifras. La cámara y la pantalla compartida requieren iOS o Android y un plan compatible como Plus o Pro. El modelo puede leer mal el texto pequeño.",
+        "url": "https://openai.com/es-419/index/introducing-gpt-live-1-2/",
+        "editor": "OpenAI",
+        "version": "GPT-Live-1.2"
+      },
+      {
+        "nombre": "Gemini Helium · Evalúa un modelo para clasificar solicitudes en volumen",
+        "fecha": "2026-12-18",
+        "uso": "Permite procesar lotes de solicitudes con la API de Gemini. Requiere acceso al modelo. El despliegue en Workspace depende de la cuenta.",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "editor": "Google",
+        "version": "Gemini Helium"
+      },
+      {
+        "nombre": "ChatGPT for Marketing · Convierte un brief en borradores para varios canales",
+        "fecha": "2026-12-18",
+        "uso": "Ayuda a organizar investigación, mensajes y material de campaña en ChatGPT. La disponibilidad depende del plan, la región y los ajustes del espacio.",
+        "url": "https://openai.com/index/market-beyond-your-means/",
+        "editor": "OpenAI",
+        "version": "ChatGPT for Marketing"
+      },
+      {
         "nombre": "Norynta Agent Cost Audit · Revisa dos cobros de soporte sin contar dos veces el mismo caso",
         "fecha": "2026-12-18",
         "uso": "Detecta cobros por conversaciones que se reabrieron o terminaron con una persona. La demo acepta un CSV de resoluciones y muestra el importe que conviene revisar. Abre la demo, elige el formato de resoluciones Fin/Zendesk y carga el ejemplo. Prueba luego con dos filas ficticias: una reabierta y escalada de 4 USD y otra resuelta de 6 USD. Ejecuta la auditoría y comprueba que solo señala 4 USD.",

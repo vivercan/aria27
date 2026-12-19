@@ -1,5 +1,85 @@
 [
   {
+    "fecha": "2026-12-19",
+    "entradas": [
+      {
+        "id": "gpt-live-12",
+        "nombre": "GPT-Live-1.2",
+        "titulo": "Compara dos tarifas mientras cambias una cifra",
+        "resuelve": "Compara lo que aparece en tu pantalla mientras hablas con ChatGPT y actualiza la comparación cuando cambian las cifras.",
+        "breve": "La comparación cambia al editar la hoja. Verifica los importes en el documento original.",
+        "prueba": "Sin probar",
+        "limite": "La cámara y la pantalla compartida requieren iOS o Android y un plan compatible como Plus o Pro. El modelo puede leer mal el texto pequeño.",
+        "nivel": "A",
+        "categoria": "Audio y video",
+        "idioma": "Cápsula y anuncio en español",
+        "region": "Región sin verificar",
+        "url": "https://openai.com/es-419/index/introducing-gpt-live-1-2/",
+        "fuente": "https://openai.com/es-419/index/introducing-gpt-live-1-2/",
+        "lanzamiento": "2026-12-18"
+      },
+      {
+        "id": "patchbay",
+        "nombre": "Patchbay",
+        "titulo": "Encuentra el agente que espera un permiso",
+        "resuelve": "Muestra en el navegador qué sesiones locales de Claude Code o Codex están activas y cuál espera tu intervención.",
+        "breve": "El panel permite distinguir una sesión bloqueada de otra que sigue trabajando.",
+        "prueba": "Sin probar",
+        "limite": "Necesita registros de sesiones en el mismo equipo y Node.js 20 o posterior. La aprobación se realiza en la terminal.",
+        "nivel": "A",
+        "categoria": "Agentes",
+        "idioma": "Cápsula en español · documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://github.com/ktataa/patchbay",
+        "fuente": "https://news.ycombinator.com/item?id=50964416"
+      },
+      {
+        "id": "gemini-helium",
+        "nombre": "Gemini Helium",
+        "titulo": "Evalúa un modelo para clasificar solicitudes en volumen",
+        "resuelve": "Permite procesar lotes de solicitudes con la API de Gemini.",
+        "breve": "Para evaluar costo por lote, mide también los tokens que devuelve cada respuesta.",
+        "prueba": "Sin probar",
+        "limite": "Requiere acceso al modelo. El despliegue en Workspace depende de la cuenta.",
+        "nivel": "B",
+        "categoria": "Plataformas",
+        "idioma": "Documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "lanzamiento": "2026-12-18"
+      },
+      {
+        "id": "chatgpt-marketing",
+        "nombre": "ChatGPT for Marketing",
+        "titulo": "Convierte un brief en borradores para varios canales",
+        "resuelve": "Ayuda a organizar investigación, mensajes y material de campaña en ChatGPT.",
+        "breve": "Empieza con un brief ficticio y contrasta cada afirmación comercial con tu catálogo.",
+        "prueba": "Sin probar",
+        "limite": "La disponibilidad depende del plan, la región y los ajustes del espacio.",
+        "nivel": "B",
+        "categoria": "Plataformas",
+        "idioma": "Documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://openai.com/index/market-beyond-your-means/",
+        "lanzamiento": "2026-12-18"
+      },
+      {
+        "id": "anthropic-rattle",
+        "nombre": "Rattle",
+        "titulo": "Descarta Rattle para desplegar una aplicación comercial",
+        "resuelve": "Explora la verificación de programas con un lenguaje experimental.",
+        "breve": "El autor indica que el proyecto carece de mantenimiento.",
+        "prueba": "Sin probar",
+        "limite": "Descártalo para producción o código no confiable.",
+        "nivel": "D",
+        "categoria": "Desarrollo",
+        "idioma": "Documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://github.com/anthropics/rattle"
+      }
+    ]
+  },
+  {
     "fecha": "2026-12-18",
     "entradas": [
       {
