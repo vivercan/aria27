@@ -1,5 +1,33 @@
 [
   {
+    "id": "gpt-live-12",
+    "nombre": "GPT-Live-1.2",
+    "editor": "OpenAI",
+    "tipo": "Audio y video",
+    "funcion": "Compara lo que aparece en tu pantalla mientras hablas con ChatGPT y actualiza la comparación cuando cambian las cifras.",
+    "prueba": "En ChatGPT para iOS o Android, inicia Voz y comparte una hoja ficticia. Muestra A por 12 500 MXN y B por 13 200 MXN. Pregunta cuál conviene, baja B a 12 100 MXN y comprueba que ahora gane B por 400 MXN.",
+    "accion": "Consultar acceso y guía de OpenAI",
+    "url": "https://openai.com/es-419/index/introducing-gpt-live-1-2/",
+    "incorporada": "2026-12-19",
+    "novedad": {
+      "fecha": "2026-12-18",
+      "version": "GPT-Live-1.2",
+      "cambio": "El modelo procesa cámara o pantalla compartida mientras escucha y responde.",
+      "url": "https://openai.com/es-419/index/introducing-gpt-live-1-2/"
+    }
+  },
+  {
+    "id": "patchbay",
+    "nombre": "Patchbay",
+    "editor": "Ahmed Ktata",
+    "tipo": "Agentes",
+    "funcion": "Muestra en el navegador qué sesiones locales de Claude Code o Codex están activas y cuál espera tu intervención.",
+    "prueba": "Con Node.js 20 o posterior, descarga el repositorio y ejecuta npm start en su carpeta. Abre una sesión de prueba y localiza un permiso pendiente. Contrasta la acción indicada con la que aparece en la terminal.",
+    "accion": "Abrir instrucciones del autor",
+    "url": "https://github.com/ktataa/patchbay",
+    "incorporada": "2026-12-19"
+  },
+  {
     "id": "norynta-audit",
     "nombre": "Norynta Agent Cost Audit",
     "editor": "Norynta",
