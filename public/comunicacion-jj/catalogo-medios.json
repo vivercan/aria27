@@ -380,5 +380,27 @@
     "mp4": "demos-catalogo/norynta-audit.mp4",
     "subtitulos": "demos-catalogo/norynta-audit.vtt",
     "titulo": "Audita dos cobros de soporte · prueba con datos ficticios de Comunicación JJ"
+  },
+  "gpt-live-12": {
+    "imagen": "fuentes/gpt-live-12.webp",
+    "imagenFuente": "https://openai.com/es-419/index/introducing-gpt-live-1-2/",
+    "credito": "OpenAI · portada de su anuncio de GPT-Live-1.2.",
+    "evidenciaUrl": "https://openai.com/es-419/index/introducing-gpt-live-1-2/",
+    "mp4": "medios/gpt-live-12-cotizaciones.mp4",
+    "subtitulos": "demos-catalogo/gpt-live-12.vtt",
+    "titulo": "Compara dos tarifas al compartir la pantalla · ejemplo ilustrado de Comunicación JJ",
+    "youtube": "WRarB-E3Yyw",
+    "tituloTutorial": "Meet Live Video in ChatGPT Voice · demostración de OpenAI en inglés",
+    "canal": "OpenAI",
+    "tipoVideo": "Video del editor"
+  },
+  "patchbay": {
+    "imagen": "fuentes/patchbay.webp",
+    "imagenFuente": "https://github.com/ktataa/patchbay/blob/HEAD/docs/media/screenshots/02-live-team.png",
+    "credito": "ktataa · captura del panel de sesiones publicada en el repositorio de Patchbay.",
+    "evidenciaUrl": "https://github.com/ktataa/patchbay/blob/HEAD/docs/media/videos/02-live-team.mp4",
+    "mp4": "demos-catalogo/patchbay.mp4",
+    "subtitulos": "demos-catalogo/patchbay.vtt",
+    "titulo": "Localiza una sesión que espera permiso · ejemplo ilustrado de Comunicación JJ"
   }
 }
