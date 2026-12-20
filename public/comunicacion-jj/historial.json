@@ -4,6 +4,14 @@
     "hasta": "2026-12-20",
     "entradas": [
       {
+        "nombre": "SnapVerto · presentación de la traducción en Android",
+        "fecha": "2026-12-20",
+        "uso": "El autor presentó la lectura de etiquetas sin conexión después de descargar idiomas. Google Play solo atribuye a la actualización del día la opción de quitar banners.",
+        "url": "https://news.ycombinator.com/item?id=50975483",
+        "editor": "DevTrollo",
+        "version": "Presentación pública"
+      },
+      {
         "nombre": "Patchbay · Presentación pública del panel de sesiones locales",
         "fecha": "2026-12-19",
         "uso": "Localiza agentes que esperan permiso. La fecha corresponde a la presentación del autor en Hacker News. No se confirmó la fecha de primera disponibilidad del código.",
@@ -42,6 +50,14 @@
         "url": "https://github.com/norynta/agent-cost-audit/releases/tag/v0.2.0",
         "editor": "Norynta",
         "version": "v0.2.0"
+      },
+      {
+        "nombre": "CapyRun · distribución para Mac",
+        "fecha": "2026-12-18",
+        "uso": "El registro del editor fecha el paquete 1.1.5. Permite probar formularios reutilizables en Mac. El registro no detalla cambios de esa versión.",
+        "url": "https://capy.run/updates/latest-mac.yml",
+        "editor": "CapyRun",
+        "version": "1.1.5"
       },
       {
         "nombre": "Muse Video 2 · Cambia la luz de una toma sin perder la etiqueta del producto",

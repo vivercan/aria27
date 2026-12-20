@@ -402,5 +402,25 @@
     "mp4": "demos-catalogo/patchbay.mp4",
     "subtitulos": "demos-catalogo/patchbay.vtt",
     "titulo": "Localiza una sesión que espera permiso · ejemplo ilustrado de Comunicación JJ"
+  },
+  "snapverto": {
+    "imagen": "fuentes/snapverto.webp",
+    "imagenFuente": "https://play.google.com/store/apps/details?id=com.devtrollo.snapverto&hl=es&gl=MX",
+    "credito": "DevTrollo · primera captura de la aplicación en Google Play México.",
+    "evidenciaUrl": "https://play.google.com/store/apps/details?id=com.devtrollo.snapverto&hl=es&gl=MX",
+    "mp4": "medios/snapverto-etiqueta.mp4",
+    "subtitulos": "demos-catalogo/snapverto.vtt",
+    "titulo": "Comprueba el plazo de una etiqueta · ejemplo ilustrado de Comunicación JJ",
+    "youtube": "rdmBx6zTUyg",
+    "tituloTutorial": "Tráiler de DevTrollo en Google Play · idioma sin verificar"
+  },
+  "capyrun": {
+    "imagen": "fuentes/capyrun.webp",
+    "imagenFuente": "https://capy.run/",
+    "credito": "CapyRun · ilustración de portada publicada por el editor.",
+    "evidenciaUrl": "https://capy.run/CapyRun-hero-demo.mp4",
+    "mp4": "medios/capyrun-acuerdos.mp4",
+    "subtitulos": "demos-catalogo/capyrun.vtt",
+    "titulo": "Convierte dos notas en acuerdos · ejemplo ilustrado de Comunicación JJ"
   }
 }
