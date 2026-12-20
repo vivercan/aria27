@@ -1,5 +1,27 @@
 [
   {
+    "id": "snapverto",
+    "nombre": "SnapVerto",
+    "editor": "DevTrollo",
+    "tipo": "Documentos",
+    "funcion": "Lee y traduce texto de una etiqueta o captura en Android. Tras descargar los idiomas, puedes trabajar sin conexión. La ficha mexicana del 20 de diciembre ya ofrece quitar los anuncios de banner.",
+    "prueba": "Descarga inglés y español. Activa el modo avión y apunta a una etiqueta ficticia que diga “Deliver before Friday”. Comprueba que la traducción conserve el plazo y permita copiarlo.",
+    "accion": "Ver en Google Play México",
+    "url": "https://play.google.com/store/apps/details?id=com.devtrollo.snapverto&hl=es&gl=MX",
+    "incorporada": "2026-12-20"
+  },
+  {
+    "id": "capyrun",
+    "nombre": "CapyRun",
+    "editor": "CapyRun",
+    "tipo": "Agentes",
+    "funcion": "Convierte una instrucción en una pequeña aplicación de Mac que puedes guardar y volver a usar con otros datos. La distribución 1.1.5 está fechada el 18 de diciembre.",
+    "prueba": "En un Mac, configura una clave propia y pide un formulario que separe acuerdos, responsables y fechas. Pega dos notas ficticias, una sin fecha. Comprueba que deje ese plazo pendiente y reutiliza el formulario.",
+    "accion": "Descargar CapyRun para Mac",
+    "url": "https://capy.run/",
+    "incorporada": "2026-12-20"
+  },
+  {
     "id": "gpt-live-12",
     "nombre": "GPT-Live-1.2",
     "editor": "OpenAI",
