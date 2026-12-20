@@ -60,6 +60,30 @@
         "version": "1.1.5"
       },
       {
+        "nombre": "Grok Bot con Salesforce · Prepara una llamada con el historial de una oportunidad",
+        "fecha": "2026-12-18",
+        "uso": "Un bot compartido puede preparar la llamada y proponer el seguimiento desde Slack.",
+        "url": "https://grok.com/news/salesforce-in-grok-bot",
+        "editor": "xAI",
+        "version": "Anuncio del editor"
+      },
+      {
+        "nombre": "Gemini Notebook · Convierte un procedimiento en material de capacitación",
+        "fecha": "2026-12-18",
+        "uso": "El mismo material sirve para crear una explicación visual o un repaso en audio.",
+        "url": "https://workspaceupdates.googleblog.com/2026/12/more-ways-to-learn-with-immersive-audio-Overviews-and-comics-in-Gemini-Notebook.html",
+        "editor": "Google",
+        "version": "Anuncio del editor"
+      },
+      {
+        "nombre": "Claude con conectores · Entrega un archivo a una aplicación conectada",
+        "fecha": "2026-12-18",
+        "uso": "Prueba con un documento ficticio y confirma la carpeta de destino antes de autorizar.",
+        "url": "https://claude.com/changelog/files-now-work-with-connectors",
+        "editor": "Anthropic",
+        "version": "Anuncio del editor"
+      },
+      {
         "nombre": "Muse Video 2 · Cambia la luz de una toma sin perder la etiqueta del producto",
         "fecha": "2026-12-16",
         "uso": "Permite pedir un cambio visual en un punto concreto de un anuncio y revisar la continuidad del producto. En Muse abre un clip propio de una caja con etiqueta legible. Selecciona un fotograma y pide luz más cálida. Compara ese fotograma y los siguientes con el original. Revisa texto, color del empaque y encuadre.",

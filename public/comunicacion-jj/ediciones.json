@@ -1,5 +1,98 @@
 [
   {
+    "fecha": "2026-12-20",
+    "entradas": [
+      {
+        "id": "snapverto",
+        "nombre": "SnapVerto",
+        "titulo": "Traduce una etiqueta sin señal",
+        "resuelve": "Lee y traduce texto de una etiqueta o captura en Android. Tras descargar los idiomas, puedes trabajar sin conexión.",
+        "breve": "Descarga antes los idiomas y comprueba a mano los números y plazos.",
+        "prueba": "Sin probar",
+        "limite": "Solo Android. El reconocimiento está pensado para alfabetos latinos.",
+        "nivel": "A",
+        "categoria": "Documentos",
+        "idioma": "Ficha en español",
+        "region": "México · ficha de Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.devtrollo.snapverto&hl=es&gl=MX"
+      },
+      {
+        "id": "capyrun",
+        "nombre": "CapyRun",
+        "titulo": "Reutiliza un formulario para extraer acuerdos",
+        "resuelve": "Convierte una instrucción en una pequeña aplicación de Mac que puedes guardar y volver a usar con otros datos.",
+        "breve": "El formulario queda en el Mac. Las consultas al modelo pueden salir al proveedor.",
+        "prueba": "Sin probar",
+        "limite": "Solo Mac. El plan gratuito requiere clave propia de un proveedor de IA.",
+        "nivel": "A",
+        "categoria": "Agentes",
+        "idioma": "Sitio en inglés, cápsula en español",
+        "region": "Región sin verificar",
+        "url": "https://capy.run/"
+      },
+      {
+        "id": "grok-bot-slack",
+        "nombre": "Grok Bot con Salesforce",
+        "titulo": "Prepara una llamada con el historial de una oportunidad",
+        "resuelve": "Prepara seguimientos desde registros de Salesforce.",
+        "breve": "Un bot compartido puede preparar la llamada y proponer el seguimiento desde Slack.",
+        "prueba": "Sin probar",
+        "limite": "Requiere acceso a Salesforce y permisos sobre la oportunidad.",
+        "nivel": "B",
+        "categoria": "Agentes",
+        "idioma": "Anuncio en inglés",
+        "region": "Región sin verificar",
+        "url": "https://grok.com/news/salesforce-in-grok-bot",
+        "lanzamiento": "2026-12-18"
+      },
+      {
+        "id": "notebook",
+        "nombre": "Gemini Notebook",
+        "titulo": "Convierte un procedimiento en material de capacitación",
+        "resuelve": "Genera un cómic o una explicación de audio a partir del material de trabajo.",
+        "breve": "El mismo material sirve para crear una explicación visual o un repaso en audio.",
+        "prueba": "Sin probar",
+        "limite": "El audio inmersivo está en beta. Comprueba si la opción está habilitada en tu cuenta.",
+        "nivel": "B",
+        "categoria": "Audio y video",
+        "idioma": "Anuncio en inglés",
+        "region": "Región sin verificar",
+        "url": "https://workspaceupdates.googleblog.com/2026/12/more-ways-to-learn-with-immersive-audio-Overviews-and-comics-in-Gemini-Notebook.html",
+        "lanzamiento": "2026-12-18"
+      },
+      {
+        "id": "chatgpt-marketing",
+        "nombre": "ChatGPT for Marketing",
+        "titulo": "Prepara un borrador de campaña con una guía de marca",
+        "resuelve": "Reúne fuentes y lineamientos para redactar piezas de una campaña.",
+        "breve": "Puedes comparar si las piezas para distintos canales conservan la misma oferta.",
+        "prueba": "Sin probar",
+        "limite": "Requiere acceso al complemento y permiso para leer los materiales de marca.",
+        "nivel": "B",
+        "categoria": "Plataformas",
+        "idioma": "Anuncio en inglés",
+        "region": "Región sin verificar",
+        "url": "https://openai.com/index/market-beyond-your-means/",
+        "lanzamiento": "2026-12-18"
+      },
+      {
+        "id": "claude-conectores-archivos",
+        "nombre": "Claude con conectores",
+        "titulo": "Entrega un archivo a una aplicación conectada",
+        "resuelve": "Claude puede transferir archivos a una aplicación compatible.",
+        "breve": "Prueba con un documento ficticio y confirma la carpeta de destino antes de autorizar.",
+        "prueba": "Sin probar",
+        "limite": "Confirma que el conector acepte archivos y que el administrador permita su uso.",
+        "nivel": "B",
+        "categoria": "Documentos",
+        "idioma": "Anuncio en inglés",
+        "region": "Región sin verificar",
+        "url": "https://claude.com/changelog/files-now-work-with-connectors",
+        "lanzamiento": "2026-12-18"
+      }
+    ]
+  },
+  {
     "fecha": "2026-12-19",
     "entradas": [
       {
