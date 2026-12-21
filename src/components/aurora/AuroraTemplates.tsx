@@ -31,7 +31,7 @@ export default function AuroraTemplates({ settings, people, onDocumentsChanged, 
   };
   if (view?.mode === "edit") return <TemplateEditor key={view.item?.id || "new"} item={view.item} onBack={() => setView(null)} onSave={save} />;
   if (view?.mode === "use" && view.item) return <TemplateUse key={view.item.id} item={view.item} settings={settings} people={people} onBack={() => setView(null)} onDocumentsChanged={onDocumentsChanged} onSettings={onSettings} />;
-  const catalog = [...items, ...TEMPLATE_BASES.filter(base => !items.some(item => item.active && item.base_key === base.base_key))];
+  const catalog = [...items, ...TEMPLATE_BASES.filter(base => !items.some(item => item.active && item.base_key === base.base_key && item.jurisdiction === base.jurisdiction))];
   const filtered = catalog.filter(item => (!jurisdiction || item.jurisdiction === jurisdiction || item.jurisdiction === "MX") && (!category || item.category === category) && (item.name + " " + item.notes).toLocaleLowerCase("es").includes(q.toLocaleLowerCase("es")));
   return <>
     <div className="aur-page-head"><div><div className="aur-eyebrow">FORMATOS</div><h1>El papel también<br />hace su trabajo.</h1><p>Crea, adapta y completa documentos desde aquí.</p></div><button className="aur-primary blue" onClick={() => setView({ mode: "edit" })}><Plus size={17} />Crear formato</button></div>
@@ -68,7 +68,7 @@ function TemplateUse({ item, settings, people, onBack, onDocumentsChanged, onSet
   const draft = item.review_status !== "revisado" || missing.length > 0;
   const fileName = item.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/gi, "_").slice(0,90) || "Formato_Aurora";
   const generate = async (format: "pdf" | "docx") => {
-    const response = await fetch("/api/aurora/templates/export", {method:"POST",credentials:"same-origin",cache:"no-store",headers:{"content-type":"application/json"},body:JSON.stringify({id:item.id,values,format})});
+    const response = await fetch("/api/aurora/templates/export", {method:"POST",credentials:"same-origin",cache:"no-store",headers:{"content-type":"application/json"},body:JSON.stringify({id:item.id,updated_at:item.updated_at,values,format})});
     if(!response.ok) throw new Error((await response.json()).error || "No se pudo generar el documento");
     return response.blob();
   };

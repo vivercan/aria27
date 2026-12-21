@@ -8,7 +8,7 @@ import { jurisdictions } from "@/lib/aurora/jurisdictions";
 import { exportPdf, exportWord } from "@/lib/aurora/export-document";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
-const inputSchema = z.object({ id: z.string().min(1).max(100), format: z.enum(["pdf", "docx"]), values: z.record(z.string().max(80), z.string().max(5000)) }).strict().refine(v => Object.keys(v.values).length <= 120);
+const inputSchema = z.object({ id: z.string().min(1).max(100), updated_at: z.string().max(80), format: z.enum(["pdf", "docx"]), values: z.record(z.string().max(80), z.string().max(5000)) }).strict().refine(v => Object.keys(v.values).length <= 120);
 export async function POST(req: NextRequest) {
   const auth = await requireAurora(req); if (!auth.ok) return auth.res;
   const input = inputSchema.safeParse(await req.json().catch(() => null));
@@ -19,6 +19,7 @@ export async function POST(req: NextRequest) {
     const result = await getSupabaseAdmin().from("aurora_templates").select("*").eq("id", input.data.id).maybeSingle();
     if (result.error) return dbError(result.error);
     if (!result.data) return json({ error: "No se encontró el formato" }, 404);
+    if (result.data.updated_at !== input.data.updated_at) return json({ error: "La plantilla cambió. Vuelve al catálogo y revisa su versión actual antes de descargar." }, 409);
     const { id: _id, created_at: _ca, updated_at: _ua, created_by: _cb, updated_by: _ub, ...values } = result.data;
     template = templateSchema.parse(values);
   }
