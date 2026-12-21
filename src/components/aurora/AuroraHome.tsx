@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, CircleAlert, Clock, Search, Users, Pause, Play, Plus, RefreshCw } from "lucide-react";
+import {dailyTip} from "@/lib/aurora/daily-tips";
 import type { Resource } from "@/lib/aurora/schema";
 
 const messages = [
@@ -24,10 +25,12 @@ const shortcuts = [
   { page: "time_entries", label: "TIEMPO", lines: ["Registrar", "jornada"], detail: "El tiempo sí cuenta.", icon: Clock, tone: "mint" },
   { page: "cases", label: "SEGUIMIENTO", lines: ["Atender", "un caso"], detail: "Menos cabos sueltos.", icon: CircleAlert, tone: "sand" },
 ] as const;
-type Destination = Resource | "documents" | "chat";
+type Destination = Resource | "documents" | "chat" | "updates";
 type Props = { name: string; date: string; loading: boolean; totals: Record<"candidates" | "vacancies" | "people" | "cases", number>; onNavigate: (page: Destination) => void; onNewVacancy: () => void; onNewPerson: () => void; onNewTime: () => void; onNewCase: () => void; onReload: () => void };
 
 export default function AuroraHome({ name, date, loading, totals, onNavigate, onNewVacancy, onNewPerson, onNewTime, onNewCase, onReload }: Props) {
+  const [tip,setTip]=useState(()=>dailyTip());
+  useEffect(()=>{const timer=setInterval(()=>setTip(dailyTip()),60000);return()=>clearInterval(timer);},[]);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(true);
@@ -76,6 +79,6 @@ export default function AuroraHome({ name, date, loading, totals, onNavigate, on
     <div className="aur-overview-shortcuts">
       {shortcuts.map(item => <button key={item.page} className={"aur-shortcut " + item.tone} aria-label={item.lines.join(" ")} onClick={() => item.page === "cases" ? onNewCase() : item.page === "time_entries" ? onNewTime() : onNavigate(item.page)}><div className="aur-shortcut-label"><item.icon size={24} /><span>{item.label}</span><ArrowUpRight size={16} /></div><strong>{item.lines[0]}<br />{item.lines[1]}</strong><span className="aur-shortcut-detail">{item.detail}</span></button>)}
     </div>
-    <div className="aur-overview-actions"><p>Cada alta, un nuevo capítulo.</p><div><button className="aur-secondary" onClick={onNewVacancy}><Plus size={15} />Crear vacante</button><button className="aur-outline" onClick={onNewPerson}><Plus size={15} />Agregar persona</button></div></div>
+    <div className="aur-overview-actions"><button className="aur-home-tip" onClick={()=>onNavigate("updates")} title={tip.text}><small>CONSEJO DEL DÍA</small>{tip.title}<ArrowUpRight size={14}/></button><div><button className="aur-secondary" onClick={onNewVacancy}><Plus size={15} />Crear vacante</button><button className="aur-outline" onClick={onNewPerson}><Plus size={15} />Agregar persona</button></div></div>
   </section>;
 }

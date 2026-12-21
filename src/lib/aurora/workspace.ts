@@ -1,16 +1,20 @@
 import { z } from "zod";
+import { jurisdictions } from "./jurisdictions";
 const text = (max = 250) => z.string().trim().max(max).default("");
 export const workspaceSchema = z.object({
   company_name: text(), legal_name: text(), tax_id: text(13), address: text(700), city: text(120), state: text(120),
   representative: text(), hr_name: text(), contact_email: z.union([z.email(), z.literal("")]).default(""), phone: text(40),
   departments: z.array(z.string().trim().min(1).max(100)).max(100).default([]),
   locations: z.array(z.string().trim().min(1).max(150)).max(100).default([]),
+  requested_information: text(4000), request_instructions: text(4000),
+  study_provider: text(), study_provider_email: z.union([z.email(), z.literal("")]).default(""),
 }).strict();
 export type WorkspaceSettings = z.infer<typeof workspaceSchema>;
 export const emptyWorkspace = (): WorkspaceSettings => workspaceSchema.parse({});
 export const templateCategories = { contratacion: "Contratación", separacion: "Separación laboral", personal: "Personal", seguimiento: "Seguimiento", personalizado: "Personalizado" } as const;
 export const templateSchema = z.object({
   name: z.string().trim().min(1, "Escribe el nombre").max(200),
+  jurisdiction: z.enum(Object.keys(jurisdictions) as [keyof typeof jurisdictions, ...(keyof typeof jurisdictions)[]]).default("MX"),
   category: z.enum(["contratacion", "separacion", "personal", "seguimiento", "personalizado"]),
   body: z.string().trim().min(1, "Escribe el contenido").max(40000),
   notes: text(3000), source_url: z.union([z.url().refine(v => /^https:\/\//i.test(v), "Usa un enlace HTTPS"), z.literal("")]).default(""),
