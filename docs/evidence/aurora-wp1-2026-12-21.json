@@ -7,11 +7,12 @@
     "command": "npm run typecheck"
   },
   "tests": {
-    "passed": 655,
-    "files": 60,
-    "aurora_passed": 85,
+    "passed": 678,
+    "files": 61,
+    "aurora_passed": 108,
     "aurora_previous": 59,
-    "command": "npm test"
+    "command": "npm test",
+    "faceid_added": 23
   },
   "lint_changed_files": {
     "errors": 0,
@@ -21,9 +22,11 @@
   "lint_global": {
     "passed": false,
     "errors": 224,
-    "warnings": 539,
-    "unchanged_from_baseline": true,
-    "error_files": 109
+    "warnings": 536,
+    "unchanged_from_baseline": false,
+    "error_files": 109,
+    "errors_unchanged_from_baseline": true,
+    "warnings_delta": -3
   },
   "build": {
     "passed": true,
@@ -52,7 +55,10 @@
     "status": "active",
     "region": "nyc1",
     "public_ipv4": "104.248.119.60",
-    "evidence": ["connected account droplet_list", "authenticated DigitalOcean panel"],
+    "evidence": [
+      "connected account droplet_list",
+      "authenticated DigitalOcean panel"
+    ],
     "web_console": "operational after owner intervention; pwd and read-only inventory returned output",
     "administrative_command_execution_verified": true,
     "server_configuration_changed": false,
@@ -63,23 +69,30 @@
     "installation": "/opt/compreface",
     "application_version_visible": "1.2.0",
     "existing_proxy_upstream": "localhost:8000",
-    "api_listener_bindings": ["0.0.0.0:8000", "[::]:8000"],
+    "api_listener_bindings": [
+      "0.0.0.0:8000",
+      "[::]:8000"
+    ],
     "digitalocean_firewall_count": 0,
     "host_firewall_verified": false,
     "external_port_8000_reachability_verified": false,
-    "admin_ui": "existing CompreFace account login required",
-    "browser_api_key_usage_confirmed": ["checador.html", "enroll.html"],
+    "admin_ui": "authenticated; existing ARIA27 FaceID / FaceID27 dashboard inspected",
+    "browser_api_key_usage_confirmed": [
+      "checador.html",
+      "enroll.html"
+    ],
     "biometric_records_read": false,
     "services_restarted": false,
     "credentials_changed": false,
     "new_infrastructure_created": false,
-    "official_rotation_source_commit": "d3a324aff0504b010c9f076e9a43a1fd6a50cc5c"
+    "official_rotation_source_commit": "d3a324aff0504b010c9f076e9a43a1fd6a50cc5c",
+    "admin_access_confirmed": true
   },
   "lint_reconfirmation": {
     "date_local": "2026-12-21",
     "errors": 224,
-    "warnings": 539,
-    "command": "npx eslint . -f json -o /tmp/aurora-resume-eslint.json"
+    "warnings": 536,
+    "command": "npm run lint -- --format json --output-file /tmp/aurora-faceid-eslint.json"
   },
   "provider_evidence": {
     "url": "https://rdap.arin.net/registry/ip/104.248.119.60",
@@ -91,5 +104,34 @@
     "total": 22,
     "percent_rounded": 77,
     "changed_by_wp1": false
+  },
+  "faceid_gateway": {
+    "implemented": true,
+    "deployed": false,
+    "enabled_in_production": false,
+    "origin": "https://104.248.119.60.nip.io",
+    "key_storage": "Supabase Vault; service-role RPC only",
+    "secret_in_client": false,
+    "image_limit_bytes": 2097152,
+    "recognition_similarity_threshold": 0.9,
+    "single_face_required": true,
+    "liveness_verified": false,
+    "enrollment_requires_password_and_consent_reference": true,
+    "uncertain_enrollment_not_replayed": true,
+    "sql_concurrency_verified": false,
+    "migration_applied": false,
+    "migration_syntax_statements": 16,
+    "migration_plpgsql_blocks": 6,
+    "rollback_test_syntax_statements": 5,
+    "rollback_test_plpgsql_blocks": 1,
+    "rollback_test_executed": false
+  },
+  "compiled_route_smoke": {
+    "environment": "local compiled Next.js; synthetic CI settings",
+    "login_page_status": 200,
+    "settings_without_session_status": 401,
+    "events_without_session_status": 401,
+    "events_foreign_origin_status": 403,
+    "production_connection_tested": false
   }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {useCallback,useEffect,useRef,useState, type FormEvent} from "react";
 import {Home,Users,Newspaper,CircleAlert,ScanFace,BriefcaseBusiness,ClipboardCheck,Clock,FolderOpen,BookOpen,Calculator,MessageCircle,Search,Plus,Download,X,LogOut,ArrowUpRight,FileText,RefreshCw,FilePenLine,History,Settings, type LucideIcon} from "lucide-react";
 import {fields,titles,singular,labels,descriptions} from "@/lib/aurora/fields";
@@ -37,13 +38,13 @@ async function request<T>(url:string,options:RequestInit={}):Promise<T>{
 function Badge({value}:{value:unknown}){const v=str(value);return <span className={"aur-status "+(["completado","activo","contratado","resuelto","aclarado","cubierta"].includes(v)?"ok":["pendiente","en_revision","por_aclarar","entrevista","evaluacion"].includes(v)?"wait":"")}>{label(value)||"Sin estado"}</span>;}
 function Modal({title,onClose,children}:{title:string;onClose:()=>void;children:React.ReactNode}){
  const ref=useRef<HTMLDialogElement>(null);
- useEffect(()=>{ref.current?.showModal();return()=>ref.current?.close();},[]);
+ useEffect(()=>{const dialog=ref.current;dialog?.showModal();return()=>dialog?.close();},[]);
  return <dialog className="aur-dialog" ref={ref} onCancel={e=>{e.preventDefault();onClose();}}><div className="aur-dialog-head"><h2>{title}</h2><button className="aur-icon-btn" aria-label="Cerrar" onClick={onClose}><X size={20}/></button></div><div className="aur-dialog-body">{children}</div></dialog>;
 }
 
-export default function AuroraApp(){
+export default function AuroraApp({initialPage="home"}:{initialPage?:"home"|"biometrics"}={}){
  const [user,setUser]=useState<User|null>(null),[authState,setAuthState]=useState<"loading"|"login"|"ready"|"blocked">("loading"),[ai,setAi]=useState(false);
- const [page,setPage]=useState<Page>("home"),[data,setData]=useState(emptyData),[loading,setLoading]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
+ const [page,setPage]=useState<Page>(initialPage),[data,setData]=useState(emptyData),[loading,setLoading]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const [templateCollection,setTemplateCollection]=useState("");
  const [globalQuery,setGlobalQuery]=useState("");
  const [q,setQ]=useState(""),[stage,setStage]=useState(""),[candidateFilter,setCandidateFilter]=useState("");
@@ -117,7 +118,7 @@ export default function AuroraApp(){
  const logout=async()=>{try{await request("/api/aurora/auth",{method:"DELETE"});setUser(null);setData(emptyData());setWorkspace(null);setChat([]);setPage("home");setEditor(null);setUpload(false);setProtocolCandidate(null);setError("");setNotice("");setAuthState("login");}catch(e){setError((e as Error).message);}};
 
  const enterAurora=async()=>{const body=await request<{user:User;ai:boolean}>("/api/aurora/session");setUser(body.user);setAi(body.ai);setError("");setAuthState("ready");};
- if(authState!=="ready")return <div className="aurora aur-login-layout"><header className="aur-top"><Brand/></header><main className="aur-auth"><img className="aur-auth-logo" src="/aurora-rh/logo-oscuro.png" alt="AURORA RH · Ingenio con alas" width={300} height={114}/><div className="aur-eyebrow">PERSONAS · TIEMPO · RESPALDO</div><h1>El talento<br/>toma vuelo.</h1><p>Candidatos, estudios y expedientes.<br/>Entra a tu espacio de Recursos Humanos.</p>{authState==="loading"?<p role="status">Validando tu sesión…</p>:<>{error&&<div className="aur-banner error" role="alert">{error}</div>}<AuroraLogin onSuccess={enterAurora}/><p className="aur-footnote">Acceso al espacio de Aurora.</p>{authState==="blocked"&&<button className="aur-outline" onClick={()=>location.reload()}><RefreshCw size={16}/>Reintentar conexión</button>}</>}</main></div>;
+ if(authState!=="ready")return <div className="aurora aur-login-layout"><header className="aur-top"><Brand/></header><main className="aur-auth"><Image unoptimized className="aur-auth-logo" src="/aurora-rh/logo-oscuro.png" alt="AURORA RH · Ingenio con alas" width={300} height={114}/><div className="aur-eyebrow">PERSONAS · TIEMPO · RESPALDO</div><h1>El talento<br/>toma vuelo.</h1><p>Candidatos, estudios y expedientes.<br/>Entra a tu espacio de Recursos Humanos.</p>{authState==="loading"?<p role="status">Validando tu sesión…</p>:<>{error&&<div className="aur-banner error" role="alert">{error}</div>}<AuroraLogin onSuccess={enterAurora}/><p className="aur-footnote">Acceso al espacio de Aurora.</p>{authState==="blocked"&&<button className="aur-outline" onClick={()=>location.reload()}><RefreshCw size={16}/>Reintentar conexión</button>}</>}</main></div>;
 
  const current=RESOURCES.includes(page as Resource)?page as Resource:null;
  const rows=current?data[current].items.filter(r=>current!=="evaluations"||!candidateFilter||r.candidate_id===candidateFilter):[];
@@ -146,7 +147,7 @@ export default function AuroraApp(){
  </div>;
 }
 
-function Brand(){return <a className="aur-brand" href="/aurora-rh" aria-label="AURORA RH · Ingenio con alas"><img src="/aurora-rh/colibri.png" width={49} height={43} alt=""/><span className="aur-brand-copy">AURORA <small>RH</small><em>INGENIO CON ALAS</em></span></a>;}
+function Brand(){return <a className="aur-brand" href="/aurora-rh" aria-label="AURORA RH · Ingenio con alas"><Image unoptimized src="/aurora-rh/colibri.png" width={49} height={43} alt=""/><span className="aur-brand-copy">AURORA <small>RH</small><em>INGENIO CON ALAS</em></span></a>;}
 function Empty({title,text,action,button}:{title:string;text:string;action:()=>void;button:string}){return <div className="aur-empty"><FolderOpen size={35} style={{margin:"auto",color:"#8dabed"}}/><h3>{title}</h3><p>{text}</p><button className="aur-primary" onClick={action}>{button}</button></div>;}
 
 function RecordEditor({resource,row,initial,data,workspace,titleOf,onClose,onSave,onStudies,onPerson,onProtocol}:{resource:Resource;row?:Row;initial?:Record<string,unknown>;data:Record<Resource|"documents",Bundle>;workspace:WorkspaceSettings;titleOf:(r:Resource,row:Row)=>string;onClose:()=>void;onSave:(r:Resource,v:Record<string,unknown>,row?:Row)=>Promise<void>;onStudies:(id:string)=>void;onPerson:(r:Row)=>void;onProtocol:(r:Row)=>void}){

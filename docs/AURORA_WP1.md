@@ -15,16 +15,17 @@ La sincronización ocurre en el servidor. No necesita una nueva clave porque los
 | Comprobación | Resultado |
 | --- | --- |
 | TypeScript del repositorio | Aprobado |
-| Pruebas unitarias del repositorio | 655 aprobadas en 60 archivos |
-| Pruebas Aurora | 85 aprobadas; conserva las 59 previas y agrega 26 |
+| Pruebas unitarias del repositorio | 678 aprobadas en 61 archivos |
+| Pruebas Aurora | 108 aprobadas; conserva las 59 previas y agrega 49 |
 | ESLint de los archivos modificados | Aprobado, cero errores y cero advertencias |
 | Compilación Next.js completa con variables ficticias de CI | Aprobada; no prueba conexiones reales |
-| Lint global | Falla preexistente: 224 errores y 539 advertencias; no se ha omitido ni desactivado |
+| Lint global | 224 errores preexistentes y 536 advertencias; tres advertencias corregidas en AuroraApp; no se ha omitido ni desactivado |
 | Análisis sintáctico SQL / PL/pgSQL | Migración y prueba de integración analizadas con pglast; no equivale a ejecutar contra la base |
 | Migración en Supabase | No aplicada; detenida por la puerta de publicación |
 | Doble sincronización contra datos reales | No verificada; prueba SQL de rollback preparada |
 | Webhook desplegado | No verificado; pruebas unitarias de firma, rechazo, duplicado y conflicto aprobadas |
-| Rotación de la credencial FaceID | Consola operativa e instalación inspeccionada; pendiente acceso a la cuenta existente de CompreFace y rotación coordinada |
+| Rotación de la credencial FaceID | Administrador conectado, servicio existente confirmado, API e interfaz protegidas preparadas; renovación y corte todavía pendientes |
+| Rutas FaceID compiladas | Inicio 200, API sin sesión 401 y origen ajeno 403 con configuración ficticia local |
 | WebAuthn en teléfono/lector real | No verificado |
 | Recuperación por SMTP | Código preparado, apagado por defecto; falta comprobar recepción |
 | Producción | Permanece la versión publicada anterior |
@@ -45,15 +46,34 @@ Hallazgos verificados:
 
 - Servicio `caddy.service`; `/etc/caddy/Caddyfile` dirige `104.248.119.60.nip.io` a `localhost:8000`.
 - Instalación en `/opt/compreface`; la composición existente declara los componentes de CompreFace y el volumen de PostgreSQL ya instalado. No se provisionó ningún componente.
-- La interfaz administrativa muestra CompreFace 1.2.0 y solicita E-mail/Password. Dirección: https://104.248.119.60.nip.io/.
+- Juan inició sesión en la interfaz CompreFace 1.2.0. Se abrió `ARIA27 FaceID → FaceID27`. Dirección: https://104.248.119.60.nip.io/. No se creó ni clonó una aplicación.
 - Puerto 8000 ligado a `0.0.0.0` y `[::]`; el puerto administrativo de Caddy, 2019, está ligado a `127.0.0.1`. La API de DigitalOcean devolvió cero firewalls en la cuenta. Esto no determina por sí solo las reglas del firewall local ni prueba acceso externo al puerto 8000.
 - `checador.html` llama a `/api/v1/recognition/recognize` con `x-api-key` y registra la asistencia mediante `registrar_checada_facial` en Supabase. `enroll.html` llama a `/api/v1/recognition/faces`, consulta empleados y registra `face_enrollments` directamente. La revisión ocultó valores de claves, JWT e identificadores; no se consultaron imágenes ni plantillas biométricas.
 
-La versión oficial 1.2.0 tiene una operación administrativa para renovar la clave del modelo, conservando el modelo existente: [ModelController](https://github.com/exadel-inc/CompreFace/blob/v1.2.0/java/admin/src/main/java/com/exadel/frs/controller/ModelController.java) y [ModelService](https://github.com/exadel-inc/CompreFace/blob/v1.2.0/java/admin/src/main/java/com/exadel/frs/service/ModelService.java), referencia `d3a324aff0504b010c9f076e9a43a1fd6a50cc5c`. No se ha invocado. Falta la sesión de la cuenta administradora de CompreFace. No crear una cuenta, aplicación o colección sustituta para resolver ese acceso.
+La versión oficial 1.2.0 tiene una operación administrativa para renovar la clave del modelo, conservando el modelo existente: [ModelController](https://github.com/exadel-inc/CompreFace/blob/v1.2.0/java/admin/src/main/java/com/exadel/frs/controller/ModelController.java) y [ModelService](https://github.com/exadel-inc/CompreFace/blob/v1.2.0/java/admin/src/main/java/com/exadel/frs/service/ModelService.java), referencia `d3a324aff0504b010c9f076e9a43a1fd6a50cc5c`. No se ha invocado. El acceso administrador ya está confirmado; la colección debe conservarse.
 
 La corrección requiere preparar el acceso autenticado del checador y enrolamiento, trasladar la clave al servidor, proteger la ruta directa al puerto 8000 y coordinar la renovación con ese despliegue. Cambiar solamente la clave publicada en JavaScript repetiría la exposición. Se deben conservar el modelo y sus registros, y comprobar el rechazo de la clave anterior sin imprimirla. La puerta de publicación y la prueba física siguen pendientes.
 
-Se repitió el lint global sobre la misma rama: conserva 224 errores y 539 advertencias. No se modificó masivamente código de otros módulos para ocultar esta condición y la puerta de publicación sigue pendiente.
+Se repitió el lint global sobre la misma rama: conserva los 224 errores y ahora tiene 536 advertencias. La puerta de publicación sigue pendiente.
+
+## FaceID protegido: implementación preparada
+
+La ruta `/aurora-rh/checador` abre Biométricos después del acceso habitual de Aurora. El panel permite abrir cámara, marcar entrada/salida, agregar una foto al empleado de ARIA y guardar la conexión. Solicita cámara y ubicación al pulsar las acciones correspondientes. La credencial facial no forma parte del cliente.
+
+El servidor restringe el proveedor al dominio HTTPS existente, impide redirecciones, limita tamaño/tiempo y elimina metadatos de imagen. Rechaza varias personas y coincidencias ambiguas; conserva el umbral 0.90 observado en el checador anterior. La identificación facial no es una prueba de vida. Se conservan las reglas de asistencia/geocerca de ARIA, incluyendo las incidencias cuando falta ubicación. La configuración compartida no identifica al operador individual.
+
+El registro de asistencia recibe un UUID de solicitud; el RPC lo deduplica y serializa por empleado antes de invocar la función de ARIA. Las altas se reservan antes de la petición externa, requieren contraseña y referencia/fecha de consentimiento, y solo anuncian éxito después de escribir el registro de ARIA. Un resultado incierto queda para conciliación; no se borra una imagen del proveedor ni se repite automáticamente. La concurrencia SQL y los equipos físicos aún requieren prueba real.
+
+### Orden de corte pendiente
+
+1. Resolver los errores generales de calidad. Aplicar las dos migraciones WP1 y ejecutar sus pruebas SQL de rollback, con el nuevo FaceID aún apagado. La migración de preparación no revoca accesos heredados por sí sola.
+2. Publicar la interfaz autenticada y verificar sus permisos con sesión real. Preparar la ventana de cambio antes de tocar la clave existente.
+3. Guardar y comprobar la conexión desde la pantalla de configuración. La aplicación solo devuelve si la clave está configurada; no la muestra ni permite un destino arbitrario.
+4. Coordinar el corte: redirigir `/checador.html` y `/enroll.html` hacia `https://aurora.jjcrm27.com/aurora-rh/checador`, proteger el acceso directo al puerto 8000 y activar el servidor protegido. La activación revoca el RPC público y el acceso directo a altas; las páginas antiguas dejan de poder registrar anónimamente.
+5. Renovar la clave del modelo existente y guardarla inmediatamente en Vault por la configuración. Esta operación puede requerir una pausa breve; no se promete una rotación atómica entre dos proveedores. Cuando se haga desde la interfaz, el propietario realiza la confirmación de la credencial. Nunca escribir la clave en chat, Notion o GitHub.
+6. Verificar rechazo de la clave anterior, ausencia de claves en páginas y bundles servidos, acceso bloqueado al puerto directo, recuento de colección conservado, reconocimiento/alta autorizados y una entrada/salida real en ARIA. Repetir la solicitud y la sincronización para comprobar deduplicación en producción.
+
+Pausar FaceID mantiene el cierre del acceso anónimo. Si falla el corte, usar captura manual autorizada mientras se repara; no restaurar una clave pública ni permisos anónimos como reversión.
 
 ## Archivos completos
 
@@ -70,6 +90,10 @@ Se repitió el lint global sobre la misma rama: conserva 224 errores y 539 adver
 - `AuroraBiometrics.tsx`, `AuroraLogin.tsx` y `vercel.json`: integración de las nuevas opciones.
 - `tests/aurora-attendance.test.ts`, `aurora-reader.test.ts`, `aurora-recovery.test.ts` y `fixtures/aurora-reader-event.json`: casos automatizados.
 - `tests/aurora-attendance-database.sql`: verificación real transaccional, termina en ROLLBACK; no altera registros originales de ARIA.
+- `supabase/migrations/20261221212839_aurora_faceid_gateway.sql`: preparación privada, Vault, activación explícita, serialización y conciliación de altas.
+- `src/lib/aurora/faceid.ts`, `faceid-server.ts` y `app/api/aurora/faceid`: validación, proveedor fijo y API autenticada.
+- `src/components/aurora/AuroraFaceID.tsx` y `app/aurora-rh/checador/page.tsx`: operación y configuración del checador.
+- `tests/aurora-faceid.test.ts`: 23 pruebas con imágenes e identificadores ficticios. `tests/aurora-faceid-database.sql`: preflight de permisos y conservación de registros, termina en ROLLBACK; preparado, no ejecutado.
 
 ## Operación local (PowerShell 7)
 
@@ -160,7 +184,7 @@ Esperado: primera recepción `accepted_test`, segunda `duplicate`; ambas con `at
 
 - Resolver el lint histórico; mantener pruebas y compilación aprobadas.
 - Aplicar migración, ejecutar aserciones SQL y comprobar la interfaz desplegada.
-- Iniciar sesión en la cuenta administradora existente de CompreFace; preparar el acceso autenticado, trasladar el uso de la credencial FaceID al servidor, cerrar la exposición directa, emitir una nueva, invalidar la anterior y verificar el checador. No apagarlo ni revocar su clave a ciegas.
+- Con el acceso administrador ya confirmado, publicar y comprobar el acceso autenticado preparado, cerrar la exposición directa, renovar la credencial conservando la colección y verificar el checador durante el corte coordinado.
 - Buscar el valor antiguo, sin imprimirlo, en repositorio y archivos públicos del checador. Registrar ausencia y rechazo de la clave antigua sin exponerla. La rama actual no incorpora esa clave.
 - Registrar y utilizar una llave WebAuthn en un dispositivo físico, guardar evidencia; repetir al revocarla para confirmar rechazo.
 - Verificar correo real y enlace de recuperación, caducidad y segundo uso rechazado.
