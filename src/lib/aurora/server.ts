@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireUser } from "@/lib/auth-api";
 import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
-import { canUseAurora } from "./schema";
+import { AURORA_SESSION_COOKIE, verifyAuroraSession } from "./access";
 
 export const AURORA_ORIGINS = new Set(["https://aria.jjcrm27.com", "https://aurora.jjcrm27.com", "https://aria-jjcrm27.vercel.app"]);
 export function auroraOriginAllowed(origin: string) {
@@ -14,9 +13,11 @@ export function auroraOriginAllowed(origin: string) {
 }
 export async function requireAurora(req: NextRequest) {
   if (!["GET","HEAD"].includes(req.method) && !auroraOriginAllowed(req.headers.get("origin") || "")) return {ok:false as const,res:NextResponse.json({error:"Origen no autorizado"},{status:403})};
-  const auth = await requireUser(req);
-  if (!auth.ok) return auth;
-  if (!canUseAurora(auth.role)) return {ok:false as const,res:NextResponse.json({error:"AURORA requiere acceso de Dirección, Administración o RH"},{status:403})};
+  let identity;
+  try { identity = await verifyAuroraSession(req.cookies.get(AURORA_SESSION_COOKIE)?.value); }
+  catch { return {ok:false as const,res:json({error:"No se pudo validar la sesión"},503)}; }
+  if (!identity) return {ok:false as const,res:json({error:"Inicia sesión en Aurora"},401)};
+  const auth = {ok:true as const,...identity};
   const rl = checkRateLimit(auth.email,{key:"aurora:" + req.method,max:req.method==="GET"?120:45,windowMs:60_000});
   if (!rl.allowed) return {ok:false as const,res:rateLimitResponse(rl)};
   return auth;

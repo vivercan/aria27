@@ -1,11 +1,11 @@
 import {describe,it,expect,vi,beforeEach} from "vitest";
 import {NextRequest,NextResponse} from "next/server";
-import {schemas,overtime,csvCell,canUseAurora} from "@/lib/aurora/schema";
-vi.mock("@/lib/auth-api",()=>({requireUser:vi.fn()}));
+import {schemas,overtime,csvCell} from "@/lib/aurora/schema";
+vi.mock("@/lib/aurora/access",()=>({AURORA_SESSION_COOKIE:"__Host-aurora_session",verifyAuroraSession:vi.fn()}));
 vi.mock("@/lib/rate-limit",()=>({checkRateLimit:()=>({allowed:true}),rateLimitResponse:()=>NextResponse.json({error:"limit"},{status:429})}));
-import {requireUser} from "@/lib/auth-api";
+import {verifyAuroraSession} from "@/lib/aurora/access";
 import {requireAurora,auroraOriginAllowed} from "@/lib/aurora/server";
-const auth=vi.mocked(requireUser);
+const auth=vi.mocked(verifyAuroraSession);
 describe("AURORA: validación de expedientes",()=>{
  it("no permite asignar identidad ni metadatos desde el cliente",()=>{expect(schemas.candidates.safeParse({full_name:"Caso de prueba",created_by:"otro"}).success).toBe(false);});
  it("acepta una vacante sin datos ficticios adicionales",()=>{const r=schemas.vacancies.parse({title:"Operador"});expect(r.status).toBe("abierta");expect(r.requirements).toBe("");});
@@ -16,10 +16,10 @@ describe("AURORA: validación de expedientes",()=>{
  it("conserva las horas sobre el límite y señala el exceso",()=>{expect(overtime(2027,100,10)).toEqual({double:9,triple:1,total:2100,exceeded:false});expect(overtime(2027,100,14)).toEqual({double:9,triple:5,total:3300,exceeded:true});expect(overtime(2030,100,12).total).toBe(2400);expect(()=>overtime(2026,100,10)).toThrow();});
  it("exporta CSV sin activar fórmulas de hojas de cálculo",()=>{expect(csvCell('=1+1')).toBe('"\'=1+1"');expect(csvCell('A,"B"')).toBe('"A,""B"""');});
 });
-describe("AURORA: acceso con sesión existente",()=>{
- beforeEach(()=>auth.mockResolvedValue({ok:true,email:"qa@example.invalid",role:"rh"}));
- it("requiere sesión, no acepta un correo enviado por el cliente",async()=>{auth.mockResolvedValue({ok:false,res:NextResponse.json({error:"session"},{status:401})});const r=await requireAurora(new NextRequest("https://aria.jjcrm27.com/api/aurora/candidates",{headers:{"x-user-email":"qa@example.invalid"}}));expect(r.ok).toBe(false);if(!r.ok)expect(r.res.status).toBe(401);});
- it("restringe candidatos y documentos al rol autorizado",async()=>{auth.mockResolvedValue({ok:true,email:"qa@example.invalid",role:"compras"});const r=await requireAurora(new NextRequest("https://aria.jjcrm27.com/api/aurora/documents"));expect(r.ok).toBe(false);expect(canUseAurora("direccion")).toBe(true);});
+describe("AURORA: acceso exclusivo de Aurora",()=>{
+ beforeEach(()=>{vi.clearAllMocks();auth.mockResolvedValue({email:"Aurora",role:"aurora",name:"Aurora"});});
+ it("requiere sesión, no acepta un correo enviado por el cliente",async()=>{auth.mockResolvedValue(null);const r=await requireAurora(new NextRequest("https://aria.jjcrm27.com/api/aurora/candidates",{headers:{"x-user-email":"qa@example.invalid"}}));expect(r.ok).toBe(false);if(!r.ok)expect(r.res.status).toBe(401);});
+ it("no acepta cookies de ARIA como sesión de Aurora",async()=>{auth.mockResolvedValue(null);const r=await requireAurora(new NextRequest("https://aria.jjcrm27.com/api/aurora/documents",{headers:{cookie:"__Host-aria_session=sesion_de_aria"}}));expect(r.ok).toBe(false);expect(auth).toHaveBeenCalledWith(undefined);});
  it("permite el dominio dedicado y bloquea otros orígenes",async()=>{expect(auroraOriginAllowed("https://aurora.jjcrm27.com")).toBe(true);expect(auroraOriginAllowed("https://aurora.jjcrm27.com.evil.example")).toBe(false);const r=await requireAurora(new NextRequest("https://aurora.jjcrm27.com/api/aurora/candidates",{method:"POST",headers:{origin:"https://untrusted.example"}}));expect(r.ok).toBe(false);});
  it("permite guardar con sesión y origen legítimos",async()=>{const r=await requireAurora(new NextRequest("https://aurora.jjcrm27.com/api/aurora/candidates",{method:"POST",headers:{origin:"https://aurora.jjcrm27.com"}}));expect(r.ok).toBe(true);});
 });

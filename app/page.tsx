@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import { Eye, EyeOff, ScanFace, Fingerprint } from 'lucide-react'
 import { huellaDisponible, huellaActivada, activarHuella, entrarConHuella } from '@/lib/huella-client'
+import AuroraEntryLink from '@/components/aurora/AuroraEntryLink'
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
@@ -127,6 +128,15 @@ export default function LoginPage() {
     }
     
     setLoading(true)
+    if (email.trim().toLowerCase() === 'aurora') {
+      try {
+        const response = await fetch('/api/aurora/auth', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: email.trim(), password: pass }) })
+        const body = await response.json()
+        if (!response.ok) throw new Error(body.error || 'No se pudo entrar a Aurora')
+        setPass(''); router.replace('/aurora-rh')
+      } catch (err) { setError(err instanceof Error ? err.message : 'No se pudo conectar'); setLoading(false) }
+      return
+    }
     // 11-Oct-2026: perfiles de prueba de JJ (admin, direccion, rh, validador, compras, residente, ejecutivo)
     if (!email.includes('@')) {
       try {
@@ -260,6 +270,7 @@ export default function LoginPage() {
     <div className="relative min-h-[100dvh] w-full flex flex-col text-white overflow-hidden" style={{ fontFamily: 'var(--font-dom), system-ui, sans-serif', background: '#1c3267' }}>
       <div aria-hidden="true" className="absolute inset-0 bg-cover bg-no-repeat" style={{ backgroundImage: 'url(/login/noche.webp)', backgroundPosition: 'center 30%' }} />
       <div className="relative z-10 flex-1 flex flex-col w-full max-w-md mx-auto px-3" style={{ paddingTop: 'max(env(safe-area-inset-top), 18px)', paddingBottom: 'max(env(safe-area-inset-bottom), 12px)' }}>
+        <div className="flex justify-start"><AuroraEntryLink /></div>
         <div className="pt-7 flex flex-col items-center text-center">
           <div className="flex items-baseline" role="img" aria-label="Doménica 27"><span className="text-[40px] font-extrabold italic tracking-[-0.04em] leading-none pr-0.5">Doménica</span><span className="ml-2 text-[40px] font-extrabold tracking-[-0.03em] leading-none text-[#fdab3d]">27</span></div>
           <div className="mt-2.5 flex flex-col items-center gap-1">
@@ -321,16 +332,19 @@ export default function LoginPage() {
       </div>
 
       {/* ARIA27 FaceID — checado por reconocimiento facial (rama independiente, NO entra al sistema) */}
+      <div className="absolute top-6 left-8 z-20 flex items-center gap-3">
       <a
         href="https://104.248.119.60.nip.io/checador.html"
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute top-6 left-8 z-20 flex items-center gap-2.5 rounded-full transition-all hover:brightness-95 hover:scale-[1.03]"
+        className="flex items-center gap-2.5 rounded-full transition-all hover:brightness-95 hover:scale-[1.03]"
         style={{ padding: '10px 18px', background: '#ffffff', border: '1px solid rgba(255,255,255,0.9)', textDecoration: 'none', boxShadow: '0 12px 30px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.25)' }}
       >
         <ScanFace size={24} strokeWidth={2.2} style={{ color: '#0b57d3' }} />
         <span style={{ fontSize: '13.5px', fontWeight: 800, color: '#0b1f3a', letterSpacing: '0.03em' }}>ARIA27 FaceID</span>
       </a>
+      <AuroraEntryLink />
+      </div>
 
       <div className="relative z-10 min-h-screen w-full flex items-end justify-between px-10 lg:px-16 pb-16 lg:pb-24">
         <div className="relative flex-shrink-0">
