@@ -1,0 +1,174 @@
+# Fase 1 — ARIA, asistencias, acceso y lector biométrico
+
+**Estado: implementada para revisión; no publicada ni verificada en producción.**
+
+Fecha de corte: 21 de diciembre de 2026, America/Mexico_City. Base de código: `85a53b4cdfa63069ec4f5973e0a74512a581db76`. Rama: `feat/aurora-wp1-attendance`.
+
+## Qué incorpora
+
+En Biométricos aparece un panel para activar la conexión, vincular empleados, consultar fechas, sincronizar, revisar ejecuciones y pendientes, preparar lectores de prueba y verificar el correo de recuperación. Se conservan los 36 machotes, el catálogo legal, el diseño, la PWA y las llaves de acceso anteriores.
+
+La sincronización ocurre en el servidor. No necesita una nueva clave porque los dos sistemas comparten Supabase. Las correcciones manuales de Aurora se conservan; un conflicto queda visible. Los eventos de lectores se reciben en modo de prueba y no generan jornadas. Los adaptadores nativos requieren verificar la marca, modelo y protocolo reales.
+
+## Comprobaciones y límites
+
+| Comprobación | Resultado |
+| --- | --- |
+| TypeScript del repositorio | Aprobado |
+| Pruebas unitarias del repositorio | 655 aprobadas en 60 archivos |
+| Pruebas Aurora | 85 aprobadas; conserva las 59 previas y agrega 26 |
+| ESLint de los archivos modificados | Aprobado, cero errores y cero advertencias |
+| Compilación Next.js completa con variables ficticias de CI | Aprobada; no prueba conexiones reales |
+| Lint global | Falla preexistente: 224 errores y 539 advertencias; no se ha omitido ni desactivado |
+| Análisis sintáctico SQL / PL/pgSQL | Migración y prueba de integración analizadas con pglast; no equivale a ejecutar contra la base |
+| Migración en Supabase | No aplicada; detenida por la puerta de publicación |
+| Doble sincronización contra datos reales | No verificada; prueba SQL de rollback preparada |
+| Webhook desplegado | No verificado; pruebas unitarias de firma, rechazo, duplicado y conflicto aprobadas |
+| Rotación de la credencial FaceID | Pendiente de acceso al servidor DigitalOcean |
+| WebAuthn en teléfono/lector real | No verificado |
+| Recuperación por SMTP | Código preparado, apagado por defecto; falta comprobar recepción |
+| Producción | Permanece la versión publicada anterior |
+
+Las pruebas HTTP del webhook utilizan un doble de la base de datos. La persistencia y concurrencia reales se comprueban con el archivo SQL después de aplicar la migración. No se ha usado un emulador para afirmar una prueba biométrica física.
+
+Evidencia resumida reproducible: [aurora-wp1-2026-12-21.json](evidence/aurora-wp1-2026-12-21.json).
+
+## Archivos completos
+
+- `supabase/migrations/20261221155001_aurora_attendance_bridge.sql`: tablas privadas, Vault, vínculos, sincronización transaccional, recibos y recuperación.
+- `src/workers/aria_sync.ts`: ejecución, tres intentos como máximo, backoff y registro de fallos.
+- `src/lib/aurora/attendance.ts` y `attendance-server.ts`: fechas, contratos y ámbito resuelto por servidor.
+- `src/lib/aurora/reader-adapters.ts`: contrato, stubs, autenticación y límite del webhook.
+- `src/lib/aurora/recovery.ts`: correo SMTP, hash y consumo de enlaces.
+- `app/api/aurora/attendance/route.ts`: estado, configuración, vínculos y ejecución manual.
+- `app/api/aurora/readers/[id]/events/route.ts`: webhook firmado.
+- `app/api/aurora/recovery/route.ts` y `app/aurora-rh/recover/page.tsx`: recuperación de acceso.
+- `app/api/cron/aurora-aria-sync/route.ts`: ejecución programada protegida por CRON_SECRET.
+- `src/components/aurora/AuroraAttendance.tsx` y `AuroraRecoverySettings.tsx`: configuración y operación desde la página.
+- `AuroraBiometrics.tsx`, `AuroraLogin.tsx` y `vercel.json`: integración de las nuevas opciones.
+- `tests/aurora-attendance.test.ts`, `aurora-reader.test.ts`, `aurora-recovery.test.ts` y `fixtures/aurora-reader-event.json`: casos automatizados.
+- `tests/aurora-attendance-database.sql`: verificación real transaccional, termina en ROLLBACK; no altera registros originales de ARIA.
+
+## Operación local (PowerShell 7)
+
+Desde la carpeta del repositorio, con las variables privadas en `.env.local` sin subirlas a Git:
+
+```powershell
+npm ci
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm run dev
+```
+
+El lint general conserva la falla documentada. No tratar un resultado parcial como aprobación de la fase.
+
+Para ejecutar solo Aurora:
+
+```powershell
+$auroraTests = Get-ChildItem tests/aurora*.test.ts | ForEach-Object FullName
+npx vitest run $auroraTests
+```
+
+## Despliegue pendiente
+
+No ejecutar la promoción mientras la fase tenga verificaciones fallidas. La migración no se aplica al arrancar el servidor.
+
+1. Resolver la puerta de calidad global, revisar el PR y confirmar que las comprobaciones pasan.
+2. Comprobar el historial de migraciones remoto. Aplicar únicamente la nueva migración, sin volver a ejecutar las históricas. Con Supabase CLI autenticada:
+
+```powershell
+npx supabase login
+npx supabase link --project-ref yhylkvpynzyorqortbkk
+npx supabase migration list
+npx supabase db push --dry-run
+```
+
+Si el plan contiene exactamente la migración WP1 esperada:
+
+```powershell
+npx supabase db push
+```
+
+3. Ejecutar `tests/aurora-attendance-database.sql` en Supabase SQL Editor. Debe concluir en ROLLBACK y confirmar todas las aserciones. Si no queda un empleado de ARIA sin vínculo, preparar un entorno de prueba aprobado; no inventar una asistencia productiva para forzar la prueba.
+4. Reutilizar el proyecto Vercel `aria-jjcrm27`, primero en preview. Con la CLI ya autenticada y enlazada al proyecto existente:
+
+```powershell
+npx vercel pull --yes --environment=preview
+npx vercel
+```
+
+5. Verificar sesión, controles y rechazo anónimo. Solo después de la puerta completa, promover desde Vercel o ejecutar `npx vercel --prod` con el mismo proyecto confirmado.
+6. Desde Biométricos, vincular empleados conocidos por ID, activar conexión, seleccionar fechas y sincronizar dos veces. Registrar conteos reales y un caso de corrección manual conservada.
+7. El cron ya está declarado, pero no importa nada con `enabled=false` o `auto_sync=false`. No se crea un servicio de Railway para esta fase.
+
+Variables reutilizadas: `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `AURORA_ACCESS_PASSWORD_HASH`, `CRON_SECRET`. Recuperación opcional: `AURORA_RECOVERY_ENABLED=true`, `ZOHO_EMAIL`, `ZOHO_PASSWORD`. No activar correo hasta disponer de remitente operativo y dirección verificable. No se incluyen valores secretos.
+
+## Contrato del webhook de prueba
+
+Ruta: `POST /api/aurora/readers/{id}/events`, JSON de hasta 8 KiB. El ID y una clave privada aparecen al crear el conector desde la página; la clave solo se muestra una vez. Las llamadas se realizan desde un gateway del equipo, nunca desde un paquete público con la clave incorporada.
+
+Cabeceras: `X-Aurora-Timestamp` (segundos Unix), `X-Aurora-Signature` (`v1=` + HMAC-SHA256 hexadecimal de `timestamp + '.' + cuerpo JSON exacto`), `Content-Type: application/json`. Ventana de ±5 minutos. No enviar imágenes o plantillas de huella. Un traductor de protocolo nativo debe producir el JSON de la fixture.
+
+Prueba PowerShell 7, después del despliegue y usando únicamente el conector de prueba creado:
+
+```powershell
+$readerId = Read-Host 'ID del conector de prueba'
+$readerSecret = Read-Host 'Clave del conector' -MaskInput
+$body = Get-Content tests/fixtures/aurora-reader-event.json -Raw
+$timestamp = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds().ToString()
+$hmac = [System.Security.Cryptography.HMACSHA256]::new([Text.Encoding]::UTF8.GetBytes($readerSecret))
+try {
+  $bytes = [Text.Encoding]::UTF8.GetBytes("$timestamp.$body")
+  $signature = [Convert]::ToHexString($hmac.ComputeHash($bytes)).ToLowerInvariant()
+  $headers = @{ 'X-Aurora-Timestamp' = $timestamp; 'X-Aurora-Signature' = "v1=$signature" }
+  $uri = "https://aurora.jjcrm27.com/api/aurora/readers/$readerId/events"
+  Invoke-RestMethod -Method Post -Uri $uri -ContentType 'application/json' -Headers $headers -Body $body
+  Invoke-RestMethod -Method Post -Uri $uri -ContentType 'application/json' -Headers $headers -Body $body
+} finally {
+  $hmac.Dispose()
+  Remove-Variable readerSecret -ErrorAction SilentlyContinue
+}
+```
+
+Esperado: primera recepción `accepted_test`, segunda `duplicate`; ambas con `attendance_written=false`. Mismo `event_id` y otro contenido produce 409. Esta prueba no acredita que un reloj físico esté conectado.
+
+## Cierre que todavía falta
+
+- Resolver el lint histórico; mantener pruebas y compilación aprobadas.
+- Aplicar migración, ejecutar aserciones SQL y comprobar la interfaz desplegada.
+- Entrar a la cuenta administradora del servidor DigitalOcean; trasladar el uso de la credencial FaceID al servidor autenticado, emitir una nueva, invalidar la anterior y verificar el checador. No apagarlo ni revocar su clave a ciegas.
+- Buscar el valor antiguo, sin imprimirlo, en repositorio y archivos públicos del checador. Registrar ausencia y rechazo de la clave antigua sin exponerla. La rama actual no incorpora esa clave.
+- Registrar y utilizar una llave WebAuthn en un dispositivo físico, guardar evidencia; repetir al revocarla para confirmar rechazo.
+- Verificar correo real y enlace de recuperación, caducidad y segundo uso rechazado.
+- Identificar marca/modelo del reloj para implementar y probar su adaptador nativo.
+
+## Tablero de 22 entregables
+
+Se conserva **17/22, 77 %**, del inventario anterior. Evidencia histórica: [documentación maestra](https://app.notion.com/p/43d9d35958f181589481d488df674e2d) y despliegue `dpl_w6rR9HicHaUe77HJvLNi3o2qKyeC`. Los estados anteriores no representan una nueva auditoría legal o móvil en esta fase. WP1 agrega dependencias y no aumenta el porcentaje por tener código sin publicar.
+
+| # | Entregable original | Estado / evidencia |
+| --- | --- | --- |
+| 1 | Dominio y acceso Aurora aislado | Comprobado anteriormente; Notion y pruebas de acceso |
+| 2 | Identidad e inicio adaptable | Comprobado anteriormente; capturas en Notion |
+| 3 | Cartera de candidatos | Comprobado anteriormente; CRUD y pruebas |
+| 4 | Vacantes | Comprobado anteriormente; CRUD y pruebas |
+| 5 | Registro y seguimiento de estudios | Comprobado anteriormente; no equivale a ejecutar instrumentos |
+| 6 | Personas y expediente administrativo | Comprobado anteriormente; no implica fusión ARIA |
+| 7 | Jornadas con historial | Comprobado anteriormente; sincronización nueva aún no verificada |
+| 8 | Casos | Comprobado anteriormente |
+| 9 | Documentos privados | Comprobado anteriormente |
+| 10 | Configuración desde la web | Comprobado anteriormente; configuración WP1 pendiente de publicación |
+| 11 | Formatos personalizados | Comprobado anteriormente; 36 bases, sin validación universal |
+| 12 | Calculadora de horas extraordinarias | Comprobada en alcance anterior; nueva revisión jurídica corresponde a Fase 3 |
+| 13 | Asistente Aurora | Comprobado anteriormente |
+| 14 | PWA instalable | Publicada anteriormente; instalación en teléfono real no verificada |
+| 15 | Protocolo y preparación de expediente | Comprobado anteriormente |
+| 16 | PDF / Word y selección de ámbito | Comprobado anteriormente; seleccionar estado no adapta cláusulas automáticamente |
+| 17 | Consejo y novedades | Comprobado anteriormente |
+| 18 | Entrega real de expediente por correo | No verificada |
+| 19 | Corpus exhaustivo y validación por jurisdicción | No verificado; catálogo parcial disponible |
+| 20 | Directorio y procesos completos de conciliación | No verificado |
+| 21 | Búsqueda externa de candidatos | No verificada; Fase 2 no iniciada |
+| 22 | Estudios con proveedores/instrumentos autorizados | No verificado |

@@ -1,0 +1,59 @@
+{
+  "date_local": "2026-12-21",
+  "timezone": "America/Mexico_City",
+  "baseline_commit": "85a53b4cdfa63069ec4f5973e0a74512a581db76",
+  "typecheck": {
+    "passed": true,
+    "command": "npm run typecheck"
+  },
+  "tests": {
+    "passed": 655,
+    "files": 60,
+    "aurora_passed": 85,
+    "aurora_previous": 59,
+    "command": "npm test"
+  },
+  "lint_changed_files": {
+    "errors": 0,
+    "warnings": 0,
+    "max_warnings": 0
+  },
+  "lint_global": {
+    "passed": false,
+    "errors": 224,
+    "warnings": 539,
+    "unchanged_from_baseline": true,
+    "error_files": 109
+  },
+  "build": {
+    "passed": true,
+    "command": "npm run build",
+    "environment": "CI placeholder environment; no production secrets"
+  },
+  "sql_syntax": {
+    "passed": true,
+    "parser": "pglast",
+    "migration_statements": 32,
+    "migration_plpgsql_blocks": 8,
+    "test_statements": 5,
+    "test_plpgsql_blocks": 1
+  },
+  "sql_execution": "not_run",
+  "migration_applied": false,
+  "production_promoted": false,
+  "legacy_faceid_credential_rotated": false,
+  "physical_webauthn_verified": false,
+  "smtp_delivery_verified": false,
+  "native_reader_verified": false,
+  "provider_evidence": {
+    "url": "https://rdap.arin.net/registry/ip/104.248.119.60",
+    "name": "DIGITALOCEAN-104-248-0-0",
+    "handle": "NET-104-248-0-0-1"
+  },
+  "prior_scope_progress": {
+    "verified": 17,
+    "total": 22,
+    "percent_rounded": 77,
+    "changed_by_wp1": false
+  }
+}

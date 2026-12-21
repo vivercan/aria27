@@ -10,6 +10,7 @@ export default function AuroraLogin({ onSuccess }: { onSuccess: () => Promise<vo
   const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
   const [available,setAvailable]=useState(false);
   useEffect(()=>{void auroraPasskeyAvailable().then(setAvailable);},[]);
   const enterWithKey=async()=>{setBusy(true);setError("");try{await enterWithAuroraPasskey();await onSuccess();}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
@@ -31,6 +32,8 @@ export default function AuroraLogin({ onSuccess }: { onSuccess: () => Promise<vo
     {error && <div className="aur-banner error" role="alert">{error}</div>}
     <button type="submit" className="aur-primary blue" disabled={busy}>{busy ? "Entrando…" : "Entrar a Aurora"}</button>
     {available&&<button type="button" className="aur-outline aur-login-bio" disabled={busy} onClick={()=>void enterWithKey()}><Fingerprint size={20}/>Entrar con huella o rostro</button>}
+    <button type="button" className="aur-outline" disabled={busy} onClick={async()=>{setBusy(true);setMessage("");try{const r=await fetch("/api/aurora/recovery",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"request"})});const data=await r.json();setMessage(data.message||data.error);}catch{setMessage("No se pudo solicitar el enlace. Intenta más tarde.");}finally{setBusy(false);}}}>Recuperar acceso por correo</button>
+    {message&&<p role="status">{message}</p>}
     <a className="aur-outline aur-login-bio" href={ARIA_CHECKIN_URL} target="_blank" rel="noopener noreferrer"><ScanFace size={20}/>Checar asistencia en ARIA ↗</a>
   </form>;
 }
