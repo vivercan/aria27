@@ -24,7 +24,7 @@ La sincronización ocurre en el servidor. No necesita una nueva clave porque los
 | Migración en Supabase | No aplicada; detenida por la puerta de publicación |
 | Doble sincronización contra datos reales | No verificada; prueba SQL de rollback preparada |
 | Webhook desplegado | No verificado; pruebas unitarias de firma, rechazo, duplicado y conflicto aprobadas |
-| Rotación de la credencial FaceID | Pendiente de acceso al servidor DigitalOcean |
+| Rotación de la credencial FaceID | Droplet y cuenta localizados en DigitalOcean; consola sin respuesta y rotación pendiente |
 | WebAuthn en teléfono/lector real | No verificado |
 | Recuperación por SMTP | Código preparado, apagado por defecto; falta comprobar recepción |
 | Producción | Permanece la versión publicada anterior |
@@ -32,6 +32,16 @@ La sincronización ocurre en el servidor. No necesita una nueva clave porque los
 Las pruebas HTTP del webhook utilizan un doble de la base de datos. La persistencia y concurrencia reales se comprueban con el archivo SQL después de aplicar la migración. No se ha usado un emulador para afirmar una prueba biométrica física.
 
 Evidencia resumida reproducible: [aurora-wp1-2026-12-21.json](evidence/aurora-wp1-2026-12-21.json).
+
+## Servidor FaceID localizado
+
+La API de la cuenta conectada y el panel confirmaron `aria-faceid`, ID `596934195`, activo en `nyc1`, con IP pública `104.248.119.60`. Panel: https://cloud.digitalocean.com/droplets/596934195. La conexión de DigitalOcean ya está disponible; el bloqueo HTTP 403 observado anteriormente en otro navegador no describe este acceso actual.
+
+Web Console abrió con un prompt de root, pero las consultas de solo lectura no devolvieron salida. Tras recargar, la consola quedó sin prompt. Falta restablecer una sesión utilizable; no se ha comprobado la configuración interna ni cambiado el servicio o sus credenciales. La herramienta conectada permite consultar el droplet, pero no ofrece ejecución de comandos en este servidor existente.
+
+`scripts/aurora/inspect-faceid-host.py` prepara el inventario mínimo para cuando la consola funcione: nombres de servicios relevantes, puertos TCP, directorios de instalación y presencia de directivas del proxy. No imprime archivos de configuración, cabeceras, credenciales, registros, expedientes ni material biométrico. No instala componentes, no modifica archivos, no reinicia servicios y no ejecuta Docker. Después de copiarlo por el canal administrativo autorizado, se ejecuta con `python3 inspect-faceid-host.py`. Su sintaxis y cinco comprobaciones locales de salida limitada fueron aprobadas; no se ha ejecutado en el droplet.
+
+Se repitió el lint global sobre la misma rama: conserva 224 errores y 539 advertencias. No se modificó masivamente código de otros módulos para ocultar esta condición y la puerta de publicación sigue pendiente.
 
 ## Archivos completos
 
@@ -138,7 +148,7 @@ Esperado: primera recepción `accepted_test`, segunda `duplicate`; ambas con `at
 
 - Resolver el lint histórico; mantener pruebas y compilación aprobadas.
 - Aplicar migración, ejecutar aserciones SQL y comprobar la interfaz desplegada.
-- Entrar a la cuenta administradora del servidor DigitalOcean; trasladar el uso de la credencial FaceID al servidor autenticado, emitir una nueva, invalidar la anterior y verificar el checador. No apagarlo ni revocar su clave a ciegas.
+- Restablecer la consola del droplet DigitalOcean ya localizado; comprobar su configuración, trasladar el uso de la credencial FaceID al servidor autenticado, emitir una nueva, invalidar la anterior y verificar el checador. No apagarlo ni revocar su clave a ciegas.
 - Buscar el valor antiguo, sin imprimirlo, en repositorio y archivos públicos del checador. Registrar ausencia y rechazo de la clave antigua sin exponerla. La rama actual no incorpora esa clave.
 - Registrar y utilizar una llave WebAuthn en un dispositivo físico, guardar evidencia; repetir al revocarla para confirmar rechazo.
 - Verificar correo real y enlace de recuperación, caducidad y segundo uso rechazado.

@@ -45,6 +45,27 @@
   "physical_webauthn_verified": false,
   "smtp_delivery_verified": false,
   "native_reader_verified": false,
+  "digitalocean_host": {
+    "verified_date_local": "2026-12-21",
+    "droplet_id": 596934195,
+    "name": "aria-faceid",
+    "status": "active",
+    "region": "nyc1",
+    "public_ipv4": "104.248.119.60",
+    "evidence": ["connected account droplet_list", "authenticated DigitalOcean panel"],
+    "web_console": "initial root prompt; no command output; no prompt after reload",
+    "administrative_command_execution_verified": false,
+    "server_configuration_changed": false,
+    "read_only_inventory": "scripts/aurora/inspect-faceid-host.py",
+    "inventory_local_output_checks_passed": 5,
+    "inventory_executed_on_droplet": false
+  },
+  "lint_reconfirmation": {
+    "date_local": "2026-12-21",
+    "errors": 224,
+    "warnings": 539,
+    "command": "npx eslint . -f json -o /tmp/aurora-resume-eslint.json"
+  },
   "provider_evidence": {
     "url": "https://rdap.arin.net/registry/ip/104.248.119.60",
     "name": "DIGITALOCEAN-104-248-0-0",
