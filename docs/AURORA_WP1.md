@@ -24,7 +24,7 @@ La sincronización ocurre en el servidor. No necesita una nueva clave porque los
 | Migración en Supabase | No aplicada; detenida por la puerta de publicación |
 | Doble sincronización contra datos reales | No verificada; prueba SQL de rollback preparada |
 | Webhook desplegado | No verificado; pruebas unitarias de firma, rechazo, duplicado y conflicto aprobadas |
-| Rotación de la credencial FaceID | Droplet y cuenta localizados en DigitalOcean; consola sin respuesta y rotación pendiente |
+| Rotación de la credencial FaceID | Consola operativa e instalación inspeccionada; pendiente acceso a la cuenta existente de CompreFace y rotación coordinada |
 | WebAuthn en teléfono/lector real | No verificado |
 | Recuperación por SMTP | Código preparado, apagado por defecto; falta comprobar recepción |
 | Producción | Permanece la versión publicada anterior |
@@ -37,9 +37,21 @@ Evidencia resumida reproducible: [aurora-wp1-2026-12-21.json](evidence/aurora-wp
 
 La API de la cuenta conectada y el panel confirmaron `aria-faceid`, ID `596934195`, activo en `nyc1`, con IP pública `104.248.119.60`. Panel: https://cloud.digitalocean.com/droplets/596934195. La conexión de DigitalOcean ya está disponible; el bloqueo HTTP 403 observado anteriormente en otro navegador no describe este acceso actual.
 
-Web Console abrió con un prompt de root, pero las consultas de solo lectura no devolvieron salida. Tras recargar, la consola quedó sin prompt. Falta restablecer una sesión utilizable; no se ha comprobado la configuración interna ni cambiado el servicio o sus credenciales. La herramienta conectada permite consultar el droplet, pero no ofrece ejecución de comandos en este servidor existente.
+Inicialmente Web Console no respondió. Después de la intervención de Juan respondió a `pwd` y al inventario de solo lectura. La herramienta conectada identifica el droplet; las consultas administrativas se realizaron en la consola web del propietario. No se cambió el servicio ni su credencial.
 
-`scripts/aurora/inspect-faceid-host.py` prepara el inventario mínimo para cuando la consola funcione: nombres de servicios relevantes, puertos TCP, directorios de instalación y presencia de directivas del proxy. No imprime archivos de configuración, cabeceras, credenciales, registros, expedientes ni material biométrico. No instala componentes, no modifica archivos, no reinicia servicios y no ejecuta Docker. Después de copiarlo por el canal administrativo autorizado, se ejecuta con `python3 inspect-faceid-host.py`. Su sintaxis y cinco comprobaciones locales de salida limitada fueron aprobadas; no se ha ejecutado en el droplet.
+`scripts/aurora/inspect-faceid-host.py` informa nombres de servicios relevantes, puertos TCP, directorios de instalación y presencia de directivas del proxy. No imprime archivos de configuración, cabeceras, credenciales, registros, expedientes ni material biométrico. No instala componentes, no modifica archivos, no reinicia servicios y no ejecuta Docker. Su sintaxis y cinco comprobaciones locales de salida limitada fueron aprobadas. Se ejecutó en el droplet mediante Python, sin guardar allí un archivo.
+
+Hallazgos verificados:
+
+- Servicio `caddy.service`; `/etc/caddy/Caddyfile` dirige `104.248.119.60.nip.io` a `localhost:8000`.
+- Instalación en `/opt/compreface`; la composición existente declara los componentes de CompreFace y el volumen de PostgreSQL ya instalado. No se provisionó ningún componente.
+- La interfaz administrativa muestra CompreFace 1.2.0 y solicita E-mail/Password. Dirección: https://104.248.119.60.nip.io/.
+- Puerto 8000 ligado a `0.0.0.0` y `[::]`; el puerto administrativo de Caddy, 2019, está ligado a `127.0.0.1`. La API de DigitalOcean devolvió cero firewalls en la cuenta. Esto no determina por sí solo las reglas del firewall local ni prueba acceso externo al puerto 8000.
+- `checador.html` llama a `/api/v1/recognition/recognize` con `x-api-key` y registra la asistencia mediante `registrar_checada_facial` en Supabase. `enroll.html` llama a `/api/v1/recognition/faces`, consulta empleados y registra `face_enrollments` directamente. La revisión ocultó valores de claves, JWT e identificadores; no se consultaron imágenes ni plantillas biométricas.
+
+La versión oficial 1.2.0 tiene una operación administrativa para renovar la clave del modelo, conservando el modelo existente: [ModelController](https://github.com/exadel-inc/CompreFace/blob/v1.2.0/java/admin/src/main/java/com/exadel/frs/controller/ModelController.java) y [ModelService](https://github.com/exadel-inc/CompreFace/blob/v1.2.0/java/admin/src/main/java/com/exadel/frs/service/ModelService.java), referencia `d3a324aff0504b010c9f076e9a43a1fd6a50cc5c`. No se ha invocado. Falta la sesión de la cuenta administradora de CompreFace. No crear una cuenta, aplicación o colección sustituta para resolver ese acceso.
+
+La corrección requiere preparar el acceso autenticado del checador y enrolamiento, trasladar la clave al servidor, proteger la ruta directa al puerto 8000 y coordinar la renovación con ese despliegue. Cambiar solamente la clave publicada en JavaScript repetiría la exposición. Se deben conservar el modelo y sus registros, y comprobar el rechazo de la clave anterior sin imprimirla. La puerta de publicación y la prueba física siguen pendientes.
 
 Se repitió el lint global sobre la misma rama: conserva 224 errores y 539 advertencias. No se modificó masivamente código de otros módulos para ocultar esta condición y la puerta de publicación sigue pendiente.
 
@@ -148,7 +160,7 @@ Esperado: primera recepción `accepted_test`, segunda `duplicate`; ambas con `at
 
 - Resolver el lint histórico; mantener pruebas y compilación aprobadas.
 - Aplicar migración, ejecutar aserciones SQL y comprobar la interfaz desplegada.
-- Restablecer la consola del droplet DigitalOcean ya localizado; comprobar su configuración, trasladar el uso de la credencial FaceID al servidor autenticado, emitir una nueva, invalidar la anterior y verificar el checador. No apagarlo ni revocar su clave a ciegas.
+- Iniciar sesión en la cuenta administradora existente de CompreFace; preparar el acceso autenticado, trasladar el uso de la credencial FaceID al servidor, cerrar la exposición directa, emitir una nueva, invalidar la anterior y verificar el checador. No apagarlo ni revocar su clave a ciegas.
 - Buscar el valor antiguo, sin imprimirlo, en repositorio y archivos públicos del checador. Registrar ausencia y rechazo de la clave antigua sin exponerla. La rama actual no incorpora esa clave.
 - Registrar y utilizar una llave WebAuthn en un dispositivo físico, guardar evidencia; repetir al revocarla para confirmar rechazo.
 - Verificar correo real y enlace de recuperación, caducidad y segundo uso rechazado.
