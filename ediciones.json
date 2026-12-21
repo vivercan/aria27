@@ -1,5 +1,90 @@
 [
   {
+    "fecha": "2026-12-21",
+    "entradas": [
+      {
+        "id": "noyce",
+        "nombre": "Noyce",
+        "titulo": "Retoma una revisión cuando un asistente agota su cupo",
+        "resuelve": "Pasa una tarea de Claude Code a Codex con su contexto y continúa en la misma ventana.",
+        "breve": "Deja una fila de un CSV sin moneda y comprueba si el segundo asistente encuentra el pendiente.",
+        "prueba": "Sin probar",
+        "limite": "El relevo requiere tener instalados y configurados ambos asistentes. Cada proveedor mantiene sus propios límites.",
+        "nivel": "A",
+        "categoria": "Desarrollo",
+        "idioma": "Guía en español. Idioma de la interfaz sin verificar.",
+        "region": "Región sin verificar",
+        "url": "https://github.com/NoyceDev/noyce",
+        "fuente": "https://github.com/NoyceDev/noyce/releases/tag/v2.4.1",
+        "lanzamiento": "2026-12-19"
+      },
+      {
+        "id": "lmsafe",
+        "nombre": "LMSafe",
+        "titulo": "Pregunta qué modelos tienes antes de volver a descargarlos",
+        "resuelve": "Consulta el inventario local de Hugging Face desde un asistente con acceso de lectura.",
+        "breve": "Compara lo que responde el asistente con tu panel y comprueba que la consulta dejó intactas las descargas.",
+        "prueba": "Sin probar",
+        "limite": "Requiere un servidor Linux con Docker, disco disponible, un token de Hugging Face y un cliente MCP para la consulta.",
+        "nivel": "A",
+        "categoria": "Plataformas",
+        "idioma": "Documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://github.com/Nsttt/lmsafe",
+        "fuente": "https://github.com/Nsttt/lmsafe/releases/tag/v0.3.0",
+        "lanzamiento": "2026-12-20"
+      },
+      {
+        "id": "flows",
+        "nombre": "n8n",
+        "titulo": "Identifica quién inició una ejecución",
+        "resuelve": "La lista de ejecuciones muestra quién puso en marcha el flujo.",
+        "breve": "En un flujo compartido de prueba, compara dos ejecuciones manuales iniciadas por usuarios distintos.",
+        "prueba": "Sin probar",
+        "limite": "Revisa esta función si administras flujos compartidos y tu instancia ya usa una versión que la incluye.",
+        "nivel": "B",
+        "categoria": "Plataformas",
+        "idioma": "Nota de versión en inglés",
+        "region": "Región sin verificar",
+        "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.17",
+        "fuente": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.17",
+        "lanzamiento": "2026-12-21"
+      },
+      {
+        "id": "skydive-mac",
+        "nombre": "Skydive",
+        "titulo": "Ensaya una tarea de escritorio en Windows",
+        "resuelve": "La ampliación a Windows permite delegar acciones desde la aplicación de escritorio de ChatGPT.",
+        "breve": "Prueba con una hoja ficticia: pide ordenar tres filas por importe y comprueba que se conservan las tres.",
+        "prueba": "Sin probar",
+        "limite": "La opción debe aparecer en tu aplicación de escritorio. La disponibilidad depende del plan y la región.",
+        "nivel": "B",
+        "categoria": "Agentes",
+        "idioma": "Anuncio en inglés",
+        "region": "Disponibilidad de Windows por país sin verificar",
+        "url": "https://openai.com/index/meet-skydive/",
+        "fuente": "https://openai.com/index/meet-skydive/",
+        "lanzamiento": "2026-12-18"
+      },
+      {
+        "id": "mhs-arm-dic26",
+        "nombre": "Model Hardware Standard",
+        "titulo": "Consulta la propuesta de Arm y Anthropic para dispositivos",
+        "resuelve": "Describe cómo podría un agente descubrir qué operaciones permite un dispositivo.",
+        "breve": "Útil para diseñar una integración futura. El anuncio describe una vista previa de investigación.",
+        "prueba": "Sin probar",
+        "limite": "Descártalo para un proyecto que necesite instalar y operar hoy un estándar público terminado.",
+        "nivel": "C",
+        "categoria": "Desarrollo",
+        "idioma": "Anuncio en inglés",
+        "region": "Región sin verificar",
+        "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+        "fuente": "https://www.anthropic.com/news/model-hardware-standard-arm",
+        "lanzamiento": "2026-12-16"
+      }
+    ]
+  },
+  {
     "fecha": "2026-12-20",
     "entradas": [
       {
