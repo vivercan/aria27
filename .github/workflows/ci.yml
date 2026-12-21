@@ -43,6 +43,9 @@ jobs:
       - name: Unit tests (Vitest) — blocking
         run: npm test
 
+      - name: FaceID maintenance failure paths — blocking
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_aurora_faceid_rotation.py' -v
+
       - name: Build dry-run (parser + bundler check)
         # Espejo lo mas cercano posible al build de Vercel. Si esto pasa, Vercel pasa.
         run: npx next build || (echo "::error::Vercel build fallaria. Revisar errores arriba." && exit 1)

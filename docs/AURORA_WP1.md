@@ -8,9 +8,11 @@ Fecha de corte: 21 de diciembre de 2026, America/Mexico_City. Base de código: `
 
 Vercel confirmó READY para `dpl_9LbmsAZzEyxiinAjqN8KpzUj7DVE`, con los dominios `aurora.jjcrm27.com` y `aria.jjcrm27.com` asignados. Se comprobó el acceso con la cuenta Aurora, el módulo Biométricos, la apertura de la configuración facial y el regreso a Inicio. Las API de configuración facial y asistencias responden 200 con sesión, 401 sin sesión y rechazan un origen ajeno con 403. La sesión usada por las pruebas HTTP se cerró al finalizar.
 
-GitHub Actions no inició el trabajo: el aviso de la cuenta indica un bloqueo de facturación; no hubo runner ni pasos ejecutados. [Ejecución 50911876029](https://github.com/vivercan/aria27/actions/runs/50911876029). No es un resultado de pruebas aprobadas de CI. Las comprobaciones equivalentes se ejecutaron localmente y Vercel compiló correctamente; no se alteraron reglas de protección ni facturación para integrar el PR.
+GitHub Actions ya quedó desbloqueado después de la actualización de pago indicada por Juan. La [ejecución 50915026738](https://github.com/vivercan/aria27/actions/runs/50915026738), commit `3537bdbe0d9d69f5f2a470a501c9a2b9f56edd67`, terminó SUCCESS: lint con cero errores y 534 advertencias, TypeScript, 684 pruebas en 62 archivos y compilación de 252 páginas. El bloqueo de la ejecución anterior es histórico; esta comprobación no certifica el saldo de facturación.
 
-El permiso OAuth de DigitalOcean es únicamente `read`. La creación de un firewall sin asociar al servidor fue rechazada con HTTP 403; no se creó ningún firewall ni se modificó la red. HTTPS responde 200. La comprobación externa del puerto 8000 agotó el tiempo, por lo que no demuestra ni apertura ni cierre. Su escucha en todas las interfaces sí estaba confirmada en el inventario del servidor. Se solicitó reconectar DigitalOcean con permiso de escritura para completar el cierre. La consola local dejó de responder a las acciones automatizadas; no se introdujeron cambios por esa vía.
+El firewall **aria-faceid-protected** ya está creado y aplicado al droplet existente. ID `1b73db30-8453-453a-bc41-dd2d7d9ea459`; DigitalOcean devuelve `succeeded`, sin cambios pendientes. Permite TCP 22/80/443, UDP 443 e ICMP desde IPv4/IPv6; salida TCP/UDP/ICMP. El puerto 8000 queda fuera de las reglas entrantes permitidas. HTTPS sigue respondiendo 200. La prueba externa a 8000 agotó el tiempo: es consistente con el cierre, pero no constituye evidencia independiente de su causa. La evidencia de aplicación proviene del plano de control de DigitalOcean.
+
+El conector conserva alcance OAuth `read` y rechazó la escritura con 403. El firewall se creó mediante el panel autenticado ya autorizado. La consola nueva funciona. Se prepararon un respaldo privado, una redirección validada por Caddy y un procedimiento interactivo de renovación; **todavía no se cambió la clave, no se recargó Caddy y no se activó FaceID**. No se crearon servicios de cómputo ni recursos de pago.
 
 ## Qué incorpora
 
@@ -27,7 +29,7 @@ La sincronización ocurre en el servidor. No necesita una nueva clave porque los
 | Pruebas Aurora | 108 aprobadas; conserva las 59 previas y agrega 49 |
 | ESLint del repositorio | Aprobado, cero errores; 534 advertencias históricas |
 | Compilación Next.js completa con variables ficticias de CI | Aprobada; no prueba conexiones reales |
-| Puerta de calidad de CI | Node 24, `npm ci`, lint bloqueante; ejecución bloqueada antes de iniciar por facturación de GitHub. Equivalentes locales aprobados |
+| Puerta de calidad de CI | Node 24, `npm ci`, lint bloqueante; ejecución 50915026738 SUCCESS después de corregir el pago |
 | Análisis sintáctico SQL / PL/pgSQL | Migración y prueba de integración analizadas con pglast; no equivale a ejecutar contra la base |
 | Migraciones en Supabase | Aplicadas: `20261221221131` (asistencias) y `20261221221136` (FaceID); integración y FaceID inicialmente apagados |
 | Doble sincronización contra datos reales | PASS en Supabase: sin duplicados; conserva correcciones manuales y reporta conflictos. Todo el ensayo terminó en ROLLBACK |
@@ -55,12 +57,12 @@ Hallazgos verificados:
 - Servicio `caddy.service`; `/etc/caddy/Caddyfile` dirige `104.248.119.60.nip.io` a `localhost:8000`.
 - Instalación en `/opt/compreface`; la composición existente declara los componentes de CompreFace y el volumen de PostgreSQL ya instalado. No se provisionó ningún componente.
 - Juan inició sesión en la interfaz CompreFace 1.2.0. Se abrió `ARIA27 FaceID → FaceID27`. Dirección: https://104.248.119.60.nip.io/. No se creó ni clonó una aplicación.
-- Puerto 8000 ligado a `0.0.0.0` y `[::]`; el puerto administrativo de Caddy, 2019, está ligado a `127.0.0.1`. La API de DigitalOcean devolvió cero firewalls en la cuenta. Esto no determina por sí solo las reglas del firewall local ni prueba acceso externo al puerto 8000.
+- Puerto 8000 ligado a `0.0.0.0` y `[::]`; el puerto administrativo de Caddy, 2019, está ligado a `127.0.0.1`. El inventario inicial devolvió cero firewalls; ahora está aplicado `aria-faceid-protected` y no permite 8000. No se modificaron las reglas locales ni la escucha del proceso.
 - `checador.html` llama a `/api/v1/recognition/recognize` con `x-api-key` y registra la asistencia mediante `registrar_checada_facial` en Supabase. `enroll.html` llama a `/api/v1/recognition/faces`, consulta empleados y registra `face_enrollments` directamente. La revisión ocultó valores de claves, JWT e identificadores; no se consultaron imágenes ni plantillas biométricas.
 
 La versión oficial 1.2.0 tiene una operación administrativa para renovar la clave del modelo, conservando el modelo existente: [ModelController](https://github.com/exadel-inc/CompreFace/blob/v1.2.0/java/admin/src/main/java/com/exadel/frs/controller/ModelController.java) y [ModelService](https://github.com/exadel-inc/CompreFace/blob/v1.2.0/java/admin/src/main/java/com/exadel/frs/service/ModelService.java), referencia `d3a324aff0504b010c9f076e9a43a1fd6a50cc5c`. No se ha invocado. El acceso administrador ya está confirmado; la colección debe conservarse.
 
-El acceso autenticado del checador y enrolamiento ya está publicado. Falta trasladar la clave al servidor, proteger la ruta directa al puerto 8000 y coordinar la renovación. Cambiar solamente la clave publicada en JavaScript repetiría la exposición. Se deben conservar el modelo y sus registros, y comprobar el rechazo de la clave anterior sin imprimirla. La prueba física sigue pendiente.
+El acceso autenticado del checador y enrolamiento ya está publicado. Falta renovar la clave, guardarla en Vault y coordinar la redirección y activación. El puerto directo ya está protegido por el firewall de DigitalOcean. Cambiar solamente la clave publicada en JavaScript repetiría la exposición. Se deben conservar el modelo y sus registros, y comprobar el rechazo de la clave anterior sin imprimirla. La prueba física sigue pendiente.
 
 Se resolvieron los 224 errores generales. El lint completo termina con cero errores y 534 advertencias; TypeScript, las 684 pruebas y la compilación también terminan correctamente.
 
@@ -82,6 +84,25 @@ El registro de asistencia recibe un UUID de solicitud; el RPC lo deduplica y ser
 6. Verificar rechazo de la clave anterior, ausencia de claves en páginas y bundles servidos, acceso bloqueado al puerto directo, recuento de colección conservado, reconocimiento/alta autorizados y una entrada/salida real en ARIA. Repetir la solicitud y la sincronización para comprobar deduplicación en producción.
 
 Pausar FaceID mantiene el cierre del acceso anónimo. Si falla el corte, usar captura manual autorizada mientras se repara; no restaurar una clave pública ni permisos anónimos como reversión.
+
+
+### Procedimiento del propietario preparado
+
+En el servidor existente, `/root/aurora-faceid-cutover` tiene permisos 0700. Contiene el respaldo `Caddyfile.before`, su SHA-256 y `Caddyfile.prepared` (archivos 0600). La redirección de `/checador.html` y `/enroll.html` hacia Aurora pasó `caddy validate`; el archivo activo no se modificó. Antes de aplicar, comparar el SHA-256 actual con el respaldo y volver a validar. No sobrescribir si cambió.
+
+El procedimiento revisable está en `scripts/aurora/rotate-faceid-owner.py`; copia idéntica preparada en ese directorio privado del servidor, SHA-256 `0bd35e139c4d5a6c0640392b1f9efc28d2ac483a77b3cc43ec5d1934f3323a3e`. No está programado ni se ejecuta al arrancar. El propietario lo ejecuta en la consola existente:
+
+```bash
+python3 /root/aurora-faceid-cutover/rotate-faceid-owner.py
+```
+
+Solicita el correo y contraseña propios de CompreFace, luego la contraseña de Aurora (entrada oculta), comprueba ambas sesiones y el modelo existente, y pide escribir `ROTAR` antes de la mutación. No cambia la contraseña de ninguna cuenta. Renueva solo la API key del modelo FaceID27, la guarda por la API autenticada de Aurora en Vault y comprueba el recuento y rechazo de la anterior. No muestra claves, no las guarda en archivos ni acepta destinos arbitrarios; HTTPS y certificados obligatorios, sin redirecciones ni reintentos de renovación. No instala paquetes, no ejecuta Docker, no consulta fotos, no crea asistencias ni activa el servicio.
+
+Si el guardado se interrumpe después de confirmar, usar el mismo comando con `--resume` y confirmar `GUARDAR`. Consulta la clave actual con la cuenta administradora y vuelve a guardar sin renovar otra vez. En ese caso no declara haber comprobado el rechazo de una clave anterior que ya no tiene en memoria. La sesión temporal de Aurora se cierra al finalizar; si no se confirma ese cierre, informa que conserva su vencimiento normal.
+
+El Swagger instalado anuncia su token URL como `http://localhost:8080/admin/oauth/token`; una consulta de modelo desde ese panel devolvió 401. Por eso no se deja al propietario un botón de renovación sin un acceso funcional. El procedimiento usa el endpoint HTTPS real documentado por la versión oficial.
+
+**Verificación del procedimiento:** 11 pruebas offline aprobadas, incluidas cancelación, gateway activo, respuesta incierta, conservación de colección, rechazo antiguo y recuperación sin segunda renovación; sintaxis Python aprobada. La ejecución real sigue pendiente del propietario. La activación, recarga de Caddy, ausencia de claves en páginas públicas y pruebas físicas se verifican después. No se declara FaceID operativo por haber preparado archivos.
 
 ## Archivos completos
 
@@ -127,7 +148,7 @@ npx vitest run $auroraTests
 
 ## Procedimiento de despliegue y operación
 
-La publicación y las dos migraciones de este corte ya se completaron. Los pasos siguientes se conservan como referencia operativa; no volver a aplicar migraciones registradas. La migración no se aplica al arrancar el servidor. GitHub Actions requiere resolver el bloqueo de facturación antes de poder confirmar una ejecución de CI.
+La publicación y las dos migraciones de este corte ya se completaron. Los pasos siguientes se conservan como referencia operativa; no volver a aplicar migraciones registradas. La migración no se aplica al arrancar el servidor. GitHub Actions ya confirmó una ejecución completa aprobada después de corregir el pago.
 
 1. Resolver la puerta de calidad global, revisar el PR y confirmar que las comprobaciones pasan.
 2. Comprobar el historial de migraciones remoto. Aplicar únicamente la nueva migración, sin volver a ejecutar las históricas. Con Supabase CLI autenticada:
@@ -190,7 +211,7 @@ Esperado: primera recepción `accepted_test`, segunda `duplicate`; ambas con `at
 
 ## Cierre que todavía falta
 
-- Resolver el permiso de escritura de DigitalOcean y el bloqueo de facturación de GitHub Actions. La interfaz, la sesión, la calidad local, Vercel y las migraciones ya están comprobados.
+- Firewall de DigitalOcean aplicado y CI de GitHub aprobado. La conexión OAuth sigue siendo de lectura; el panel autenticado permitió completar la protección de red.
 - Con el acceso autenticado ya publicado, cerrar la exposición directa, renovar la credencial conservando la colección y verificar el checador durante el corte coordinado. La rotación desde el navegador requiere que el propietario confirme la credencial.
 - Buscar el valor antiguo, sin imprimirlo, en repositorio y archivos públicos del checador. Registrar ausencia y rechazo de la clave antigua sin exponerla. La rama actual no incorpora esa clave.
 - Registrar y utilizar una llave WebAuthn en un dispositivo físico, guardar evidencia; repetir al revocarla para confirmar rechazo.
