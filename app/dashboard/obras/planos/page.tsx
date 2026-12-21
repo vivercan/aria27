@@ -47,7 +47,7 @@ const REVISION_OPTIONS = [
 const EMPTY_FORM = {
   obra_id: "", nombre: "", disciplina: "arquitectura", revision: "A",
   tipo_archivo: "pdf", fecha_recepcion: "", responsable: "",
-  observaciones: "", file: null as File | null,
+  observaciones: "", url: "", file: null as File | null,
 };
 
 export default function PlanosPage() {
@@ -58,7 +58,7 @@ export default function PlanosPage() {
   const [loading, setLoading] = useState(true);
   const [guardando, setGuardando] = useState(false);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState<any>({ ...EMPTY_FORM });
+  const [form, setForm] = useState({ ...EMPTY_FORM });
   const [editId, setEditId] = useState<string | null>(null);
   // EX-3 18-Abr-2026: flash canónico via useFlashMessage (wrapper mantiene success/error)
   const { msg: mensaje, flash: _flash } = useFlashMessage(3000);

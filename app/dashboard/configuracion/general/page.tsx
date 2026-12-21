@@ -9,7 +9,7 @@ import AriaBackButton from "@/components/AriaBackButton";
 interface Param { id: string; clave: string; valor: string; descripcion: string; updated_at: string; }
 interface UserInfo { id: string; name: string; email: string; role: string; phone: string; active: boolean; }
 
-const ICONS: Record<string, any> = {
+const ICONS: Record<string, import("lucide-react").LucideIcon> = {
   salario: DollarSign, minimo: DollarSign, aguinaldo: Calendar, vacaciones: Calendar,
   horario: Clock, hora: Clock, tolerancia: Clock, dia_pago: Calendar,
   factor: Settings, modo: Settings, default: Settings

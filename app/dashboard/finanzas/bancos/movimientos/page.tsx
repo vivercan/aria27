@@ -51,18 +51,24 @@ export default function MovimientosBancariosPage() {
   const { msg, flash, clear } = useFlashMessage();
   const [confirmState, setConfirmState] = useState<{ open: boolean; msg: string; onOk: () => void }>({ open: false, msg: "", onOk: () => {} });
 
-  useEffect(() => { loadAll(); }, []);
 
-  async function loadAll() {
-    setLoading(true);
-    const [{ data: c }, { data: m }] = await Promise.all([
+
+  function loadAllRemote() {
+
+    return (Promise.all([
       supabase.from("cuentas_bancarias").select("id, banco, cuenta, empresa").eq("activa", true).order("banco"),
       supabase.from("conciliacion_bancaria").select("*").order("fecha_movimiento", { ascending: false }).limit(500),
-    ]);
+    ])).then(async ([{ data: c }, { data: m }]) => {
     setCuentas((c as Cuenta[]) || []);
     setMovs((m as Movimiento[]) || []);
     setLoading(false);
+
+    });
   }
+
+  function loadAll() { setLoading(true); return loadAllRemote(); }
+
+  useEffect(() => { loadAllRemote(); }, []);
 
   function validar(): boolean {
     const errors: Record<string, string> = {};

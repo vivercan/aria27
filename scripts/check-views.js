@@ -1,4 +1,6 @@
-const { createClient } = require("@supabase/supabase-js");
+// Async imports preserve this CLI entry point without require().
+(async () => {
+const { createClient } = (await import("@supabase/supabase-js"));
 const sb = createClient(
   "https://yhylkvpynzyorqortbkk.supabase.co",
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InloeWxrdnB5bnp5b3Jxb3J0YmtrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUxNjgzOTYsImV4cCI6MjA4MDc0NDM5Nn0.j6R9UeyxJvGUiI5OGSgULYU559dt9lkTeIAxbkeLkIo"
@@ -32,7 +34,7 @@ async function check() {
   const uniqueView = [...new Set((catView||[]).map(c => c.category))];
   console.log("\nCategorías en products (base):", uniqueBase.length);
   console.log("Categorías en Productos (view):", uniqueView.length);
-  
+
   // Las que están en base pero NO en view
   const diff = uniqueBase.filter(c => !uniqueView.includes(c));
   if (diff.length) {
@@ -40,3 +42,5 @@ async function check() {
   }
 }
 check().catch(console.error);
+
+})().catch(error => { console.error(error); process.exitCode = 1; });

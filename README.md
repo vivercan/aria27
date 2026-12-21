@@ -1,5 +1,9 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## AURORA RH
+
+La Fase 1 de sincronización ARIA, lectores y recuperación está en revisión. No está promovida a producción: el lint global conserva errores históricos y faltan pruebas operativas. Código, comandos, evidencia y tablero: [docs/AURORA_WP1.md](docs/AURORA_WP1.md). Decisiones y límites: [DECISIONS.md](DECISIONS.md). Se conserva el avance histórico 17/22; esta fase no incrementa el porcentaje sin verificación real.
+
 ## Getting Started
 
 First, run the development server:

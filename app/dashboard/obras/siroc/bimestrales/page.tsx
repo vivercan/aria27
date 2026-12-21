@@ -54,7 +54,7 @@ function bimestreActual(): { anio: number; bimestre: string } {
   return { anio, bimestre: codes[m] };
 }
 
-const EMPTY: Record<string, unknown> = {
+const EMPTY = {
   siroc_registro_id: "", anio: new Date().getFullYear(), bimestre: bimestreActual().bimestre,
   monto_ejercido_periodo: 0, monto_ejercido_acumulado: 0, trabajadores_promedio: 0,
   fecha_reporte: new Date().toISOString().slice(0, 10), estatus: "PRESENTADO", observaciones: ""
@@ -69,10 +69,10 @@ export default function SirocBimestralesPage() {
   const [loading, setLoading] = useState(true);
   const [guardando, setGuardando] = useState(false);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState<any>(EMPTY);
+  const [form, setForm] = useState(EMPTY);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
-  useEffect(() => { cargar(); }, []);
+
 
   const validar = (): boolean => {
     const errors: Record<string, string> = {};
@@ -89,15 +89,21 @@ export default function SirocBimestralesPage() {
     return Object.keys(errors).length === 0;
   };
 
-  async function cargar() {
-    setLoading(true);
-    const { data: regs } = await supabase.from("siroc_registros").select("id, obra, numero_siroc, importe_total").order("obra");
+  function cargarRemote() {
+
+    return (supabase.from("siroc_registros").select("id, obra, numero_siroc, importe_total").order("obra")).then(async ({ data: regs }) => {
     setRegistros(regs || []);
     const { data, error } = await supabase.from("siroc_bimestrales").select("*").order("anio", { ascending: false }).order("bimestre");
     if (error) log.error("siroc_bimestrales error:", { error: error });
     setBimestres(data || []);
     setLoading(false);
+
+    });
   }
+
+  function cargar() { setLoading(true); return cargarRemote(); }
+
+  useEffect(() => { cargarRemote(); }, []);
 
   async function guardar() {
     if (!validar()) { flash("err", "Por favor corrige los errores en el formulario"); return; }
@@ -241,7 +247,7 @@ export default function SirocBimestralesPage() {
                 {formErrors.siroc_registro_id && <p className="text-red-400 text-xs mt-1">{formErrors.siroc_registro_id}</p>}
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div><label className="text-sm text-[#7f93b0] mb-1 block">Año *</label><input type="number" min="0" value={form.anio} onChange={e => setForm({ ...form, anio: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-amber-500" />{formErrors.anio && <p className="text-red-400 text-xs mt-1">{formErrors.anio}</p>}</div>
+                <div><label className="text-sm text-[#7f93b0] mb-1 block">Año *</label><input type="number" min="0" value={form.anio} onChange={e => setForm({ ...form, anio: Number(e.target.value) })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-amber-500" />{formErrors.anio && <p className="text-red-400 text-xs mt-1">{formErrors.anio}</p>}</div>
                 <div>
                   <label className="text-sm text-[#7f93b0] mb-1 block">Bimestre *</label>
                   <select value={form.bimestre} onChange={e => setForm({ ...form, bimestre: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-amber-500">
@@ -249,9 +255,9 @@ export default function SirocBimestralesPage() {
                   </select>
                   {formErrors.bimestre && <p className="text-red-400 text-xs mt-1">{formErrors.bimestre}</p>}
                 </div>
-                <div><label className="text-sm text-[#7f93b0] mb-1 block">Monto ejercido del periodo ($)</label><input type="number" min="0" value={form.monto_ejercido_periodo} onChange={e => setForm({ ...form, monto_ejercido_periodo: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-amber-500" /></div>
-                <div><label className="text-sm text-[#7f93b0] mb-1 block">Monto ejercido acumulado ($)</label><input type="number" min="0" value={form.monto_ejercido_acumulado} onChange={e => setForm({ ...form, monto_ejercido_acumulado: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-amber-500" /></div>
-                <div><label className="text-sm text-[#7f93b0] mb-1 block">Trabajadores promedio</label><input type="number" min="0" value={form.trabajadores_promedio} onChange={e => setForm({ ...form, trabajadores_promedio: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-amber-500" /></div>
+                <div><label className="text-sm text-[#7f93b0] mb-1 block">Monto ejercido del periodo ($)</label><input type="number" min="0" value={form.monto_ejercido_periodo} onChange={e => setForm({ ...form, monto_ejercido_periodo: Number(e.target.value) })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-amber-500" /></div>
+                <div><label className="text-sm text-[#7f93b0] mb-1 block">Monto ejercido acumulado ($)</label><input type="number" min="0" value={form.monto_ejercido_acumulado} onChange={e => setForm({ ...form, monto_ejercido_acumulado: Number(e.target.value) })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-amber-500" /></div>
+                <div><label className="text-sm text-[#7f93b0] mb-1 block">Trabajadores promedio</label><input type="number" min="0" value={form.trabajadores_promedio} onChange={e => setForm({ ...form, trabajadores_promedio: Number(e.target.value) })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-amber-500" /></div>
                 <div><label className="text-sm text-[#7f93b0] mb-1 block">Fecha de reporte</label><input type="date" value={form.fecha_reporte} onChange={e => setForm({ ...form, fecha_reporte: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-amber-500" /></div>
                 <div className="col-span-2">
                   <label className="text-sm text-[#7f93b0] mb-1 block">Estatus</label>

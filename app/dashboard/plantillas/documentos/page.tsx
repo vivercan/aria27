@@ -38,24 +38,30 @@ export default function DocumentosPage() {
   const [search, setSearch] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [guardando, setGuardando] = useState(false);
-  const [form, setForm] = useState<any>({ ...EMPTY });
+  const [form, setForm] = useState({ ...EMPTY });
   const [obras, setObras] = useState<Obra[]>([]);
   // EX-3 18-Abr-2026: flash canónico via useFlashMessage (wrapper mantiene success/error)
   const { msg: mensaje, flash: _flash } = useFlashMessage(3000);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
-  useEffect(() => { cargar(); cargarObras(); }, []);
 
-  const cargar = async () => {
-    const { data } = await supabase.from("documentos_plantilla").select("*").order("created_at", { ascending: false });
+
+  function cargar() {
+    return (supabase.from("documentos_plantilla").select("*").order("created_at", { ascending: false })).then(async ({ data }) => {
     setDocumentos(data || []);
     setLoading(false);
-  };
 
-  const cargarObras = async () => {
-    const { data } = await supabase.from("centros_trabajo").select("id,nombre").order("nombre");
+    });
+  }
+
+  function cargarObras() {
+    return (supabase.from("centros_trabajo").select("id,nombre").order("nombre")).then(async ({ data }) => {
     setObras(data || []);
-  };
+
+    });
+  }
+
+  useEffect(() => { cargar(); cargarObras(); }, []);
 
   const msg = (tipo: "success" | "error" | "info", texto: string) => _flash(tipo === "success" ? "ok" : "err", texto);
 

@@ -9,13 +9,14 @@ import Link from "next/link";
 type It = { tipo: string; folio: string; titulo: string; estado: string; href: string };
 
 export default function FolioCruzado({ q, ocultarTipo }: { q: string; ocultarTipo?: "Tarea" | "Requisición" }) {
-  const [items, setItems] = useState<It[]>([]);
+  const [result, setResult] = useState<{ query: string; items: It[] }>({ query: "", items: [] });
+  const items = result.query === q ? result.items : [];
   useEffect(() => {
     const m = String(q || "").trim().match(/^(?:#|req-|tar-|\d{4}-)*0*(\d{1,6})$/i);
-    if (!m) { setItems([]); return; }
+    if (!m) return;
     const ctl = new AbortController();
     const t = setTimeout(() => {
-      fetch(`/api/folio?q=${m[1]}`, { credentials: "include", signal: ctl.signal }).then(r => r.ok ? r.json() : { items: [] }).then(j => setItems((j.items || []) as It[])).catch(() => {});
+      fetch(`/api/folio?q=${m[1]}`, { credentials: "include", signal: ctl.signal }).then(r => r.ok ? r.json() : { items: [] }).then(j => { if (!ctl.signal.aborted) setResult({ query: q, items: (j.items || []) as It[] }); }).catch(() => {});
     }, 300);
     return () => { clearTimeout(t); ctl.abort(); };
   }, [q]);

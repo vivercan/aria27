@@ -44,13 +44,13 @@ export default function VacacionesPage() {
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const { msg, flash } = useFlashMessage();
 
-  useEffect(() => { cargarDatos(); }, []);
 
-  const cargarDatos = async () => {
-    const { data: vac } = await supabase
+
+  function cargarDatos() {
+    return (supabase
       .from("vacaciones_empleados")
       .select("*, employee:Personal(full_name, position)")
-      .eq("anio", new Date().getFullYear());
+      .eq("anio", new Date().getFullYear())).then(async ({ data: vac }) => {
     if (vac) setVacaciones(vac);
 
     const { data: sol } = await supabase
@@ -67,7 +67,11 @@ export default function VacacionesPage() {
     if (emps) setEmpleados(emps);
 
     setLoading(false);
-  };
+
+    });
+  }
+
+  useEffect(() => { cargarDatos(); }, []);
 
   const aprobarSolicitud = async (id: string, employee_id: string, dias: number) => {
     // Fase 1: aprobar solicitud (idempotente sobre la misma solicitud)
@@ -158,7 +162,7 @@ export default function VacacionesPage() {
     const ultimoDia = new Date(anioActual, mesActual + 1, 0);
     const diasEnMes = ultimoDia.getDate();
     const primerDiaSemana = primerDia.getDay();
-    
+
     const dias = [];
     for (let i = 0; i < primerDiaSemana; i++) dias.push(null);
     for (let i = 1; i <= diasEnMes; i++) dias.push(i);

@@ -1,4 +1,5 @@
 "use client";
+import { useBrowserQuery } from "@/lib/browser-state";
 /**
  * /dashboard/domenica/plantillas — Plantillas de actividades (ARIA Doménica · 11-Oct-2026)
  * "Arranque de obra en un clic": una plantilla crea todas sus actividades con fechas, responsables, pasos y orden.
@@ -22,12 +23,10 @@ export default function PlantillasPage() {
   const [lista, setLista] = useState<Plantilla[] | null>(null);
   const [usar, setUsar] = useState<Plantilla | null>(null);
   const [editar, setEditar] = useState<{ id?: string; nombre: string; descripcion: string; filas: Fila[] } | null>(null);
-  const [obraInicial, setObraInicial] = useState("");
+  const obraInicial = useBrowserQuery("obra");
 
-  const cargar = useCallback(async () => {
-    try { const r = await api<{ plantillas: Plantilla[] }>("/api/actividades/plantillas"); setLista(r.plantillas); } catch (e) { flash("err", (e as Error).message); setLista([]); }
-  }, [flash]);
-  useEffect(() => { cargar(); try { setObraInicial(new URLSearchParams(window.location.search).get("obra") || ""); } catch { /* */ } }, [cargar]);
+  const cargar = useCallback(() => api<{ plantillas: Plantilla[] }>("/api/actividades/plantillas").then(r => { setLista(r.plantillas); }).catch((e: unknown) => { flash("err", (e as Error).message); setLista([]); }), [flash]);
+  useEffect(() => { cargar(); }, [cargar]);
 
   const borrar = async (p: Plantilla) => {
     if (!window.confirm(`¿Borrar la plantilla "${p.nombre}"? Las actividades que ya creó no se tocan.`)) return;

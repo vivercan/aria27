@@ -128,13 +128,13 @@ describe("calculateObraKPIs", () => {
     const data: ObraData = {
       partidas: [
         { monto: 100000 },
-        { monto: null as any },
-        { monto: undefined as any },
+        { monto: null as unknown as number },
+        { monto: undefined as unknown as number },
       ],
       requisitions: [],
       ocs: [
         { total: 50000 },
-        { total: undefined as any },
+        { total: undefined as unknown as number },
       ],
       nomina: [
         { neto_pagar: 30000 },

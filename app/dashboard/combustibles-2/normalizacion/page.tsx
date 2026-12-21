@@ -20,19 +20,23 @@ export default function NormalizacionPage() {
   const [rows, setRows] = useState<NormRow[]>([]);
   const [loading, setLoading] = useState(true);
 
-  async function cargar() {
-    setLoading(true);
-    const { data } = await supabase
+  function cargarRemote() {
+
+    return (supabase
       .from("vehiculo_normalizacion_pendiente")
       .select("*")
       .eq("status", "PENDIENTE")
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })).then(async ({ data }) => {
     setRows((data || []) as NormRow[]);
     setLoading(false);
+
+    });
   }
+
+  function cargar() { setLoading(true); return cargarRemote(); }
   useEffect(() => {
-    void cargar();
-     
+    void cargarRemote();
+
   }, []);
 
   async function decidir(id: string, status: "APROBADA" | "RECHAZADA") {

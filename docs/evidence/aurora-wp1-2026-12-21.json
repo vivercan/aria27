@@ -1,0 +1,163 @@
+{
+  "date_local": "2026-12-21",
+  "timezone": "America/Mexico_City",
+  "baseline_commit": "85a53b4cdfa63069ec4f5973e0a74512a581db76",
+  "typecheck": {
+    "passed": true,
+    "command": "npm run typecheck"
+  },
+  "tests": {
+    "passed": 684,
+    "files": 62,
+    "aurora_passed": 108,
+    "aurora_previous": 59,
+    "command": "npm test",
+    "faceid_added": 23,
+    "browser_state_added": 6
+  },
+  "lint_global": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 534,
+    "prior_branch_errors": 224,
+    "prior_branch_warnings": 536,
+    "rules_disabled_to_pass": false,
+    "ci_blocking": true
+  },
+  "build": {
+    "passed": true,
+    "command": "npm run build",
+    "environment": "CI placeholder environment; no production secrets"
+  },
+  "sql_syntax": {
+    "passed": true,
+    "parser": "pglast",
+    "migration_statements": 32,
+    "migration_plpgsql_blocks": 8,
+    "test_statements": 5,
+    "test_plpgsql_blocks": 1
+  },
+  "sql_execution": "PASS: both integration suites executed in Supabase and rolled back",
+  "migration_applied": true,
+  "production_promoted": false,
+  "legacy_faceid_credential_rotated": false,
+  "physical_webauthn_verified": false,
+  "smtp_delivery_verified": false,
+  "native_reader_verified": false,
+  "digitalocean_host": {
+    "verified_date_local": "2026-12-21",
+    "droplet_id": 596934195,
+    "name": "aria-faceid",
+    "status": "active",
+    "region": "nyc1",
+    "public_ipv4": "104.248.119.60",
+    "evidence": [
+      "connected account droplet_list",
+      "authenticated DigitalOcean panel"
+    ],
+    "web_console": "operational after owner intervention; pwd and read-only inventory returned output",
+    "administrative_command_execution_verified": true,
+    "server_configuration_changed": false,
+    "read_only_inventory": "scripts/aurora/inspect-faceid-host.py",
+    "inventory_local_output_checks_passed": 5,
+    "inventory_executed_on_droplet": true,
+    "service": "caddy.service",
+    "installation": "/opt/compreface",
+    "application_version_visible": "1.2.0",
+    "existing_proxy_upstream": "localhost:8000",
+    "api_listener_bindings": [
+      "0.0.0.0:8000",
+      "[::]:8000"
+    ],
+    "digitalocean_firewall_count": 0,
+    "host_firewall_verified": false,
+    "external_port_8000_reachability_verified": false,
+    "admin_ui": "authenticated; existing ARIA27 FaceID / FaceID27 dashboard inspected",
+    "browser_api_key_usage_confirmed": [
+      "checador.html",
+      "enroll.html"
+    ],
+    "biometric_records_read": false,
+    "services_restarted": false,
+    "credentials_changed": false,
+    "new_infrastructure_created": false,
+    "official_rotation_source_commit": "d3a324aff0504b010c9f076e9a43a1fd6a50cc5c",
+    "admin_access_confirmed": true
+  },
+  "lint_reconfirmation": {
+    "date_local": "2026-12-21",
+    "errors": 0,
+    "warnings": 534,
+    "command": "npm run lint -- --format json --output-file /tmp/aurora-lint-final.json"
+  },
+  "provider_evidence": {
+    "url": "https://rdap.arin.net/registry/ip/104.248.119.60",
+    "name": "DIGITALOCEAN-104-248-0-0",
+    "handle": "NET-104-248-0-0-1"
+  },
+  "prior_scope_progress": {
+    "verified": 17,
+    "total": 22,
+    "percent_rounded": 77,
+    "changed_by_wp1": false
+  },
+  "faceid_gateway": {
+    "implemented": true,
+    "deployed": false,
+    "enabled_in_production": false,
+    "origin": "https://104.248.119.60.nip.io",
+    "key_storage": "Supabase Vault; service-role RPC only",
+    "secret_in_client": false,
+    "image_limit_bytes": 2097152,
+    "recognition_similarity_threshold": 0.9,
+    "single_face_required": true,
+    "liveness_verified": false,
+    "enrollment_requires_password_and_consent_reference": true,
+    "uncertain_enrollment_not_replayed": true,
+    "sql_concurrency_verified": false,
+    "migration_applied": true,
+    "migration_syntax_statements": 16,
+    "migration_plpgsql_blocks": 6,
+    "rollback_test_syntax_statements": 5,
+    "rollback_test_plpgsql_blocks": 1,
+    "rollback_test_executed": true
+  },
+  "compiled_route_smoke": {
+    "environment": "local compiled Next.js; synthetic CI settings",
+    "login_page_status": 200,
+    "settings_without_session_status": 401,
+    "events_without_session_status": 401,
+    "events_foreign_origin_status": 403,
+    "production_connection_tested": false
+  },
+  "lint_faceid_files": {
+    "errors": 0,
+    "warnings": 0,
+    "max_warnings": 0
+  },
+  "migration_versions": {
+    "aurora_attendance_bridge": "20261221221131",
+    "aurora_faceid_gateway": "20261221221136"
+  },
+  "rollback_cleanup_verified": {
+    "sync_enabled": false,
+    "auto_sync": false,
+    "links": 0,
+    "sync_runs": 0,
+    "reader_receipts": 0,
+    "faceid_configs": 0,
+    "faceid_operations": 0
+  },
+  "database_checks": {
+    "security_coverage": "complete",
+    "performance_coverage": "complete",
+    "health_coverage": "complete",
+    "new_wp1_warning_or_critical_findings": 0,
+    "legacy_findings_remain": true
+  },
+  "ci": {
+    "node": "24",
+    "install": "npm ci --no-audit --no-fund",
+    "lint_blocking": true
+  }
+}

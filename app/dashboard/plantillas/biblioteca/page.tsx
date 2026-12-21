@@ -61,7 +61,7 @@ export default function BibliotecaPlantillasPage() {
   const [filterEstatus, setFilterEstatus] = useState<"ACTIVAS" | "INACTIVAS" | "TODAS">("ACTIVAS");
   const [showForm, setShowForm] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
-  const [form, setForm] = useState<any>({ ...FORM_INIT });
+  const [form, setForm] = useState({ ...FORM_INIT });
   const [file, setFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
   // EX-3 18-Abr-2026: flash canónico via useFlashMessage
@@ -328,7 +328,7 @@ export default function BibliotecaPlantillasPage() {
               {loading ? (
                 <tr><td colSpan={6} className="p-8 text-center"><Loader2 className="w-6 h-6 animate-spin text-aria-accent mx-auto" /></td></tr>
               ) : filtradas.length === 0 ? (
-                <tr><td colSpan={6} className="p-8 text-center text-[#4a6080]">Sin plantillas. Crea la primera con "Nueva plantilla".</td></tr>
+                <tr><td colSpan={6} className="p-8 text-center text-[#4a6080]">Sin plantillas. Crea la primera con &quot;Nueva plantilla&quot;.</td></tr>
               ) : filtradas.map(p => (
                 <tr key={p.id} className={`border-t border-white/[0.05] hover:bg-white/[0.02] ${!p.activo ? "opacity-60" : ""}`}>
                   <td className="p-3">

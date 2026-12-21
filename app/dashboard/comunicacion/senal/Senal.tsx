@@ -1,4 +1,5 @@
 "use client";
+import { useBrowserStorage } from "@/lib/browser-state";
 import { useCallback, useEffect, useState } from "react";
 import {
   herramientas,
@@ -27,26 +28,22 @@ export default function Senal({ preferenceKey }: { preferenceKey: string }) {
   const key = preferenceKey + ".herramientas";
   const [vista, vistaA] = useState("Explorar");
   const [tipo, tipoA] = useState("Todas");
-  const [prefs, guardarEstado] = useState<Preferencias>(inicial);
+  const [storedPrefs, savePrefs] = useBrowserStorage(key, "null");
+  let prefs = inicial;
+  try {
+    const parsed: unknown = JSON.parse(storedPrefs);
+    if (parsed && typeof parsed === "object" && "intereses" in parsed && "marcadas" in parsed &&
+        Array.isArray(parsed.intereses) && parsed.intereses.every(x => typeof x === "string") &&
+        Array.isArray(parsed.marcadas) && parsed.marcadas.every(x => typeof x === "string")) {
+      prefs = { intereses: parsed.intereses, marcadas: parsed.marcadas };
+    }
+  } catch { /* Invalid saved preferences use the defaults. */ }
   const [extra, extraA] = useState<Novedad[]>([]);
   const [estado, estadoA] = useState("");
-  const [ocupado, ocupadoA] = useState(false);
-  useEffect(() => {
-    try {
-      const p = JSON.parse(localStorage.getItem(key) || "null");
-      if (Array.isArray(p?.intereses) && Array.isArray(p?.marcadas))
-        guardarEstado(p);
-    } catch {}
-  }, [key]);
-  function guardar(p: Preferencias) {
-    guardarEstado(p);
-    try {
-      localStorage.setItem(key, JSON.stringify(p));
-    } catch {}
-  }
-  const actualizar = useCallback(async () => {
-    ocupadoA(true);
-    const rs = await Promise.allSettled(fuentes.map(novedadesDe));
+  const [ocupado, ocupadoA] = useState(true);
+  function guardar(p: Preferencias) { savePrefs(JSON.stringify(p)); }
+  const actualizar = useCallback(() => {
+    return (Promise.allSettled(fuentes.map(novedadesDe))).then(async (rs) => {
     const ok = rs.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
     const nuevas = ok.flat();
     if (ok.length) {
@@ -62,6 +59,8 @@ export default function Senal({ preferenceKey }: { preferenceKey: string }) {
           : "Fuentes sin conexión; se conserva la selección verificada.",
     );
     ocupadoA(false);
+
+    });
   }, []);
   useEffect(() => {
     void actualizar();
@@ -194,7 +193,7 @@ export default function Senal({ preferenceKey }: { preferenceKey: string }) {
               <small>Últimos 45 días</small>
               <h2>Lanzamientos con uso práctico</h2>
             </div>
-            <button disabled={ocupado} onClick={actualizar}>
+            <button disabled={ocupado} onClick={() => { ocupadoA(true); void actualizar(); }}>
               {ocupado ? "Consultando…" : "Actualizar"}
             </button>
           </div>

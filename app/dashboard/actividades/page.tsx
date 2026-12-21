@@ -1,4 +1,5 @@
 "use client";
+import { useBrowserStorage } from "@/lib/browser-state";
 /**
  * /dashboard/actividades — Tablero de actividades tipo Monday (10-Oct-2026)
  * Vistas: Mi trabajo (por fecha) · Tablero (columnas por estado, arrastrar en escritorio) · Lista (grupos)
@@ -139,15 +140,17 @@ export default function ActividadesPage() {
 
   const flash = (t: "ok" | "err", m: string) => { setToast({ t, m }); setTimeout(() => setToast(null), 3200); };
 
-  const cargar = useCallback(async () => {
-    const [{ data: a }, { data: c }, { data: u }] = await Promise.all([
+  const cargar = useCallback(() => {
+    return (Promise.all([
       supabase.from("tareas_asignadas").select("*").order("fecha_compromiso", { ascending: true, nullsFirst: false }).limit(1000),
       supabase.from("tarea_checklist").select("id, tarea_id, texto, hecho, orden").order("orden"),
       supabase.from("tarea_actualizaciones").select("tarea_id").limit(5000),
-    ]);
+    ])).then(async ([{ data: a }, { data: c }, { data: u }]) => {
     setActs(((a || []) as Actividad[]).filter(x => String(x.estatus).toUpperCase() !== "CANCELADA"));
     setChk((c || []) as Chk[]);
     const cnt: Record<string, number> = {}; for (const r of (u || []) as { tarea_id: string }[]) cnt[r.tarea_id] = (cnt[r.tarea_id] || 0) + 1; setUpdCount(cnt);
+
+    });
   }, []);
 
   useEffect(() => {
@@ -552,7 +555,7 @@ export default function ActividadesPage() {
           onDeleted={() => { setActs(p => p.filter(x => x.id !== actual.id)); setAbierta(null); flash("ok", "Actividad borrada"); }} flash={flash} />
       )}
 
-      {nueva && me && <Nueva emps={emps} obras={obras} miEmp={miEmp} carga={carga} onClose={() => setNueva(false)} onCreated={async (id, notif) => { setNueva(false); await cargar(); setAbierta(id); flash("ok", notif ? "Creada y avisada por WhatsApp" : "Actividad creada"); }} flash={flash} />}
+      {nueva && me && !loading && <Nueva emps={emps} obras={obras} miEmp={miEmp} carga={carga} onClose={() => setNueva(false)} onCreated={async (id, notif) => { setNueva(false); await cargar(); setAbierta(id); flash("ok", notif ? "Creada y avisada por WhatsApp" : "Actividad creada"); }} flash={flash} />}
 
       {toast && <div className={`fixed left-1/2 -translate-x-1/2 bottom-24 md:bottom-8 z-[80] rounded-xl px-4 py-2.5 text-sm font-medium shadow-2xl ${toast.t === "ok" ? "bg-[#00873f] text-white" : "bg-[#d0304a] text-white"} sobre-verde`}>{toast.m}</div>}
     </div>
@@ -604,9 +607,11 @@ function Ficha({ a, todas, carga, me, emps, obras, checklist, esSuper, onClose, 
   };
 
   useEffect(() => { setAvance(Number(a.avance) || 0); }, [a.avance]);
-  const cargarUpds = useCallback(async () => {
-    const { data } = await supabase.from("tarea_actualizaciones").select("*").eq("tarea_id", a.id).order("created_at", { ascending: false }).limit(100);
+  const cargarUpds = useCallback(() => {
+    return (supabase.from("tarea_actualizaciones").select("*").eq("tarea_id", a.id).order("created_at", { ascending: false }).limit(100)).then(async ({ data }) => {
     setUpds((data || []) as Upd[]);
+
+    });
   }, [a.id]);
   useEffect(() => { cargarUpds(); }, [cargarUpds, a.updated_at]);
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [onClose]);
@@ -823,26 +828,27 @@ function Nueva({ emps, obras, miEmp, carga, onClose, onCreated, flash }: { emps:
   const hoy = new Date();
   const dia = (n: number) => { const d = new Date(hoy); d.setDate(hoy.getDate() + n); return ymd(d); };
   const viernes = (() => { const d = new Date(hoy); const k = (5 - d.getDay() + 7) % 7 || 7; d.setDate(d.getDate() + k); return ymd(d); })();
-  const [f, setF] = useState(() => { let obra = ""; try { obra = new URLSearchParams(window.location.search).get("obra") || ""; } catch { /* */ } return { titulo: "", asignado_id: "", fecha_compromiso: dia(1), hora: "", obra_id: obra, prioridad: "MEDIA", descripcion: "", pasos: "" }; });
+  const [borradorVoz] = useState(() => {
+    try { return JSON.parse(sessionStorage.getItem("dom:voz") || "null") as VozActividad | null; }
+    catch { return null; }
+  });
+  const [f, setF] = useState(() => {
+    let obra = "";
+    try { obra = new URLSearchParams(window.location.search).get("obra") || ""; } catch { /* */ }
+    const per = borradorVoz ? parecido(borradorVoz.persona, emps.map(e => ({ ...e, nombre: e.full_name }))) : null;
+    const ob = borradorVoz ? parecido(borradorVoz.obra, obras) : null;
+    return { titulo: borradorVoz?.titulo || "", asignado_id: per?.id || "", fecha_compromiso: borradorVoz?.fecha || dia(1), hora: "", obra_id: ob?.id || obra, prioridad: borradorVoz?.prioridad || "MEDIA", descripcion: borradorVoz?.descripcion || "", pasos: (borradorVoz?.pasos || []).join("\n") };
+  });
   const [busy, setBusy] = useState(false);
   const [buscaP, setBuscaP] = useState("");
-  const [deVoz, setDeVoz] = useState(false);
-  // Borrador que viene de una nota de voz (botón + › Dictar)
-  useEffect(() => {
-    if (!emps.length) return;
-    let raw: string | null = null; try { raw = sessionStorage.getItem("dom:voz"); } catch { /* */ }
-    if (!raw) return;
-    try {
-      const v = JSON.parse(raw) as VozActividad; sessionStorage.removeItem("dom:voz");
-      const per = parecido(v.persona, emps.map(e => ({ ...e, nombre: e.full_name })));
-      const ob = parecido(v.obra, obras);
-      setF(x => ({ ...x, titulo: v.titulo || x.titulo, descripcion: v.descripcion || "", asignado_id: per?.id || x.asignado_id, obra_id: ob?.id || x.obra_id, fecha_compromiso: v.fecha || x.fecha_compromiso, prioridad: v.prioridad || x.prioridad, pasos: (v.pasos || []).join("\n") }));
-      setDeVoz(true);
-    } catch { /* */ }
-  }, [emps, obras]);
-  // Solo las 5 personas que más usas (y "Yo"); el resto aparece al buscar o con "Ver todas"
-  const [frec, setFrec] = useState<Record<string, number>>({}); const [todas, setTodas] = useState(false);
-  useEffect(() => { try { setFrec(JSON.parse(localStorage.getItem("dom:personas-frec") || "{}")); } catch { /* */ } }, []);
+  const deVoz = !!borradorVoz;
+  useEffect(() => { if (borradorVoz) { try { sessionStorage.removeItem("dom:voz"); } catch { /* */ } } }, [borradorVoz]);
+  const [frecuenciaRaw, guardarFrecuencia] = useBrowserStorage("dom:personas-frec", "{}");
+  const frec = useMemo<Record<string, number>>(() => {
+    try { const parsed: unknown = JSON.parse(frecuenciaRaw); return parsed && typeof parsed === "object" ? Object.fromEntries(Object.entries(parsed).filter((entry): entry is [string, number] => typeof entry[1] === "number" && Number.isFinite(entry[1]))) : {}; }
+    catch { return {}; }
+  }, [frecuenciaRaw]);
+  const [todas, setTodas] = useState(false);
   const personas = useMemo(() => {
     const n = norm(buscaP); if (n) return emps.filter(e => norm(e.full_name).includes(n));
     const orden = [...emps].sort((x, y) => (frec[y.id] || 0) - (frec[x.id] || 0) || (carga[y.id] || 0) - (carga[x.id] || 0));
@@ -867,7 +873,7 @@ function Nueva({ emps, obras, miEmp, carga, onClose, onCreated, flash }: { emps:
     try {
       const r = await api<{ id: string; notificado: boolean; encolado?: boolean }>("/api/actividades", "POST", { ...f, titulo, checklist: f.pasos.split("\n").map(s => s.trim()).filter(Boolean) });
       if (r.encolado) { flash("ok", "Sin señal: la actividad se creará sola al volver la conexión"); onClose(); return; }
-      try { const m = { ...frec, [f.asignado_id]: (frec[f.asignado_id] || 0) + 1 }; localStorage.setItem("dom:personas-frec", JSON.stringify(m)); } catch { /* */ }
+      try { const m = { ...frec, [f.asignado_id]: (frec[f.asignado_id] || 0) + 1 }; guardarFrecuencia(JSON.stringify(m)); } catch { /* */ }
       onCreated(r.id, r.notificado);
     } catch (e) { flash("err", (e as Error).message); setBusy(false); }
   };

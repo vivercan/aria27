@@ -1,6 +1,6 @@
 "use client";
+import { useBrowserStorage } from "@/lib/browser-state";
 
-import { useState, useEffect } from "react";
 import {
   Settings, Bell, Mail, Database, BookOpen, DatabaseBackup, ChevronRight,
 } from "lucide-react";
@@ -45,17 +45,9 @@ const restoreItem: ModuleItem = {
 };
 
 export default function ConfiguracionPage() {
-  const [avanzadoItems, setAvanzadoItems] = useState<ModuleItem[]>(baseAvanzado);
-
-  useEffect(() => {
-    const email =
-      localStorage.getItem("userEmail") ||
-      sessionStorage.getItem("userEmail") ||
-      "";
-    if (RESTORE_EMAILS.includes(email)) {
-      setAvanzadoItems([...baseAvanzado, restoreItem]);
-    }
-  }, []);
+  const [localEmail] = useBrowserStorage("userEmail");
+  const [sessionEmail] = useBrowserStorage("userEmail", "", "session");
+  const avanzadoItems = RESTORE_EMAILS.includes(localEmail || sessionEmail) ? [...baseAvanzado, restoreItem] : baseAvanzado;
 
   const grupos = [
     { label: "Sistema",   modulos: sistemaItems },

@@ -58,17 +58,23 @@ function BitacoraContent() {
     })();
   }, []);
 
-  useEffect(() => { loadEntradas(); }, [obraSel]);
 
-  async function loadEntradas() {
-    setLoading(true);
+
+  function loadEntradasRemote() {
+
     let q = supabase.from("bitacora_obra").select("*").order("fecha", { ascending: false }).order("created_at", { ascending: false }).limit(200);
     if (obraSel) q = q.eq("obra_nombre", obraSel);
-    const { data, error } = await q;
+    return (q).then(async ({ data, error }) => {
     if (error) log.error((error as {message?: string})?.message || "Error desconocido");
     setEntradas((data as Entrada[]) || []);
     setLoading(false);
+
+    });
   }
+
+  function loadEntradas() { setLoading(true); return loadEntradasRemote(); }
+
+  useEffect(() => { loadEntradasRemote(); }, [obraSel]);
 
   async function guardar() {
     if (!obraSel) { flash("err", "Selecciona una obra"); return; }
@@ -120,7 +126,7 @@ function BitacoraContent() {
         }
       />
       <div className="flex items-center gap-3">
-        <select value={obraSel} onChange={e => setObraSel(e.target.value)} className="px-3 py-2 bg-white/[0.04] border border-white/[0.08] rounded-lg text-white text-sm min-w-[280px]">
+        <select value={obraSel} onChange={e => { const next = e.target.value; if (!Object.is(next, obraSel)) { setLoading(true); setObraSel(next); } }} className="px-3 py-2 bg-white/[0.04] border border-white/[0.08] rounded-lg text-white text-sm min-w-[280px]">
           <option value="">- Selecciona obra -</option>
           {obras.map(o => <option key={o.id} value={o.nombre}>{o.nombre}</option>)}
         </select>

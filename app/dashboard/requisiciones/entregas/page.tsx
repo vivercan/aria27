@@ -62,10 +62,10 @@ export default function EntregasPage() {
   });
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
-  useEffect(() => { cargarDatos(); }, []);
 
-  const cargarDatos = async () => {
-    const { data } = await supabase.from("entregas").select("*").order("created_at", { ascending: false });
+
+  function cargarDatos() {
+    return (supabase.from("entregas").select("*").order("created_at", { ascending: false })).then(async ({ data }) => {
     if (data) setEntregas(data);
 
     const { data: obrasData } = await supabase.from("centros_trabajo").select("id, name:nombre").eq("activo", true);
@@ -77,7 +77,11 @@ export default function EntregasPage() {
     const num = (data?.length || 0) + 1;
     setFolio(`ENT-${String(num).padStart(5, "0")}`);
     setLoading(false);
-  };
+
+    });
+  }
+
+  useEffect(() => { cargarDatos(); }, []);
 
   const agregarMaterial = () => {
     setForm({...form, materiales: [...form.materiales, { producto: "", cantidad_pedida: 0, cantidad_recibida: 0, observacion: "" }]});
@@ -315,7 +319,7 @@ export default function EntregasPage() {
               <h2 className="text-xl font-bold text-white">Detalle de Entrega</h2>
               <span className="text-aria-accent font-mono">{showDetalle.folio}</span>
             </div>
-            
+
             {/* Vínculo a OC */}
             {showDetalle.purchase_order_folio && (
               <div className="mb-4 p-3 rounded-xl bg-aria-accent-bg border border-aria-accent/20">

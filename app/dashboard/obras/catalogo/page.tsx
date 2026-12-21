@@ -74,7 +74,7 @@ function CatalogoObrasPageWeb() {
   const [filtroEstado, setFiltroEstado] = useState<string>("ACTIVAS");
   const [showForm, setShowForm] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
-  const [form, setForm] = useState<any>({ ...FORM_INIT });
+  const [form, setForm] = useState({ ...FORM_INIT });
   const [saving, setSaving] = useState(false);
   // EX-3 18-Abr-2026: flash canónico via useFlashMessage
   const { msg, flash } = useFlashMessage(2500);
@@ -169,7 +169,7 @@ function CatalogoObrasPageWeb() {
       direccion: o.direccion || "",
       cliente: o.cliente || "",
       estado: o.estado || "ACTIVA",
-      presupuesto: o.presupuesto ?? "",
+      presupuesto: o.presupuesto != null ? String(o.presupuesto) : "",
       fecha_inicio: o.fecha_inicio || "",
       fecha_fin: o.fecha_fin || "",
       descripcion: o.descripcion || "",

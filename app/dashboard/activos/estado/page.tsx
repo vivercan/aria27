@@ -11,20 +11,23 @@ import PageHeader from "@/components/ui/PageHeader";
 
 export default function EstadoActivosPage() {
   const log = clientLogger("ESTADO");
-  const [activos, setActivos] = useState<any[]>([]);
+  const [activos, setActivos] = useState<{ id: string; estado: string | null; nombre?: string; name?: string; categoria?: string; category?: string; ubicacion?: string; location?: string }[]>([]);
   const [loading, setLoading] = useState(true);
   const [filtro, setFiltro] = useState("todos");
   const [saving, setSaving] = useState<string | null>(null);
   const { msg, flash, clear } = useFlashMessage();
 
-  useEffect(() => { load(); }, []);
 
-  const load = async () => {
-    const { data, error } = await supabase.from("activos").select("*").order("nombre");
+
+  function load() {
+    return supabase.from("activos").select("*").order("nombre").then(({ data, error }) => {
     if (error) { log.error("Error loading activos:", { error: error?.message }); setLoading(false); return; }
     if (data) setActivos(data);
     setLoading(false);
-  };
+    });
+  }
+
+  useEffect(() => { load(); }, []);
 
   const cambiarEstado = async (id: string, nuevoEstado: string) => {
     setSaving(id);

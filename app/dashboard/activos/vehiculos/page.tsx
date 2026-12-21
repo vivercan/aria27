@@ -74,18 +74,22 @@ export default function VehiculosPage() {
   const { msg, flash } = useFlashMessage();
   const { showModal: showForm, editId, form, saving: guardando, openNew, openEdit, closeModal, setForm, setSaving: setGuardando } = useEntityForm(EMPTY_FORM);
 
-  useEffect(() => { cargar(); }, []);
 
-  const cargar = async () => {
-    const { data, error } = await supabase
+
+  function cargar() {
+    return (supabase
       .from("activos")
       .select("*")
       .in("tipo", ["VEHICULO", "MAQUINARIA"])
-      .order("nombre");
+      .order("nombre")).then(async ({ data, error }) => {
     if (error) log.error("Error:", (error as {message?: string})?.message || "Unknown error");
     if (data) setVehiculos(data);
     setLoading(false);
-  };
+
+    });
+  }
+
+  useEffect(() => { cargar(); }, []);
 
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 

@@ -30,16 +30,20 @@ export default function MonitoringPage() {
   const [filterCat, setFilterCat] = useState<string>("");
   const [filterStatus, setFilterStatus] = useState<string>("");
 
-  const load = async () => {
-    setLoading(true);
+  const loadRemote = () => {
+
     let q = supabase.from("monitoring_log").select("*").order("created_at", { ascending: false }).limit(300);
     if (filterCat) q = q.eq("category", filterCat);
     if (filterStatus) q = q.eq("status", filterStatus);
-    const { data } = await q;
+    return (q).then(async ({ data }) => {
     setRows((data as MonRow[]) || []);
     setLoading(false);
+
+    });
   };
-  useEffect(() => { load(); }, [filterCat, filterStatus]);
+
+  function load() { setLoading(true); return loadRemote(); }
+  useEffect(() => { loadRemote(); }, [filterCat, filterStatus]);
 
   // Calcular ultima corrida (run_id mas reciente)
   const ultimaCorrida = rows.length > 0 ? rows[0].run_id : null;
@@ -86,11 +90,11 @@ export default function MonitoringPage() {
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <select value={filterCat} onChange={e => setFilterCat(e.target.value)} className="px-3 py-2 bg-[#0a1628] border border-white/[0.08] rounded text-white text-sm">
+        <select value={filterCat} onChange={e => { const next = e.target.value; if (!Object.is(next, filterCat)) { setLoading(true); setFilterCat(next); } }} className="px-3 py-2 bg-[#0a1628] border border-white/[0.08] rounded text-white text-sm">
           <option value="">Todas las categorias</option>
           {["HEALTH", "SMOKE_CRUD", "CONTRACT", "PEN_TEST", "ENV"].map(c => <option key={c} value={c}>{c}</option>)}
         </select>
-        <select value={filterStatus} onChange={e => setFilterStatus(e.target.value)} className="px-3 py-2 bg-[#0a1628] border border-white/[0.08] rounded text-white text-sm">
+        <select value={filterStatus} onChange={e => { const next = e.target.value; if (!Object.is(next, filterStatus)) { setLoading(true); setFilterStatus(next); } }} className="px-3 py-2 bg-[#0a1628] border border-white/[0.08] rounded text-white text-sm">
           <option value="">Todos los estados</option>
           <option value="ok">OK</option>
           <option value="warn">Warning</option>

@@ -1,5 +1,7 @@
-const { createClient } = require("@supabase/supabase-js");
-require("dotenv").config({ path: ".env.local" });
+// Async imports preserve this CLI entry point without require().
+(async () => {
+const { createClient } = (await import("@supabase/supabase-js"));
+(await import("dotenv")).config({ path: ".env.local" });
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -37,3 +39,5 @@ async function run() {
 }
 
 run();
+
+})().catch(error => { console.error(error); process.exitCode = 1; });

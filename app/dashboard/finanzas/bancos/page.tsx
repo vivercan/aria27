@@ -42,18 +42,24 @@ export default function BancosPage() {
   const [showInactivas, setShowInactivas] = useState(false);
   const [form, setForm] = useState({ ...FORM_INIT });
 
-  useEffect(() => { loadData(); }, []);
 
-  async function loadData() {
-    setLoading(true);
-    const { data, error } = await supabase.from("cuentas_bancarias").select("*").order("activa", { ascending: false }).order("banco");
+
+  function loadDataRemote() {
+
+    return (supabase.from("cuentas_bancarias").select("*").order("activa", { ascending: false }).order("banco")).then(async ({ data, error }) => {
     if (error) {
       flash("err", "Error cargando cuentas bancarias: " + (error.message || "desconocido"));
     } else {
       setCuentas((data as CuentaBancaria[]) || []);
     }
     setLoading(false);
+
+    });
   }
+
+  function loadData() { setLoading(true); return loadDataRemote(); }
+
+  useEffect(() => { loadDataRemote(); }, []);
 
   function resetForm() {
     setForm({ ...FORM_INIT });
@@ -251,7 +257,7 @@ export default function BancosPage() {
               {loading ? (
                 <tr><td colSpan={9} className="p-8 text-center text-[#7f93b0]"><Loader2 className="w-6 h-6 animate-spin text-aria-accent mx-auto" /></td></tr>
               ) : cuentasMostradas.length === 0 ? (
-                <tr><td colSpan={9} className="p-8 text-center text-[#7f93b0]">Sin cuentas. Agrega la primera con "Nueva Cuenta".</td></tr>
+                <tr><td colSpan={9} className="p-8 text-center text-[#7f93b0]">Sin cuentas. Agrega la primera con &quot;Nueva Cuenta&quot;.</td></tr>
               ) : cuentasMostradas.map(c => (
                 <tr key={c.id} className={`border-t border-white/[0.05] hover:bg-white/[0.02] ${c.activa === false ? "opacity-50" : ""}`}>
                   <td className="p-3">

@@ -1,28 +1,14 @@
 "use client";
 import { useTheme } from "@/contexts/ThemeContext";
-import { useEffect, useState } from "react";
+// Fixed distribution keeps the animation stable across renders and hydration.
+const particles = Array.from({ length: 20 }, (_, id) => ({
+  id, x: (id * 37 + 13) % 100, y: (id * 61 + 7) % 100,
+  delay: ((id * 17) % 80) / 10, size: 28 + (id * 7) % 24,
+  duration: 10 + ((id * 11) % 50) / 10,
+}));
 
 const SeasonEffects = () => {
   const { season } = useTheme();
-  const [particles, setParticles] = useState<Array<{ id: number; x: number; y: number; delay: number; size: number }>>([]);
-
-  useEffect(() => {
-    if (season === "normal") {
-      setParticles([]);
-      return;
-    }
-    
-    // 20 partículas más grandes
-    const newParticles = Array.from({ length: 20 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      delay: Math.random() * 8,
-      size: 28 + Math.random() * 24, // 28px a 52px
-    }));
-    setParticles(newParticles);
-  }, [season]);
-
   if (season === "normal" || particles.length === 0) return null;
 
   const getEmoji = () => {
@@ -48,7 +34,7 @@ const SeasonEffects = () => {
             top: `${p.y}%`,
             fontSize: `${p.size}px`,
             animationDelay: `${p.delay}s`,
-            animationDuration: `${10 + Math.random() * 5}s`,
+            animationDuration: `${p.duration}s`,
             opacity: 0.4,
           }}
         >

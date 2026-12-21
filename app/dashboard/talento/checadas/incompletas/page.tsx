@@ -136,7 +136,7 @@ export default function IncompletasPage() {
         if (res.ok) creadas++;
       } catch (e: unknown) {}
     }
-    
+
         setProcesando(null);
         setMensaje({ tipo: "success", texto: `✓ ${creadas} asistencias creadas` });
         await cargarDatos();
@@ -167,7 +167,7 @@ export default function IncompletasPage() {
         if (res.ok) completadas++;
       } catch (e: unknown) {}
     }
-    
+
         setProcesando(null);
         setMensaje({ tipo: "success", texto: `✓ ${completadas} salidas registradas` });
         await cargarDatos();
@@ -305,7 +305,7 @@ export default function IncompletasPage() {
       <div className="p-4 rounded-xl bg-aria-primary/10 border border-aria-primary/20">
         <p className="text-aria-accent text-sm">
           <strong>Nota:</strong> Los días sin registro se crean con horario estándar 08:00-18:00.
-          Después de corregir, regresa a Nómina y haz clic en "Generar Pre-nómina" para actualizar.
+          Después de corregir, regresa a Nómina y haz clic en &quot;Generar Pre-nómina&quot; para actualizar.
         </p>
       </div>
 

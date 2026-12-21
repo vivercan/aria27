@@ -1,4 +1,5 @@
 "use client";
+import { useBrowserQuery } from "@/lib/browser-state";
 import { clientLogger } from "@/lib/client-logger";
 import DeleteModal from "@/components/DeleteModal";
 import { useDeletePermission } from "@/lib/use-delete-permission";
@@ -74,15 +75,9 @@ export default function ActivosCatalogoPage() {
   const [obras, setObras] = useState<{id: number; name: string}[]>([]);
   const [loading, setLoading] = useState(true);
   const [busqueda, setBusqueda] = useState("");
-  const [tipoFiltro, setTipoFiltro] = useState("TODOS");
-
-  // 21-Abr-2026: si viene ?tipo=HERRAMIENTA del banner de inventario, aterrizar prefiltrado
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const qs = new URLSearchParams(window.location.search);
-    const t = qs.get("tipo");
-    if (t && TIPOS.includes(t.toUpperCase())) setTipoFiltro(t.toUpperCase());
-  }, []);
+  const tipoUrl = useBrowserQuery("tipo").toUpperCase();
+  const [tipoElegido, setTipoFiltro] = useState<string | null>(null);
+  const tipoFiltro = tipoElegido ?? (TIPOS.includes(tipoUrl) ? tipoUrl : "TODOS");
 
   // Modales
   const [showModalActivo, setShowModalActivo] = useState(false);
@@ -108,10 +103,10 @@ export default function ActivosCatalogoPage() {
   const [erroresAsignacion, setErroresAsignacion] = useState<Record<string, string>>({});
   const [erroresMantenimiento, setErroresMantenimiento] = useState<Record<string, string>>({});
 
-  useEffect(() => { cargarDatos(); }, []);
 
-  const cargarDatos = async () => {
-    const { data: act, error: actError } = await supabase.from("activos").select("*").eq("activo", true).order("codigo");
+
+  function cargarDatos() {
+    return (supabase.from("activos").select("*").eq("activo", true).order("codigo")).then(async ({ data: act, error: actError }) => {
     if (actError) {
       log.error("Error loading activos:", { error: actError?.message });
     } else if (act) {
@@ -147,7 +142,11 @@ export default function ActivosCatalogoPage() {
     }
 
     setLoading(false);
-  };
+
+    });
+  }
+
+  useEffect(() => { cargarDatos(); }, []);
 
   // === CRUD ACTIVOS ===
   const validarActivo = (): boolean => {

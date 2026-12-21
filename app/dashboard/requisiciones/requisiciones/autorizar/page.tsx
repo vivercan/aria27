@@ -43,19 +43,23 @@ export default function AuthorizeRequisicionesPage() {
   const [comments, setComments] = useState("");
   const userEmail = typeof window !== "undefined" ? (localStorage.getItem("userEmail") || "sistema@aria27") : "sistema@aria27";
 
-  useEffect(() => {
-    loadPending();
-  }, []);
 
-  const loadPending = async () => {
-    const { data } = await supabase
+
+  function loadPending() {
+    return (supabase
       .from("Requisiciones")
       .select("*")
       .in("status", ["PENDIENTE", "EN_AUTORIZACION"])
-      .order("created_at", { ascending: true });
+      .order("created_at", { ascending: true })).then(async ({ data }) => {
     setRequisiciones((data || []) as Requisition[]);
     setLoading(false);
-  };
+
+    });
+  }
+
+  useEffect(() => {
+    loadPending();
+  }, []);
 
   const selectReq = async (req: Requisition) => {
     setSelectedReq(req);

@@ -1,7 +1,9 @@
-const { createClient } = require("@supabase/supabase-js");
-const fs = require("fs");
-const { parse } = require("csv-parse/sync");
-require("dotenv").config({ path: ".env.local" });
+// Async imports preserve this CLI entry point without require().
+(async () => {
+const { createClient } = (await import("@supabase/supabase-js"));
+const fs = (await import("fs"));
+const { parse } = (await import("csv-parse/sync"));
+(await import("dotenv")).config({ path: ".env.local" });
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -103,3 +105,5 @@ async function seedCostCenters() {
     process.exit(1);
   }
 })();
+
+})().catch(error => { console.error(error); process.exitCode = 1; });

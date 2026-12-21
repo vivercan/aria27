@@ -20,6 +20,9 @@ import { traerTodo } from "@/lib/traer-todo";
 interface Product { id:number; sku:string; name:string; description:string|null; unit:string; category:string|null; }
 interface SupplierInfo { id:number; name:string; }
 interface SupplierOption { id:number; name:string; }
+interface SupplierDetail extends SupplierInfo { phone: string | null; email: string | null; ciudad: string | null; estado: string | null; whatsapp: string | null; credit_days: number | null; razon_social: string | null; }
+interface ProductSupplier { supplier_id: number; precio_referencia: number | null; tiempo_entrega_dias: number | null; es_proveedor_preferido: boolean; suppliers: SupplierDetail | null; }
+interface ParsedProduct { sku?: string; name: string; description?: string; unit?: string; category?: string; price?: number; }
 const PAGE_SIZE = 50;
 const UNITS = ["PIEZA","LITRO","METRO","METRO_CUBICO","METRO_CUADRADO","KILO","TONELADA","SACO","CUBETA_19L","ROLLO","TRAMO","JUEGO","PAR","CAJA","PAQUETE","VIAJE","SERVICIO","GLOBAL","LOTE","GALON","BOLSA","BOTE"];
 
@@ -36,9 +39,9 @@ function ProductosPageWeb() {
   const [currentPage,setCurrentPage]=useState(1);
   const [supplierMap,setSupplierMap]=useState<Record<number,SupplierInfo[]>>({});
   const [selectedProduct,setSelectedProduct]=useState<Product|null>(null);
-  const [productSuppliers,setProductSuppliers]=useState<any[]>([]);
+  const [productSuppliers,setProductSuppliers]=useState<ProductSupplier[]>([]);
   const [loadingDetail,setLoadingDetail]=useState(false);
-  const [supplierModal,setSupplierModal]=useState<any|null>(null);
+  const [supplierModal,setSupplierModal]=useState<SupplierDetail|null>(null);
   const [composerOpen,setComposerOpen]=useState(false);
   const [composerSubject,setComposerSubject]=useState("");
   const [composerBody,setComposerBody]=useState("");
@@ -59,7 +62,7 @@ function ProductosPageWeb() {
   const [uploadFile,setUploadFile]=useState<File|null>(null);
   const [uploadSuppId,setUploadSuppId]=useState("");
   const [parsing,setParsing]=useState(false);
-  const [parsedProducts,setParsedProducts]=useState<any[]>([]);
+  const [parsedProducts,setParsedProducts]=useState<ParsedProduct[]>([]);
   const [savingParsed,setSavingParsed]=useState(false);
   const [savedCount,setSavedCount]=useState(0);
   const [parseError,setParseError]=useState("");
@@ -94,7 +97,7 @@ function ProductosPageWeb() {
     if(data){setProducts(data);setTotalCount(count||0);
       const ids=data.map(p=>p.id);
       if(ids.length>0){const{data:psData}=await supabase.from("product_suppliers").select("product_id,suppliers(id,name)").in("product_id",ids);
-        if(psData){const map:Record<number,SupplierInfo[]>={};psData.forEach((ps:any)=>{if(!map[ps.product_id])map[ps.product_id]=[];const s=ps.suppliers;if(s&&!map[ps.product_id].find((x:SupplierInfo)=>x.id===s.id))map[ps.product_id].push({id:s.id,name:s.name});});setSupplierMap(map);}
+        if(psData){const map:Record<number,SupplierInfo[]>={};psData.forEach((ps)=>{if(!map[ps.product_id])map[ps.product_id]=[];const s=Array.isArray(ps.suppliers)?ps.suppliers[0]:ps.suppliers;if(s&&!map[ps.product_id].find((x:SupplierInfo)=>x.id===s.id))map[ps.product_id].push({id:s.id,name:s.name});});setSupplierMap(map);}
       }
     }
     setLoading(false);
@@ -107,18 +110,18 @@ function ProductosPageWeb() {
   const openDetail=async(product:Product)=>{
     setSelectedProduct(product);setLoadingDetail(true);
     const{data}=await supabase.from("product_suppliers").select("supplier_id,precio_referencia,tiempo_entrega_dias,es_proveedor_preferido,suppliers(id,name,phone,email,ciudad,estado,whatsapp,credit_days,razon_social)").eq("product_id",product.id);
-    setProductSuppliers(data||[]);setLoadingDetail(false);
+    setProductSuppliers((data||[]).map(ps=>({...ps, suppliers: Array.isArray(ps.suppliers) ? ps.suppliers[0] || null : ps.suppliers})));setLoadingDetail(false);
   };
 
   const exportToExcel=async(mode:"all"|"category")=>{
     setExporting(true);setShowExportMenu(false);
-    let all:any[]=[];let from=0;
+    let all:Omit<Product,"id">[]=[];let from=0;
     while(true){let q=supabase.from("products").select("sku,name,description,unit,category").order("category").order("name").range(from,from+999);
       if(mode==="category"&&category)q=q.eq("category",category);
       if(debouncedSearch.trim())q=q.or(`name.ilike.%${debouncedSearch.trim()}%,sku.ilike.%${debouncedSearch.trim()}%`);
       const{data}=await q;if(!data||data.length===0)break;all=all.concat(data);if(data.length<1000)break;from+=1000;
     }
-    const rows=all.map((p:any)=>({SKU:p.sku||"",NOMBRE:p.name||"",DESCRIPCIÓN:p.description||"",UNIDAD:p.unit||"",CATEGORÍA:p.category||""}));
+    const rows=all.map((p)=>({SKU:p.sku||"",NOMBRE:p.name||"",DESCRIPCIÓN:p.description||"",UNIDAD:p.unit||"",CATEGORÍA:p.category||""}));
     const ws=XLSX.utils.json_to_sheet(rows);ws["!cols"]=[{wch:14},{wch:45},{wch:35},{wch:14},{wch:28}];
     const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,mode==="category"&&category?category.substring(0,31):"Catálogo completo");
     XLSX.writeFile(wb,mode==="category"&&category?`catalogo_${category.replace(/\s/g,"_")}_${new Date().toISOString().split("T")[0]}.xlsx`:`catalogo_aria27_completo_${new Date().toISOString().split("T")[0]}.xlsx`);
@@ -338,7 +341,7 @@ IMPORTANTE: Responde SOLO con el JSON array, sin texto adicional, sin markdown, 
               <h3 className="text-xs font-semibold text-white flex items-center gap-1.5 mb-2"><Truck className="w-3.5 h-3.5 text-aria-accent"/>Proveedores<span className="ml-auto text-[10px] text-[#4a6080]">{loadingDetail?"...":productSuppliers.length}</span></h3>
               {loadingDetail?(<div className="flex justify-center py-6"><Loader2 className="w-4 h-4 animate-spin text-aria-accent"/></div>
               ):productSuppliers.length===0?(<div className="text-center py-4 bg-white/[0.02] rounded-lg border border-white/[0.04]"><Truck className="w-6 h-6 text-[#4a6080] mx-auto mb-1"/><p className="text-[#4a6080] text-xs">Sin proveedores</p></div>
-              ):(<div className="space-y-1.5">{productSuppliers.map((ps:any,idx:number)=>(<button key={idx} type="button" onClick={()=>{setSupplierModal(ps.suppliers);setComposerOpen(false);}} className={`w-full text-left p-2.5 rounded-lg border transition-colors ${ps.es_proveedor_preferido?"bg-emerald-500/[0.06] border-emerald-500/20 hover:bg-emerald-500/[0.10]":"bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.06]"}`}>
+              ):(<div className="space-y-1.5">{productSuppliers.map((ps,idx:number)=>(<button key={idx} type="button" onClick={()=>{setSupplierModal(ps.suppliers);setComposerOpen(false);}} className={`w-full text-left p-2.5 rounded-lg border transition-colors ${ps.es_proveedor_preferido?"bg-emerald-500/[0.06] border-emerald-500/20 hover:bg-emerald-500/[0.10]":"bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.06]"}`}>
                 <div className="flex items-center gap-2">
                   <div className="w-7 h-7 rounded-lg bg-emerald-500/20 flex items-center justify-center flex-shrink-0"><Building2 className="w-3.5 h-3.5 text-aria-accent"/></div>
                   <div className="flex-1 min-w-0">
@@ -444,8 +447,8 @@ IMPORTANTE: Responde SOLO con el JSON array, sin texto adicional, sin markdown, 
                         flash("ok", "Correo enviado a " + supplierModal.email);
                         setSupplierModal(null);
                         setComposerOpen(false);
-                      } catch (e:any) {
-                        flash("err", "No se pudo enviar: " + (e.message||"error"));
+                      } catch (e:unknown) {
+                        flash("err", "No se pudo enviar: " + (e instanceof Error ? e.message : "error"));
                       } finally {
                         setSendingMail(false);
                       }
@@ -575,7 +578,7 @@ IMPORTANTE: Responde SOLO con el JSON array, sin texto adicional, sin markdown, 
                       <th className="text-left py-1 pl-2">SKU</th><th className="text-left py-1">Nombre</th><th className="text-left py-1">Unidad</th><th className="text-left py-1">Categoría</th><th className="text-right py-1 pr-2">Precio</th>
                     </tr></thead>
                     <tbody className="text-xs">
-                      {parsedProducts.map((p:any,i:number)=>(
+                      {parsedProducts.map((p,i)=>(
                         <tr key={i} className="border-b border-white/[0.02] h-[28px]">
                           <td className="pl-2 font-mono text-[10px] text-[#4a6080]">{p.sku||"auto"}</td>
                           <td className="text-white">{p.name}</td>
@@ -610,7 +613,7 @@ IMPORTANTE: Responde SOLO con el JSON array, sin texto adicional, sin markdown, 
   );
 }
 
-function DataRow({ icon: Icon, label, value }: { icon: any; label: string; value: string }) {
+function DataRow({ icon: Icon, label, value }: { icon: import("lucide-react").LucideIcon; label: string; value: string }) {
   return (
     <div className="flex items-start gap-2.5">
       <Icon className="w-3.5 h-3.5 text-[#7f93b0] mt-0.5 flex-shrink-0"/>

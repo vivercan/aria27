@@ -53,7 +53,7 @@ export default function ClientesPage() {
   const [filtroEstatus, setFiltroEstatus] = useState<"ACTIVOS" | "INACTIVOS" | "TODOS">("ACTIVOS");
   const [showForm, setShowForm] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
-  const [form, setForm] = useState<any>({ ...FORM_INIT });
+  const [form, setForm] = useState({ ...FORM_INIT });
   const [saving, setSaving] = useState(false);
   // EX-3 18-Abr-2026: flash canónico via useFlashMessage
   const { msg, flash } = useFlashMessage(2800);
@@ -61,14 +61,14 @@ export default function ClientesPage() {
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [confirmState, setConfirmState] = useState<{ open: boolean; msg: string; onOk: () => void }>({ open: false, msg: "", onOk: () => {} });
 
-  useEffect(() => { cargar(); }, []);
 
-  const cargar = async () => {
-    setLoading(true);
-    const { data, error } = await supabase
+
+  function cargarRemote() {
+
+    return (supabase
       .from("clientes")
       .select("*")
-      .order("nombre");
+      .order("nombre")).then(async ({ data, error }) => {
     if (error) {
       if ((error as {code?: string}).code === "42P01") {
         flash("err", "Falta crear tabla clientes. Ver sql/clientes_plantillas.sql");
@@ -80,7 +80,13 @@ export default function ClientesPage() {
       setClientes(data as Cliente[]);
     }
     setLoading(false);
-  };
+
+    });
+  }
+
+  function cargar() { setLoading(true); return cargarRemote(); }
+
+  useEffect(() => { cargarRemote(); }, []);
 
   const reset = () => { setForm({ ...FORM_INIT }); setEditId(null); setShowForm(false); };
 
@@ -102,7 +108,7 @@ export default function ClientesPage() {
   const validar = (): boolean => {
     const errors: Record<string, string> = {};
     if (!form.nombre?.trim()) errors.nombre = "El nombre / razón social es obligatorio";
-    if (form.dias_credito && (isNaN(parseInt(form.dias_credito)) || parseInt(form.dias_credito) < 0)) {
+    if (form.dias_credito && (isNaN(Number(form.dias_credito)) || Number(form.dias_credito) < 0)) {
       errors.dias_credito = "Días de crédito debe ser >= 0";
     }
     setFormErrors(errors);
@@ -250,7 +256,7 @@ export default function ClientesPage() {
             </div>
             <div>
               <label className="text-xs text-[#7f93b0] mb-1 block">Días de crédito</label>
-              <input type="number" min="0" value={form.dias_credito} onChange={e => setForm({ ...form, dias_credito: e.target.value })} className="w-full px-3 py-2 bg-white/[0.04] border border-white/[0.08] rounded-lg text-white text-sm" />
+              <input type="number" min="0" value={form.dias_credito} onChange={e => setForm({ ...form, dias_credito: Number(e.target.value) })} className="w-full px-3 py-2 bg-white/[0.04] border border-white/[0.08] rounded-lg text-white text-sm" />
               {formErrors.dias_credito && <p className="text-red-400 text-xs mt-1">{formErrors.dias_credito}</p>}
             </div>
             <div>

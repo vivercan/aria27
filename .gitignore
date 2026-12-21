@@ -66,3 +66,6 @@ ARIA27_EXTRACCION_TOTAL.txt
 .env.production
 
 .fuse_hidden*
+
+# Supabase CLI local state
+supabase/.temp/

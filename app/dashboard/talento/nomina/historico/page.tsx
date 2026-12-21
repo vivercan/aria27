@@ -37,7 +37,7 @@ export default function HistoricoNominaPage() {
   const [filtroAnio, setFiltroAnio] = useState<string>("");
   const [anios, setAnios] = useState<number[]>([]);
 
-  useEffect(() => { cargarDatos(); }, []);
+
 
   const exportarCSV = () => {
     const filas = vistaAcumulado ? acumuladoPorEmpleado.map(e => ({
@@ -62,15 +62,15 @@ export default function HistoricoNominaPage() {
     a.click(); URL.revokeObjectURL(url);
   };
 
-  const cargarDatos = async () => {
-    setLoading(true);
-    const { data } = await supabase
+  function cargarDatosRemote() {
+
+    return (supabase
       .from("nomina_historico")
       .select("*")
       .order("anio", { ascending: false })
       .order("semana", { ascending: false })
-      .order("nombre");
-    
+      .order("nombre")).then(async ({ data }) => {
+
     if (data) {
       setRegistros(data);
       // Extraer semanas únicas con totales
@@ -89,7 +89,12 @@ export default function HistoricoNominaPage() {
       setAnios([...new Set(data.map(r => r.anio))].sort((a,b) => b-a));
     }
     setLoading(false);
-  };
+
+    });
+  }
+
+
+  useEffect(() => { cargarDatosRemote(); }, []);
 
   const registrosFiltrados = registros.filter(r => {
     if (filtroAnio && String(r.anio) !== filtroAnio) return false;

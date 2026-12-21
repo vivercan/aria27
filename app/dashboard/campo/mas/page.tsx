@@ -1,4 +1,5 @@
 "use client";
+import { useBrowserStorage } from "@/lib/browser-state";
 /**
  * /dashboard/campo/mas — "Más" de Doménica 27 (10-Oct-2026)
  * Reemplaza al menu de la web en el celular: solo lo del dia a dia, por rol, mas ajustes (tema, avisos, salir).
@@ -57,9 +58,8 @@ export default function MasPage() {
   const [me, setMe] = useState<{ email: string; role: string; name: string; permissions: UserPermissions } | null>(null);
   const tema = useTemaDom();
   // Tamaño de letra (para quien ve mejor con letra grande)
-  const [letra, setLetra] = useState<"normal" | "grande">("normal");
-  useEffect(() => { try { setLetra(localStorage.getItem("dom:letra") === "grande" ? "grande" : "normal"); } catch { /* */ } }, []);
-  const cambiarLetra = (l: "normal" | "grande") => { setLetra(l); try { localStorage.setItem("dom:letra", l); } catch { /* */ } document.documentElement.classList.toggle("dom-letra-grande", l === "grande"); };
+  const [letra, setLetra] = useBrowserStorage("dom:letra", "normal");
+  const cambiarLetra = (l: "normal" | "grande") => { setLetra(l); document.documentElement.classList.toggle("dom-letra-grande", l === "grande"); };
   const [push, setPush] = useState(""); const [pushMsg, setPushMsg] = useState("");
   const [prueba, setPrueba] = useState<{ disponible: boolean; activo?: boolean }>({ disponible: false });
   useEffect(() => { fetch("/api/auth/modo-prueba", { credentials: "include" }).then(r => r.ok ? r.json() : { disponible: false }).then(setPrueba).catch(() => {}); }, []);

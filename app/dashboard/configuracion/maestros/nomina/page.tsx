@@ -23,19 +23,23 @@ export default function NominaConfigPage() {
   const [saving, setSaving] = useState(false);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
-  useEffect(() => {
-    fetchConfigs();
-  }, []);
 
-  async function fetchConfigs() {
-    const { data, error } = await supabase
+
+  function fetchConfigs() {
+    return (supabase
       .from("configuracion_nomina")
       .select("*")
-      .order("clave");
+      .order("clave")).then(async ({ data, error }) => {
     if (error) { log.error("Error loading configuracion_nomina:", { error: error?.message }); setLoading(false); return; }
     if (data) setConfigs(data);
     setLoading(false);
+
+    });
   }
+
+  useEffect(() => {
+    fetchConfigs();
+  }, []);
 
   function validar(valor: string, clave: string): boolean {
     const errors: Record<string, string> = {};

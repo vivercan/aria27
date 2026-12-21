@@ -24,9 +24,7 @@ export default function RecurrentesPage() {
   const { flash, nodo } = useAviso();
   const [lista, setLista] = useState<Recurrente[] | null>(null);
   const [form, setForm] = useState<Form | null>(null);
-  const cargar = useCallback(async () => {
-    try { const r = await api<{ recurrentes: Recurrente[] }>("/api/actividades/recurrentes"); setLista(r.recurrentes); } catch (e) { flash("err", (e as Error).message); setLista([]); }
-  }, [flash]);
+  const cargar = useCallback(() => api<{ recurrentes: Recurrente[] }>("/api/actividades/recurrentes").then(r => { setLista(r.recurrentes); }).catch((e: unknown) => { flash("err", (e as Error).message); setLista([]); }), [flash]);
   useEffect(() => { cargar(); }, [cargar]);
   const nombre = (id: string | null) => base.emps.find(e => e.id === id)?.full_name || "—";
   const obra = (id: string | null) => base.obras.find(o => o.id === id)?.nombre || null;

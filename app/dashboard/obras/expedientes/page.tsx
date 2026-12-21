@@ -581,11 +581,11 @@ export default function ExpedientesPage() {
       setLoading(false);
       return;
     }
-    const conAnio = (data || []).map((o: Record<string, unknown>) => ({
+    const conAnio = (data || []).map((o) => ({
       ...o,
       anio: (o.fecha_inicio as string) ? new Date(o.fecha_inicio as string).getFullYear() : null,
-    })) as (Record<string, unknown> & { anio: number | null })[];
-    setObras(conAnio as any);
+    }));
+    setObras(conAnio);
     setLoading(false);
   };
 
@@ -884,7 +884,7 @@ export default function ExpedientesPage() {
             <div className="bg-[#0a1628] border border-red-500/40 rounded-xl p-6 max-w-md w-full mx-4 shadow-2xl">
               <h3 className="text-lg font-bold text-white mb-2">Eliminar carpeta</h3>
               <p className="text-[#c9d8ed] text-sm mb-4">
-                ¿Eliminar <span className="text-amber-300 font-semibold">"{deleteCarpetaModal.nombre}"</span> y todo su contenido?
+                ¿Eliminar <span className="text-amber-300 font-semibold">&quot;{deleteCarpetaModal.nombre}&quot;</span> y todo su contenido?
                 Los registros quedarán respaldados en auditoría.
               </p>
               <div className="flex gap-3 justify-end">

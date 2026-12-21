@@ -52,22 +52,28 @@ export default function EquipoCombustiblePage() {
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<{ tipo: "ok" | "err"; texto: string } | null>(null);
 
-  useEffect(() => {
-    cargar();
-  }, []);
 
-  async function cargar() {
-    setLoading(true);
-    const [eqRes, obrRes, empRes] = await Promise.all([
+
+  function cargarRemote() {
+
+    return (Promise.all([
       fetch("/api/equipo-combustible?incluir_baja=0", { cache: "no-store" }).then((r) => r.json()),
       supabase.from("centros_trabajo").select("id, nombre, codigo").eq("activo", true).order("nombre"),
       supabase.from("employees").select("id, full_name").eq("status", "ACTIVO").ilike("position", "%operad%").order("full_name"),
-    ]);
+    ])).then(async ([eqRes, obrRes, empRes]) => {
     setEquipos(eqRes.equipos || []);
     setObras((obrRes.data || []) as Obra[]);
     setEmpleados((empRes.data || []) as Empleado[]);
     setLoading(false);
+
+    });
   }
+
+  function cargar() { setLoading(true); return cargarRemote(); }
+
+  useEffect(() => {
+    cargarRemote();
+  }, []);
 
   function abrirNuevo() {
     setEditing(null);

@@ -42,24 +42,29 @@ export default function IngresoEgresosPage() {
   });
   const [vistaActiva, setVistaActiva] = useState<"resumen" | "ingresos" | "egresos">("resumen");
 
-  useEffect(() => { cargar(); }, [periodo]);
 
-  const cargar = async () => {
-    setLoading(true);
+
+  function cargarRemote() {
+
     const [year, month] = periodo.split("-");
     const inicio = `${year}-${month}-01`;
     const finDate = new Date(parseInt(year), parseInt(month), 0);
     const fin = `${year}-${month}-${String(finDate.getDate()).padStart(2, "0")}`;
 
-    const [gastosRes, facturasRes] = await Promise.all([
+    return (Promise.all([
       supabase.from("gastos").select("*").gte("fecha", inicio).lte("fecha", fin).order("fecha", { ascending: false }),
       supabase.from("facturas").select("*").gte("fecha_emision", inicio).lte("fecha_emision", fin).order("fecha_emision", { ascending: false }),
-    ]);
+    ])).then(async ([gastosRes, facturasRes]) => {
 
     if (gastosRes.data) setGastos(gastosRes.data);
     if (facturasRes.data) setFacturas(facturasRes.data);
     setLoading(false);
-  };
+
+    });
+  }
+
+
+  useEffect(() => { cargarRemote(); }, [periodo]);
 
   const totalIngresos = facturas.reduce((sum, f) => sum + (f.total || 0), 0);
   const totalEgresos = gastos.reduce((sum, g) => sum + (g.monto || 0), 0);
@@ -85,7 +90,7 @@ export default function IngresoEgresosPage() {
             <input
               type="month"
               value={periodo}
-              onChange={e => setPeriodo(e.target.value)}
+              onChange={e => { const next = e.target.value; if (!Object.is(next, periodo)) { setLoading(true); setPeriodo(next); } }}
               className="px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white text-sm focus:border-aria-primary focus:outline-none"
             />
           </div>

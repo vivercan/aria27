@@ -73,28 +73,35 @@ export default function ControlObrasPage() {
   const [filtroSem, setFiltroSem] = useState<string>("");
   const [expandida, setExpandida] = useState<string | null>(null);
 
-  useEffect(() => { cargar(); }, []);
 
-  async function cargar() {
-    setLoading(true);
-    try {
-      const [pp, po, rq, nh, co, av] = await Promise.all([
+
+  function cargarRemote() {
+
+
+      return Promise.resolve(Promise.all([
         supabase.from("presupuestos_partidas").select("obra_nombre,categoria,importe"),
         supabase.from("purchase_orders").select("id,total,status,requisition_id"),
         supabase.from("requisitions").select("id,cost_center_name"),
         supabase.from("nomina_historico").select("obra,sueldo_neto,status").eq("status", "CONFIRMADA"),
         supabase.from("cobros_manuales").select("obra_nombre,monto,saldo,estatus").neq("estatus", "CANCELADO"),
         supabase.from("obra_avances").select("obra_nombre,semana_iso,pct_fisico").order("semana_iso", { ascending: false }),
-      ]);
+      ])).then(async ([pp, po, rq, nh, co, av]) => {
       setPartidas((pp.data as Partida[]) || []);
       setPos((po.data as PO[]) || []);
       setReqs((rq.data as Req[]) || []);
       setNomina((nh.data as NomRec[]) || []);
       setCobros((co.data as CobroRec[]) || []);
       setAvancesFis((av.data as AvanceRec[]) || []);
-    } catch (e: unknown) { log.error(String(e)); }
+
+    }).catch((e: unknown) => { log.error(String(e));
+    }).finally(() => {
     setLoading(false);
+
+    });
   }
+
+
+  useEffect(() => { cargarRemote(); }, []);
 
   const reqMap = useMemo(() => {
     const m = new Map<string, string>();

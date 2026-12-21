@@ -1,5 +1,6 @@
 "use client";
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { useBrowserStorage } from "@/lib/browser-state";
+import { createContext, useContext, useEffect, ReactNode } from "react";
 
 type Theme = "dark" | "light";
 type Season = "normal" | "valentine" | "halloween" | "christmas" | "diademuertos";
@@ -207,15 +208,10 @@ function injectCSSVariables(colors: ThemeColors) {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
-  const [season, setSeasonState] = useState<Season>("normal");
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("aria-theme") as Theme | null;
-    const savedSeason = localStorage.getItem("aria-season") as Season | null;
-    if (savedTheme === "dark" || savedTheme === "light") setThemeState(savedTheme);
-    if (savedSeason && ["normal", "valentine", "halloween", "christmas", "diademuertos"].includes(savedSeason)) setSeasonState(savedSeason);
-  }, []);
+  const [storedTheme, setThemeState] = useBrowserStorage("aria-theme", "dark");
+  const [storedSeason, setSeasonState] = useBrowserStorage("aria-season", "normal");
+  const theme: Theme = storedTheme === "light" ? "light" : "dark";
+  const season: Season = ["valentine", "halloween", "christmas", "diademuertos"].includes(storedSeason) ? storedSeason as Season : "normal";
 
   const colors = themeColors[theme][season];
 
@@ -226,12 +222,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const setTheme = (t: Theme) => {
     setThemeState(t);
-    localStorage.setItem("aria-theme", t);
   };
 
   const setSeason = (s: Season) => {
     setSeasonState(s);
-    localStorage.setItem("aria-season", s);
   };
 
   return (

@@ -96,7 +96,7 @@ function ProveedoresPageWeb() {
   },[]);
   const categories = [...new Set(allCats.filter(Boolean))].sort();
 
-  const getCatDisplay = (cats:any):string[] => {
+  const getCatDisplay = (cats:Supplier["categories"]):string[] => {
     if(!cats) return [];
     if(Array.isArray(cats)) return cats.filter(Boolean);
     if(typeof cats==="string") return cats.split(",").map((c:string)=>c.trim()).filter(Boolean);
@@ -130,7 +130,7 @@ function ProveedoresPageWeb() {
       p.active ? "ACTIVO" : "CATALOGO",
     ]);
     const headers = ["Proveedor","Categoria","Telefono","Email","Credito","Banco","CLABE","Estado"];
-    const csv = [headers, ...rows].map(r => r.map((c:any) => `"` + String(c).replace(/"/g, `""`) + `"`).join(",")).join("\n");
+    const csv = [headers, ...rows].map(r => r.map((c) => `"` + String(c).replace(/"/g, `""`) + `"`).join(",")).join("\n");
     const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -149,17 +149,16 @@ function ProveedoresPageWeb() {
 
   const sorted = (() => {
     if (!sortBy) return filtered;
-    const cmp = (a: any, b: any): number => {
-      let av: any = a[sortBy] ?? "";
-      let bv: any = b[sortBy] ?? "";
-      if (sortBy === "categoria") {
-        av = Array.isArray(a.categories) ? (a.categories[0] || "") : (a.categories || "");
-        bv = Array.isArray(b.categories) ? (b.categories[0] || "") : (b.categories || "");
-      }
-      if (sortBy === "credit") { av = Number(a.credit_days || 0); bv = Number(b.credit_days || 0); }
-      if (sortBy === "active") { av = a.active ? 1 : 0; bv = b.active ? 1 : 0; }
-      if (typeof av === "string") av = av.toLowerCase();
-      if (typeof bv === "string") bv = bv.toLowerCase();
+    const sortValue = (supplier: Supplier): string | number => {
+      if (sortBy === "categoria") return (Array.isArray(supplier.categories) ? supplier.categories[0] || "" : supplier.categories || "").toLowerCase();
+      if (sortBy === "credit") return Number(supplier.credit_days || 0);
+      if (sortBy === "active") return supplier.active ? 1 : 0;
+      const value = Object.entries(supplier).find(([key]) => key === sortBy)?.[1];
+      return typeof value === "number" ? value : String(value ?? "").toLowerCase();
+    };
+    const cmp = (a: Supplier, b: Supplier): number => {
+      const av = sortValue(a);
+      const bv = sortValue(b);
       if (av < bv) return sortDir === "asc" ? -1 : 1;
       if (av > bv) return sortDir === "asc" ? 1 : -1;
       return 0;
@@ -186,7 +185,7 @@ function ProveedoresPageWeb() {
         ? form.categories.split(",").map(c=>c.trim()).filter(Boolean)
         : null;
       // 7-May-2026 canon AAA: aplicar Title Case al nombre y contacto antes de guardar
-      const payload:any = {
+      const payload: Partial<Supplier> = {
         ...form,
         name: formatProperName(form.name) || form.name,
         contact_name: form.contact_name ? formatProperName(form.contact_name) : form.contact_name,

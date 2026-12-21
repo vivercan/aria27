@@ -253,7 +253,7 @@ export default function AutorizarForm({
           )}
 
           <div style={{ marginTop: 14, padding: 10, background: "#f6f7fa", borderRadius: 8, color: "#55657c", fontSize: 11, lineHeight: 1.5 }}>
-            Si quieres ajustar: <strong style={{ color: "#0f172a" }}>"Por categoría"</strong> para revisar bloques · <strong style={{ color: "#0f172a" }}>"Matriz completa"</strong> para detalle por celda
+            Si quieres ajustar: <strong style={{ color: "#0f172a" }}>&quot;Por categoría&quot;</strong> para revisar bloques · <strong style={{ color: "#0f172a" }}>&quot;Matriz completa&quot;</strong> para detalle por celda
           </div>
         </div>
       )}

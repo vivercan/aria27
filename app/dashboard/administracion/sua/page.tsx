@@ -60,7 +60,7 @@ export default function SUAPage() {
   const [loading, setLoading] = useState(true);
   const [guardando, setGuardando] = useState(false);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState<any>({ ...EMPTY_FORM });
+  const [form, setForm] = useState({ ...EMPTY_FORM });
   const [editId, setEditId] = useState<string | null>(null);
   // EX-3 18-Abr-2026: flash canónico via useFlashMessage (wrapper mantiene success/error)
   const { msg: mensaje, flash: _flash } = useFlashMessage(3000);

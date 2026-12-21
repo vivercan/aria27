@@ -30,31 +30,37 @@ export default function DashboardCombustiblePage() {
   const [cargas, setCargas] = useState<Carga[]>([]);
   const [pivote, setPivote] = useState<PivoteRow[]>([]);
   const [resumen, setResumen] = useState({ total_litros: 0, total_monto: 0, total_cargas: 0, maquinas_distintas: 0 });
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [verDetalle, setVerDetalle] = useState(false);
   const [fotoActiva, setFotoActiva] = useState<string | null>(null);
 
-  useEffect(() => {
-    supabase.from("centros_trabajo").select("id, nombre, codigo").eq("activo", true).order("nombre").then(({ data }) => {
-      if (data) setObras(data as Obra[]);
-    });
-    cargar();
-  }, []);
 
-  async function cargar() {
-    setLoading(true);
+
+  function cargarRemote() {
+
     const params = new URLSearchParams();
     if (filtros.obra_id) params.set("obra_id", filtros.obra_id);
     if (filtros.tipo) params.set("tipo", filtros.tipo);
     if (filtros.desde) params.set("desde", filtros.desde);
     if (filtros.hasta) params.set("hasta", filtros.hasta);
-    const r = await fetch(`/api/combustible/historial?${params}`, { credentials: "include", cache: "no-store", });
+    return (fetch(`/api/combustible/historial?${params}`, { credentials: "include", cache: "no-store", })).then(async (r) => {
     const d = await r.json();
     setResumen(d.resumen || { total_litros: 0, total_monto: 0, total_cargas: 0, maquinas_distintas: 0 });
     setPivote(d.pivote || []);
     setCargas(d.cargas || []);
     setLoading(false);
+
+    });
   }
+
+  function cargar() { setLoading(true); return cargarRemote(); }
+
+  useEffect(() => {
+    supabase.from("centros_trabajo").select("id, nombre, codigo").eq("activo", true).order("nombre").then(({ data }) => {
+      if (data) setObras(data as Obra[]);
+    });
+    cargarRemote();
+  }, []);
 
   function exportarExcel() {
     // Construir CSV (Excel-compatible)

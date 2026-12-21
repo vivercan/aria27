@@ -46,8 +46,6 @@ type QuoteRow = {
 };
 
 function CapturarContent() {
-  const log = clientLogger("CAPTURAR");
-  const { msg, flash, clear } = useFlashMessage();
   const searchParams = useSearchParams();
   const reqId = searchParams.get("req");
 
@@ -63,13 +61,19 @@ function CapturarContent() {
     );
   }
 
-  const [requisition, setRequisition] = useState<any>(null);
+  return <CapturarEditor key={reqId} reqId={reqId}/>;
+}
+
+function CapturarEditor({reqId}: {reqId: string}) {
+  const log = clientLogger("CAPTURAR");
+  const { msg, flash, clear } = useFlashMessage();
+  const [requisition, setRequisition] = useState<{folio: string; titulo: string; obra_nombre?: string; cost_center_name?: string; status: string; descripcion?: string} | null>(null);
   const { userEmail, canDelete } = useDeletePermission();
   const [deleteModal, setDeleteModal] = useState<{open:boolean;id:string;name:string}>
     ({open:false,id:"",name:""});
   const [items, setItems] = useState<ReqItem[]>([]);
   const [quotes, setQuotes] = useState<QuoteRow[]>([]);
-  const [suppliers, setSuppliers] = useState<any[]>([]);
+  const [suppliers, setSuppliers] = useState<{id:string;name:string}[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [enviando, setEnviando] = useState(false);
@@ -90,7 +94,7 @@ function CapturarContent() {
   const [taxRate, setTaxRate] = useState<number>(16);
   const [advancePct, setAdvancePct] = useState<number>(0);
 
-  useEffect(() => { if (reqId) loadAll(); else setLoading(false); }, [reqId]);
+  useEffect(() => { void loadAll(); }, [reqId]);
 
   // 27-Abr-2026: auto-recarga suppliers al volver el foco a la pestana
   useEffect(() => {
@@ -107,8 +111,7 @@ function CapturarContent() {
     };
   }, []);
 
-  const loadAll = async () => {
-    setLoading(true);
+  async function loadAll() {
     const { data: req } = await supabase.from("Requisiciones").select("*").eq("id", reqId).single();
     setRequisition(req);
 
@@ -123,7 +126,7 @@ function CapturarContent() {
     setSuppliers(sups || []);
 
     setLoading(false);
-  };
+  }
 
   // Subtotal SIN IVA
   const formSubtotal = () => items.reduce((s, i) => s + ((itemPrices[i.id] || 0) * i.quantity), 0);
@@ -238,7 +241,7 @@ function CapturarContent() {
   };
 
   const enviarComparativa = async () => {
-    if (quotes.length < 2) return;
+    if (quotes.length < 2 || !requisition) return;
     setEnviando(true);
     try {
       const res = await fetch("/api/requisicion/enviar-comparativa", {

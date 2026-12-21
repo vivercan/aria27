@@ -42,12 +42,12 @@ export default function RequisicionesPage() {
   const [statuses, setStatuses] = useState<string[]>([]);
   const [solicitantes, setSolicitantes] = useState<string[]>([]);
 
-  useEffect(() => { cargarDatos(); }, []);
 
-  const cargarDatos = async () => {
-    setLoading(true);
-    setFetchError(null);
-    const { data, error } = await supabase.from("requisiciones_historico").select("*").order("fecha", { ascending: false });
+
+  function cargarDatosRemote() {
+
+
+    return (supabase.from("requisiciones_historico").select("*").order("fecha", { ascending: false })).then(async ({ data, error }) => {
     if (error) {
       log.error("Error cargando histórico de requisiciones", String(error.message));
       setFetchError("No se pudo cargar el histórico. Intenta recargar la página.");
@@ -58,7 +58,12 @@ export default function RequisicionesPage() {
       setSolicitantes([...new Set(data.map(r => r.solicitante).filter(Boolean))].sort());
     }
     setLoading(false);
-  };
+
+    });
+  }
+
+
+  useEffect(() => { cargarDatosRemote(); }, []);
 
   const registrosFiltrados = registros.filter(r => {
     if (filtros.buscar && !r.descripcion?.toLowerCase().includes(filtros.buscar.toLowerCase()) && !r.proveedor?.toLowerCase().includes(filtros.buscar.toLowerCase())) return false;

@@ -28,6 +28,11 @@ interface Row {
 }
 
 function Content() {
+  const reportQuery = useSearchParams();
+  return <SelectedReport key={reportQuery.toString()} />;
+}
+
+function SelectedReport() {
   const sp = useSearchParams();
   const now = new Date();
   const anio = Number(sp.get("anio") || now.getFullYear());
@@ -36,16 +41,16 @@ function Content() {
   const [loading, setLoading] = useState(true);
   const [rows, setRows] = useState<Row[]>([]);
 
-  useEffect(() => { cargar(); }, [anio, semana]);
 
-  async function cargar() {
-    setLoading(true);
-    const { data, error } = await supabase
+
+  function cargarRemote() {
+
+    return (supabase
       .from("nomina_historico")
       .select("nombre,puesto,obra,dias_trabajados,total_percepciones,total_deducciones,sueldo_neto,fecha_inicio,fecha_fin")
       .eq("anio", anio)
       .eq("semana", semana)
-      .order("nombre", { ascending: true });
+      .order("nombre", { ascending: true })).then(async ({ data, error }) => {
     if (error) console.error("Error nomina_historico:", error);
     setRows((data || []).map((n: Record<string, unknown>) => ({
       nombre: (n.nombre as string) || "—",
@@ -59,7 +64,12 @@ function Content() {
       fecha_fin: ((n.fecha_fin as string) || "").slice(0, 10),
     })) as Row[]);
     setLoading(false);
+
+    });
   }
+
+
+  useEffect(() => { cargarRemote(); }, [anio, semana]);
 
   const totPerc = rows.reduce((s, r) => s + r.percepciones, 0);
   const totDed = rows.reduce((s, r) => s + r.deducciones, 0);

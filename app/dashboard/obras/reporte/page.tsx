@@ -31,24 +31,26 @@ interface Datos {
 const CATS = ["MATERIALES", "MANO_OBRA", "HERRAMIENTA", "SUBCONTRATO", "INDIRECTOS", "OTROS"];
 
 function ReporteContent() {
+  const reportQuery = useSearchParams();
+  return <SelectedReport key={reportQuery.toString()} />;
+}
+
+function SelectedReport() {
   const sp = useSearchParams();
   const obra = sp.get("obra") || "";
   const [loading, setLoading] = useState(true);
   const [datos, setDatos] = useState<Datos | null>(null);
 
-  useEffect(() => {
-    if (!obra) { setLoading(false); return; }
-    cargar();
-  }, [obra]);
 
-  async function cargar() {
-    setLoading(true);
-    try {
+
+  function cargarRemote() {
+
+
       // Partidas presupuesto
-      const { data: pp } = await supabase
+      return Promise.resolve(supabase
         .from("presupuestos_partidas")
         .select("categoria,importe")
-        .eq("obra_nombre", obra);
+        .eq("obra_nombre", obra)).then(async ({ data: pp }) => {
       const presupuestoCat: Record<string, number> = {};
       CATS.forEach(c => presupuestoCat[c] = 0);
       (pp || []).forEach((p) => {
@@ -130,11 +132,21 @@ function ReporteContent() {
         pctFisico, semanaFisico, deltaFisFin,
         topOCs, topCobros, totalNominaRecs,
       });
-    } catch (e: unknown) {
+
+    }).catch((e: unknown) => {
       log.error(String(e));
-    }
+
+    }).finally(() => {
     setLoading(false);
+
+    });
   }
+
+
+  useEffect(() => {
+    if (!obra) return;
+    cargarRemote();
+  }, [obra]);
 
   if (!obra) {
     return <div className="p-8 text-center text-[#7f93b0]">Falta parámetro <code>?obra=NOMBRE</code></div>;

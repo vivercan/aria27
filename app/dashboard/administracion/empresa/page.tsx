@@ -35,22 +35,26 @@ export default function EmpresaPage() {
   const [centros, setCentros] = useState<CentroTrabajo[]>([]);
   const [loading, setLoading] = useState(true);
   const [editEmpresa, setEditEmpresa] = useState<Empresa | null>(null);
-  const [form, setForm] = useState<any>({});
+  const [form, setForm] = useState<Partial<Omit<Empresa, "id" | "created_at">>>({});
   const [guardando, setGuardando] = useState(false);
   // EX-3 18-Abr-2026: flash canónico via useFlashMessage (wrapper mantiene success/error)
   const { msg: mensaje, flash: _flash } = useFlashMessage(3000);
 
-  useEffect(() => { cargar(); }, []);
 
-  const cargar = async () => {
-    const [empRes, ctRes] = await Promise.all([
+
+  function cargar() {
+    return (Promise.all([
       supabase.from("empresas").select("*").order("nombre"),
       supabase.from("centros_trabajo").select("id,nombre,direccion,estado,cliente").order("nombre"),
-    ]);
+    ])).then(async ([empRes, ctRes]) => {
     if (empRes.data) setEmpresas(empRes.data);
     if (ctRes.data) setCentros(ctRes.data);
     setLoading(false);
-  };
+
+    });
+  }
+
+  useEffect(() => { cargar(); }, []);
 
   const msg = (tipo: "success" | "error" | "info", texto: string) => _flash(tipo === "success" ? "ok" : "err", texto);
 

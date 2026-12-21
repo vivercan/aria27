@@ -9,11 +9,6 @@ interface ParsedEmailContent {
   html: string;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-interface ImapFetchable extends Record<string, any> {
-  bodies: string;
-}
-
 export async function POST(req: NextRequest) {
   try {
     const rl = checkRateLimit(getClientIdentifier(req), { key: "mail:fetch", ...RATE_LIMITS.WRITE });
@@ -41,45 +36,43 @@ export async function POST(req: NextRequest) {
         authTimeout: 15000,
       });
 
-      (imap as any).once("ready", () => {
-        (imap as any).openBox(folder, true, (err: unknown) => {
-          if (err) { (imap as any).end(); reject(err); return; }
+      imap.once("ready", () => {
+        imap.openBox(folder, true, (err: unknown) => {
+          if (err) { imap.end(); reject(err); return; }
 
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          const f: any = ((imap as any) as Record<string, any>).fetch([uid], { bodies: "" } as ImapFetchable);
+          const f = imap.fetch([uid], { bodies: "" });
           let buffer = Buffer.alloc(0);
 
-          (f as any).on("message", (msg: unknown) => {
-            const message = msg as any;
-            (message.on as (event: string, callback: (stream: unknown) => void) => void)("body", (stream: unknown) => {
-              (stream as any).on("data", (chunk: Buffer) => {
+          f.on("message", (message) => {
+            message.on("body", (stream) => {
+              stream.on("data", (chunk: Buffer) => {
                 buffer = Buffer.concat([buffer, chunk]);
               });
             });
 
-            (message.once as (event: string, callback: () => Promise<void>) => void)("end", async () => {
+            message.once("end", async () => {
               try {
                 const parsed = await simpleParser(buffer);
                 resolve({
                   body: parsed.text || "",
                   html: parsed.html || "",
                 });
-              } catch (e: unknown) {
+              } catch {
                 resolve({ body: "", html: "" });
               }
-              (imap as any).end();
+              imap.end();
             });
           });
 
-          (f as any).once("error", (fetchErr: Error) => {
-            (imap as any).end();
+          f.once("error", (fetchErr: Error) => {
+            imap.end();
             reject(fetchErr);
           });
         });
       });
 
-      (imap as any).once("error", (err: Error) => reject(err));
-      (imap as any).connect();
+      imap.once("error", (err: Error) => reject(err));
+      imap.connect();
     });
 
     return NextResponse.json(emailContent);

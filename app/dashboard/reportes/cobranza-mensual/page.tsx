@@ -19,6 +19,11 @@ interface Row {
 }
 
 function Content() {
+  const reportQuery = useSearchParams();
+  return <SelectedReport key={reportQuery.toString()} />;
+}
+
+function SelectedReport() {
   const sp = useSearchParams();
   const now = new Date();
   const mes = Number(sp.get("mes") || (now.getMonth() + 1));
@@ -27,20 +32,20 @@ function Content() {
   const [loading, setLoading] = useState(true);
   const [rows, setRows] = useState<Row[]>([]);
 
-  useEffect(() => { cargar(); }, [mes, anio]);
 
-  async function cargar() {
-    setLoading(true);
+
+  function cargarRemote() {
+
     const desde = `${anio}-${String(mes).padStart(2, "0")}-01`;
     const hastaDate = new Date(anio, mes, 0);
     const hasta = `${anio}-${String(mes).padStart(2, "0")}-${String(hastaDate.getDate()).padStart(2, "0")}`;
-    const { data, error } = await supabase
+    return (supabase
       .from("cobros_manuales")
       .select("cliente_nombre,obra_nombre,monto,saldo,estatus,created_at")
       .gte("created_at", desde)
       .lte("created_at", hasta + "T23:59:59")
       .neq("estatus", "CANCELADO")
-      .order("created_at", { ascending: true });
+      .order("created_at", { ascending: true })).then(async ({ data, error }) => {
     if (error) console.error("Error cobros_manuales:", error);
     setRows((data || []).map((c: Record<string, unknown>) => ({
       cliente: (c.cliente_nombre as string) || "—",
@@ -52,7 +57,12 @@ function Content() {
       fecha: ((c.created_at as string) || "").slice(0, 10),
     })));
     setLoading(false);
+
+    });
   }
+
+
+  useEffect(() => { cargarRemote(); }, [mes, anio]);
 
   const totMonto = rows.reduce((s, r) => s + r.monto, 0);
   const totCobrado = rows.reduce((s, r) => s + r.cobrado, 0);
