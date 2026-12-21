@@ -1,8 +1,16 @@
 # Fase 1 — ARIA, asistencias, acceso y lector biométrico
 
-**Estado: calidad global aprobada y migraciones aplicadas; publicación en curso. El corte facial y las pruebas físicas siguen pendientes.**
+**Estado: WP1 publicado y comprobado con sesión real en producción. Las migraciones están aplicadas. El corte facial y las pruebas físicas siguen pendientes.**
 
-Fecha de corte: 21 de diciembre de 2026, America/Mexico_City. Base de código: `85a53b4cdfa63069ec4f5973e0a74512a581db76`. Rama: `feat/aurora-wp1-attendance`.
+Fecha de corte: 21 de diciembre de 2026, America/Mexico_City. Base de código: `85a53b4cdfa63069ec4f5973e0a74512a581db76`. Publicación de código: `8096fe7a8f89d9c281e4123d8a146985cb1128b7`, [PR 169](https://github.com/vivercan/aria27/pull/169).
+
+## Publicación comprobada
+
+Vercel confirmó READY para `dpl_9LbmsAZzEyxiinAjqN8KpzUj7DVE`, con los dominios `aurora.jjcrm27.com` y `aria.jjcrm27.com` asignados. Se comprobó el acceso con la cuenta Aurora, el módulo Biométricos, la apertura de la configuración facial y el regreso a Inicio. Las API de configuración facial y asistencias responden 200 con sesión, 401 sin sesión y rechazan un origen ajeno con 403. La sesión usada por las pruebas HTTP se cerró al finalizar.
+
+GitHub Actions no inició el trabajo: el aviso de la cuenta indica un bloqueo de facturación; no hubo runner ni pasos ejecutados. [Ejecución 50911876029](https://github.com/vivercan/aria27/actions/runs/50911876029). No es un resultado de pruebas aprobadas de CI. Las comprobaciones equivalentes se ejecutaron localmente y Vercel compiló correctamente; no se alteraron reglas de protección ni facturación para integrar el PR.
+
+El permiso OAuth de DigitalOcean es únicamente `read`. La creación de un firewall sin asociar al servidor fue rechazada con HTTP 403; no se creó ningún firewall ni se modificó la red. HTTPS responde 200. La comprobación externa del puerto 8000 agotó el tiempo, por lo que no demuestra ni apertura ni cierre. Su escucha en todas las interfaces sí estaba confirmada en el inventario del servidor. Se solicitó reconectar DigitalOcean con permiso de escritura para completar el cierre. La consola local dejó de responder a las acciones automatizadas; no se introdujeron cambios por esa vía.
 
 ## Qué incorpora
 
@@ -19,7 +27,7 @@ La sincronización ocurre en el servidor. No necesita una nueva clave porque los
 | Pruebas Aurora | 108 aprobadas; conserva las 59 previas y agrega 49 |
 | ESLint del repositorio | Aprobado, cero errores; 534 advertencias históricas |
 | Compilación Next.js completa con variables ficticias de CI | Aprobada; no prueba conexiones reales |
-| Puerta de calidad de CI | Node 24, `npm ci`, lint bloqueante; sin reglas desactivadas para aprobar |
+| Puerta de calidad de CI | Node 24, `npm ci`, lint bloqueante; ejecución bloqueada antes de iniciar por facturación de GitHub. Equivalentes locales aprobados |
 | Análisis sintáctico SQL / PL/pgSQL | Migración y prueba de integración analizadas con pglast; no equivale a ejecutar contra la base |
 | Migraciones en Supabase | Aplicadas: `20261221221131` (asistencias) y `20261221221136` (FaceID); integración y FaceID inicialmente apagados |
 | Doble sincronización contra datos reales | PASS en Supabase: sin duplicados; conserva correcciones manuales y reporta conflictos. Todo el ensayo terminó en ROLLBACK |
@@ -28,7 +36,7 @@ La sincronización ocurre en el servidor. No necesita una nueva clave porque los
 | Rutas FaceID compiladas | Inicio 200, API sin sesión 401 y origen ajeno 403 con configuración ficticia local |
 | WebAuthn en teléfono/lector real | No verificado |
 | Recuperación por SMTP | Código preparado, apagado por defecto; falta comprobar recepción |
-| Producción | Permanece la versión publicada anterior |
+| Producción | WP1 READY, sesión y navegación comprobadas; FaceID y sincronizador siguen apagados |
 
 Las pruebas HTTP del webhook utilizan un doble de la base de datos. La persistencia, los reintentos y los permisos se comprobaron con las dos pruebas SQL de rollback en Supabase. No se ha ejecutado una prueba de carga concurrente con múltiples clientes. No se ha usado un emulador para afirmar una prueba biométrica física.
 
@@ -52,11 +60,11 @@ Hallazgos verificados:
 
 La versión oficial 1.2.0 tiene una operación administrativa para renovar la clave del modelo, conservando el modelo existente: [ModelController](https://github.com/exadel-inc/CompreFace/blob/v1.2.0/java/admin/src/main/java/com/exadel/frs/controller/ModelController.java) y [ModelService](https://github.com/exadel-inc/CompreFace/blob/v1.2.0/java/admin/src/main/java/com/exadel/frs/service/ModelService.java), referencia `d3a324aff0504b010c9f076e9a43a1fd6a50cc5c`. No se ha invocado. El acceso administrador ya está confirmado; la colección debe conservarse.
 
-La corrección requiere preparar el acceso autenticado del checador y enrolamiento, trasladar la clave al servidor, proteger la ruta directa al puerto 8000 y coordinar la renovación con ese despliegue. Cambiar solamente la clave publicada en JavaScript repetiría la exposición. Se deben conservar el modelo y sus registros, y comprobar el rechazo de la clave anterior sin imprimirla. La puerta de calidad ya está aprobada; siguen pendientes la publicación y la prueba física.
+El acceso autenticado del checador y enrolamiento ya está publicado. Falta trasladar la clave al servidor, proteger la ruta directa al puerto 8000 y coordinar la renovación. Cambiar solamente la clave publicada en JavaScript repetiría la exposición. Se deben conservar el modelo y sus registros, y comprobar el rechazo de la clave anterior sin imprimirla. La prueba física sigue pendiente.
 
 Se resolvieron los 224 errores generales. El lint completo termina con cero errores y 534 advertencias; TypeScript, las 684 pruebas y la compilación también terminan correctamente.
 
-## FaceID protegido: implementación y base preparadas
+## FaceID protegido: publicado, pendiente de activación
 
 La ruta `/aurora-rh/checador` abre Biométricos después del acceso habitual de Aurora. El panel permite abrir cámara, marcar entrada/salida, agregar una foto al empleado de ARIA y guardar la conexión. Solicita cámara y ubicación al pulsar las acciones correspondientes. La credencial facial no forma parte del cliente.
 
@@ -67,7 +75,7 @@ El registro de asistencia recibe un UUID de solicitud; el RPC lo deduplica y ser
 ### Orden de corte pendiente
 
 1. **Completado:** calidad global aprobada; las dos migraciones WP1 aplicadas y las dos pruebas SQL de rollback aprobadas. FaceID permanece apagado. La preparación no revocó accesos heredados.
-2. Publicar la interfaz autenticada y verificar sus permisos con sesión real. Preparar la ventana de cambio antes de tocar la clave existente.
+2. **Completado:** interfaz autenticada publicada y permisos comprobados con sesión real. Preparar la ventana de cambio antes de tocar la clave existente.
 3. Guardar y comprobar la conexión desde la pantalla de configuración. La aplicación solo devuelve si la clave está configurada; no la muestra ni permite un destino arbitrario.
 4. Coordinar el corte: redirigir `/checador.html` y `/enroll.html` hacia `https://aurora.jjcrm27.com/aurora-rh/checador`, proteger el acceso directo al puerto 8000 y activar el servidor protegido. La activación revoca el RPC público y el acceso directo a altas; las páginas antiguas dejan de poder registrar anónimamente.
 5. Renovar la clave del modelo existente y guardarla inmediatamente en Vault por la configuración. Esta operación puede requerir una pausa breve; no se promete una rotación atómica entre dos proveedores. Cuando se haga desde la interfaz, el propietario realiza la confirmación de la credencial. Nunca escribir la clave en chat, Notion o GitHub.
@@ -117,9 +125,9 @@ $auroraTests = Get-ChildItem tests/aurora*.test.ts | ForEach-Object FullName
 npx vitest run $auroraTests
 ```
 
-## Despliegue pendiente
+## Procedimiento de despliegue y operación
 
-No ejecutar la promoción mientras la fase tenga verificaciones fallidas. La migración no se aplica al arrancar el servidor.
+La publicación y las dos migraciones de este corte ya se completaron. Los pasos siguientes se conservan como referencia operativa; no volver a aplicar migraciones registradas. La migración no se aplica al arrancar el servidor. GitHub Actions requiere resolver el bloqueo de facturación antes de poder confirmar una ejecución de CI.
 
 1. Resolver la puerta de calidad global, revisar el PR y confirmar que las comprobaciones pasan.
 2. Comprobar el historial de migraciones remoto. Aplicar únicamente la nueva migración, sin volver a ejecutar las históricas. Con Supabase CLI autenticada:
@@ -182,8 +190,8 @@ Esperado: primera recepción `accepted_test`, segunda `duplicate`; ambas con `at
 
 ## Cierre que todavía falta
 
-- Comprobar la interfaz publicada y su acceso con sesión real; calidad y migraciones ya aprobadas.
-- Con el acceso administrador ya confirmado, publicar y comprobar el acceso autenticado preparado, cerrar la exposición directa, renovar la credencial conservando la colección y verificar el checador durante el corte coordinado.
+- Resolver el permiso de escritura de DigitalOcean y el bloqueo de facturación de GitHub Actions. La interfaz, la sesión, la calidad local, Vercel y las migraciones ya están comprobados.
+- Con el acceso autenticado ya publicado, cerrar la exposición directa, renovar la credencial conservando la colección y verificar el checador durante el corte coordinado. La rotación desde el navegador requiere que el propietario confirme la credencial.
 - Buscar el valor antiguo, sin imprimirlo, en repositorio y archivos públicos del checador. Registrar ausencia y rechazo de la clave antigua sin exponerla. La rama actual no incorpora esa clave.
 - Registrar y utilizar una llave WebAuthn en un dispositivo físico, guardar evidencia; repetir al revocarla para confirmar rechazo.
 - Verificar correo real y enlace de recuperación, caducidad y segundo uso rechazado.
@@ -204,7 +212,7 @@ Se conserva **17/22, 77 %**, del inventario anterior. Evidencia histórica: [doc
 | 7 | Jornadas con historial | Comprobado anteriormente; sincronización nueva verificada en Supabase con rollback, aún sin uso operativo |
 | 8 | Casos | Comprobado anteriormente |
 | 9 | Documentos privados | Comprobado anteriormente |
-| 10 | Configuración desde la web | Comprobado anteriormente; configuración WP1 pendiente de publicación |
+| 10 | Configuración desde la web | Comprobado anteriormente; configuración WP1 publicada y abierta con sesión real |
 | 11 | Formatos personalizados | Comprobado anteriormente; 36 bases, sin validación universal |
 | 12 | Calculadora de horas extraordinarias | Comprobada en alcance anterior; nueva revisión jurídica corresponde a Fase 3 |
 | 13 | Asistente Aurora | Comprobado anteriormente |

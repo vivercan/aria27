@@ -39,7 +39,7 @@
   },
   "sql_execution": "PASS: both integration suites executed in Supabase and rolled back",
   "migration_applied": true,
-  "production_promoted": false,
+  "production_promoted": true,
   "legacy_faceid_credential_rotated": false,
   "physical_webauthn_verified": false,
   "smtp_delivery_verified": false,
@@ -82,7 +82,16 @@
     "credentials_changed": false,
     "new_infrastructure_created": false,
     "official_rotation_source_commit": "d3a324aff0504b010c9f076e9a43a1fd6a50cc5c",
-    "admin_access_confirmed": true
+    "admin_access_confirmed": true,
+    "oauth_scopes": [
+      "read"
+    ],
+    "firewall_create_status": 403,
+    "firewall_created": false,
+    "network_changed": false,
+    "https_status": 200,
+    "external_port_8000_probe": "timeout; inconclusive",
+    "web_console_latest": "UI readable, automated keystrokes had no effect; no mutations performed"
   },
   "lint_reconfirmation": {
     "date_local": "2026-12-21",
@@ -103,7 +112,7 @@
   },
   "faceid_gateway": {
     "implemented": true,
-    "deployed": false,
+    "deployed": true,
     "enabled_in_production": false,
     "origin": "https://104.248.119.60.nip.io",
     "key_storage": "Supabase Vault; service-role RPC only",
@@ -158,6 +167,69 @@
   "ci": {
     "node": "24",
     "install": "npm ci --no-audit --no-fund",
-    "lint_blocking": true
+    "lint_blocking": true,
+    "run": "50911876029",
+    "started": false,
+    "runner_id": 0,
+    "steps_executed": 0,
+    "blocker": "GitHub account locked due to billing issue",
+    "passed": false,
+    "local_equivalent_checks_passed": true,
+    "branch_protection_changed": false
+  },
+  "production_release": {
+    "commit": "8096fe7a8f89d9c281e4123d8a146985cb1128b7",
+    "pull_request": "https://github.com/vivercan/aria27/pull/169",
+    "deployment": "dpl_9LbmsAZzEyxiinAjqN8KpzUj7DVE",
+    "state": "READY",
+    "aliases": [
+      "aurora.jjcrm27.com",
+      "aria.jjcrm27.com"
+    ],
+    "authenticated_browser_checks": [
+      "login",
+      "biometrics",
+      "open facial configuration",
+      "return to Inicio"
+    ],
+    "http_checks": [
+      {
+        "check": "login",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "check": "private_faceid_settings",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "check": "private_attendance_settings",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "check": "anonymous_faceid_rejected",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "check": "anonymous_attendance_rejected",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "check": "foreign_origin_rejected",
+        "status": 403,
+        "passed": true
+      },
+      {
+        "check": "test_session_closed",
+        "status": 200,
+        "passed": true
+      }
+    ],
+    "test_session_closed": true,
+    "temporary_preview_share_link_revoked": true
   }
 }
