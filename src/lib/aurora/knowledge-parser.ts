@@ -34,6 +34,18 @@ export function parseStateCatalog(html: string): StateEntry[] {
 export type NewsEntry = { title: string; summary: string; date: string; url: string; source: string; type: string };
 export function parseImssNews(html: string): NewsEntry[] {
   const $ = load(html), items: NewsEntry[] = [];
-  $("a[href]").each((_, a) => { const href = $(a).attr("href") || ""; if (!/\/prensa\/archivo\/\d{6}\/\d+/.test(href)) return; const title = clean($(a).text()); if (title.length < 25 || !related.test(title)) return; const url = officialUrl(href, "https://www.imss.gob.mx", "www.imss.gob.mx"); if (!url) return; const context = $(a).closest(".views-row, article"); const dateValue = context.find("time").attr("datetime") || ""; const date = /^\d{4}-\d{2}-\d{2}/.test(dateValue) ? dateValue.slice(0, 10) : ""; items.push({ title, summary: "Comunicado del IMSS. Consulta su contenido y alcance en la fuente.", date, url, source: "IMSS", type: "Comunicado" }); });
+  $("a[href]").each((_, a) => {
+    const href = $(a).attr("href") || "";
+    const url = officialUrl(href, "https://www.imss.gob.mx", "www.imss.gob.mx");
+    // The source sometimes nests an encoded absolute URL inside a relative path.
+    // Only expose a canonical article path; do not invent a repaired destination.
+    if (!url || !/^\/prensa\/archivo\/\d{6}\/\d+\/?$/.test(new URL(url).pathname)) return;
+    const title = clean($(a).text());
+    if (title.length < 25 || !related.test(title)) return;
+    const context = $(a).closest(".views-row, article");
+    const dateValue = context.find("time").attr("datetime") || "";
+    const date = /^\d{4}-\d{2}-\d{2}/.test(dateValue) ? dateValue.slice(0, 10) : "";
+    items.push({ title, summary: "Comunicado del IMSS. Consulta su contenido y alcance en la fuente.", date, url, source: "IMSS", type: "Comunicado" });
+  });
   return [...new Map(items.map(item => [item.url, item])).values()].slice(0, 15);
 }

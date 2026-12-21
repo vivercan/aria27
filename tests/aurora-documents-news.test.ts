@@ -3,7 +3,7 @@ import JSZip from "jszip";
 import { PDFDocument } from "pdf-lib";
 import { exportPdf, exportWord } from "@/lib/aurora/export-document";
 import { dailyTip } from "@/lib/aurora/daily-tips";
-import { parseLegalCatalog, officialUrl } from "@/lib/aurora/knowledge-parser";
+import { parseLegalCatalog, parseImssNews, officialUrl } from "@/lib/aurora/knowledge-parser";
 import snapshot from "@/lib/aurora/knowledge-snapshot.json";
 const doc = { title: "Constancia · revisión", body: "María Muñoz, contratación y capacitación.\nTexto <script>sin ejecutar</script>.", scope: "Aguascalientes", review: "Pendiente de revisión", source: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf", draft: true };
 describe("Documentos reales y fuentes oficiales", () => {
@@ -27,5 +27,19 @@ describe("Documentos reales y fuentes oficiales", () => {
     expect(parseLegalCatalog('<table><tr><td>1</td><td>Ley falsa</td><td>20/12/2026</td><td><a href="https://evil.example/file.pdf">PDF</a></td></tr></table>', "ley")).toEqual([]);
     expect(snapshot.states).toHaveLength(32); expect(snapshot.entries.filter(e => e.kind === "ley").length).toBeGreaterThan(300);
     for (const entry of snapshot.entries) { expect(new URL(entry.pdf).hostname).toBe("www.diputados.gob.mx"); if (entry.word) expect(new URL(entry.word).hostname).toBe("www.diputados.gob.mx"); expect(entry.title).not.toContain("�"); }
+  });
+  it("omite enlaces mal formados del archivo IMSS y conserva artículos canónicos", () => {
+    const hrefs = [
+      "/prensa/archivo/202612/650",
+      "https://www.imss.gob.mx/prensa/archivo/202612/646",
+      "/https%3A//www.imss.gob.mx/prensa/archivo/202612/628",
+      "https://evil.example/prensa/archivo/202612/628",
+      "/otra-ruta/prensa/archivo/202612/628",
+    ];
+    const news = parseImssNews(hrefs.map(href => `<a href="${href}">Seguridad social para las personas trabajadoras</a>`).join(""));
+    expect(news.map(item => item.url)).toEqual([
+      "https://www.imss.gob.mx/prensa/archivo/202612/650",
+      "https://www.imss.gob.mx/prensa/archivo/202612/646",
+    ]);
   });
 });

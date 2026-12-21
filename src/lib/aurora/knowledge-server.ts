@@ -22,4 +22,4 @@ export const getKnowledge = unstable_cache(async () => {
   const newsOk = results[3].status === "fulfilled" && results[3].value.length > 0;
   const entries = [...(lawsOk && results[0].status === "fulfilled" ? results[0].value : snapshot.entries.filter(e => e.kind === "ley")), ...(rulesOk && results[1].status === "fulfilled" ? results[1].value : snapshot.entries.filter(e => e.kind === "reglamento"))] as LegalEntry[];
   return { entries, states: statesOk && results[2].status === "fulfilled" ? results[2].value : snapshot.states, news: newsOk && results[3].status === "fulfilled" ? [...new Map([...results[3].value, ...curatedNews].map(item => [item.url, item])).values()] : curatedNews, checked_at: new Date().toISOString(), snapshot_on: snapshot.checked_on, news_reviewed_on: newsReviewedOn, live: { laws: lawsOk, rules: rulesOk, states: statesOk, news: newsOk } };
-}, ["aurora-official-knowledge-v1"], { revalidate: 3600 });
+}, ["aurora-official-knowledge-v2"], { revalidate: 3600 });
