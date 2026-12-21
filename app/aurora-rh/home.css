@@ -148,6 +148,46 @@
 .aur-case-more { border:1px solid #364b69; border-radius:10px; margin-top:18px; padding:13px 15px; }
 .aur-case-more summary { cursor:pointer; color:#bbd1f0; font-size:14px; }
 .aur-case-more[open] summary { margin-bottom:18px; }
+.aur-settings-grid,.aur-templates-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.aur-settings-grid h2,.aur-format-workbench h2 { display:flex; align-items:center; gap:10px; font-size:20px; margin-bottom:22px; }
+.aur-settings-save { position:sticky; bottom:-20px; padding:16px 0; background:#111b2af2; display:flex; justify-content:flex-end; margin-top:12px; z-index:2; }
+.aur-settings-access { display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding-top:20px; color:#b5c6df; font-size:14px; }
+.aur-settings-access span { margin-right:auto; }
+.aur-formats-note { margin:10px 0 18px!important; font-size:13px; color:#b7c8e2; }
+.aur-template-card { background:#182437; border:1px solid #344968; border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:16px; }
+.aur-template-kind { display:flex; align-items:center; gap:9px; color:#b5cff3; font-size:12px; flex-wrap:wrap; }
+.aur-template-kind .aur-status { margin-left:auto; }
+.aur-template-card h2 { font-size:22px; }
+.aur-template-card p { font-size:14px; color:#b6c7df; }
+.aur-template-card .aur-actions { margin-top:auto; }
+.aur-format-title { margin-top:24px; }
+.aur-template-editor { font-family:ui-monospace,monospace!important; line-height:1.6; }
+.aur-variable-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.aur-variable-chips button { padding:8px 12px; border-radius:20px; border:1px solid #4a6386; background:#243754; color:#cdddf5; font-size:12px; }
+.aur-format-workbench { display:grid; grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr); gap:18px; align-items:start; }
+.aur-format-inputs { display:grid; gap:16px; margin-top:22px; }
+.aur-format-inputs textarea { min-height:65px; }
+.aur-format-preview { position:sticky; top:0; }
+.aur-format-preview pre { padding:25px; background:#f3f5fa; color:#172033; border-radius:8px; white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.65 Arial,sans-serif; max-height:60vh; overflow:auto; margin-bottom:20px; }
+.aur-form-note a { text-decoration:underline; }
+@media(min-width:701px) and (max-height:680px) {
+  .aur-nav { gap:1px; }
+  .aur-nav button { min-height:28px; padding:4px 11px; font-size:13px; }
+  .aur-side-label { margin:6px 11px 4px; }
+}
+@media(max-width:1000px) {
+  .aur-settings-grid { grid-template-columns:1fr; }
+  .aur-format-workbench { grid-template-columns:1fr; }
+  .aur-format-preview { position:static; }
+}
+@media(max-width:700px) {
+  .aur-templates-grid { grid-template-columns:1fr; }
+  .aur-template-card { padding:18px; }
+  .aur-template-card h2 { font-size:21px; }
+  .aur-settings-save { bottom:-18px; }
+  .aur-format-preview pre { padding:15px; max-height:none; }
+  .aur-settings-access span { width:100%; }
+}
 @media (prefers-reduced-motion:reduce) {
   .aur-bird-flight,.aur-bird-hover,.aur-feather-light,.aur-flight-copy { animation:none!important; }
   .aur-shortcut { transition:none; }

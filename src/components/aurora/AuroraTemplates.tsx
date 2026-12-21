@@ -1,0 +1,83 @@
+"use client";
+import { useEffect, useState, type FormEvent } from "react";
+import { ArrowLeft, Download, FilePenLine, FileText, Plus, Save, Search } from "lucide-react";
+import { auroraRequest } from "@/lib/aurora/client";
+import { TEMPLATE_BASES } from "@/lib/aurora/template-bases";
+import { documentHtml, missingTemplateFields, renderTemplate, templateCategories, templateFields, workspaceVariables, type TemplateRecord, type TemplateValues, type WorkspaceSettings } from "@/lib/aurora/workspace";
+
+type Person = { id: string; [key: string]: unknown };
+const valuesOf = (item: TemplateRecord): TemplateValues => ({ name: item.name, category: item.category, body: item.body, notes: item.notes, source_url: item.source_url, review_status: item.review_status, reviewed_by: item.reviewed_by, reviewed_on: item.reviewed_on, active: item.active, base_key: item.base_key });
+const blank: TemplateValues = { name: "", category: "personalizado", body: "", notes: "", source_url: "", review_status: "borrador", reviewed_by: "", reviewed_on: null, active: true, base_key: "" };
+const fieldNames: Record<string, string> = { "empresa.nombre": "Empresa o razón social", "empresa.rfc": "RFC de la empresa", "empresa.domicilio": "Domicilio de la empresa", "empresa.ciudad": "Ciudad", "empresa.estado": "Estado", "empresa.representante": "Representante", "rh.nombre": "Responsable de RH", "rh.correo": "Correo de RH", "rh.telefono": "Teléfono de RH", "persona.nombre": "Nombre de la persona", "persona.puesto": "Puesto", "persona.area": "Área", "persona.ingreso": "Fecha de ingreso", "persona.correo": "Correo de la persona", "persona.telefono": "Teléfono de la persona" };
+const fieldName = (key: string) => fieldNames[key] || key.replace(/[_.]/g, " ").replace(/^./, c => c.toUpperCase());
+
+export default function AuroraTemplates({ settings, people, onDocumentsChanged, onSettings }: { settings: WorkspaceSettings; people: Person[]; onDocumentsChanged: () => void; onSettings: () => void }) {
+  const [items, setItems] = useState<TemplateRecord[]>([]), [next, setNext] = useState<number | null>(null);
+  const [q, setQ] = useState(""), [category, setCategory] = useState("");
+  const [error, setError] = useState(""), [loading, setLoading] = useState(false);
+  const [view, setView] = useState<{ mode: "edit" | "use"; item?: TemplateRecord } | null>(null);
+  const load = async (offset = 0) => {
+    setLoading(true); setError("");
+    try { const result = await auroraRequest<{ items: TemplateRecord[]; next: number | null }>("/api/aurora/templates?offset=" + offset); setItems(old => offset ? [...old, ...result.items.filter(item => !old.some(i => i.id === item.id))] : result.items); setNext(result.next); }
+    catch (err) { setError((err as Error).message); } finally { setLoading(false); }
+  };
+  useEffect(() => { void load(); }, []);
+  const save = async (values: TemplateValues, original?: TemplateRecord) => {
+    const existing = original && !original.id.startsWith("base:");
+    const response = await auroraRequest<{ item: TemplateRecord }>("/api/aurora/templates" + (existing ? "/" + original!.id : ""), { method: existing ? "PATCH" : "POST", body: JSON.stringify(existing ? { values, updated_at: original!.updated_at } : values) });
+    setItems(old => [response.item, ...old.filter(i => i.id !== response.item.id)]); setView(null);
+  };
+  if (view?.mode === "edit") return <TemplateEditor key={view.item?.id || "new"} item={view.item} onBack={() => setView(null)} onSave={save} />;
+  if (view?.mode === "use" && view.item) return <TemplateUse key={view.item.id} item={view.item} settings={settings} people={people} onBack={() => setView(null)} onDocumentsChanged={onDocumentsChanged} onSettings={onSettings} />;
+  const catalog = [...items, ...TEMPLATE_BASES.filter(base => !items.some(item => item.active && item.base_key === base.base_key))];
+  const filtered = catalog.filter(item => (!category || item.category === category) && (item.name + " " + item.notes).toLocaleLowerCase("es").includes(q.toLocaleLowerCase("es")));
+  return <>
+    <div className="aur-page-head"><div><div className="aur-eyebrow">FORMATOS</div><h1>El papel también<br />hace su trabajo.</h1><p>Crea, adapta y completa documentos desde aquí.</p></div><button className="aur-primary blue" onClick={() => setView({ mode: "edit" })}><Plus size={17} />Crear formato</button></div>
+    {error && <div className="aur-banner error" role="alert">{error}<button onClick={() => load()}>Reintentar</button></div>}
+    <div className="aur-toolbar"><label className="aur-search"><Search size={18} /><input aria-label="Buscar formato" placeholder="Renuncia, contrato, vacaciones…" value={q} onChange={e => setQ(e.target.value)} /></label><select className="aur-select" aria-label="Tipo de formato" value={category} onChange={e => setCategory(e.target.value)}><option value="">Todos los tipos</option>{Object.entries(templateCategories).map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select></div>
+    <p className="aur-formats-note">Ocho bases editables y tus propias plantillas. Cada documento conserva su estado de revisión.</p>
+    <div className="aur-templates-grid">{filtered.map(item => <article className="aur-template-card" key={item.id}><div className="aur-template-kind"><FileText size={20} /><span>{templateCategories[item.category]}</span><span className="aur-status">{!item.active ? "Archivado" : item.review_status === "revisado" ? "Revisado por tu equipo" : "Borrador"}</span></div><h2>{item.name}</h2><p>{item.notes}</p><div className="aur-actions"><button className="aur-primary" disabled={!item.active} onClick={() => setView({ mode: "use", item })}>Completar formato</button><button className="aur-outline" onClick={() => setView({ mode: "edit", item })}><FilePenLine size={15} />{item.id.startsWith("base:") ? "Personalizar" : "Editar"}</button></div></article>)}</div>
+    {!filtered.length && <div className="aur-empty"><p>No hay formatos con esa búsqueda.</p><button className="aur-secondary" onClick={() => { setQ(""); setCategory(""); }}>Ver todos</button></div>}
+    {next !== null && <button className="aur-secondary" disabled={loading} onClick={() => load(next)}>Cargar más formatos</button>}
+  </>;
+}
+
+function TemplateEditor({ item, onBack, onSave }: { item?: TemplateRecord; onBack: () => void; onSave: (values: TemplateValues, original?: TemplateRecord) => Promise<void> }) {
+  const [values, setValues] = useState<TemplateValues>(item ? valuesOf(item) : { ...blank });
+  const [busy, setBusy] = useState(false), [error, setError] = useState("");
+  const set = (key: keyof TemplateValues, value: string | boolean | null) => setValues(old => ({ ...old, [key]: value, ...(["body", "name", "notes", "source_url"].includes(key) ? { review_status: "borrador" as const, reviewed_by: "", reviewed_on: null } : {}) }));
+  const submit = async (event: FormEvent) => { event.preventDefault(); setBusy(true); setError(""); try { await onSave(values, item); } catch (err) { setError((err as Error).message); } finally { setBusy(false); } };
+  return <><button className="aur-outline" onClick={onBack} disabled={busy}><ArrowLeft size={15} />Volver a formatos</button><div className="aur-page-head aur-format-title"><h1>{item ? "Editar formato" : "Crear formato"}</h1></div>{error && <div className="aur-banner error" role="alert">{error}</div>}<form onSubmit={submit} className="aur-panel">
+    <div className="aur-form-grid"><label className="aur-field">Nombre del formato<input value={values.name} onChange={e => set("name", e.target.value)} required maxLength={200} /></label><label className="aur-field">Tipo<select value={values.category} onChange={e => set("category", e.target.value)}>{Object.entries(templateCategories).map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select></label>
+      <label className="aur-field wide">Contenido de la plantilla<textarea className="aur-template-editor" value={values.body} onChange={e => set("body", e.target.value)} required maxLength={40000} rows={16} /><small>Escribe un campo entre dobles llaves, por ejemplo {"{{empresa.nombre}}"} o {"{{fecha_efectiva}}"}. Al completar el formato aparecerá una casilla para cada campo.</small></label>
+      <div className="aur-field wide"><span>Agregar un campo al final</span><div className="aur-variable-chips">{["empresa.nombre", "empresa.representante", "persona.nombre", "persona.puesto", "persona.ingreso", "fecha"].map(key => <button key={key} type="button" onClick={() => set("body", values.body + " {{" + key + "}}")}>{fieldName(key)}</button>)}</div></div>
+      <label className="aur-field wide">Indicaciones y alcance<textarea value={values.notes} onChange={e => set("notes", e.target.value)} maxLength={3000} rows={3} /></label><label className="aur-field wide">Fuente o referencia (opcional)<input type="url" placeholder="https://" value={values.source_url} onChange={e => set("source_url", e.target.value)} /></label>
+      <label className="aur-field">Estado de revisión<select value={values.review_status} onChange={e => set("review_status", e.target.value)}><option value="borrador">Borrador</option><option value="revisado">Revisado por mi equipo</option></select></label><label className="aur-field">Disponibilidad<select value={String(values.active)} onChange={e => set("active", e.target.value === "true")}><option value="true">Disponible para usar</option><option value="false">Archivado</option></select></label>
+      {values.review_status === "revisado" && <><label className="aur-field">Nombre de quien revisó<input value={values.reviewed_by} onChange={e => set("reviewed_by", e.target.value)} required /></label><label className="aur-field">Fecha de revisión<input type="date" value={values.reviewed_on || ""} onChange={e => set("reviewed_on", e.target.value)} required /></label></>}
+    </div><div className="aur-form-footer"><button type="button" className="aur-outline" disabled={busy} onClick={onBack}>Cancelar</button><button className="aur-primary blue" disabled={busy}><Save size={16} />{busy ? "Guardando…" : "Guardar plantilla"}</button></div>
+  </form></>;
+}
+
+function TemplateUse({ item, settings, people, onBack, onDocumentsChanged, onSettings }: { item: TemplateRecord; settings: WorkspaceSettings; people: Person[]; onBack: () => void; onDocumentsChanged: () => void; onSettings: () => void }) {
+  const [values, setValues] = useState<Record<string, string>>(() => workspaceVariables(settings));
+  const [personId, setPersonId] = useState("");
+  const [message, setMessage] = useState(""), [error, setError] = useState(""), [busy, setBusy] = useState(false);
+  const fields = templateFields(item.body), missing = missingTemplateFields(item.body, values), body = renderTemplate(item.body, values);
+  const draft = item.review_status !== "revisado" || missing.length > 0;
+  const fileName = item.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/gi, "_").slice(0,90) || "Formato_Aurora";
+  const download = () => { const url = URL.createObjectURL(new Blob([documentHtml(item.name, body, draft)], { type: "text/html;charset=utf-8" })); const a = document.createElement("a"); a.href = url; a.download = fileName + ".html"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); setMessage("Documento descargado. Ábrelo y usa Imprimir → Guardar como PDF si lo necesitas en PDF."); };
+  const saveDocument = async () => {
+    setBusy(true); setError(""); setMessage("");
+    try {
+      const form = new FormData(); form.set("file", new File([(draft ? "BORRADOR · Completar y revisar antes de utilizar.\n\n" : "") + item.name + "\n\n" + body], fileName + ".txt", { type: "text/plain" }));
+      form.set("category", ("Formato: " + item.name).slice(0,100)); if (personId) form.set("person_id", personId);
+      await auroraRequest("/api/aurora/documents", { method: "POST", body: form }); onDocumentsChanged(); setMessage(personId ? "Documento guardado y vinculado a la persona." : "Documento guardado en Documentos.");
+    } catch (err) { setError((err as Error).message); } finally { setBusy(false); }
+  };
+  return <><button className="aur-outline" onClick={onBack}><ArrowLeft size={15} />Volver a formatos</button><div className="aur-page-head aur-format-title"><div><h1>{item.name}</h1><p>Completa los campos, revisa el documento y descárgalo.</p></div></div>
+    <p className="aur-form-note">{item.notes} {item.source_url && <a href={item.source_url} target="_blank" rel="noopener noreferrer">Consultar referencia ↗</a>}</p>
+    {message && <div className="aur-banner success" role="status">{message}</div>}{error && <div className="aur-banner error" role="alert">{error}</div>}
+    <div className="aur-format-workbench"><section className="aur-panel"><h2>1. Completar datos</h2><label className="aur-field">Tomar datos de una persona<select value={personId} onChange={e => { const id = e.target.value; setPersonId(id); setValues(old => ({ ...old, ...workspaceVariables(settings, people.find(p => p.id === id)) })); }}><option value="">Capturar manualmente</option>{people.map(person => <option key={person.id} value={person.id}>{String(person.full_name)}</option>)}</select></label><button className="aur-outline" onClick={onSettings}>Configurar datos de empresa</button><div className="aur-format-inputs">{fields.map(key => <label className="aur-field" key={key}>{fieldName(key)}<textarea rows={2} maxLength={5000} value={values[key] || ""} onChange={e => setValues(old => ({ ...old, [key]: e.target.value }))} placeholder="Completa este dato" /></label>)}</div></section>
+      <section className="aur-panel aur-format-preview"><h2>2. Revisar documento</h2><p className="aur-formats-note">{missing.length ? `Faltan ${missing.length} campos por completar.` : "Todos los campos están completos."} {draft ? "Se exportará como borrador." : "Plantilla revisada por tu equipo."}</p><pre>{body}</pre><div className="aur-actions"><button className="aur-primary blue" onClick={download}><Download size={16} />{draft ? "Descargar borrador" : "Descargar documento"}</button><button className="aur-secondary" disabled={busy} onClick={saveDocument}><Save size={16} />{busy ? "Guardando…" : "Guardar en Documentos"}</button></div><p className="aur-footnote">La descarga es un archivo HTML imprimible. En Documentos se guarda una copia de texto privada.</p></section>
+    </div></>;
+}
