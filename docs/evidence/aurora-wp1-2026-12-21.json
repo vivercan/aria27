@@ -69,7 +69,7 @@
       "0.0.0.0:8000",
       "[::]:8000"
     ],
-    "digitalocean_firewall_count": 0,
+    "digitalocean_firewall_count": 1,
     "host_firewall_verified": false,
     "external_port_8000_reachability_verified": false,
     "admin_ui": "authenticated; existing ARIA27 FaceID / FaceID27 dashboard inspected",
@@ -80,18 +80,34 @@
     "biometric_records_read": false,
     "services_restarted": false,
     "credentials_changed": false,
-    "new_infrastructure_created": false,
+    "new_infrastructure_created": true,
     "official_rotation_source_commit": "d3a324aff0504b010c9f076e9a43a1fd6a50cc5c",
     "admin_access_confirmed": true,
     "oauth_scopes": [
       "read"
     ],
     "firewall_create_status": 403,
-    "firewall_created": false,
-    "network_changed": false,
+    "firewall_created": true,
+    "network_changed": true,
     "https_status": 200,
-    "external_port_8000_probe": "timeout; inconclusive",
-    "web_console_latest": "UI readable, automated keystrokes had no effect; no mutations performed"
+    "external_port_8000_probe": "timeout; not independent proof of cause",
+    "web_console_latest": "new authenticated console operational; preparation written and Caddy candidate validated",
+    "firewall_create_status_context": "API connector denied; browser panel subsequently created firewall",
+    "firewall_id": "1b73db30-8453-453a-bc41-dd2d7d9ea459",
+    "firewall_name": "aria-faceid-protected",
+    "firewall_status": "succeeded",
+    "firewall_pending_changes": 0,
+    "firewall_inbound_tcp": "22,80,443",
+    "firewall_inbound_udp": "443",
+    "firewall_inbound_icmp": true,
+    "firewall_ipv4_ipv6": true,
+    "port_8000_not_allowed_by_cloud_firewall": true,
+    "new_compute_created": false,
+    "new_paid_infrastructure_created": false,
+    "preparation_files_created": true,
+    "live_caddy_changed": false,
+    "caddy_candidate_validated": true,
+    "owner_rotation_script_sha256": "0bd35e139c4d5a6c0640392b1f9efc28d2ac483a77b3cc43ec5d1934f3323a3e"
   },
   "lint_reconfirmation": {
     "date_local": "2026-12-21",
@@ -168,14 +184,16 @@
     "node": "24",
     "install": "npm ci --no-audit --no-fund",
     "lint_blocking": true,
-    "run": "50911876029",
-    "started": false,
-    "runner_id": 0,
-    "steps_executed": 0,
-    "blocker": "GitHub account locked due to billing issue",
-    "passed": false,
+    "run": "50915026738",
+    "started": true,
+    "blocker": null,
+    "passed": true,
     "local_equivalent_checks_passed": true,
-    "branch_protection_changed": false
+    "branch_protection_changed": false,
+    "commit": "3537bdbe0d9d69f5f2a470a501c9a2b9f56edd67",
+    "conclusion": "success",
+    "build_generated_pages": 252,
+    "prior_blocked_run": "50911876029"
   },
   "production_release": {
     "commit": "8096fe7a8f89d9c281e4123d8a146985cb1128b7",
@@ -231,5 +249,15 @@
     ],
     "test_session_closed": true,
     "temporary_preview_share_link_revoked": true
+  },
+  "owner_rotation_procedure": {
+    "path": "scripts/aurora/rotate-faceid-owner.py",
+    "offline_tests_passed": 11,
+    "deployed_to_existing_host": true,
+    "executed_with_owner_credentials": false,
+    "resumable_without_repeat_rotation": true,
+    "credentials_printed_or_written_to_files": false,
+    "new_key_saved_in_vault": false,
+    "caddy_live_reload_performed": false
   }
 }
