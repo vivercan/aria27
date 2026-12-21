@@ -1,4 +1,5 @@
 import { templateSchema, type TemplateRecord } from "./workspace";
+import { expandedTemplates } from "./template-expanded";
 import { EXTRA_TEMPLATES } from "./template-extra";
 const law = "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf";
 const bases = [
@@ -141,4 +142,6 @@ Responsable y fecha de seguimiento: {{seguimiento}}
 Nombre y firma de quien registra: ____________________
 Nombre y firma de participantes, cuando corresponda: ____________________` },
 ];
-export const TEMPLATE_BASES: TemplateRecord[] = [...bases.map(({ key, ...value }) => ({ ...templateSchema.parse({ ...value, base_key: key }), id: "base:" + key, updated_at: "" })), ...EXTRA_TEMPLATES];
+const originalTemplates: TemplateRecord[] = [...bases.map(({ key, ...value }) => ({ ...templateSchema.parse({ ...value, base_key: key }), id: "base:" + key, updated_at: "" })), ...EXTRA_TEMPLATES];
+
+export const TEMPLATE_BASES: TemplateRecord[] = [...originalTemplates, ...expandedTemplates(originalTemplates[0])];

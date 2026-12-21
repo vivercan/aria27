@@ -1,0 +1,21 @@
+import {beforeEach,describe,expect,it,vi} from "vitest";
+import {NextRequest} from "next/server";
+vi.mock("@/lib/aurora/access",()=>({AURORA_SESSION_COOKIE:"__Host-aurora_session",auroraAccessConfigured:vi.fn(()=>true),auroraSessionCookie:(v:string)=>`__Host-aurora_session=${v}; HttpOnly; Secure; SameSite=Strict; Path=/`,createAuroraSession:vi.fn(async()=>"new-session"),revokeAuroraSession:vi.fn(async()=>{}),takeAuroraLoginAttempt:vi.fn(async()=>true),verifyAuroraPassword:vi.fn(async()=>true),verifyAuroraSession:vi.fn(async()=>null)}));
+vi.mock("@/lib/aurora/passkeys",()=>({PASSKEY_COOKIE:"__Host-aurora_passkey_challenge",passkeyCookie:(v:string)=>`__Host-aurora_passkey_challenge=${v}; HttpOnly; Secure; SameSite=Strict; Path=/`,auroraAuthenticationOptions:vi.fn(async()=>({options:{rpId:"aurora.jjcrm27.com",challenge:"test-challenge",userVerification:"required"},id:"11111111-1111-4111-8111-111111111111"})),auroraAuthenticate:vi.fn(async()=>{}),auroraRegistrationOptions:vi.fn(async()=>({id:"11111111-1111-4111-8111-111111111111",options:{}})),auroraRegister:vi.fn(async()=>{})}));
+import {createAuroraSession,takeAuroraLoginAttempt,verifyAuroraSession,verifyAuroraPassword} from "@/lib/aurora/access";
+import {auroraAuthenticate,auroraAuthenticationOptions,auroraRegistrationOptions} from "@/lib/aurora/passkeys";
+import {POST as login} from "../app/api/aurora/passkeys/authenticate/route";
+import {POST as register} from "../app/api/aurora/passkeys/register/route";
+const origin="https://aurora.jjcrm27.com";
+const req=(data:unknown,site=origin)=>new NextRequest(origin+"/api/aurora/passkeys/authenticate",{method:"POST",headers:{origin:site,"content-type":"application/json",cookie:"__Host-aurora_passkey_challenge=11111111-1111-4111-8111-111111111111; __Host-aurora_session=existing"},body:JSON.stringify(data)});
+const verification={step:"verify",id:"11111111-1111-4111-8111-111111111111",response:{id:"credential"}};
+beforeEach(()=>{vi.clearAllMocks();vi.mocked(takeAuroraLoginAttempt).mockResolvedValue(true);vi.mocked(verifyAuroraSession).mockResolvedValue(null);vi.mocked(verifyAuroraPassword).mockResolvedValue(true);vi.mocked(auroraAuthenticate).mockResolvedValue();});
+describe("Llaves de Aurora",()=>{
+ it("requiere sesión propia para registrar una llave",async()=>{expect((await register(req({step:"options",password:"test"}))).status).toBe(401);expect(auroraRegistrationOptions).not.toHaveBeenCalled();});
+ it("pide de nuevo la contraseña antes de preparar un alta",async()=>{vi.mocked(verifyAuroraSession).mockResolvedValue({email:"Aurora",name:"Aurora",role:"aurora"});vi.mocked(verifyAuroraPassword).mockResolvedValue(false);expect((await register(req({step:"options",password:"wrong"}))).status).toBe(401);expect(auroraRegistrationOptions).not.toHaveBeenCalled();});
+ it("rechaza solicitudes de otro origen",async()=>{expect((await login(req({step:"options"},"https://untrusted.example"))).status).toBe(403);expect(auroraAuthenticationOptions).not.toHaveBeenCalled();});
+ it("limita intentos antes de emitir un reto",async()=>{vi.mocked(takeAuroraLoginAttempt).mockResolvedValue(false);expect((await login(req({step:"options"}))).status).toBe(429);expect(auroraAuthenticationOptions).not.toHaveBeenCalled();});
+ it("vincula las opciones a una cookie privada sin iniciar sesión",async()=>{const r=await login(req({step:"options"}));expect(r.status).toBe(200);expect(r.headers.get("set-cookie")).toContain("HttpOnly; Secure; SameSite=Strict");expect(createAuroraSession).not.toHaveBeenCalled();});
+ it("no emite una sesión si la verificación falla",async()=>{vi.mocked(auroraAuthenticate).mockRejectedValue(new Error("rejected"));const r=await login(req(verification));expect(r.status).toBe(401);expect(createAuroraSession).not.toHaveBeenCalled();});
+ it("entrega el reto del navegador al verificador y crea solo sesión Aurora",async()=>{const r=await login(req(verification));expect(r.status).toBe(200);expect(auroraAuthenticate).toHaveBeenCalledWith(origin,verification.id,verification.id,verification.response);expect(r.headers.get("set-cookie")).toContain("__Host-aurora_session=");expect(r.headers.get("set-cookie")).not.toContain("aria_session");expect(await r.json()).toEqual({ok:true});});
+});

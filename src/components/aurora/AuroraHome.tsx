@@ -51,7 +51,7 @@ export default function AuroraHome({ name, date, loading, totals, onNavigate, on
   const message = messages[index];
   return <section className="aur-overview" aria-label="Resumen de Aurora">
     <div className="aur-overview-heading"><div><span className="aur-overview-dot" />Tu día, a primera vista.<span className="aur-overview-name"> Hola, {name}.</span></div><time>{date}</time></div>
-    <section className={"aur-flight-hero" + (running ? " is-running" : " is-paused") + (reducedMotion ? " is-reduced" : "")} aria-label="Ingenio con alas">
+    <div className="aur-overview-lead"><section className={"aur-flight-hero" + (running ? " is-running" : " is-paused") + (reducedMotion ? " is-reduced" : "")} aria-label="Ingenio con alas">
       <div className="aur-flight-copy" key={"copy-" + index}>
         <div className="aur-flight-topic">{message.topic}<span />INGENIO CON ALAS</div>
         <h1>{message.lines[0]}<br />{message.lines[1]}</h1>
@@ -61,7 +61,7 @@ export default function AuroraHome({ name, date, loading, totals, onNavigate, on
       <div className="aur-flight-stage" aria-hidden="true">
         <div className="aur-flight-halo" />
         <div key={"flight-" + index} className="aur-bird-flight" onAnimationEnd={event => { if (event.target === event.currentTarget && event.animationName === "aur-arrive-hover-leave" && running) next(); }}>
-          <div className="aur-bird-hover"><img src="/aurora-rh/colibri.png" alt="" width={240} height={207} draggable={false} /></div>
+          <div className="aur-bird-hover"><img src="/aurora-rh/colibri.png" alt="" width={240} height={207} draggable={false} /><img className="aur-wing-echo" src="/aurora-rh/colibri.png" alt="" width={240} height={207} draggable={false} /></div>
           <i className="aur-feather-light light-one" /><i className="aur-feather-light light-two" /><i className="aur-feather-light light-three" />
         </div>
       </div>
@@ -72,12 +72,12 @@ export default function AuroraHome({ name, date, loading, totals, onNavigate, on
         {!reducedMotion && <button aria-label={paused ? "Reanudar animación" : "Pausar animación"} onClick={() => setPaused(p => !p)}>{paused ? <Play size={13} /> : <Pause size={13} />}</button>}
       </div>
     </section>
-    <div className="aur-overview-stats" aria-label="Indicadores">
+    <div className="aur-stats-shelf"><span className="aur-eyebrow">EN TU ESPACIO</span><div className="aur-overview-stats" aria-label="Indicadores">
       {([['candidates', 'Candidatos'], ['vacancies', 'Vacantes'], ['people', 'Personas'], ['cases', 'Casos']] as const).map(([resource, title]) => <button key={resource} onClick={() => onNavigate(resource)} aria-label={`${title}: ${loading ? "cargando" : totals[resource]}. Abrir ${title.toLowerCase()}`}><div><span>{title}</span><strong>{loading ? "—" : totals[resource]}</strong></div><ArrowUpRight size={18} /></button>)}
     </div>
-    <div className="aur-overview-section"><h2>¿Qué necesitas hacer?</h2><button className="aur-icon-btn" aria-label="Actualizar datos" disabled={loading} onClick={onReload}><RefreshCw size={15} /></button></div>
+    </div></div><div className="aur-overview-section"><div><span className="aur-eyebrow">A UN CLIC</span><h2>Tu trabajo. A tu ritmo.</h2></div><button className="aur-icon-btn" aria-label="Actualizar datos" disabled={loading} onClick={onReload}><RefreshCw size={15} /></button></div>
     <div className="aur-overview-shortcuts">
-      {shortcuts.map(item => <button key={item.page} className={"aur-shortcut " + item.tone} aria-label={item.lines.join(" ")} onClick={() => item.page === "cases" ? onNewCase() : item.page === "time_entries" ? onNewTime() : onNavigate(item.page)}><div className="aur-shortcut-label"><item.icon size={24} /><span>{item.label}</span><ArrowUpRight size={16} /></div><strong>{item.lines[0]}<br />{item.lines[1]}</strong><span className="aur-shortcut-detail">{item.detail}</span></button>)}
+      {shortcuts.map((item,i) => <button key={item.page} className={"aur-album-card cover-"+i} aria-label={item.lines.join(" ")} onClick={() => item.page === "cases" ? onNewCase() : item.page === "time_entries" ? onNewTime() : onNavigate(item.page)}><span className={"aur-album-cover art-"+i}><span className="aur-album-tag">{item.label}</span><span className="aur-album-open"><item.icon size={21}/></span></span><strong>{item.lines.join(" ")}</strong><span className="aur-album-caption">{item.detail}</span></button>)}
     </div>
     <div className="aur-overview-actions"><button className="aur-home-tip" onClick={()=>onNavigate("updates")} title={tip.text}><small>CONSEJO DEL DÍA</small>{tip.title}<ArrowUpRight size={14}/></button><div><button className="aur-secondary" onClick={onNewVacancy}><Plus size={15} />Crear vacante</button><button className="aur-outline" onClick={onNewPerson}><Plus size={15} />Agregar persona</button></div></div>
   </section>;

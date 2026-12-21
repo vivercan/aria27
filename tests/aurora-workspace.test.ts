@@ -37,7 +37,7 @@ describe("Configuración y formatos de Aurora", () => {
     expect(templateSchema.safeParse({ ...base, body: "{{nombre" }).success).toBe(false);
   });
   it("ofrece bases identificadas como borradores, con campos por completar", () => {
-    expect(TEMPLATE_BASES).toHaveLength(20);
+    expect(TEMPLATE_BASES).toHaveLength(36);
     expect(new Set(TEMPLATE_BASES.map(t=>t.id)).size).toBe(TEMPLATE_BASES.length);
     for (const base of TEMPLATE_BASES) {
       expect(base.review_status).toBe("borrador");

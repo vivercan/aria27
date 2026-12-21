@@ -7,6 +7,9 @@ export const workspaceSchema = z.object({
   departments: z.array(z.string().trim().min(1).max(100)).max(100).default([]),
   locations: z.array(z.string().trim().min(1).max(150)).max(100).default([]),
   requested_information: text(4000), request_instructions: text(4000),
+  face_checkin_url: z.union([z.url().refine(v=>v.startsWith("https://"),"Usa un enlace HTTPS"),z.literal("")]).default(""),
+  face_admin_url: z.union([z.url().refine(v=>v.startsWith("https://"),"Usa un enlace HTTPS"),z.literal("")]).default(""),
+  fingerprint_device_model: text(),
   study_provider: text(), study_provider_email: z.union([z.email(), z.literal("")]).default(""),
 }).strict();
 export type WorkspaceSettings = z.infer<typeof workspaceSchema>;
