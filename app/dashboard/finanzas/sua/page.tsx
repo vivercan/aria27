@@ -68,18 +68,24 @@ export default function SUAFinanzasPage() {
   const [confirmState, setConfirmState] = useState<{ open: boolean; msg: string; onOk: () => void }>({ open: false, msg: "", onOk: () => {} });
 
   /* ── load ── */
-  useEffect(() => { loadAll(); }, []);
 
-  async function loadAll() {
-    setLoading(true);
-    const [lRes, oRes] = await Promise.all([
+
+  function loadAllRemote() {
+
+    return (Promise.all([
       supabase.from("sua_lineas_captura").select("*").order("periodo", { ascending: false }).order("tipo"),
       supabase.from("centros_trabajo").select("id, nombre").order("nombre"),
-    ]);
+    ])).then(async ([lRes, oRes]) => {
     setLineas((lRes.data || []) as Linea[]);
     setObras((oRes.data || []) as Obra[]);
     setLoading(false);
+
+    });
   }
+
+  function loadAll() { setLoading(true); return loadAllRemote(); }
+
+  useEffect(() => { loadAllRemote(); }, []);
 
   /* ── stats ── */
   const stats = useMemo(() => {

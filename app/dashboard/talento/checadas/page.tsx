@@ -298,7 +298,7 @@ function ChecadasPageWeb() {
   const semanaSabVie = (fecha: string) => {
     const d = new Date(fecha + "T00:00:00");
     const year = d.getFullYear();
-    let firstSat = new Date(year, 0, 1);
+    const firstSat = new Date(year, 0, 1);
     while (firstSat.getDay() !== 6) firstSat.setDate(firstSat.getDate() + 1);
     if (d < firstSat) {
       const lastSat = new Date(year - 1, 0, 1);
@@ -313,7 +313,7 @@ function ChecadasPageWeb() {
 
   // Convertir numero de semana a fecha de inicio (sabado) y fin (viernes siguiente)
   const semanaToRange = (year: number, semana: number) => {
-    let firstSat = new Date(year, 0, 1);
+    const firstSat = new Date(year, 0, 1);
     while (firstSat.getDay() !== 6) firstSat.setDate(firstSat.getDate() + 1);
     const start = new Date(firstSat);
     start.setDate(start.getDate() + (semana - 1) * 7);
@@ -539,7 +539,7 @@ function ChecadasPageWeb() {
           )
         )}
       </div>
-    
+
             {/* Modal Mapa de Checada (8-May-2026) */}
       {mapaModal && (() => {
         const { a, tipo } = mapaModal;

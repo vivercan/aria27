@@ -7,26 +7,22 @@
     "command": "npm run typecheck"
   },
   "tests": {
-    "passed": 678,
-    "files": 61,
+    "passed": 684,
+    "files": 62,
     "aurora_passed": 108,
     "aurora_previous": 59,
     "command": "npm test",
-    "faceid_added": 23
-  },
-  "lint_changed_files": {
-    "errors": 0,
-    "warnings": 0,
-    "max_warnings": 0
+    "faceid_added": 23,
+    "browser_state_added": 6
   },
   "lint_global": {
-    "passed": false,
-    "errors": 224,
-    "warnings": 536,
-    "unchanged_from_baseline": false,
-    "error_files": 109,
-    "errors_unchanged_from_baseline": true,
-    "warnings_delta": -3
+    "passed": true,
+    "errors": 0,
+    "warnings": 534,
+    "prior_branch_errors": 224,
+    "prior_branch_warnings": 536,
+    "rules_disabled_to_pass": false,
+    "ci_blocking": true
   },
   "build": {
     "passed": true,
@@ -41,8 +37,8 @@
     "test_statements": 5,
     "test_plpgsql_blocks": 1
   },
-  "sql_execution": "not_run",
-  "migration_applied": false,
+  "sql_execution": "PASS: both integration suites executed in Supabase and rolled back",
+  "migration_applied": true,
   "production_promoted": false,
   "legacy_faceid_credential_rotated": false,
   "physical_webauthn_verified": false,
@@ -90,9 +86,9 @@
   },
   "lint_reconfirmation": {
     "date_local": "2026-12-21",
-    "errors": 224,
-    "warnings": 536,
-    "command": "npm run lint -- --format json --output-file /tmp/aurora-faceid-eslint.json"
+    "errors": 0,
+    "warnings": 534,
+    "command": "npm run lint -- --format json --output-file /tmp/aurora-lint-final.json"
   },
   "provider_evidence": {
     "url": "https://rdap.arin.net/registry/ip/104.248.119.60",
@@ -119,12 +115,12 @@
     "enrollment_requires_password_and_consent_reference": true,
     "uncertain_enrollment_not_replayed": true,
     "sql_concurrency_verified": false,
-    "migration_applied": false,
+    "migration_applied": true,
     "migration_syntax_statements": 16,
     "migration_plpgsql_blocks": 6,
     "rollback_test_syntax_statements": 5,
     "rollback_test_plpgsql_blocks": 1,
-    "rollback_test_executed": false
+    "rollback_test_executed": true
   },
   "compiled_route_smoke": {
     "environment": "local compiled Next.js; synthetic CI settings",
@@ -133,5 +129,35 @@
     "events_without_session_status": 401,
     "events_foreign_origin_status": 403,
     "production_connection_tested": false
+  },
+  "lint_faceid_files": {
+    "errors": 0,
+    "warnings": 0,
+    "max_warnings": 0
+  },
+  "migration_versions": {
+    "aurora_attendance_bridge": "20261221221131",
+    "aurora_faceid_gateway": "20261221221136"
+  },
+  "rollback_cleanup_verified": {
+    "sync_enabled": false,
+    "auto_sync": false,
+    "links": 0,
+    "sync_runs": 0,
+    "reader_receipts": 0,
+    "faceid_configs": 0,
+    "faceid_operations": 0
+  },
+  "database_checks": {
+    "security_coverage": "complete",
+    "performance_coverage": "complete",
+    "health_coverage": "complete",
+    "new_wp1_warning_or_critical_findings": 0,
+    "legacy_findings_remain": true
+  },
+  "ci": {
+    "node": "24",
+    "install": "npm ci --no-audit --no-fund",
+    "lint_blocking": true
   }
 }

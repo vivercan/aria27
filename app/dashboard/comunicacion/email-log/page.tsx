@@ -47,18 +47,22 @@ export default function EmailLogPage() {
   const [filterSuccess, setFilterSuccess] = useState<"" | "true" | "false">("");
   const [filterTo, setFilterTo] = useState("");
 
-  const load = async () => {
-    setLoading(true);
+  const loadRemote = () => {
+
     let q = supabase.from("email_log").select("*").order("created_at", { ascending: false }).limit(200);
     if (filterTemplate) q = q.eq("template", filterTemplate);
     if (filterSuccess !== "") q = q.eq("success", filterSuccess === "true");
     if (filterTo) q = q.ilike("to_email", `%${filterTo}%`);
-    const { data } = await q;
+    return (q).then(async ({ data }) => {
     setRows((data as EmailLogRow[]) || []);
     setLoading(false);
+
+    });
   };
 
-  useEffect(() => { load(); }, [filterTemplate, filterSuccess, filterTo]);
+  function load() { setLoading(true); return loadRemote(); }
+
+  useEffect(() => { loadRemote(); }, [filterTemplate, filterSuccess, filterTo]);
 
   const resumen = {
     total: rows.length,
@@ -103,7 +107,7 @@ export default function EmailLogPage() {
       <div className="flex flex-wrap items-center gap-3">
         <select
           value={filterTemplate}
-          onChange={(e) => setFilterTemplate(e.target.value)}
+          onChange={(e) => { const next = e.target.value; if (!Object.is(next, filterTemplate)) { setLoading(true); setFilterTemplate(next); } }}
           className="px-3 py-2 bg-[#0a1628] border border-white/[0.08] rounded text-white text-sm"
         >
           <option value="">Todas las plantillas</option>
@@ -113,7 +117,7 @@ export default function EmailLogPage() {
         </select>
         <select
           value={filterSuccess}
-          onChange={(e) => setFilterSuccess(e.target.value as "" | "true" | "false")}
+          onChange={(e) => { const next = e.target.value as "" | "true" | "false"; if (!Object.is(next, filterSuccess)) { setLoading(true); setFilterSuccess(next); } }}
           className="px-3 py-2 bg-[#0a1628] border border-white/[0.08] rounded text-white text-sm"
         >
           <option value="">Todos los estados</option>
@@ -124,7 +128,7 @@ export default function EmailLogPage() {
           <Search className="w-4 h-4 text-[#7f93b0] absolute left-2 top-1/2 -translate-y-1/2" />
           <input
             value={filterTo}
-            onChange={(e) => setFilterTo(e.target.value)}
+            onChange={(e) => { const next = e.target.value; if (!Object.is(next, filterTo)) { setLoading(true); setFilterTo(next); } }}
             placeholder="Buscar por destinatario..."
             className="pl-8 pr-3 py-2 bg-[#0a1628] border border-white/[0.08] rounded text-white text-sm w-full"
           />

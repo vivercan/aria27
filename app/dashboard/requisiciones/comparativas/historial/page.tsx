@@ -24,20 +24,25 @@ export default function HistorialComparativasPage() {
   const [filtroEstatus, setFiltroEstatus] = useState("TODAS");
   const [detalle, setDetalle] = useState<ComparativaHist | null>(null);
 
-  useEffect(() => { cargar(); }, []);
 
-  async function cargar() {
-    setLoading(true);
-    const { data, error } = await supabase
+
+  function cargarRemote() {
+
+    return (supabase
       .from("requisitions")
       .select("id, folio, cost_center_name, status, proveedor, monto, created_at, authorized_at, cotizacion_data")
       .not("cotizacion_data", "is", null)
       .order("created_at", { ascending: false })
-      .limit(500);
+      .limit(500)).then(async ({ data, error }) => {
     if (error) console.error(error);
     setItems((data || []).filter((r: ComparativaHist) => r.cotizacion_data?.quotes?.length));
     setLoading(false);
+
+    });
   }
+
+
+  useEffect(() => { cargarRemote(); }, []);
 
   const filtrados = items.filter(it => {
     const s = search.toLowerCase();

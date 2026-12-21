@@ -19,6 +19,24 @@ interface Empleado {
   status: string;
 }
 
+interface CalculoFiniquito {
+  salario_diario: number;
+  dias_aguinaldo_proporcional: number;
+  monto_aguinaldo: number;
+  dias_vacaciones_pendientes: number;
+  monto_vacaciones: number;
+  monto_prima_vacacional: number;
+  dias_prima_antiguedad: number;
+  monto_prima_antiguedad: number;
+  indemnizacion_90_dias: number;
+  salarios_caidos_dias: number;
+  monto_salarios_caidos: number;
+  total_percepciones: number;
+  total_deducciones: number;
+  neto_a_pagar: number;
+  antiguedad_dias: number;
+}
+
 interface Finiquito {
   id: string;
   employee_id: string;
@@ -106,7 +124,7 @@ export default function FiniquitosPage() {
   const [searchEmployee, setSearchEmployee] = useState("");
 
   // Form state
-  const [currentFiniquito, setCurrentFiniquito] = useState<any>(null);
+  const [currentFiniquito, setCurrentFiniquito] = useState<(Finiquito & CalculoFiniquito & {deducciones_infonavit: number; deducciones_prestamos: number; otras_deducciones: number; motivo: string}) | null>(null);
   const [step, setStep] = useState(1); // 1: select emp, 2: baja type, 3: calc, 4: confirm
   const [form, setForm] = useState({
     employee_id: "",
@@ -124,22 +142,20 @@ export default function FiniquitosPage() {
     msg: string;
   } | null>(null);
 
-  const [calculo, setCalculo] = useState<any>(null);
+  const [calculo, setCalculo] = useState<CalculoFiniquito | null>(null);
 
-  useEffect(() => {
-    cargarDatos();
-  }, []);
 
-  const cargarDatos = async () => {
-    setLoading(true);
+
+  function cargarDatosRemote() {
+
 
     // Cargar finiquitos
-    const { data: fin } = await supabase
+    return (supabase
       .from("finiquitos_completo")
       .select(
         "id, employee_id, full_name, employee_number, tipo, fecha_baja, fecha_ingreso, antiguedad_dias, neto_a_pagar, status, created_at"
       )
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })).then(async ({ data: fin }) => {
 
     if (fin) setFiniquitos(fin);
 
@@ -149,7 +165,15 @@ export default function FiniquitosPage() {
     if (emp) setEmpleados(emp);
 
     setLoading(false);
-  };
+
+    });
+  }
+
+  function cargarDatos() { setLoading(true); return cargarDatosRemote(); }
+
+  useEffect(() => {
+    cargarDatosRemote();
+  }, []);
 
   const realizarCalculo = () => {
     if (!form.employee_id || !form.tipo || !form.fecha_baja) {

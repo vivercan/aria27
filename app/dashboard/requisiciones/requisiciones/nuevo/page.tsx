@@ -1056,7 +1056,7 @@ export default function NewRequisitionPage() {
                     <button onClick={() => setFreeRows(prev => prev.filter(x => x.tempId !== r.tempId))} className="rounded-full bg-red-500/70 p-1 hover:bg-red-500"><Trash2 className="h-3 w-3" /></button>
                   </div>
                 ))}
-                {freeRows.length === 0 && <div className="text-center text-xs text-[var(--d-faint)] py-4">Sin partidas. Click "Agregar partida".</div>}
+                {freeRows.length === 0 && <div className="text-center text-xs text-[var(--d-faint)] py-4">Sin partidas. Click &quot;Agregar partida&quot;.</div>}
               </div>
             </>
           )}
@@ -1083,7 +1083,7 @@ export default function NewRequisitionPage() {
                     <button onClick={() => setCombRows(prev => prev.filter(x => x.tempId !== r.tempId))} className="rounded-full bg-red-500/70 p-1 hover:bg-red-500"><Trash2 className="h-3 w-3" /></button>
                   </div>
                 ))}
-                {combRows.length === 0 && <div className="text-center text-xs text-[var(--d-faint)] py-4">Sin combustible. Click "Agregar línea".</div>}
+                {combRows.length === 0 && <div className="text-center text-xs text-[var(--d-faint)] py-4">Sin combustible. Click &quot;Agregar línea&quot;.</div>}
               </div>
             </>
           )}

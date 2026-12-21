@@ -36,7 +36,7 @@ export default function OrdenesPage() {
   const [search, setSearch] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [guardando, setGuardando] = useState(false);
-  const [form, setForm] = useState<any>({ ...EMPTY });
+  const [form, setForm] = useState({ ...EMPTY });
   const [editId, setEditId] = useState<string | null>(null);
   const [obras, setObras] = useState<string[]>([]);
   const [proveedores, setProveedores] = useState<string[]>([]);
@@ -44,24 +44,32 @@ export default function OrdenesPage() {
   const { msg: mensaje, flash: _flash } = useFlashMessage(3000);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
-  useEffect(() => { cargar(); cargarObras(); cargarProveedores(); }, []);
 
-  const cargar = async () => {
-    const { data } = await supabase.from("ordenes_formato").select("*").order("created_at", { ascending: false });
+
+  function cargar() {
+    return (supabase.from("ordenes_formato").select("*").order("created_at", { ascending: false })).then(async ({ data }) => {
     setOrdenes(data || []);
     setLoading(false);
-  };
 
-  const cargarObras = async () => {
-    const { data } = await supabase.from("centros_trabajo").select("nombre").order("nombre");
+    });
+  }
+
+  function cargarObras() {
+    return (supabase.from("centros_trabajo").select("nombre").order("nombre")).then(async ({ data }) => {
     setObras((data || []).map(o => o.nombre));
-  };
 
-  const cargarProveedores = async () => {
+    });
+  }
+
+  function cargarProveedores() {
     // 24-Nov-2026: paginado — PostgREST corta en 1000 y hay 1,236 proveedores.
-    const data = await traerTodo<{name:string}>(desde => supabase.from("suppliers").select("name").order("name").range(desde, desde + 999)).catch(()=>[]);
+    return (traerTodo<{name:string}>(desde => supabase.from("suppliers").select("name").order("name").range(desde, desde + 999)).catch(()=>[])).then(async (data) => {
     setProveedores((data || []).map(s => s.name));
-  };
+
+    });
+  }
+
+  useEffect(() => { cargar(); cargarObras(); cargarProveedores(); }, []);
 
   const msg = (tipo: "success" | "error" | "info", texto: string) => _flash(tipo === "success" ? "ok" : "err", texto);
 

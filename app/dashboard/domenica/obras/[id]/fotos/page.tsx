@@ -37,7 +37,8 @@ export default function FotosObra() {
   const [elegir, setElegir] = useState(false); const [sel, setSel] = useState<Foto[]>([]);
   const [nueva, setNueva] = useState<File | null>(null);
   const camRef = useRef<HTMLInputElement>(null);
-  const cargar = useCallback(async () => { try { setD(await api(`/api/obras/${id}/fotos`)); } catch (e) { flash("err", (e as Error).message); setD({ obra: { nombre: "" }, fotos: [], puntos: [] }); } }, [id, flash]);
+  const cargar = useCallback(() => api<NonNullable<typeof d>>(`/api/obras/${id}/fotos`)
+    .then(setD).catch((e: unknown) => { flash("err", (e as Error).message); setD({ obra: { nombre: "" }, fotos: [], puntos: [] }); }), [id, flash]);
   useEffect(() => { cargar(); }, [cargar]);
 
   const porDia = useMemo(() => { const m = new Map<string, Foto[]>(); for (const f of d?.fotos || []) { const k = dia(f.fecha); (m.get(k) || m.set(k, []).get(k)!).push(f); } return [...m.entries()]; }, [d]);

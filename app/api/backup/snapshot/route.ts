@@ -295,7 +295,7 @@ export async function GET(req: NextRequest) {
   const RETENTION_DAYS = 30;
   const cutoffDate = new Date(now.getTime() - RETENTION_DAYS * 24 * 60 * 60 * 1000);
   const cutoffStr = cutoffDate.toISOString().split("T")[0]; // "2026-03-10"
-  let deletedFolders: string[] = [];
+  const deletedFolders: string[] = [];
 
   try {
     // Listar carpetas de primer nivel en el bucket backups (cada una es YYYY-MM-DD)

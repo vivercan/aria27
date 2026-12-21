@@ -36,7 +36,7 @@ interface SirocRegistro {
   created_at: string;
 }
 
-const EMPTY: Record<string, unknown> = {
+const EMPTY = {
   obra: "", registro_patronal: "", numero_siroc: "", clase_riesgo: "III",
   tipo_obra: "", modalidad: "PROPIA", fecha_inicio: "", fecha_fin_estimada: "",
   fecha_fin_real: "", importe_total: 0, monto_ejercido: 0, superficie_construccion: 0,
@@ -71,11 +71,11 @@ export default function SirocRegistrosPage() {
   const [guardando, setGuardando] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [editando, setEditando] = useState<string | null>(null);
-  const [form, setForm] = useState<any>(EMPTY);
+  const [form, setForm] = useState(EMPTY);
   const [search, setSearch] = useState("");
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
-  useEffect(() => { cargar(); }, []);
+
 
   const validar = (): boolean => {
     const errors: Record<string, string> = {};
@@ -95,15 +95,21 @@ export default function SirocRegistrosPage() {
     return Object.keys(errors).length === 0;
   };
 
-  async function cargar() {
-    setLoading(true);
-    const { data: ct } = await supabase.from("centros_trabajo").select("*");
+  function cargarRemote() {
+
+    return (supabase.from("centros_trabajo").select("*")).then(async ({ data: ct }) => {
     setObras((ct || []).map((o: { nombre: string }) => o.nombre).sort());
     const { data, error } = await supabase.from("siroc_registros").select("*").order("created_at", { ascending: false });
     if (error) log.error("siroc_registros error:", { error: error });
     setRegistros(data || []);
     setLoading(false);
+
+    });
   }
+
+  function cargar() { setLoading(true); return cargarRemote(); }
+
+  useEffect(() => { cargarRemote(); }, []);
 
   async function guardar() {
     if (!validar()) { flash("err", "Por favor corrige los errores en el formulario"); return; }
@@ -275,10 +281,10 @@ export default function SirocRegistrosPage() {
                 <div><label className="text-sm text-[#7f93b0] mb-1 block">Modalidad</label><select value={form.modalidad} onChange={e => setForm({ ...form, modalidad: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-red-500">{MODALIDADES.map(m => <option key={m} value={m}>{m}</option>)}</select></div>
                 <div><label className="text-sm text-[#7f93b0] mb-1 block">Fecha inicio *</label><input type="date" value={form.fecha_inicio} onChange={e => setForm({ ...form, fecha_inicio: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-red-500" />{formErrors.fecha_inicio && <p className="text-red-400 text-xs mt-1">{formErrors.fecha_inicio}</p>}</div>
                 <div><label className="text-sm text-[#7f93b0] mb-1 block">Fecha fin estimada</label><input type="date" value={form.fecha_fin_estimada} onChange={e => setForm({ ...form, fecha_fin_estimada: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-red-500" /></div>
-                <div><label className="text-sm text-[#7f93b0] mb-1 block">Importe total contrato ($)</label><input type="number" min="0" value={form.importe_total} onChange={e => setForm({ ...form, importe_total: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-red-500" />{formErrors.importe_total && <p className="text-red-400 text-xs mt-1">{formErrors.importe_total}</p>}</div>
-                <div><label className="text-sm text-[#7f93b0] mb-1 block">Monto ejercido acum. ($)</label><input type="number" min="0" value={form.monto_ejercido} onChange={e => setForm({ ...form, monto_ejercido: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-red-500" /></div>
-                <div><label className="text-sm text-[#7f93b0] mb-1 block">Superficie construcción (m²)</label><input type="number" min="0" step="0.01" value={form.superficie_construccion} onChange={e => setForm({ ...form, superficie_construccion: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-red-500" /></div>
-                <div><label className="text-sm text-[#7f93b0] mb-1 block">Trabajadores promedio</label><input type="number" min="0" value={form.trabajadores_promedio} onChange={e => setForm({ ...form, trabajadores_promedio: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-red-500" /></div>
+                <div><label className="text-sm text-[#7f93b0] mb-1 block">Importe total contrato ($)</label><input type="number" min="0" value={form.importe_total} onChange={e => setForm({ ...form, importe_total: Number(e.target.value) })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-red-500" />{formErrors.importe_total && <p className="text-red-400 text-xs mt-1">{formErrors.importe_total}</p>}</div>
+                <div><label className="text-sm text-[#7f93b0] mb-1 block">Monto ejercido acum. ($)</label><input type="number" min="0" value={form.monto_ejercido} onChange={e => setForm({ ...form, monto_ejercido: Number(e.target.value) })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-red-500" /></div>
+                <div><label className="text-sm text-[#7f93b0] mb-1 block">Superficie construcción (m²)</label><input type="number" min="0" step="0.01" value={form.superficie_construccion} onChange={e => setForm({ ...form, superficie_construccion: Number(e.target.value) })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-red-500" /></div>
+                <div><label className="text-sm text-[#7f93b0] mb-1 block">Trabajadores promedio</label><input type="number" min="0" value={form.trabajadores_promedio} onChange={e => setForm({ ...form, trabajadores_promedio: Number(e.target.value) })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-red-500" /></div>
                 <div><label className="text-sm text-[#7f93b0] mb-1 block">Estado</label><select value={form.estado} onChange={e => setForm({ ...form, estado: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-red-500">{ESTADOS.map(e => <option key={e} value={e}>{e}</option>)}</select></div>
                 <div><label className="text-sm text-[#7f93b0] mb-1 block">Fecha fin real</label><input type="date" value={form.fecha_fin_real} onChange={e => setForm({ ...form, fecha_fin_real: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-red-500" /></div>
                 <div><label className="text-sm text-[#7f93b0] mb-1 block">Última incidencia</label><select value={form.ultima_incidencia} onChange={e => setForm({ ...form, ultima_incidencia: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-red-500">{INCIDENCIAS.map(i => <option key={i} value={i}>{i || "Ninguna"}</option>)}</select></div>

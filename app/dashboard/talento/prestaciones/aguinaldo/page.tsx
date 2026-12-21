@@ -10,7 +10,7 @@ import { fmtMoney } from "@/lib/formatters";
 
 export default function AguinaldoPage() {
   const log = clientLogger("AGUINALDO");
-  const [empleados, setEmpleados] = useState<any[]>([]);
+  const [empleados, setEmpleados] = useState<{ id: string; full_name: string; employee_number: string; salario_diario: number; fecha_ingreso: string }[]>([]);
   const [loading, setLoading] = useState(true);
   const [anio, setAnio] = useState(new Date().getFullYear());
 

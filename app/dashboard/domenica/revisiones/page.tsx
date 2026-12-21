@@ -33,7 +33,7 @@ export default function RevisionesPage() {
   const base = useBase(); const { flash, nodo } = useAviso();
   const [d, setD] = useState<{ formatos: Formato[]; revisiones: Revision[] } | null>(null);
   const [nueva, setNueva] = useState(false); const [ver, setVer] = useState<Revision | null>(null); const [crearF, setCrearF] = useState(false);
-  const cargar = useCallback(async () => { try { const r = await api<{ formatos: Formato[]; revisiones: Revision[] }>("/api/revisiones"); setD(r); const v = new URLSearchParams(window.location.search).get("ver"); if (v) setVer(r.revisiones.find(x => x.id === v) || null); } catch (e) { flash("err", (e as Error).message); } }, [flash]);
+  const cargar = useCallback(() => api<{ formatos: Formato[]; revisiones: Revision[] }>("/api/revisiones").then(r => { setD(r); const v = new URLSearchParams(window.location.search).get("ver"); if (v) setVer(r.revisiones.find(x => x.id === v) || null); }).catch((e: unknown) => { flash("err", (e as Error).message); }), [flash]);
   useEffect(() => { cargar(); }, [cargar]);
   return (
     <div className="dom-page h-full overflow-y-auto">

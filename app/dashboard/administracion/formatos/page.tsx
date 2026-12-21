@@ -1,4 +1,5 @@
 "use client";
+import { useBrowserStorage } from "@/lib/browser-state";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import AriaBackButton from "@/components/AriaBackButton";
@@ -23,25 +24,30 @@ export default function FormatosPage() {
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState<string | null>(null);
   const { msg, flash } = useFlashMessage(2500);
-  const [userEmail, setUserEmail] = useState("");
+  const [userEmail] = useBrowserStorage("userEmail");
 
-  useEffect(() => {
-    setUserEmail(localStorage.getItem("userEmail") || "");
-    cargar();
-  }, []);
 
-  async function cargar() {
-    setLoading(true);
-    const { data, error } = await supabase
+
+  function cargarRemote() {
+
+    return (supabase
       .from("formatos_plantillas")
       .select("*")
       .eq("activo", true)
       .order("categoria")
-      .order("nombre");
+      .order("nombre")).then(async ({ data, error }) => {
     if (error) flash("err", error.message);
     setFormatos((data || []) as Formato[]);
     setLoading(false);
+
+    });
   }
+
+  function cargar() { setLoading(true); return cargarRemote(); }
+
+  useEffect(() => {
+    cargarRemote();
+  }, []);
 
   async function subirArchivo(id: string, file: File) {
     setUploading(id);

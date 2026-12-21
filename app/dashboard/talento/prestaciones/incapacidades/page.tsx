@@ -8,23 +8,25 @@ import { useFlashMessage } from "@/hooks/useFlashMessage";
 import AriaBackButton from "@/components/AriaBackButton";
 
 export default function IncapacidadesPage() {
-  const [registros, setRegistros] = useState<any[]>([]);
-  const [empleados, setEmpleados] = useState<any[]>([]);
+  const [registros, setRegistros] = useState<{ id: string; employee_id: string; subtipo: string; fecha_inicio: string; fecha_fin: string; folio: string; status: string; empleado?: { full_name: string } }[]>([]);
+  const [empleados, setEmpleados] = useState<{ id: string; full_name: string; employee_number: string }[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [form, setForm] = useState({ employee_id: "", tipo: "enfermedad", fecha_inicio: "", fecha_fin: "", folio_imss: "", notas: "" });
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const { msg, flash } = useFlashMessage();
 
-  const loadData = async () => {
-    const { data: emps } = await supabase.from("Personal").select("id, full_name, employee_number").eq("status", "ACTIVO").order("full_name");
+  const loadData = () => {
+    return (supabase.from("Personal").select("id, full_name, employee_number").eq("status", "ACTIVO").order("full_name")).then(async ({ data: emps }) => {
     setEmpleados(emps || []);
     const { data: inc } = await supabase.from("incidencias").select("*").eq("tipo", "incapacidad").order("fecha_inicio", { ascending: false });
     if (inc && emps) {
       const empMap = Object.fromEntries(emps.map((e: { id: string }) => [e.id, e]));
-      setRegistros(inc.map((i: Record<string, unknown>) => ({ ...i, empleado: empMap[(i.employee_id as string)] })));
+      setRegistros(inc.map((i) => ({ ...i, empleado: empMap[(i.employee_id as string)] })));
     }
     setLoading(false);
+
+    });
   };
 
   useEffect(() => { loadData(); }, []);

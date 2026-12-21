@@ -1,19 +1,8 @@
-import { useState, useEffect } from "react";
+import { useBrowserStorage } from "@/lib/browser-state";
 
 export function useDeletePermission() {
-  const [userEmail, setUserEmail] = useState("");
-  const [userRole, setUserRole] = useState("");
-  const [canDelete, setCanDelete] = useState(false);
-
-  useEffect(() => {
-    // Fase piloto: todos los usuarios logueados tienen acceso total (crear/borrar en cualquier modulo).
-    // La restriccion por rol/modulo vendra despues via /dashboard/admin/roles.
-    const email = typeof window !== "undefined" ? localStorage.getItem("userEmail") || "" : "";
-    const role = typeof window !== "undefined" ? localStorage.getItem("userRole") || "user" : "user";
-    setUserEmail(email);
-    setUserRole(role);
-    setCanDelete(!!email);
-  }, []);
-
-  return { userEmail, userRole, canDelete };
+  const [userEmail] = useBrowserStorage("userEmail");
+  const [userRole] = useBrowserStorage("userRole", "user");
+  // Preserve the existing pilot UI rule. Server endpoints enforce authorization.
+  return { userEmail, userRole, canDelete: !!userEmail };
 }

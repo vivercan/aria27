@@ -24,7 +24,7 @@ interface Incidencia {
 export default function IncidenciasPage() {
   const log = clientLogger("INCIDENCIAS");
   const [incidencias, setIncidencias] = useState<Incidencia[]>([]);
-  const [empleados, setEmpleados] = useState<any[]>([]);
+  const [empleados, setEmpleados] = useState<{ id: string; full_name: string; employee_number: string }[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [filterTipo, setFilterTipo] = useState("TODOS");

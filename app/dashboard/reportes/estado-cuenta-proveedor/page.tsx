@@ -20,6 +20,11 @@ interface OC {
 }
 
 function Content() {
+  const reportQuery = useSearchParams();
+  return <SelectedReport key={reportQuery.toString()} />;
+}
+
+function SelectedReport() {
   const sp = useSearchParams();
   const proveedor = sp.get("proveedor") || "";
 
@@ -27,25 +32,31 @@ function Content() {
   const [proveedores, setProveedores] = useState<string[]>([]);
   const [ocs, setOcs] = useState<OC[]>([]);
 
-  useEffect(() => { cargarProveedores(); }, []);
-  useEffect(() => { if (proveedor) cargar(); else setLoading(false); }, [proveedor]);
 
-  async function cargarProveedores() {
+
+
+  function cargarProveedores() {
     // 24-Nov-2026: paginado — PostgREST corta en 1000 y hay 1,236 proveedores.
-    try {
-      const data = await traerTodo<{ name: string }>(desde => supabase.from("suppliers").select("name").order("name", { ascending: true }).range(desde, desde + 999));
+
+      return Promise.resolve(traerTodo<{ name: string }>(desde => supabase.from("suppliers").select("name").order("name", { ascending: true }).range(desde, desde + 999))).then(async (data) => {
       setProveedores(data.map(p => p.name).filter(Boolean));
-    } catch (e) { console.error("Error proveedores:", e); }
+
+    }).catch((e) => { console.error("Error proveedores:", e);
+    }).finally(() => {
+
+    });
   }
 
-  async function cargar() {
-    setLoading(true);
-    const { data: pos } = await supabase
+  useEffect(() => { cargarProveedores(); }, []);
+
+  function cargarRemote() {
+
+    return (supabase
       .from("purchase_orders")
       .select("po_number,created_at,obra_nombre,total,monto_pagado,status,supplier_name")
       .eq("supplier_name", proveedor)
       .neq("status", "CANCELADA")
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })).then(async ({ data: pos }) => {
     setOcs((pos || []).map((p: Record<string, unknown>) => {
       const total = Number(p.total) || 0;
       const pagado = Number(p.monto_pagado) || 0;
@@ -60,7 +71,12 @@ function Content() {
       };
     }));
     setLoading(false);
+
+    });
   }
+
+
+  useEffect(() => { if (proveedor) cargarRemote(); }, [proveedor]);
 
   const totOC = ocs.reduce((s, o) => s + o.total, 0);
   const totPagado = ocs.reduce((s, o) => s + o.pagado, 0);

@@ -1,4 +1,5 @@
 "use client";
+import { useBrowserQuery } from "@/lib/browser-state";
 /** /dashboard/domenica/planos — Planos de cada obra para marcar pendientes encima (Doménica 27 · 11-Oct-2026) */
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -13,9 +14,8 @@ type Plano = { id: string; obra_nombre: string | null; nombre: string; disciplin
 
 export default function PlanosPage() {
   const base = useBase(); const { flash, nodo } = useAviso();
-  const [lista, setLista] = useState<Plano[] | null>(null); const [obra, setObra] = useState(""); const [subir, setSubir] = useState(false);
-  useEffect(() => { try { const q = new URLSearchParams(window.location.search).get("obra"); if (q) setObra(q); } catch { /* */ } }, []);
-  const cargar = useCallback(async () => { try { const r = await api<{ planos: Plano[] }>(`/api/planos${obra ? `?obra_id=${obra}` : ""}`); setLista(r.planos); } catch (e) { flash("err", (e as Error).message); setLista([]); } }, [obra, flash]);
+  const [lista, setLista] = useState<Plano[] | null>(null); const obraUrl = useBrowserQuery("obra"); const [obraElegida, setObra] = useState<string | null>(null); const obra = obraElegida ?? obraUrl; const [subir, setSubir] = useState(false);
+  const cargar = useCallback(() => api<{ planos: Plano[] }>(`/api/planos${obra ? `?obra_id=${obra}` : ""}`).then(r => { setLista(r.planos); }).catch((e: unknown) => { flash("err", (e as Error).message); setLista([]); }), [obra, flash]);
   useEffect(() => { cargar(); }, [cargar]);
   return (
     <div className="dom-page h-full overflow-y-auto">

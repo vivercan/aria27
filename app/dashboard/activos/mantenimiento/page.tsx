@@ -90,22 +90,28 @@ export default function MantenimientoPage() {
   const { msg, flash } = useFlashMessage(3200);
   const [confirmState, setConfirmState] = useState<{ open: boolean; msg: string; onOk: () => void }>({ open: false, msg: "", onOk: () => {} });
 
-  useEffect(() => { loadAll(); }, []);
 
-  async function loadAll() {
-    setLoading(true);
-    const [oRes, pRes, aRes] = await Promise.all([
+
+  function loadAllRemote() {
+
+    return (Promise.all([
       supabase.from("mantenimiento_ordenes").select("*").order("fecha_solicitud", { ascending: false }),
       supabase.from("mantenimiento_programas").select("*").order("proxima_ejecucion"),
       supabase.from("activos").select("id, nombre, tipo, ubicacion:ubicacion_actual").order("nombre"),
-    ]);
+    ])).then(async ([oRes, pRes, aRes]) => {
     const activosArr = (aRes.data || []) as Activo[];
     const aMap = Object.fromEntries(activosArr.map(a => [a.id, a.nombre]));
     setOrdenes((oRes.data || []).map((o) => ({ ...o, activo_nombre: aMap[o.activo_id] || "?" })) as Orden[]);
     setProgramas((pRes.data || []).map((p) => ({ ...p, activo_nombre: aMap[p.activo_id] || "?" })) as Programa[]);
     setActivos(activosArr);
     setLoading(false);
+
+    });
   }
+
+  function loadAll() { setLoading(true); return loadAllRemote(); }
+
+  useEffect(() => { loadAllRemote(); }, []);
 
   /* ── stats ── */
   const stats = useMemo(() => {
@@ -240,8 +246,8 @@ export default function MantenimientoPage() {
     if (error) flash("err", (error as {message?: string})?.message || "Error desconocido"); else { flash("ok", p.activo ? "Programa pausado" : "Programa activado"); loadAll(); }
   }
 
-  async function generarOrdenDesdePrograma(p: Programa) {
-    const folio = `OT-${new Date().getFullYear()}-${String(Date.now()).slice(-5)}`;
+  async function generarOrdenDesdePrograma(p: Programa, timestamp: number) {
+    const folio = `OT-${new Date().getFullYear()}-${String(timestamp).slice(-5)}`;
     const { error } = await supabase.from("mantenimiento_ordenes").insert({
       folio,
       activo_id: p.activo_id,
@@ -465,7 +471,7 @@ export default function MantenimientoPage() {
                         {Number(p.costo_estimado) > 0 && <p>Costo est: <span className="text-white">{fmt(Number(p.costo_estimado))}</span></p>}
                       </div>
                       <div className="flex gap-2 pt-3 border-t border-white/[0.06]">
-                        <button onClick={() => generarOrdenDesdePrograma(p)} className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 bg-orange-500/10 hover:bg-orange-500/20 rounded-lg text-xs text-orange-400 transition-colors" disabled={!p.activo}>
+                        <button onClick={() => generarOrdenDesdePrograma(p, Date.now())} className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 bg-orange-500/10 hover:bg-orange-500/20 rounded-lg text-xs text-orange-400 transition-colors" disabled={!p.activo}>
                           <ClipboardList className="w-3 h-3" /> Generar OT
                         </button>
                         <button onClick={() => editarProg(p)} className="flex items-center gap-1 px-2 py-1.5 bg-aria-primary/10 hover:bg-aria-primary-light rounded-lg text-xs text-aria-accent transition-colors">

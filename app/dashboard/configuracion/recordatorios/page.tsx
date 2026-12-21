@@ -37,10 +37,12 @@ export default function RecordatoriosPage() {
   const [form, setForm] = useState(EMPTY);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
-  const loadData = async () => {
-    const { data } = await supabase.from("recordatorios_bitacora").select("*, created_at:fecha_hora").order("fecha_hora", { ascending: false });
+  const loadData = () => {
+    return (supabase.from("recordatorios_bitacora").select("*, created_at:fecha_hora").order("fecha_hora", { ascending: false })).then(async ({ data }) => {
     setRecords(data || []);
     setLoading(false);
+
+    });
   };
 
   useEffect(() => { loadData(); }, []);

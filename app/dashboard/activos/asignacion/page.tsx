@@ -47,14 +47,14 @@ export default function AsignacionPage() {
   const { msg, flash } = useFlashMessage();
   const { showModal, form, saving, openNew, closeModal, setForm, setSaving } = useEntityForm(EMPTY_ASIGNACION);
 
-  useEffect(() => { load(); }, []);
 
-  const load = async () => {
-    const [{ data: asig, error: asigError }, { data: acts, error: actsError }, { data: emps, error: empsError }] = await Promise.all([
+
+  function load() {
+    return (Promise.all([
       supabase.from("activos_asignaciones").select("*").order("fecha_asignacion", { ascending: false }),
       supabase.from("activos").select("id, nombre").order("nombre"),
       supabase.from("Personal").select("id, full_name, employee_number").eq("status", "ACTIVO").order("full_name")
-    ]);
+    ])).then(async ([{ data: asig, error: asigError }, { data: acts, error: actsError }, { data: emps, error: empsError }]) => {
 
     if (asigError) {
       log.error("Error loading activos_asignaciones:", { error: asigError?.message });
@@ -100,7 +100,11 @@ export default function AsignacionPage() {
     setActivos((acts || []) as ActivoRow[]);
     setEmpleados((emps || []) as EmpleadoRow[]);
     setLoading(false);
-  };
+
+    });
+  }
+
+  useEffect(() => { load(); }, []);
 
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
@@ -200,7 +204,7 @@ export default function AsignacionPage() {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="text-center py-12 text-[#7f93b0]">No hay asignaciones. Usa el botón "Asignar" para crear una.</div>
+        <div className="text-center py-12 text-[#7f93b0]">No hay asignaciones. Usa el botón &quot;Asignar&quot; para crear una.</div>
       ) : (
         <div className="overflow-auto max-h-[60vh] rounded-xl border border-white/[0.08]">
           <table className="w-full text-sm">

@@ -1,4 +1,5 @@
 "use client";
+import { useBrowserStorage } from "@/lib/browser-state";
 import { clientLogger } from "@/lib/client-logger";
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -80,16 +81,13 @@ export default function ConcretoRemisionesPage() {
   const [formRem, setFormRem] = useState<RemisionForm>(EMPTY_REM);
   const [formCil, setFormCil] = useState<CilindroForm>(EMPTY_CIL);
   const [search, setSearch] = useState("");
-  const [userEmail, setUserEmail] = useState("");
+  const [userEmail] = useBrowserStorage("userEmail");
   const [formRemErrors, setFormRemErrors] = useState<Record<string, string>>({});
   const [formCilErrors, setFormCilErrors] = useState<Record<string, string>>({});
   const { msg, flash, clear } = useFlashMessage();
   const [confirmState, setConfirmState] = useState<{ open: boolean; msg: string; onOk: () => void }>({ open: false, msg: "", onOk: () => {} });
 
-  useEffect(() => {
-    if (typeof window !== "undefined") setUserEmail(localStorage.getItem("userEmail") || "");
-    cargar();
-  }, []);
+
 
   const validarRem = (): boolean => {
     const errors: Record<string, string> = {};
@@ -124,9 +122,9 @@ export default function ConcretoRemisionesPage() {
     return Object.keys(errors).length === 0;
   };
 
-  async function cargar() {
-    setLoading(true);
-    const { data: ct } = await supabase.from("centros_trabajo").select("*");
+  function cargarRemote() {
+
+    return (supabase.from("centros_trabajo").select("*")).then(async ({ data: ct }) => {
     setObras((ct || []).map((o: { nombre: string }) => o.nombre).sort());
     const { data: rems, error } = await supabase.from("concreto_remisiones").select("*").order("fecha_colado", { ascending: false });
     if (error) log.error("concreto_remisiones error:", { error: error });
@@ -134,7 +132,15 @@ export default function ConcretoRemisionesPage() {
     const { data: cils } = await supabase.from("concreto_cilindros").select("*").order("dias_edad");
     setCilindros(cils || []);
     setLoading(false);
+
+    });
   }
+
+  function cargar() { setLoading(true); return cargarRemote(); }
+
+  useEffect(() => {
+    cargarRemote();
+  }, []);
 
   async function guardarRem() {
     if (!validarRem()) { flash("err", "Por favor corrige los errores en el formulario"); return; }
@@ -333,7 +339,7 @@ export default function ConcretoRemisionesPage() {
                 <div><label className="text-sm text-[#7f93b0] mb-1 block">Número remisión *</label><input type="text" value={formRem.numero_remision} onChange={e => setFormRem({ ...formRem, numero_remision: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white font-mono focus:outline-none focus:border-aria-accent" />{formRemErrors.numero_remision && <p className="text-red-400 text-xs mt-1">{formRemErrors.numero_remision}</p>}</div>
                 <div><label className="text-sm text-[#7f93b0] mb-1 block">Proveedor</label><input type="text" value={formRem.proveedor} onChange={e => setFormRem({ ...formRem, proveedor: e.target.value })} placeholder="CEMEX, HOLCIM..." className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-aria-accent" /></div>
                 <div><label className="text-sm text-[#7f93b0] mb-1 block">Fecha colado *</label><input type="date" value={formRem.fecha_colado} onChange={e => setFormRem({ ...formRem, fecha_colado: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-aria-accent" />{formRemErrors.fecha_colado && <p className="text-red-400 text-xs mt-1">{formRemErrors.fecha_colado}</p>}</div>
-                <div><label className="text-sm text-[#7f93b0] mb-1 block">Resistencia f'c</label><input type="text" value={formRem.resistencia_fc} onChange={e => setFormRem({ ...formRem, resistencia_fc: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white font-mono focus:outline-none focus:border-aria-accent" /></div>
+                <div><label className="text-sm text-[#7f93b0] mb-1 block">Resistencia f&apos;c</label><input type="text" value={formRem.resistencia_fc} onChange={e => setFormRem({ ...formRem, resistencia_fc: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white font-mono focus:outline-none focus:border-aria-accent" /></div>
                 <div><label className="text-sm text-[#7f93b0] mb-1 block">Revenimiento (cm)</label><input type="number" min="0" step="0.5" value={formRem.revenimiento} onChange={e => setFormRem({ ...formRem, revenimiento: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-aria-accent" /></div>
                 <div><label className="text-sm text-[#7f93b0] mb-1 block">m³ *</label><input type="number" min="0" step="0.5" value={formRem.m3} onChange={e => setFormRem({ ...formRem, m3: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-aria-accent" />{formRemErrors.m3 && <p className="text-red-400 text-xs mt-1">{formRemErrors.m3}</p>}</div>
                 <div><label className="text-sm text-[#7f93b0] mb-1 block">Elemento</label><input type="text" value={formRem.elemento} onChange={e => setFormRem({ ...formRem, elemento: e.target.value })} placeholder="Losa N1, Castillo C-1, Zapata Z-3..." className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-aria-accent" /></div>
@@ -368,7 +374,7 @@ export default function ConcretoRemisionesPage() {
                 <div><label className="text-sm text-[#7f93b0] mb-1 block">Fecha prueba *</label><input type="date" value={formCil.fecha_prueba} onChange={e => setFormCil({ ...formCil, fecha_prueba: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-aria-accent" />{formCilErrors.fecha_prueba && <p className="text-red-400 text-xs mt-1">{formCilErrors.fecha_prueba}</p>}</div>
                 <div><label className="text-sm text-[#7f93b0] mb-1 block">Resistencia (kg/cm²) *</label><input type="number" min="0" value={formCil.resistencia_alcanzada} onChange={e => setFormCil({ ...formCil, resistencia_alcanzada: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-aria-accent" />{formCilErrors.resistencia_alcanzada && <p className="text-red-400 text-xs mt-1">{formCilErrors.resistencia_alcanzada}</p>}</div>
                 <div className="col-span-2"><label className="text-sm text-[#7f93b0] mb-1 block">Laboratorio</label><input type="text" value={formCil.laboratorio} onChange={e => setFormCil({ ...formCil, laboratorio: e.target.value })} className="w-full px-3 py-2 bg-[#0c1d38] border border-white/[0.08] rounded-lg text-white focus:outline-none focus:border-aria-accent" /></div>
-                <div className="col-span-2 flex items-center gap-3"><input type="checkbox" id="cumple" checked={formCil.cumple} onChange={e => setFormCil({ ...formCil, cumple: e.target.checked })} className="w-5 h-5 accent-emerald-500" /><label htmlFor="cumple" className="text-white font-medium">Cumple con f'c especificado</label></div>
+                <div className="col-span-2 flex items-center gap-3"><input type="checkbox" id="cumple" checked={formCil.cumple} onChange={e => setFormCil({ ...formCil, cumple: e.target.checked })} className="w-5 h-5 accent-emerald-500" /><label htmlFor="cumple" className="text-white font-medium">Cumple con f&apos;c especificado</label></div>
               </div>
             </div>
             <div className="p-5 border-t border-white/[0.08] flex justify-end gap-3">

@@ -30,14 +30,18 @@ export default function CentrosPage() {
   const [form, setForm] = useState({ nombre: "", direccion: "", latitud: "", longitud: "", radio_metros: "100" });
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
-  useEffect(() => { cargar(); }, []);
 
-  const cargar = async () => {
-    const { data, error } = await supabase.from("centros_trabajo").select("*").order("nombre");
+
+  function cargar() {
+    return (supabase.from("centros_trabajo").select("*").order("nombre")).then(async ({ data, error }) => {
     if (error) { log.error("Error loading centros:", { error: error?.message }); setLoading(false); return; }
     if (data) setCentros(data);
     setLoading(false);
-  };
+
+    });
+  }
+
+  useEffect(() => { cargar(); }, []);
 
   const abrirModal = (c?: Centro) => {
     if (c) {

@@ -131,7 +131,7 @@ function PersonalPageWeb() {
   const [guardando, setGuardando] = useState(false);
   const [busqueda, setBusqueda] = useState("");
   const [editando, setEditando] = useState<string | null>(null);
-  const [form, setForm] = useState<any>({ ...EMPTY_FORM });
+  const [form, setForm] = useState({ ...EMPTY_FORM });
   const [tab, setTab] = useState<"general" | "laboral" | "bancario" | "fiscal">("general");
   // EX-3 18-Abr-2026: flash canónico via useFlashMessage (wrapper mantiene success/error)
   const { msg: mensaje, flash: _flash } = useFlashMessage(3000);
@@ -143,13 +143,11 @@ function PersonalPageWeb() {
   const [expedienteEmp, setExpedienteEmp] = useState<Empleado | null>(null);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
-  useEffect(() => {
-    cargarDatos();
-  }, []);
 
-  const cargarDatos = async () => {
-    setFetchError(null);
-    const { data: emps, error: empsErr } = await leerPersonal({ status: "ACTIVO", orden: "full_name" });
+
+  function cargarDatosRemote() {
+
+    return (leerPersonal({ status: "ACTIVO", orden: "full_name" })).then(async ({ data: emps, error: empsErr }) => {
     if (empsErr) {
       setFetchError("No se pudo cargar el personal. Intenta recargar la página.");
       setLoading(false);
@@ -164,7 +162,15 @@ function PersonalPageWeb() {
     if (ct) setCentros(ct);
 
     setLoading(false);
-  };
+
+    });
+  }
+
+  function cargarDatos() { setFetchError(null); return cargarDatosRemote(); }
+
+  useEffect(() => {
+    cargarDatosRemote();
+  }, []);
 
   const nuevoEmpleado = () => {
     setEditando("nuevo");
@@ -180,10 +186,10 @@ function PersonalPageWeb() {
       department: e.department || "",
       email: e.email || "",
       whatsapp: e.whatsapp || "",
-      salario_diario: e.salario_diario || "",
-      salario_semanal: e.salario_semanal || "",
-      salary_monthly: e.salary_monthly || "",
-      minimo_tarjeta: e.minimo_tarjeta || "",
+      salario_diario: e.salario_diario != null ? String(e.salario_diario) : "",
+      salario_semanal: e.salario_semanal != null ? String(e.salario_semanal) : "",
+      salary_monthly: e.salary_monthly != null ? String(e.salary_monthly) : "",
+      minimo_tarjeta: e.minimo_tarjeta != null ? String(e.minimo_tarjeta) : "",
       tipo_nomina: e.tipo_nomina || "semanal",
       hora_entrada: e.hora_entrada?.substring(0, 5) || "07:00",
       hora_salida: e.hora_salida?.substring(0, 5) || "17:00",

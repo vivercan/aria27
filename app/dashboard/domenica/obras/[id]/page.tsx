@@ -19,6 +19,7 @@ type Entrega = { id: string; fecha_entrega: string | null; proveedor_nombre: str
 
 export default function ObraDomPage() {
   const { id } = useParams<{ id: string }>();
+  const [consultado, setConsultado] = useState(0);
   const [d, setD] = useState<{ o: ObraDom | null; acts: Actividad[]; requis: RequiDom[]; entregas: Entrega[] } | null>(null);
   const [respNombre, setRespNombre] = useState<string | null>(null);
   useEffect(() => { const e = d?.o?.responsable_email; if (!e) return; supabase.from("users").select("name").eq("email", e.toLowerCase()).maybeSingle().then(({ data }) => setRespNombre((data as { name?: string } | null)?.name || null)); }, [d?.o?.responsable_email]);
@@ -30,6 +31,7 @@ export default function ObraDomPage() {
         supabase.from("Requisiciones").select("id, folio, cost_center_name, status, total, monto, proveedor, created_at").order("created_at", { ascending: false }).limit(5000),
         supabase.from("entregas").select("id, fecha_entrega, proveedor_nombre, obra_nombre, recibido_por_nombre, foto_url, status, requisicion_id").order("fecha_entrega", { ascending: false }).limit(500),
       ]);
+      setConsultado(Date.now());
       setD({ o: (o || null) as ObraDom | null, acts: (a || []) as Actividad[], requis: (r || []) as RequiDom[], entregas: (en || []) as Entrega[] });
     })();
   }, [id]);
@@ -106,7 +108,7 @@ export default function ObraDomPage() {
             {x.detenidas.slice(0, 10).map(q => (
               <Link key={q.id} href={`/dashboard/requisiciones/requisiciones/estatus?open=${q.id}`} className="flex items-center gap-3 px-4 py-3 active:bg-[var(--d-hover)]">
                 <span className="shrink-0 text-lg">⏸</span>
-                <div className="flex-1 min-w-0"><div className="font-mono text-[12.5px] font-semibold text-[var(--d-link)]">{q.folio}</div><div className="text-[12px] text-[var(--d-muted)] truncate">{statusLabel(q.status)} · hace {Math.floor((Date.now() - Date.parse(String(q.created_at))) / 864e5)} días</div></div>
+                <div className="flex-1 min-w-0"><div className="font-mono text-[12.5px] font-semibold text-[var(--d-link)]">{q.folio}</div><div className="text-[12px] text-[var(--d-muted)] truncate">{statusLabel(q.status)} · hace {Math.floor((consultado - Date.parse(String(q.created_at))) / 864e5)} días</div></div>
                 <div className="text-[13px] font-bold text-[var(--d-text)]">{fmtMoney(Number(q.monto) || Number(q.total) || 0)}</div>
               </Link>))}
           </div>

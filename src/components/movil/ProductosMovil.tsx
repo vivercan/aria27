@@ -24,7 +24,7 @@ export default function ProductosMovil() {
     }, q ? 250 : 0);
     return () => { vivo = false; clearTimeout(t); };
   }, [q, pag]);
-  useEffect(() => { if (!ver) return; setProv(null); supabase.from("product_suppliers").select("precio_referencia, tiempo_entrega_dias, es_proveedor_preferido, suppliers(name)").eq("product_id", ver.id).then(({ data }) => setProv((data || []) as PS[])); }, [ver]);
+  useEffect(() => { if (!ver) return; let vivo = true; supabase.from("product_suppliers").select("precio_referencia, tiempo_entrega_dias, es_proveedor_preferido, suppliers(name)").eq("product_id", ver.id).then(({ data }) => { if (vivo) setProv((data || []) as PS[]); }); return () => { vivo = false; }; }, [ver]);
   const nombreProv = (s: PS["suppliers"]) => Array.isArray(s) ? s[0]?.name : s?.name;
 
   return (
@@ -33,7 +33,7 @@ export default function ProductosMovil() {
       <Buscador valor={q} cambiar={v => { setQ(v); setPag(0); }} texto="Ej. cemento, varilla 3/8, cable" />
       <div className="mt-3 dom-card rounded-2xl overflow-hidden divide-y divide-[var(--d-border)]">
         {lista === null ? <div className="p-3"><Esqueleto filas={6} alto={52} /></div> : lista.length === 0 ? <p className="p-6 text-center text-[var(--d-muted)]">Sin resultados.</p> : lista.map(p => (
-          <button key={p.id} onClick={() => setVer(p)} className="w-full flex items-center gap-3 px-3.5 py-3 text-left active:bg-[var(--d-hover)]">
+          <button key={p.id} onClick={() => { setProv(null); setVer(p); }} className="w-full flex items-center gap-3 px-3.5 py-3 text-left active:bg-[var(--d-hover)]">
             <div className="flex-1 min-w-0"><div className="text-[14.5px] font-semibold text-[var(--d-text)] line-clamp-2">{p.name}</div><div className="text-[12px] text-[var(--d-muted)] truncate">{[p.category, p.sku].filter(Boolean).join(" · ")}</div></div>
             {p.unit && <span className="shrink-0 rounded-md bg-[var(--d-card-2)] px-2 py-1 text-[11.5px] font-bold text-[var(--d-text-2)]">{p.unit.replace(/_/g, " ").toLowerCase()}</span>}
           </button>))}

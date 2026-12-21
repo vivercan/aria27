@@ -121,7 +121,7 @@ export default function InventarioObraPage() {
   const [guardando, setGuardando] = useState(false);
   const [nuevoProductoId, setNuevoProductoId] = useState<number | null>(null);
   const [validando, setValidando] = useState(false);
-  const [validacionResult, setValidacionResult] = useState<any>(null);
+  const [validacionResult, setValidacionResult] = useState<{ esValido: boolean; nombreCorregido?: string; razon?: string; existeEnObra?: boolean; matchExacto?: { name: string; unit: string }; sugerencias: { id: string; name: string; unit: string; similarity: number }[] } | null>(null);
 
   // Modal Registrar Entrada
   const [showEntrada, setShowEntrada] = useState(false);

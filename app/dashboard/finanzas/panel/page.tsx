@@ -47,15 +47,15 @@ export default function PanelFinanzas() {
     topProveedores: [],
   });
 
-  useEffect(() => { cargar(); }, []);
 
-  async function cargar() {
-    setLoading(true);
+
+  function cargarRemote() {
+
     const hoy = new Date();
     const d30 = new Date(hoy); d30.setDate(d30.getDate() - 30);
 
     // Cobros
-    const { data: cobs } = await supabase.from("cobros_manuales").select("cliente_nombre,obra_nombre,monto,saldo,created_at,estatus").neq("estatus", "CANCELADO");
+    return (supabase.from("cobros_manuales").select("cliente_nombre,obra_nombre,monto,saldo,created_at,estatus").neq("estatus", "CANCELADO")).then(async ({ data: cobs }) => {
     const cobsRows = (cobs || []) as CobroRow[];
     const cobrado30 = cobsRows.filter((c) => new Date(c.created_at) >= d30).reduce((s: number, c) => s + ((Number(c.monto) || 0) - (Number(c.saldo) || 0)), 0);
     const porCobrar = cobsRows.reduce((s: number, c) => s + (Number(c.saldo) || 0), 0);
@@ -94,7 +94,12 @@ export default function PanelFinanzas() {
 
     setKpis({ cobrado30, porCobrar, vencido30, ocPendPay, ocPagadas30, saldosObras, topDeudores, topProveedores });
     setLoading(false);
+
+    });
   }
+
+
+  useEffect(() => { cargarRemote(); }, []);
 
   return (
     <div className="aria-page-canon h-full flex flex-col overflow-hidden p-6">

@@ -41,7 +41,7 @@ function getWeekRange(date: Date): { inicio: string; fin: string; dias: string[]
   const diffToThursday = day >= 4 ? day - 4 : day + 3;
   const jueves = new Date(d);
   jueves.setDate(d.getDate() - diffToThursday);
-  
+
   const dias: string[] = [];
   for (let i = 0; i < 7; i++) {
     const fecha = new Date(jueves);
@@ -50,10 +50,10 @@ function getWeekRange(date: Date): { inicio: string; fin: string; dias: string[]
       dias.push(fecha.toISOString().split("T")[0]);
     }
   }
-  
+
   const miercoles = new Date(jueves);
   miercoles.setDate(jueves.getDate() + 6);
-  
+
   return {
     inicio: jueves.toISOString().split("T")[0],
     fin: miercoles.toISOString().split("T")[0],
@@ -124,7 +124,7 @@ export default function NominaManualPage() {
 
   const cargarAsistencias = async () => {
     if (!empleadoSeleccionado || !semanaInfo.inicio) return;
-    
+
     const { data } = await supabase
       .from("asistencias")
       .select("*")
@@ -132,7 +132,7 @@ export default function NominaManualPage() {
       .gte("fecha", semanaInfo.inicio)
       .lte("fecha", semanaInfo.fin)
       .order("fecha");
-    
+
     setAsistencias(data || []);
   };
 
@@ -142,11 +142,11 @@ export default function NominaManualPage() {
       setCalculo({ dias: 0, salarioBase: 0, neto: 0 });
       return;
     }
-    
+
     const diasTrabajados = asistencias.filter(a => !a.nueva || a.hora_entrada).length;
     const salarioBase = diasTrabajados * (emp.salario_diario || 0);
     const neto = salarioBase; // Sin deducciones por ahora
-    
+
     setCalculo({ dias: diasTrabajados, salarioBase, neto });
   };
 
@@ -197,7 +197,7 @@ export default function NominaManualPage() {
     }
     if (nominaStatus === "CONFIRMADA") { setMensaje({tipo:"error",texto:"❌ Nómina CONFIRMADA. Desbloquéala desde Recibos para eliminar asistencias."}); return; }
     setDeleteModal({open:true,id,name:""}); return; // Protected by DeleteModal
-    
+
     const { error } = await supabase.from("asistencias").delete().eq("id", id);
     if (error) {
       setMensaje({ tipo: "error", texto: ((error as {message?: string})?.message) || "Error" });
@@ -210,7 +210,7 @@ export default function NominaManualPage() {
   const guardarCambios = async () => {
     setGuardando(true);
     setMensaje(null);
-    
+
     try {
       for (const a of asistencias.filter(x => x.editando)) {
         if (a.nueva) {
@@ -237,13 +237,13 @@ export default function NominaManualPage() {
           if (error) throw error;
         }
       }
-      
+
       setMensaje({ tipo: "success", texto: "✅ Cambios guardados correctamente" });
       await cargarAsistencias();
     } catch (e: unknown) {
       setMensaje({ tipo: "error", texto: (e as {message?: string})?.message ?? "Error" });
     }
-    
+
     setGuardando(false);
   };
 
@@ -278,7 +278,7 @@ export default function NominaManualPage() {
         pago_tarjeta: Math.min(calculo.neto, emp.minimo_tarjeta || 1096),
         pago_efectivo: Math.max(0, calculo.neto - (emp.minimo_tarjeta || 1096))
       }).eq("id", nominaExistente.id);
-      
+
       if (error) {
         setMensaje({ tipo: "error", texto: ((error as {message?: string})?.message) || "Error" });
       } else {
@@ -396,7 +396,7 @@ export default function NominaManualPage() {
                 </button>
               </div>
             </div>
-            
+
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead className="bg-[#0a1628]/50 sticky top-0 bg-[rgba(4,8,16,0.98)]  z-10">
@@ -412,7 +412,7 @@ export default function NominaManualPage() {
                 <tbody>
                   {semanaInfo.dias.map(fecha => {
                     const asist = asistencias.find(a => a.fecha === fecha);
-                    
+
                     if (asist) {
                       return (
                         <tr key={fecha} className="border-b border-white/[0.05] hover:bg-white/[0.02]">
@@ -485,7 +485,7 @@ export default function NominaManualPage() {
             <AlertCircle className="w-5 h-5 text-aria-accent mt-0.5" />
             <div>
               <p className="text-aria-accent font-medium">Cómo se relaciona con Pre-Nómina y Recibos</p>
-              <p className="text-[#7f93b0] text-sm">Esta pantalla edita <b>asistencias reales</b> de la semana seleccionada. Los cambios afectan el cálculo en Pre-Nómina la próxima vez que se Genere. Si la nómina ya está <b>CONFIRMADA</b>, primero hay que desbloquearla desde Recibos. El "Neto Estimado" mostrado aquí es solo días×salario sin incidencias/préstamos — el cálculo oficial vive en /api/nomina/generar.</p>
+              <p className="text-[#7f93b0] text-sm">Esta pantalla edita <b>asistencias reales</b> de la semana seleccionada. Los cambios afectan el cálculo en Pre-Nómina la próxima vez que se Genere. Si la nómina ya está <b>CONFIRMADA</b>, primero hay que desbloquearla desde Recibos. El &quot;Neto Estimado&quot; mostrado aquí es solo días×salario sin incidencias/préstamos — el cálculo oficial vive en /api/nomina/generar.</p>
             </div>
           </div>
         </>

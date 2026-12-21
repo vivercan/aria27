@@ -48,14 +48,12 @@ export default function RolesAdminPage() {
 
   const authEmail = () => (typeof window !== "undefined" ? localStorage.getItem("userEmail") || "" : "");
 
-  useEffect(() => {
-    cargar();
-  }, []);
 
-  const cargar = async () => {
-    setLoading(true);
-    try {
-      const r = await fetch("/api/admin/roles", { credentials: "include", });
+
+  function cargarRemote() {
+
+
+      return Promise.resolve(fetch("/api/admin/roles", { credentials: "include", })).then(async (r) => {
       if (r.status === 401 || r.status === 403) {
         setAuthorized(false);
         setLoading(false);
@@ -70,12 +68,21 @@ export default function RolesAdminPage() {
       }
       setAuthorized(true);
       setUsers((j.users as UserRow[]) || []);
-    } catch (e: unknown) {
+
+    }).catch((e: unknown) => {
       flash("err", (e as { message?: string })?.message || "Error de red");
       setAuthorized(true);
-    }
+
+    }).finally(() => {
     setLoading(false);
-  };
+
+    });
+  }
+
+
+  useEffect(() => {
+    cargarRemote();
+  }, []);
 
   const toggleModule = (u: UserRow, moduleKey: string) => {
     const perms = { ...(u.permissions || {}) } as Record<string, string[]>;
@@ -268,7 +275,7 @@ export default function RolesAdminPage() {
 
       <p className="mt-3 text-[11px] text-[#4a6080] flex-shrink-0">
         <UserIcon className="w-3 h-3 inline mr-1" />
-        Admin email whitelist: {ADMIN_EMAILS.join(", ")} · Los usuarios con rol "admin" tienen acceso total y no se toggean por módulo.
+        Admin email whitelist: {ADMIN_EMAILS.join(", ")} · Los usuarios con rol &quot;admin&quot; tienen acceso total y no se toggean por módulo.
       </p>
     </div>
   );

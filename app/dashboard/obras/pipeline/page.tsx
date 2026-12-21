@@ -94,7 +94,7 @@ export default function PipelinePage() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
-  useEffect(() => { cargar(); }, []);
+
 
   const validarManual = (): boolean => {
     const errors: Record<string, string> = {};
@@ -105,11 +105,15 @@ export default function PipelinePage() {
     return Object.keys(errors).length === 0;
   };
 
-  const cargar = async () => {
-    const { data } = await supabase.from("centros_trabajo").select("*").order("nombre");
+  function cargar() {
+    return (supabase.from("centros_trabajo").select("*").order("nombre")).then(async ({ data }) => {
     if (data) setObras(data);
     setLoading(false);
-  };
+
+    });
+  }
+
+  useEffect(() => { cargar(); }, []);
 
   const msg = (tipo: "success" | "error" | "info", texto: string) => _flash(tipo === "success" ? "ok" : "err", texto);
 

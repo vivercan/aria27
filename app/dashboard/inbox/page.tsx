@@ -404,7 +404,7 @@ export default function InboxPage() {
       // Antes: exponia contenido completo de correos corporativos a servicio publico de terceros
       // sin consentimiento. Para reactivar: implementar /api/mail/translate server-side con politica.
       throw new Error("Traduccion deshabilitada temporalmente (proteccion de datos)");
-      // eslint-disable-next-line @typescript-eslint/no-unreachable-code
+      // Legacy section retained below the current return.
       const r = { ok: false, json: async () => ({ translatedText: "" }) } as Response;
       if (r.ok) { const d = await r.json(); setTranslated(d.translatedText||""); }
       else setTranslated("(Traducción no disponible sin API key de LibreTranslate)");

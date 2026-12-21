@@ -58,18 +58,16 @@ export default function ConcretoPage() {
   const [obras, setObras] = useState<string[]>([]);
   const [filtroObra, setFiltroObra] = useState("");
 
-  useEffect(() => {
-    cargar();
-  }, []);
 
-  async function cargar() {
-    setLoading(true);
-    try {
-      const [{ data: rems }, { data: cils }, { data: centros }] = await Promise.all([
+
+  function cargarRemote() {
+
+
+      return Promise.resolve(Promise.all([
         supabase.from("concreto_remisiones").select("*").order("fecha_colado", { ascending: false }),
         supabase.from("concreto_cilindros").select("*"),
         supabase.from("centros_trabajo").select("nombre"),
-      ]);
+      ])).then(async ([{ data: rems }, { data: cils }, { data: centros }]) => {
 
       setRemisiones((rems || []) as Remision[]);
       setCilindros((cils || []) as Cilindro[]);
@@ -78,11 +76,20 @@ export default function ConcretoPage() {
           .map((c: { nombre: string }) => c.nombre)
           .sort()
       );
-    } catch (e: unknown) {
+
+    }).catch((e: unknown) => {
       log.error("Error cargando datos:", { data: e });
-    }
+
+    }).finally(() => {
     setLoading(false);
+
+    });
   }
+
+
+  useEffect(() => {
+    cargarRemote();
+  }, []);
 
   // KPIs globales
   const kpis = useMemo(() => {
@@ -231,7 +238,7 @@ export default function ConcretoPage() {
               <TrendingUp className={`w-5 h-5 ${kpis.pctCumplimiento >= 90 ? "text-aria-accent" : "text-amber-400"}`} />
             </div>
           </div>
-          <p className="text-xs text-[#4a6080]">Especificación f'c cumplida</p>
+          <p className="text-xs text-[#4a6080]">Especificación f&apos;c cumplida</p>
         </div>
       </div>
 
@@ -276,7 +283,7 @@ export default function ConcretoPage() {
                     <th className="text-right p-4 text-[#7f93b0] text-xs font-medium">Remisiones</th>
                     <th className="text-right p-4 text-[#7f93b0] text-xs font-medium">m³ Total</th>
                     <th className="text-right p-4 text-[#7f93b0] text-xs font-medium">Costo Total</th>
-                    <th className="text-center p-4 text-[#7f93b0] text-xs font-medium">f'c Promedio</th>
+                    <th className="text-center p-4 text-[#7f93b0] text-xs font-medium">f&apos;c Promedio</th>
                     <th className="text-center p-4 text-[#7f93b0] text-xs font-medium">Cilindros</th>
                     <th className="text-center p-4 text-[#7f93b0] text-xs font-medium">% Cumple</th>
                   </tr>
@@ -327,7 +334,7 @@ export default function ConcretoPage() {
                     <th className="text-left p-4 text-[#7f93b0] text-xs font-medium">Obra</th>
                     <th className="text-left p-4 text-[#7f93b0] text-xs font-medium">Proveedor</th>
                     <th className="text-right p-4 text-[#7f93b0] text-xs font-medium">m³</th>
-                    <th className="text-center p-4 text-[#7f93b0] text-xs font-medium">f'c</th>
+                    <th className="text-center p-4 text-[#7f93b0] text-xs font-medium">f&apos;c</th>
                     <th className="text-right p-4 text-[#7f93b0] text-xs font-medium">Costo</th>
                     <th className="text-center p-4 text-[#7f93b0] text-xs font-medium">Cilindros</th>
                   </tr>
@@ -385,7 +392,7 @@ export default function ConcretoPage() {
           <p>
             <b>m³ Total:</b> suma de volúmenes en todas las remisiones de concreto.
             <b className="ml-2">Cilindros:</b> pruebas de resistencia (28 días) vinculadas a cada remisión.
-            <b className="ml-2">% Cumplimiento:</b> cilindros que alcanzan la f'c especificada.
+            <b className="ml-2">% Cumplimiento:</b> cilindros que alcanzan la f&apos;c especificada.
           </p>
         </div>
       </div>

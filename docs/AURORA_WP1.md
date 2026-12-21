@@ -1,6 +1,6 @@
 # Fase 1 — ARIA, asistencias, acceso y lector biométrico
 
-**Estado: implementada para revisión; no publicada ni verificada en producción.**
+**Estado: calidad global aprobada y migraciones aplicadas; publicación en curso. El corte facial y las pruebas físicas siguen pendientes.**
 
 Fecha de corte: 21 de diciembre de 2026, America/Mexico_City. Base de código: `85a53b4cdfa63069ec4f5973e0a74512a581db76`. Rama: `feat/aurora-wp1-attendance`.
 
@@ -15,14 +15,14 @@ La sincronización ocurre en el servidor. No necesita una nueva clave porque los
 | Comprobación | Resultado |
 | --- | --- |
 | TypeScript del repositorio | Aprobado |
-| Pruebas unitarias del repositorio | 678 aprobadas en 61 archivos |
+| Pruebas unitarias del repositorio | 684 aprobadas en 62 archivos |
 | Pruebas Aurora | 108 aprobadas; conserva las 59 previas y agrega 49 |
-| ESLint de los archivos modificados | Aprobado, cero errores y cero advertencias |
+| ESLint del repositorio | Aprobado, cero errores; 534 advertencias históricas |
 | Compilación Next.js completa con variables ficticias de CI | Aprobada; no prueba conexiones reales |
-| Lint global | 224 errores preexistentes y 536 advertencias; tres advertencias corregidas en AuroraApp; no se ha omitido ni desactivado |
+| Puerta de calidad de CI | Node 24, `npm ci`, lint bloqueante; sin reglas desactivadas para aprobar |
 | Análisis sintáctico SQL / PL/pgSQL | Migración y prueba de integración analizadas con pglast; no equivale a ejecutar contra la base |
-| Migración en Supabase | No aplicada; detenida por la puerta de publicación |
-| Doble sincronización contra datos reales | No verificada; prueba SQL de rollback preparada |
+| Migraciones en Supabase | Aplicadas: `20261221221131` (asistencias) y `20261221221136` (FaceID); integración y FaceID inicialmente apagados |
+| Doble sincronización contra datos reales | PASS en Supabase: sin duplicados; conserva correcciones manuales y reporta conflictos. Todo el ensayo terminó en ROLLBACK |
 | Webhook desplegado | No verificado; pruebas unitarias de firma, rechazo, duplicado y conflicto aprobadas |
 | Rotación de la credencial FaceID | Administrador conectado, servicio existente confirmado, API e interfaz protegidas preparadas; renovación y corte todavía pendientes |
 | Rutas FaceID compiladas | Inicio 200, API sin sesión 401 y origen ajeno 403 con configuración ficticia local |
@@ -30,7 +30,7 @@ La sincronización ocurre en el servidor. No necesita una nueva clave porque los
 | Recuperación por SMTP | Código preparado, apagado por defecto; falta comprobar recepción |
 | Producción | Permanece la versión publicada anterior |
 
-Las pruebas HTTP del webhook utilizan un doble de la base de datos. La persistencia y concurrencia reales se comprueban con el archivo SQL después de aplicar la migración. No se ha usado un emulador para afirmar una prueba biométrica física.
+Las pruebas HTTP del webhook utilizan un doble de la base de datos. La persistencia, los reintentos y los permisos se comprobaron con las dos pruebas SQL de rollback en Supabase. No se ha ejecutado una prueba de carga concurrente con múltiples clientes. No se ha usado un emulador para afirmar una prueba biométrica física.
 
 Evidencia resumida reproducible: [aurora-wp1-2026-12-21.json](evidence/aurora-wp1-2026-12-21.json).
 
@@ -52,21 +52,21 @@ Hallazgos verificados:
 
 La versión oficial 1.2.0 tiene una operación administrativa para renovar la clave del modelo, conservando el modelo existente: [ModelController](https://github.com/exadel-inc/CompreFace/blob/v1.2.0/java/admin/src/main/java/com/exadel/frs/controller/ModelController.java) y [ModelService](https://github.com/exadel-inc/CompreFace/blob/v1.2.0/java/admin/src/main/java/com/exadel/frs/service/ModelService.java), referencia `d3a324aff0504b010c9f076e9a43a1fd6a50cc5c`. No se ha invocado. El acceso administrador ya está confirmado; la colección debe conservarse.
 
-La corrección requiere preparar el acceso autenticado del checador y enrolamiento, trasladar la clave al servidor, proteger la ruta directa al puerto 8000 y coordinar la renovación con ese despliegue. Cambiar solamente la clave publicada en JavaScript repetiría la exposición. Se deben conservar el modelo y sus registros, y comprobar el rechazo de la clave anterior sin imprimirla. La puerta de publicación y la prueba física siguen pendientes.
+La corrección requiere preparar el acceso autenticado del checador y enrolamiento, trasladar la clave al servidor, proteger la ruta directa al puerto 8000 y coordinar la renovación con ese despliegue. Cambiar solamente la clave publicada en JavaScript repetiría la exposición. Se deben conservar el modelo y sus registros, y comprobar el rechazo de la clave anterior sin imprimirla. La puerta de calidad ya está aprobada; siguen pendientes la publicación y la prueba física.
 
-Se repitió el lint global sobre la misma rama: conserva los 224 errores y ahora tiene 536 advertencias. La puerta de publicación sigue pendiente.
+Se resolvieron los 224 errores generales. El lint completo termina con cero errores y 534 advertencias; TypeScript, las 684 pruebas y la compilación también terminan correctamente.
 
-## FaceID protegido: implementación preparada
+## FaceID protegido: implementación y base preparadas
 
 La ruta `/aurora-rh/checador` abre Biométricos después del acceso habitual de Aurora. El panel permite abrir cámara, marcar entrada/salida, agregar una foto al empleado de ARIA y guardar la conexión. Solicita cámara y ubicación al pulsar las acciones correspondientes. La credencial facial no forma parte del cliente.
 
 El servidor restringe el proveedor al dominio HTTPS existente, impide redirecciones, limita tamaño/tiempo y elimina metadatos de imagen. Rechaza varias personas y coincidencias ambiguas; conserva el umbral 0.90 observado en el checador anterior. La identificación facial no es una prueba de vida. Se conservan las reglas de asistencia/geocerca de ARIA, incluyendo las incidencias cuando falta ubicación. La configuración compartida no identifica al operador individual.
 
-El registro de asistencia recibe un UUID de solicitud; el RPC lo deduplica y serializa por empleado antes de invocar la función de ARIA. Las altas se reservan antes de la petición externa, requieren contraseña y referencia/fecha de consentimiento, y solo anuncian éxito después de escribir el registro de ARIA. Un resultado incierto queda para conciliación; no se borra una imagen del proveedor ni se repite automáticamente. La concurrencia SQL y los equipos físicos aún requieren prueba real.
+El registro de asistencia recibe un UUID de solicitud; el RPC lo deduplica y serializa por empleado antes de invocar la función de ARIA. Las altas se reservan antes de la petición externa, requieren contraseña y referencia/fecha de consentimiento, y solo anuncian éxito después de escribir el registro de ARIA. Un resultado incierto queda para conciliación; no se borra una imagen del proveedor ni se repite automáticamente. La deduplicación y los permisos SQL pasaron la verificación transaccional. La concurrencia entre múltiples clientes y los equipos físicos aún requieren prueba real.
 
 ### Orden de corte pendiente
 
-1. Resolver los errores generales de calidad. Aplicar las dos migraciones WP1 y ejecutar sus pruebas SQL de rollback, con el nuevo FaceID aún apagado. La migración de preparación no revoca accesos heredados por sí sola.
+1. **Completado:** calidad global aprobada; las dos migraciones WP1 aplicadas y las dos pruebas SQL de rollback aprobadas. FaceID permanece apagado. La preparación no revocó accesos heredados.
 2. Publicar la interfaz autenticada y verificar sus permisos con sesión real. Preparar la ventana de cambio antes de tocar la clave existente.
 3. Guardar y comprobar la conexión desde la pantalla de configuración. La aplicación solo devuelve si la clave está configurada; no la muestra ni permite un destino arbitrario.
 4. Coordinar el corte: redirigir `/checador.html` y `/enroll.html` hacia `https://aurora.jjcrm27.com/aurora-rh/checador`, proteger el acceso directo al puerto 8000 y activar el servidor protegido. La activación revoca el RPC público y el acceso directo a altas; las páginas antiguas dejan de poder registrar anónimamente.
@@ -77,7 +77,7 @@ Pausar FaceID mantiene el cierre del acceso anónimo. Si falla el corte, usar ca
 
 ## Archivos completos
 
-- `supabase/migrations/20261221155001_aurora_attendance_bridge.sql`: tablas privadas, Vault, vínculos, sincronización transaccional, recibos y recuperación.
+- `supabase/migrations/20261221221131_aurora_attendance_bridge.sql`: tablas privadas, Vault, vínculos, sincronización transaccional, recibos y recuperación.
 - `src/workers/aria_sync.ts`: ejecución, tres intentos como máximo, backoff y registro de fallos.
 - `src/lib/aurora/attendance.ts` y `attendance-server.ts`: fechas, contratos y ámbito resuelto por servidor.
 - `src/lib/aurora/reader-adapters.ts`: contrato, stubs, autenticación y límite del webhook.
@@ -90,10 +90,10 @@ Pausar FaceID mantiene el cierre del acceso anónimo. Si falla el corte, usar ca
 - `AuroraBiometrics.tsx`, `AuroraLogin.tsx` y `vercel.json`: integración de las nuevas opciones.
 - `tests/aurora-attendance.test.ts`, `aurora-reader.test.ts`, `aurora-recovery.test.ts` y `fixtures/aurora-reader-event.json`: casos automatizados.
 - `tests/aurora-attendance-database.sql`: verificación real transaccional, termina en ROLLBACK; no altera registros originales de ARIA.
-- `supabase/migrations/20261221212839_aurora_faceid_gateway.sql`: preparación privada, Vault, activación explícita, serialización y conciliación de altas.
+- `supabase/migrations/20261221221136_aurora_faceid_gateway.sql`: preparación privada, Vault, activación explícita, serialización y conciliación de altas.
 - `src/lib/aurora/faceid.ts`, `faceid-server.ts` y `app/api/aurora/faceid`: validación, proveedor fijo y API autenticada.
 - `src/components/aurora/AuroraFaceID.tsx` y `app/aurora-rh/checador/page.tsx`: operación y configuración del checador.
-- `tests/aurora-faceid.test.ts`: 23 pruebas con imágenes e identificadores ficticios. `tests/aurora-faceid-database.sql`: preflight de permisos y conservación de registros, termina en ROLLBACK; preparado, no ejecutado.
+- `tests/aurora-faceid.test.ts`: 23 pruebas con imágenes e identificadores ficticios. `tests/aurora-faceid-database.sql`: preflight de permisos y conservación de registros, termina en ROLLBACK; ejecutado en Supabase: PASS y rollback.
 
 ## Operación local (PowerShell 7)
 
@@ -108,7 +108,7 @@ npm run build
 npm run dev
 ```
 
-El lint general conserva la falla documentada. No tratar un resultado parcial como aprobación de la fase.
+El lint general ya aprueba. Las 534 advertencias restantes no equivalen a errores de compilación; tampoco las pruebas automatizadas acreditan pruebas físicas.
 
 Para ejecutar solo Aurora:
 
@@ -182,8 +182,7 @@ Esperado: primera recepción `accepted_test`, segunda `duplicate`; ambas con `at
 
 ## Cierre que todavía falta
 
-- Resolver el lint histórico; mantener pruebas y compilación aprobadas.
-- Aplicar migración, ejecutar aserciones SQL y comprobar la interfaz desplegada.
+- Comprobar la interfaz publicada y su acceso con sesión real; calidad y migraciones ya aprobadas.
 - Con el acceso administrador ya confirmado, publicar y comprobar el acceso autenticado preparado, cerrar la exposición directa, renovar la credencial conservando la colección y verificar el checador durante el corte coordinado.
 - Buscar el valor antiguo, sin imprimirlo, en repositorio y archivos públicos del checador. Registrar ausencia y rechazo de la clave antigua sin exponerla. La rama actual no incorpora esa clave.
 - Registrar y utilizar una llave WebAuthn en un dispositivo físico, guardar evidencia; repetir al revocarla para confirmar rechazo.
@@ -202,7 +201,7 @@ Se conserva **17/22, 77 %**, del inventario anterior. Evidencia histórica: [doc
 | 4 | Vacantes | Comprobado anteriormente; CRUD y pruebas |
 | 5 | Registro y seguimiento de estudios | Comprobado anteriormente; no equivale a ejecutar instrumentos |
 | 6 | Personas y expediente administrativo | Comprobado anteriormente; no implica fusión ARIA |
-| 7 | Jornadas con historial | Comprobado anteriormente; sincronización nueva aún no verificada |
+| 7 | Jornadas con historial | Comprobado anteriormente; sincronización nueva verificada en Supabase con rollback, aún sin uso operativo |
 | 8 | Casos | Comprobado anteriormente |
 | 9 | Documentos privados | Comprobado anteriormente |
 | 10 | Configuración desde la web | Comprobado anteriormente; configuración WP1 pendiente de publicación |

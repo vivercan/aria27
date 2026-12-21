@@ -62,10 +62,10 @@ export default function ComprasTramitePage() {
   const [loadingItems, setLoadingItems] = useState(false);
   const [sending, setSending] = useState(false);
   const [prices, setPrices] = useState<Record<number, { price: number; supplier: string }>>({});
-  
+
   const [buscandoIA, setBuscandoIA] = useState(false);
   const [solicitando, setSolicitando] = useState(false);
-  const [resultadoSolicitud, setResultadoSolicitud] = useState<any>(null);
+  const [resultadoSolicitud, setResultadoSolicitud] = useState<{ error?: string; emailsSent?: number; whatsappSent?: number; totalProveedores?: number; errors?: string[] } | null>(null);
   const [proveedoresIA, setProveedoresIA] = useState<ProveedorIA[]>([]);
 
   // COTIZACIONES POR MATERIAL (hasta 5 por item)
@@ -129,7 +129,7 @@ export default function ComprasTramitePage() {
       .or("purchase_status.is.null,purchase_status.neq.GASTO_EFECTIVO_PENDIENTE")
       .order("required_date", { ascending: true });
     setRequisiciones((reqs || []) as Requisition[]);
-    
+
     // 27-Abr-2026: leer tabla base suppliers + filtro active=true
     // Consistente con el modulo de alta /dashboard/requisiciones/proveedores
     // que escribe active=true. La VIEW Proveedores filtra por status=ACTIVO
@@ -140,7 +140,7 @@ export default function ComprasTramitePage() {
       .eq("active", true)
       .order("name");
     setAllSuppliers((suppliers || []) as Supplier[]);
-    
+
     setLoading(false);
   };
 
@@ -154,7 +154,7 @@ export default function ComprasTramitePage() {
     const itemsData = (data || []) as RequisitionItem[];
     setItems(itemsData);
     initQuotes(data || []);
-    
+
     const init: Record<number, { price: number; supplier: string }> = {};
     (data || []).forEach((item: RequisitionItem) => {
       init[item.id] = { price: item.selected_price || 0, supplier: item.selected_supplier || "" };
@@ -219,7 +219,7 @@ export default function ComprasTramitePage() {
   // OBTENER PROVEEDORES RELEVANTES POR PRODUCTO
   const getRelevantSuppliers = (): Supplier[] => {
     const allCategories = new Set<string>();
-    
+
     items.forEach(item => {
       const cats = getCategoriesFromProduct(item.product_name, item.category);
       cats.forEach(c => allCategories.add(c));

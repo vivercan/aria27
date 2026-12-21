@@ -60,7 +60,7 @@ export default function LicitacionesPage() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
-  useEffect(() => { loadData(); }, []);
+
 
   const validar = (): boolean => {
     const errors: Record<string, string> = {};
@@ -77,8 +77,8 @@ export default function LicitacionesPage() {
     return Object.keys(errors).length === 0;
   };
 
-  const loadData = async () => {
-    const { data, error } = await supabase.from("licitaciones").select("*").order("created_at", { ascending: false });
+  function loadData() {
+    return (supabase.from("licitaciones").select("*").order("created_at", { ascending: false })).then(async ({ data, error }) => {
     if (error) {
       log.error("Error loading licitaciones:", { error: error?.message });
       setLoading(false);
@@ -86,7 +86,11 @@ export default function LicitacionesPage() {
     }
     setLicitaciones(data || []);
     setLoading(false);
-  };
+
+    });
+  }
+
+  useEffect(() => { loadData(); }, []);
 
   const guardar = async () => {
     if (!validar()) { flash("err", "Por favor corrige los errores en el formulario"); return; }

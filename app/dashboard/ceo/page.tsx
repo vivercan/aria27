@@ -41,12 +41,12 @@ export default function CeoDashboardPage() {
   const [parts, setParts] = useState<Part[]>([]);
   const [avs, setAvs] = useState<Av[]>([]);
 
-  useEffect(() => { cargar(); }, []);
 
-  async function cargar() {
-    setLoading(true);
-    try {
-      const [c, co, p, r, n, pp, a] = await Promise.all([
+
+  function cargarRemote() {
+
+
+      return Promise.resolve(Promise.all([
         supabase.from("cotizaciones_clientes").select("id,folio,cliente_nombre,total,estatus,fecha,vigencia_dias").order("fecha", { ascending: false }),
         supabase.from("cobros_manuales").select("obra_nombre,cliente_nombre,monto,saldo,estatus,fecha").neq("estatus", "CANCELADO"),
         supabase.from("purchase_orders").select("id,po_number:folio,total,status,created_at,requisition_id"),
@@ -54,7 +54,7 @@ export default function CeoDashboardPage() {
         supabase.from("nomina_historico").select("obra,sueldo_neto,status,semana,anio").eq("status", "CONFIRMADA"),
         supabase.from("presupuestos_partidas").select("obra_nombre,importe"),
         supabase.from("obra_avances").select("obra_nombre,semana_iso,pct_fisico").order("semana_iso", { ascending: false }),
-      ]);
+      ])).then(async ([c, co, p, r, n, pp, a]) => {
       setCots((c.data as Cot[]) || []);
       setCobs((co.data as Cob[]) || []);
       setPos((p.data as PO[]) || []);
@@ -62,9 +62,17 @@ export default function CeoDashboardPage() {
       setNom((n.data as Nom[]) || []);
       setParts((pp.data as Part[]) || []);
       setAvs((a.data as Av[]) || []);
-    } catch (e: unknown) { log.error(String(e)); }
+
+    }).catch((e: unknown) => { log.error(String(e));
+    }).finally(() => {
     setLoading(false);
+
+    });
   }
+
+  function cargar() { setLoading(true); return cargarRemote(); }
+
+  useEffect(() => { cargarRemote(); }, []);
 
   const reqMap = useMemo(() => {
     const m = new Map<string, string>();

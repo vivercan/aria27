@@ -49,11 +49,13 @@ export default function NuevaReqCombustiblePage() {
   const [obras, setObras] = useState<Obra[]>([]);
   const [obraId, setObraId] = useState<string>("");
   const [obraName, setObraName] = useState<string>("");
-  const [equipos, setEquipos] = useState<Equipo[]>([]);
-  const [loadingEquipos, setLoadingEquipos] = useState(false);
+  const [equipoResult, setEquipoResult] = useState<{ obra: string; equipos: Equipo[] }>({ obra: "", equipos: [] });
+  const equipos = equipoResult.obra === obraId ? equipoResult.equipos : [];
+  const loadingEquipos = !!obraId && equipoResult.obra !== obraId;
   const [cargas, setCargas] = useState<Carga[]>([]);
   const [proveedorSearch, setProveedorSearch] = useState("");
-  const [proveedoresResults, setProveedoresResults] = useState<ProveedorOption[]>([]);
+  const [proveedorResult, setProveedorResult] = useState<{ query: string; proveedores: ProveedorOption[] }>({ query: "", proveedores: [] });
+  const proveedoresResults = proveedorSearch.length >= 2 && proveedorResult.query === proveedorSearch ? proveedorResult.proveedores : [];
   const [selectedProveedor, setSelectedProveedor] = useState<ProveedorOption | null>(null);
   const [formaPago, setFormaPago] = useState("Transferencia");
   const [fechaPago, setFechaPago] = useState<string>("");
@@ -81,24 +83,26 @@ export default function NuevaReqCombustiblePage() {
 
   // Cargar equipos de la obra seleccionada
   useEffect(() => {
-    if (!obraId) { setEquipos([]); return; }
-    setLoadingEquipos(true);
-    fetch(`/api/equipo-combustible?obra_id=${obraId}`, { credentials: "include", cache: "no-store" })
+    if (!obraId) return;
+    const ctl = new AbortController();
+    fetch(`/api/equipo-combustible?obra_id=${obraId}`, { credentials: "include", cache: "no-store", signal: ctl.signal })
       .then((r) => r.json())
-      .then((d) => { setEquipos(d.equipos || []); setLoadingEquipos(false); })
-      .catch(() => setLoadingEquipos(false));
+      .then((d) => { if (!ctl.signal.aborted) setEquipoResult({ obra: obraId, equipos: d.equipos || [] }); })
+      .catch(() => { if (!ctl.signal.aborted) setEquipoResult({ obra: obraId, equipos: [] }); });
+    return () => ctl.abort();
   }, [obraId]);
 
   // Search proveedor (gasolineras)
   useEffect(() => {
-    if (proveedorSearch.length < 2) { setProveedoresResults([]); return; }
+    if (proveedorSearch.length < 2) return;
+    const ctl = new AbortController();
     const h = setTimeout(() => {
-      fetch(`/api/proveedores/search?q=${encodeURIComponent(proveedorSearch)}`, { credentials: "include", cache: "no-store", })
+      fetch(`/api/proveedores/search?q=${encodeURIComponent(proveedorSearch)}`, { credentials: "include", cache: "no-store", signal: ctl.signal })
         .then((r) => r.json())
-        .then((d) => { if (d?.proveedores) setProveedoresResults(d.proveedores); })
+        .then((d) => { if (!ctl.signal.aborted) setProveedorResult({ query: proveedorSearch, proveedores: d?.proveedores || [] }); })
         .catch(() => {});
     }, 200);
-    return () => clearTimeout(h);
+    return () => { clearTimeout(h); ctl.abort(); };
   }, [proveedorSearch]);
 
   function agregarCarga(eq: Equipo) {

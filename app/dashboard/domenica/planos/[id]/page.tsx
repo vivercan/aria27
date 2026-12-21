@@ -23,11 +23,14 @@ export default function PlanoVisor() {
   const [plano, setPlano] = useState<Plano | null>(null); const [marcas, setMarcas] = useState<Marca[]>([]); const [img, setImg] = useState(""); const [err, setErr] = useState("");
   const [zoom, setZoom] = useState(1); const [marcando, setMarcando] = useState(false); const [nueva, setNueva] = useState<{ x: number; y: number } | null>(null); const [ver, setVer] = useState<Marca | null>(null);
   const [verResueltas, setVerResueltas] = useState(false); const [versiones, setVersiones] = useState(false);
-  const cargar = useCallback(async () => {
-    try { const r = await api<{ plano: Plano; marcas: Marca[] }>(`/api/planos/${id}/marcas`); setPlano(r.plano); setMarcas(r.marcas);
-      if (!img) { if (r.plano.tipo_archivo === "PDF" || r.plano.url.toLowerCase().endsWith(".pdf")) { try { setImg(await pdfAImagen(r.plano.url)); } catch { setErr("No se pudo abrir el PDF en este teléfono. Súbelo como foto."); } } else setImg(r.plano.url); }
-    } catch (e) { setErr((e as Error).message); }
-  }, [id, img]);
+  const cargar = useCallback(() => api<{ plano: Plano; marcas: Marca[] }>(`/api/planos/${id}/marcas`)
+    .then(async r => {
+      setPlano(r.plano); setMarcas(r.marcas);
+      if (r.plano.tipo_archivo === "PDF" || r.plano.url.toLowerCase().endsWith(".pdf")) {
+        try { setImg(await pdfAImagen(r.plano.url)); setErr(""); }
+        catch { setErr("No se pudo abrir el PDF en este teléfono. Súbelo como foto."); }
+      } else { setImg(r.plano.url); setErr(""); }
+    }).catch((e: unknown) => setErr((e as Error).message)), [id]);
   useEffect(() => { cargar(); }, [cargar]);
   const tocar = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!marcando) return; const r = e.currentTarget.getBoundingClientRect();

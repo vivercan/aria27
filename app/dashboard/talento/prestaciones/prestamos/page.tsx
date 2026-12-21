@@ -22,22 +22,20 @@ interface Prestamo {
 
 export default function PrestamosPage() {
   const [prestamos, setPrestamos] = useState<Prestamo[]>([]);
-  const [empleados, setEmpleados] = useState<any[]>([]);
+  const [empleados, setEmpleados] = useState<{ id: string; full_name: string }[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [form, setForm] = useState({ employee_id: "", monto: "", descuento: "", semanas: "", motivo: "" });
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const { msg, flash } = useFlashMessage();
 
-  useEffect(() => {
-    cargarDatos();
-  }, []);
 
-  const cargarDatos = async () => {
-    const { data: pres } = await supabase
+
+  function cargarDatos() {
+    return (supabase
       .from("prestamos")
       .select("*, employee:Personal(full_name, position)")
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })).then(async ({ data: pres }) => {
     if (pres) setPrestamos(pres);
 
     const { data: emps } = await supabase
@@ -47,7 +45,13 @@ export default function PrestamosPage() {
       .order("full_name");
     if (emps) setEmpleados(emps);
     setLoading(false);
-  };
+
+    });
+  }
+
+  useEffect(() => {
+    cargarDatos();
+  }, []);
 
   const validar = (): boolean => {
     const errors: Record<string, string> = {};

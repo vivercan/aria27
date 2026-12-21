@@ -65,14 +65,19 @@ export default function OrdenesCompraPage() {
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [updatingStatus, setUpdatingStatus] = useState(false);
 
-  useEffect(() => { loadOrders(); }, []);
 
-  const loadOrders = async () => {
-    setLoading(true);
-    const { data } = await supabase.from("purchase_orders").select("*").order("created_at", { ascending: false });
+
+  function loadOrdersRemote() {
+
+    return (supabase.from("purchase_orders").select("*").order("created_at", { ascending: false })).then(async ({ data }) => {
     setOrders((data || []) as PO[]);
     setLoading(false);
-  };
+
+    });
+  }
+
+
+  useEffect(() => { loadOrdersRemote(); }, []);
 
   const openDetail = async (po: PO) => {
     setSelectedPO(po);
@@ -91,14 +96,14 @@ export default function OrdenesCompraPage() {
   const updateStatus = async (newStatus: string) => {
     if (!selectedPO || !poReq) return;
     setUpdatingStatus(true);
-    
+
     const updates: Record<string, unknown> = { status: newStatus };
     if (newStatus === "RECIBIDA") {
       updates.received_at = new Date().toISOString();
-      
+
       // Obtener teléfono del solicitante
       const { data: userData } = await supabase.from("Users").select("phone").eq("email", poReq.user_email).single();
-      
+
       // Crear entrega y notificar
       try {
         const reRes = await fetch("/api/requisicion/registrar-entrega", {
@@ -124,7 +129,7 @@ export default function OrdenesCompraPage() {
         }
       } catch (e: unknown) { log.error("Error creando entrega:", { data: e }); flash("err", "Error red registrar-entrega: " + (e as {message?: string})?.message); }
     }
-    
+
     const { error: updErr } = await supabase.from("purchase_orders").update(updates).eq("id", selectedPO.id);
     if (updErr) {
       setUpdatingStatus(false);

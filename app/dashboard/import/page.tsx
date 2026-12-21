@@ -14,7 +14,7 @@ interface EntityDef {
   required: string[];
   optional: string[];
   sample: string;
-  mapRow: (row: Record<string, string>) => any;
+  mapRow: (row: Record<string, string>) => Record<string, unknown>;
 }
 
 const DEFS: Record<Entity, EntityDef> = {

@@ -18,7 +18,7 @@ export default function ChecadasMovil() {
   const [lista, setLista] = useState<A[] | null>(null); const [nombres, setNombres] = useState<Record<string, string>>({});
   useEffect(() => { supabase.from("Personal").select("id, full_name").then(({ data }) => setNombres(Object.fromEntries(((data || []) as { id: string; full_name: string }[]).map(x => [x.id, x.full_name])))); }, []);
   useEffect(() => {
-    let vivo = true; setLista(null);
+    let vivo = true;
     const hoy = new Date(); const ini = new Date(hoy); const fin = new Date(hoy);
     if (rango === "ayer") { ini.setDate(ini.getDate() - 1); fin.setDate(fin.getDate() - 1); } if (rango === "semana") ini.setDate(ini.getDate() - 6);
     supabase.from("asistencias").select("id, employee_id, fecha, hora_entrada, hora_salida, dentro_geocerca_entrada, retardo, minutos_retardo, falta, centro_nombre, horas_trabajadas").gte("fecha", ymd(ini)).lte("fecha", ymd(fin)).order("fecha", { ascending: false }).order("hora_entrada", { ascending: true }).limit(1000)
@@ -31,7 +31,7 @@ export default function ChecadasMovil() {
   return (
     <Pagina>
       <Encabezado ico={IcoChecada} color="#c62f5e" titulo="Checadas" sub="Entradas y salidas del personal" />
-      <Pestanas valor={rango} cambiar={setRango} opciones={[{ v: "hoy", l: "Hoy" }, { v: "ayer", l: "Ayer" }, { v: "semana", l: "7 días" }]} />
+      <Pestanas valor={rango} cambiar={v => { if (v !== rango) { setLista(null); setRango(v); } }} opciones={[{ v: "hoy", l: "Hoy" }, { v: "ayer", l: "Ayer" }, { v: "semana", l: "7 días" }]} />
       <div className="mt-3 grid grid-cols-4 gap-1.5">
         {[["Llegaron", k.llegaron, "#0073ea"], ["En la obra", k.sitio, "#1f8f00"], ["Retardos", k.retardos, "#b85507"], ["Sin salida", k.sinSalida, "#d0304a"]].map(([l, n, c]) => (
           <div key={String(l)} className="dom-card rounded-2xl px-2 py-2.5 text-center"><div className="text-[22px] font-bold leading-none" style={{ color: Number(n) ? String(c) : "var(--d-faint)" }}>{lista ? n : "–"}</div><div className="mt-1 text-[11px] leading-tight text-[var(--d-muted)]">{l}</div></div>))}

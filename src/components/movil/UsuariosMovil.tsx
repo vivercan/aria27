@@ -23,7 +23,7 @@ export default function UsuariosMovil() {
   const { flash, nodo } = useAviso();
   const [lista, setLista] = useState<U[] | null>(null); const [q, setQ] = useState(""); const [tab, setTab] = useState<"activos" | "baja">("activos");
   const [ver, setVer] = useState<U | null>(null); const [nuevo, setNuevo] = useState(false);
-  const cargar = useCallback(async () => { const { data } = await supabase.from("Users").select("id, email, name, display_name, role, phone, active").order("name"); setLista((data || []) as U[]); }, []);
+  const cargar = useCallback(() => supabase.from("Users").select("id, email, name, display_name, role, phone, active").order("name").then(({ data }) => { setLista((data || []) as U[]); }), []);
   useEffect(() => { cargar(); }, [cargar]);
   const vis = useMemo(() => { const t = q.trim().toLowerCase(); return (lista || []).filter(u => (tab === "activos" ? u.active !== false : u.active === false) && (!t || `${nom(u)} ${u.email} ${rol(u.role)}`.toLowerCase().includes(t))); }, [lista, q, tab]);
   const n = (a: boolean) => (lista || []).filter(u => (a ? u.active !== false : u.active === false)).length;

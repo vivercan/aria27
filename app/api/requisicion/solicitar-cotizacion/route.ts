@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
 
     let emailsSent = 0;
     let whatsappSent = 0;
-    let errors: string[] = [];
+    const errors: string[] = [];
 
     for (const prov of proveedores) {
       // Email

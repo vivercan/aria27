@@ -1,4 +1,5 @@
 "use client";
+import { useBrowserStorage } from "@/lib/browser-state";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
@@ -26,10 +27,10 @@ export default function ComparativaExpressPage() {
     { supplier_name: "", precios: {} },
   ]);
   const [enviando, setEnviando] = useState(false);
-  const [userEmail, setUserEmail] = useState("");
+  const [userEmail] = useBrowserStorage("userEmail");
 
   useEffect(() => {
-    if (typeof window !== "undefined") setUserEmail(localStorage.getItem("userEmail") || "");
+    if (typeof window !== "undefined")
     (async () => {
       const { data: c } = await supabase.from("centros_trabajo").select("id, nombre").order("nombre");
       setCentros((c as Centro[]) || []);

@@ -85,24 +85,34 @@ export default function PreNominaPage() {
     return { inicio: fmtIso(r.inicio), fin: fmtIso(r.fin), semana: r.semana, anio: r.inicio.getFullYear() };
   }, [refDate]);
 
-  useEffect(() => { cargarEmpleados(); cargarConfig(); }, []);
-  useEffect(() => { checarExistente(); setDetalles([]); }, [semanaInfo.semana, semanaInfo.anio]);
 
-  const cargarEmpleados = async () => {
-    const { data } = await leerPersonal({ status: "ACTIVO", orden: "full_name" });
+
+
+  function cargarEmpleados() {
+    return (leerPersonal({ status: "ACTIVO", orden: "full_name" })).then(async ({ data }) => {
     if (data) setEmpleados(data as Empleado[]);
     setLoading(false);
-  };
 
-  const cargarConfig = async () => {
-    const { data } = await supabase.from("configuracion_nomina").select("clave,valor").eq("clave", "modo_nomina").maybeSingle();
+    });
+  }
+
+  function cargarConfig() {
+    return (supabase.from("configuracion_nomina").select("clave,valor").eq("clave", "modo_nomina").maybeSingle()).then(async ({ data }) => {
     if (data?.valor) setModoNomina(data.valor);
-  };
 
-  const checarExistente = async () => {
-    const { data } = await supabase.from("nomina_historico").select("id").eq("semana", semanaInfo.semana).eq("anio", semanaInfo.anio).limit(1);
+    });
+  }
+
+  useEffect(() => { cargarEmpleados(); cargarConfig(); }, []);
+
+  function checarExistente() {
+    return (supabase.from("nomina_historico").select("id").eq("semana", semanaInfo.semana).eq("anio", semanaInfo.anio).limit(1)).then(async ({ data }) => {
     setYaExiste(!!(data && data.length));
-  };
+
+    });
+  }
+
+  useEffect(() => { checarExistente(); }, [semanaInfo.semana, semanaInfo.anio]);
 
   const calcularPreNomina = async () => {
     setCalculando(true);
@@ -212,6 +222,21 @@ export default function PreNominaPage() {
     setGenerando(false);
   };
 
+  const semanaPrev = () => { const d = new Date(refDate); d.setDate(d.getDate() - 7); setDetalles([]); setRefDate(d); };
+  const semanaSig = () => { const d = new Date(refDate); d.setDate(d.getDate() + 7); setDetalles([]); setRefDate(d); };
+  const semanaHoy = () => { setDetalles([]); setRefDate(new Date()); };
+
+  const filtrados = useMemo(() => {
+    const q = filtro.toLowerCase().trim();
+    if (!q) return detalles;
+    return detalles.filter(d =>
+      d.empleado?.full_name?.toLowerCase().includes(q) ||
+      d.empleado?.position?.toLowerCase().includes(q) ||
+      d.empleado?.project_site?.toLowerCase().includes(q) ||
+      d.empleado?.employee_number?.toLowerCase().includes(q)
+    );
+  }, [detalles, filtro]);
+
   const exportarCSV = () => {
     if (detalles.length === 0) return;
     const headers = ["#", "Numero", "Empleado", "Puesto", "Obra", "Dias", "Incompletos", "Faltas", "HrsExtra", "SalarioBase", "PagoHrsExtra", "Percepciones", "Prestamo", "Deducciones", "Neto", "Tarjeta", "Efectivo"];
@@ -232,20 +257,6 @@ export default function PreNominaPage() {
     URL.revokeObjectURL(url);
   };
 
-  const semanaPrev = () => { const d = new Date(refDate); d.setDate(d.getDate() - 7); setRefDate(d); };
-  const semanaSig = () => { const d = new Date(refDate); d.setDate(d.getDate() + 7); setRefDate(d); };
-  const semanaHoy = () => setRefDate(new Date());
-
-  const filtrados = useMemo(() => {
-    const q = filtro.toLowerCase().trim();
-    if (!q) return detalles;
-    return detalles.filter(d =>
-      d.empleado?.full_name?.toLowerCase().includes(q) ||
-      d.empleado?.position?.toLowerCase().includes(q) ||
-      d.empleado?.project_site?.toLowerCase().includes(q) ||
-      d.empleado?.employee_number?.toLowerCase().includes(q)
-    );
-  }, [detalles, filtro]);
 
   const totales = useMemo(() => {
     return filtrados.reduce((acc, d) => ({
@@ -354,9 +365,9 @@ export default function PreNominaPage() {
             </thead>
             <tbody>
               {detalles.length === 0 ? (
-                <tr><td colSpan={13} className="p-8 text-center text-[#4a6080]">Presiona "Calcular" para ver la pre-nómina</td></tr>
+                <tr><td colSpan={13} className="p-8 text-center text-[#4a6080]">Presiona &quot;Calcular&quot; para ver la pre-nómina</td></tr>
               ) : filtrados.length === 0 ? (
-                <tr><td colSpan={13} className="p-8 text-center text-[#4a6080]">Sin coincidencias para "{filtro}"</td></tr>
+                <tr><td colSpan={13} className="p-8 text-center text-[#4a6080]">Sin coincidencias para &quot;{filtro}&quot;</td></tr>
               ) : (
                 filtrados.map((d, i) => (
                   <tr key={i} className="border-b border-white/[0.05] hover:bg-white/[0.02]">
@@ -384,7 +395,7 @@ export default function PreNominaPage() {
       <div className="text-xs text-[#4a6080] leading-relaxed">
         <strong>Nota:</strong> en modo <code className="text-amber-400">ONBOARDING</code> se paga el salario semanal completo aunque haya faltas.
         En modo <code className="text-aria-accent">ESTRICTO</code> se descuento cada falta. Las incidencias (días incompletos / faltas) se muestran solo como alerta.
-        El cálculo de Pre-Nómina coincide exactamente con lo que guardará "Generar Nómina".
+        El cálculo de Pre-Nómina coincide exactamente con lo que guardará &quot;Generar Nómina&quot;.
       </div>
 
       <ConfirmModal

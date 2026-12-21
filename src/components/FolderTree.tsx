@@ -34,19 +34,23 @@ export default function FolderTree({ scope, selectedId, onSelect, title = "Carpe
   // CV-07 18-Abr-2026: reemplaza confirm() nativo por ConfirmModal canónico
   const [deleteTarget, setDeleteTarget] = useState<{id: string; nombre: string} | null>(null);
 
-  const cargar = useCallback(async () => {
-    setLoading(true);
-    const { data, error } = await supabase
+  const cargarRemote = useCallback(() => {
+
+    return (supabase
       .from("arbol_carpetas")
       .select("*")
       .eq("scope", scope)
       .order("orden", { ascending: true })
-      .order("nombre", { ascending: true });
+      .order("nombre", { ascending: true })).then(async ({ data, error }) => {
     if (!error && data) setFolders(data as Carpeta[]);
     setLoading(false);
+
+    });
   }, [scope]);
 
-  useEffect(() => { cargar(); }, [cargar]);
+  function cargar() { setLoading(true); return cargarRemote(); }
+
+  useEffect(() => { cargarRemote(); }, [cargarRemote]);
 
   const toggle = (id: string) => {
     const next = new Set(expanded);
