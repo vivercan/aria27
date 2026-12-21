@@ -1,8 +1,38 @@
 [
   {
+    "desde": "2026-12-21",
+    "hasta": "2026-12-27",
+    "entradas": [
+      {
+        "nombre": "n8n · autor de la ejecución",
+        "fecha": "2026-12-21",
+        "uso": "La lista de ejecuciones muestra quién puso en marcha el flujo.",
+        "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.17",
+        "editor": "n8n",
+        "version": "2.50.17"
+      }
+    ]
+  },
+  {
     "desde": "2026-12-14",
     "hasta": "2026-12-20",
     "entradas": [
+      {
+        "nombre": "LMSafe",
+        "fecha": "2026-12-20",
+        "uso": "Añade acceso MCP para asistentes y scripts, con autorización por aplicación y opción de solo lectura.",
+        "url": "https://github.com/Nsttt/lmsafe/releases/tag/v0.3.0",
+        "editor": "Nsttt",
+        "version": "v0.3.0"
+      },
+      {
+        "nombre": "Noyce",
+        "fecha": "2026-12-19",
+        "uso": "Agrupa las sesiones activas por equipo y permite vincular un Android por Wi-Fi mediante QR.",
+        "url": "https://github.com/NoyceDev/noyce/releases/tag/v2.4.1",
+        "editor": "NoyceDev",
+        "version": "v2.4.1"
+      },
       {
         "nombre": "SnapVerto · presentación de la traducción en Android",
         "fecha": "2026-12-20",

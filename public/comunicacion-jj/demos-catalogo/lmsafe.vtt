@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Prepara una consulta. Abre tu archivo de modelos y anota un nombre. Necesitas LMSafe en Linux y un token de Hugging Face.
+
+00:00:07.000 --> 00:00:14.000
+Autoriza solo lectura. Conecta el cliente MCP y elige acceso de lectura. Usa un modelo que ya figure en tu archivo.
+
+00:00:14.000 --> 00:00:21.000
+Contrasta el resultado. Compara el nombre y el estado con tu panel. La consulta debe dejar intacta la lista de descargas.

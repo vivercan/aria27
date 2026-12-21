@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Prepara el relevo. Abre una carpeta de prueba con tarifas.csv. Pide al primer agente que revise el archivo.
+
+00:00:07.000 --> 00:00:14.000
+Deja una tarea pendiente. La fila 3 tiene importe, pero le falta la moneda. Pide al segundo agente que retome la revisión.
+
+00:00:14.000 --> 00:00:21.000
+Comprueba el contexto. El segundo agente debe señalar la misma fila. Si inventa la moneda, el relevo falló.

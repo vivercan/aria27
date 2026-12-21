@@ -422,5 +422,23 @@
     "mp4": "medios/capyrun-acuerdos.mp4",
     "subtitulos": "demos-catalogo/capyrun.vtt",
     "titulo": "Convierte dos notas en acuerdos · ejemplo ilustrado de Comunicación JJ"
+  },
+  "noyce": {
+    "imagen": "fuentes/noyce.webp",
+    "imagenFuente": "https://github.com/NoyceDev/noyce/blob/main/docs/readme/media/parallel.poster.jpg",
+    "credito": "NoyceDev · captura de sesiones paralelas (Apache-2.0). Adaptada a WebP.",
+    "evidenciaUrl": "https://github.com/NoyceDev/noyce#see-it-work",
+    "mp4": "demos-catalogo/noyce.mp4",
+    "subtitulos": "demos-catalogo/noyce.vtt",
+    "titulo": "Relevo entre dos asistentes · ejemplo ilustrado de Comunicación JJ"
+  },
+  "lmsafe": {
+    "imagen": "fuentes/lmsafe.webp",
+    "imagenFuente": "https://github.com/Nsttt/lmsafe/blob/main/assets/screenshots/jobs.png",
+    "credito": "Nestor Lopez · captura del panel de descargas de LMSafe (MIT). Adaptada a WebP.",
+    "evidenciaUrl": "https://github.com/Nsttt/lmsafe/releases/tag/v0.3.0",
+    "mp4": "demos-catalogo/lmsafe.mp4",
+    "subtitulos": "demos-catalogo/lmsafe.vtt",
+    "titulo": "Consulta de inventario en modo lectura · ejemplo ilustrado de Comunicación JJ"
   }
 }
