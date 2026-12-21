@@ -1,5 +1,39 @@
 [
   {
+    "id": "noyce",
+    "nombre": "Noyce",
+    "editor": "NoyceDev",
+    "tipo": "Desarrollo",
+    "funcion": "Coordina asistentes de código en una ventana. Puedes pasar una revisión de Claude Code a Codex cuando se agota el cupo del primero.",
+    "prueba": "Con dos asistentes instalados y sus sesiones iniciadas, abre un CSV ficticio. Deja una fila sin moneda, cambia de asistente y pídele que identifique la fila pendiente sin inventar el dato.",
+    "accion": "Ver instaladores y guía",
+    "url": "https://github.com/NoyceDev/noyce",
+    "incorporada": "2026-12-21",
+    "novedad": {
+      "fecha": "2026-12-19",
+      "version": "v2.4.1",
+      "cambio": "Agrupa las sesiones activas por equipo y permite vincular un Android por Wi-Fi mediante QR.",
+      "url": "https://github.com/NoyceDev/noyce/releases/tag/v2.4.1"
+    }
+  },
+  {
+    "id": "lmsafe",
+    "nombre": "LMSafe",
+    "editor": "Nsttt",
+    "tipo": "Plataformas",
+    "funcion": "Guarda modelos y conjuntos de datos de Hugging Face en tu servidor. Un asistente compatible con MCP puede consultar qué tienes archivado.",
+    "prueba": "Necesitas Docker en Linux, espacio en disco y un token de Hugging Face. Concede solo lectura al cliente MCP y pregúntale si ya tienes un modelo concreto. Contrasta nombre y estado con el panel.",
+    "accion": "Abrir guía de instalación",
+    "url": "https://github.com/Nsttt/lmsafe",
+    "incorporada": "2026-12-21",
+    "novedad": {
+      "fecha": "2026-12-20",
+      "version": "v0.3.0",
+      "cambio": "Añade acceso MCP para asistentes y scripts, con autorización por aplicación y opción de solo lectura.",
+      "url": "https://github.com/Nsttt/lmsafe/releases/tag/v0.3.0"
+    }
+  },
+  {
     "id": "snapverto",
     "nombre": "SnapVerto",
     "editor": "DevTrollo",
