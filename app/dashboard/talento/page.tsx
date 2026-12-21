@@ -8,6 +8,7 @@ import Link from "next/link";
 import React from "react";
 
 const quickLinks = [
+  { label: "AURORA RH", href: "/aurora-rh", icon: Users },
   { label: "Mis Documentos",  href: "/dashboard/talento/documentos", icon: FolderOpen },
   { label: "Matriz Salarial", href: "/dashboard/talento/matriz",     icon: BarChart2  },
 ];

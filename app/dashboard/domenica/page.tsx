@@ -24,6 +24,7 @@ const GRUPOS: { titulo: string; piezas: Pieza[] }[] = [
     { t: "Lo que se repite", d: "Tareas que se crean solas: cada lunes, cada día 1", href: "/dashboard/domenica/recurrentes", icon: Repeat, color: "#a25ddc", estado: "listo" },
   ] },
   { titulo: "Coordinar", piezas: [
+    { t: "AURORA RH", d: "Candidatos, evaluaciones y expedientes de personas", href: "/aurora-rh", icon: Users, color: "#3159ed", estado: "listo" },
     { t: "Actividades", d: "Lo mío, por estado o en lista", href: "/dashboard/actividades", icon: LayoutGrid, color: "#00873f", estado: "listo" },
     { t: "Espacio por obra", d: "Actividades, solicitudes, entregas y avance de cada obra", href: "/dashboard/domenica/obras", icon: Building2, color: "#00873f", estado: "listo" },
     { t: "Menciones", d: "Escribe @Daisy en un comentario y le avisa", href: "/dashboard/actividades", icon: AtSign, color: "#00873f", estado: "listo" },

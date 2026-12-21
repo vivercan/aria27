@@ -22,6 +22,8 @@ export function isMobileDevice(): boolean {
 
 /** Ruta de entrada después de login según dispositivo. */
 export function landingPath(): string {
+  // Regreso explícito desde AURORA. Destino fijo, sin redirecciones externas.
+  if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("next") === "aurora-rh") return "/aurora-rh";
   if (isMobileDevice()) {
     try { localStorage.setItem("aria:modo", "campo"); } catch {}
     return "/dashboard/campo";

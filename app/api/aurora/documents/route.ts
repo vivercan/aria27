@@ -1,0 +1,42 @@
+import { NextRequest } from "next/server";
+import { randomUUID } from "node:crypto";
+import { z } from "zod";
+import { getSupabaseAdmin } from "@/lib/supabase-server";
+import { requireAurora, json, dbError } from "@/lib/aurora/server";
+export const runtime="nodejs";
+export const dynamic="force-dynamic";
+const BUCKET="aurora-rh";
+const TYPES:Record<string,string>={"application/pdf":"pdf","image/jpeg":"jpg","image/png":"png","text/plain":"txt","application/vnd.openxmlformats-officedocument.wordprocessingml.document":"docx"};
+export async function GET(req:NextRequest) {
+ const auth=await requireAurora(req);if(!auth.ok)return auth.res;
+ const db=getSupabaseAdmin(),id=req.nextUrl.searchParams.get("id");
+ if(id){
+  if(!z.uuid().safeParse(id).success)return json({error:"Archivo inválido"},400);
+  const {data,error}=await db.from("aurora_documents").select("id,name,storage_path").eq("id",id).maybeSingle();
+  if(error)return dbError(error);if(!data)return json({error:"Archivo no encontrado"},404);
+  const signed=await db.storage.from(BUCKET).createSignedUrl(data.storage_path,60,{download:data.name});
+  if(signed.error)return json({error:"No se pudo abrir el documento"},502);
+  return json({url:signed.data.signedUrl});
+ }
+ const offset=Number(req.nextUrl.searchParams.get("offset")||0);if(!Number.isInteger(offset)||offset<0)return json({error:"Página inválida"},400);
+ const {data,error,count}=await db.from("aurora_documents").select("id,name,mime_type,size_bytes,category,candidate_id,person_id,evaluation_id,created_at,created_by",{count:"exact"}).order("created_at",{ascending:false}).order("id").range(offset,offset+199);
+ if(error)return dbError(error);return json({items:data,total:count,next:count&&offset+200<count?offset+200:null});
+}
+export async function POST(req:NextRequest){
+ const auth=await requireAurora(req);if(!auth.ok)return auth.res;
+ const form=await req.formData().catch(()=>null);if(!form)return json({error:"Archivo inválido"},400);
+ const file=form.get("file");if(!(file instanceof File)||!file.size||file.size>4*1024*1024||!TYPES[file.type])return json({error:"Usa PDF, JPG, PNG, TXT o DOCX de hasta 4 MB"},400);
+ const body=z.object({category:z.string().max(100),candidate_id:z.union([z.uuid(),z.literal("")]),person_id:z.union([z.uuid(),z.literal("")]),evaluation_id:z.union([z.uuid(),z.literal("")])}).safeParse(Object.fromEntries(["category","candidate_id","person_id","evaluation_id"].map(k=>[k,String(form.get(k)||"")])));
+ if(!body.success)return json({error:"Referencia de expediente inválida"},400);
+ const b=body.data;if([b.candidate_id,b.person_id,b.evaluation_id].filter(Boolean).length>1)return json({error:"Selecciona un solo expediente"},400);
+ const bytes=Buffer.from(await file.arrayBuffer());
+ const valid=file.type==="text/plain"?!bytes.includes(0):file.type==="application/pdf"?bytes.subarray(0,5).toString()==="%PDF-":file.type==="image/png"?bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])):file.type==="image/jpeg"?bytes[0]===255&&bytes[1]===216:bytes[0]===80&&bytes[1]===75;
+ if(!valid)return json({error:"El contenido no coincide con el tipo de archivo"},400);
+ const id=randomUUID(),path=`documents/${id}.${TYPES[file.type]}`,db=getSupabaseAdmin();
+ const name=file.name.replace(/[\x00-\x1f\\/]/g,"_").slice(0,180)||`documento.${TYPES[file.type]}`;
+ const uploaded=await db.storage.from(BUCKET).upload(path,bytes,{contentType:file.type,upsert:false});
+ if(uploaded.error)return json({error:"No se pudo guardar el archivo"},502);
+ const {data,error}=await db.from("aurora_documents").insert({id,name,storage_path:path,mime_type:file.type,size_bytes:file.size,category:b.category||"documento",candidate_id:b.candidate_id||null,person_id:b.person_id||null,evaluation_id:b.evaluation_id||null,created_by:auth.email,updated_by:auth.email}).select("id,name,created_at").single();
+ if(error){await db.storage.from(BUCKET).remove([path]);return dbError(error);}
+ return json({item:data},201);
+}
