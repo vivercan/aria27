@@ -1,5 +1,106 @@
 [
   {
+    "fecha": "2026-12-22",
+    "entradas": [
+      {
+        "id": "opencode",
+        "nombre": "OpenCode",
+        "titulo": "Exporta una revisión y comprueba qué quedó pendiente",
+        "resuelve": "Guarda en Markdown o JSON una conversación completa con el agente.",
+        "breve": "Busca la tarifa sin moneda en el archivo exportado antes de pasarlo a un compañero.",
+        "prueba": "Sin probar",
+        "limite": "Usa Desktop o Web para esta exportación. Una transcripción puede contener todo lo compartido en la sesión.",
+        "nivel": "A",
+        "categoria": "Desarrollo",
+        "idioma": "Guía oficial en español",
+        "region": "Región sin verificar",
+        "url": "https://github.com/anomalyco/opencode/blob/v2.6.7/README.es.md",
+        "fuente": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
+        "lanzamiento": "2026-12-22"
+      },
+      {
+        "id": "n8n-werk",
+        "nombre": "n8n Werk",
+        "titulo": "Corrige un importe directamente sobre el prototipo",
+        "resuelve": "Señala el importe y pide al agente que agregue la moneda y la vigencia.",
+        "breve": "Prueba individual en Mac. Revisa que ambas opciones de la cotización sigan visibles después del cambio.",
+        "prueba": "Sin probar",
+        "limite": "El instalador requiere Apple Silicon y macOS 12 o posterior. Necesitas conectar un modelo. La versión de prueba carece de espacio compartido de equipo.",
+        "nivel": "A",
+        "categoria": "Agentes",
+        "idioma": "Documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://github.com/n8n-io/werk",
+        "fuente": "https://github.com/n8n-io/werk/releases/tag/v0.1.95",
+        "lanzamiento": "2026-12-21"
+      },
+      {
+        "id": "claude-sonnet-56",
+        "nombre": "Claude Sonnet 5.6",
+        "titulo": "Contrasta dos propuestas y localiza las condiciones que faltan",
+        "resuelve": "Pide al modelo comparar dos propuestas ficticias y citar el fragmento que respalda cada diferencia.",
+        "breve": "Sonnet 5.6 llegó al plan gratuito. Verifica a mano que cada recargo tenga respaldo en la propuesta.",
+        "prueba": "Sin probar",
+        "limite": "Una cifra sin cita o una condición inventada obliga a revisar el resultado antes de cotizar.",
+        "nivel": "B",
+        "categoria": "Plataformas",
+        "idioma": "Idioma de la interfaz sin verificar",
+        "region": "Región sin verificar",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "fuente": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "lanzamiento": "2026-12-21"
+      },
+      {
+        "id": "grok-bot-slack",
+        "nombre": "Grok Bot",
+        "titulo": "Pide el siguiente paso dentro de un hilo de Slack",
+        "resuelve": "Menciona a tu bot en el hilo y pide que identifique el acuerdo y su responsable.",
+        "breve": "En Slack cada persona invoca su propio bot. Prueba con un hilo ficticio antes de usarlo con un equipo.",
+        "prueba": "Sin probar",
+        "limite": "Requiere la integración con Slack y Grok Bot Desktop 1.14.0 o posterior para esta función.",
+        "nivel": "B",
+        "categoria": "Agentes",
+        "idioma": "Notas en inglés",
+        "region": "Región sin verificar",
+        "url": "https://grok.com/product/bot/changelog",
+        "fuente": "https://grok.com/product/bot/changelog",
+        "lanzamiento": "2026-12-20"
+      },
+      {
+        "id": "gemini-helium",
+        "nombre": "Gemini Helium",
+        "titulo": "Clasifica un lote pequeño de solicitudes antes de escalar",
+        "resuelve": "Prueba en AI Studio con mensajes sintéticos de ventas y soporte.",
+        "breve": "El anuncio es del 18 de diciembre. Mide los aciertos por categoría y separa las solicitudes ambiguas.",
+        "prueba": "Sin probar",
+        "limite": "Si el error en casos ambiguos obliga a revisar todo el lote, el ahorro de tiempo desaparece.",
+        "nivel": "B",
+        "categoria": "Plataformas",
+        "idioma": "Anuncio en inglés",
+        "region": "Región sin verificar",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "fuente": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "lanzamiento": "2026-12-18"
+      },
+      {
+        "id": "gpt-live-12",
+        "nombre": "GPT-Live-1.2",
+        "titulo": "Comprueba si el asistente distingue dos cifras en pantalla",
+        "resuelve": "Comparte una tabla ficticia en una sesión de voz y pregunta qué fila tiene el importe mayor.",
+        "breve": "La función ya figura en el catálogo. La revisión de hoy destaca que puede leer mal texto pequeño.",
+        "prueba": "Sin probar",
+        "limite": "Para vídeo en ChatGPT móvil se requiere un plan compatible. Comprueba visualmente cualquier cifra antes de usarla.",
+        "nivel": "C",
+        "categoria": "Audio y video",
+        "idioma": "Anuncio en inglés",
+        "region": "Región sin verificar",
+        "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+        "fuente": "https://openai.com/index/introducing-gpt-live-1-2/",
+        "lanzamiento": "2026-12-18"
+      }
+    ]
+  },
+  {
     "fecha": "2026-12-21",
     "entradas": [
       {
