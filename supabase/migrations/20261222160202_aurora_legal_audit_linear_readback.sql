@@ -1,0 +1,1 @@
+create or replace function public.aurora_legal_readback_pending() returns boolean language sql stable security invoker set search_path=pg_catalog as $$select true$$; revoke all on function public.aurora_legal_readback_pending() from public,anon,authenticated; grant execute on function public.aurora_legal_readback_pending() to service_role;
