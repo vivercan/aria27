@@ -69,7 +69,14 @@ class ManifestTests(unittest.TestCase):
     def test_termination_sources(self):
         for r in manifest('termination_rules'):
             self.assertTrue(r['evidence']['article_evidence'])
-            self.assertTrue(r['components']['hard_rule_20_days'])
+            hard=r['components']['hard_rule_20_days']
+            self.assertFalse(hard['automatic'])
+            self.assertEqual(set(hard['permitted_remission_articles']),{'49','52','439','947'})
+    def test_article_439_is_four_months(self):
+        r=next(x for x in manifest('termination_rules') if x['case']=='terminacion_colectiva')
+        b=next(x for x in r['components']['branches'] if x['when']=='reajuste_por_maquinaria_o_procedimientos_439')
+        c=next(x for x in b['components'] if x['component']=='indemnizacion_reajuste')
+        self.assertEqual((c['months'],c['days_per_year'],c['twenty_day_gate']),(4,20,'439'))
     def test_known_nom_status_gap_is_preserved(self):
         self.assertTrue(any(r['status']=='vigencia_no_confirmada' for r in manifest('nom_catalog')))
 if __name__=='__main__':unittest.main()
