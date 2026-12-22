@@ -1,0 +1,20 @@
+2026-12-22T18:56:58.2506266Z ✖ 534 problems (0 errors, 534 warnings)
+2026-12-22T18:57:19.0731994Z  ✓ tests/aurora-faceid.test.ts (23 tests) 172ms
+2026-12-22T18:57:19.5987722Z  ✓ tests/aurora-mail-send.test.ts (6 tests) 20ms
+2026-12-22T18:57:19.8602513Z  ✓ tests/aurora-reader.test.ts (12 tests) 26ms
+2026-12-22T18:57:20.1365673Z  ✓ tests/aurora.test.ts (12 tests) 15ms
+2026-12-22T18:57:20.1509551Z  ✓ tests/aurora-passkeys.test.ts (7 tests) 13ms
+2026-12-22T18:57:20.4005810Z  ✓ tests/aurora-protocol.test.ts (5 tests) 11ms
+2026-12-22T18:57:20.4230748Z  ✓ tests/aurora-attendance.test.ts (7 tests) 24ms
+2026-12-22T18:57:20.9479135Z  ✓ tests/aurora-access.test.ts (6 tests) 855ms
+2026-12-22T18:57:21.1065323Z  ✓ tests/aurora-documents-news.test.ts (6 tests) 179ms
+2026-12-22T18:57:21.1169583Z  ✓ tests/aurora-recovery.test.ts (7 tests) 18ms
+2026-12-22T18:57:21.2725935Z  ✓ tests/aurora-login.test.ts (6 tests) 16ms
+2026-12-22T18:57:21.3968938Z  ✓ tests/aurora-workspace.test.ts (7 tests) 20ms
+2026-12-22T18:57:22.9966555Z  ✓ tests/aurora-legal-navigation.test.ts (4 tests) 44ms
+2026-12-22T18:57:24.3689853Z  Test Files  62 passed (62)
+2026-12-22T18:57:24.3690906Z       Tests  684 passed (684)
+2026-12-22T18:57:24.5207278Z Ran 11 tests in 0.005s
+2026-12-22T18:57:43.8054303Z ✓ Compiled successfully in 18.6s
+2026-12-22T17:13:21.8160493Z Ran 19 tests in 0.042s
+2026-12-22T17:13:38.7766218Z files 128 passed 128

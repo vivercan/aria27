@@ -1,0 +1,40 @@
+{
+  "url": "https://www.diputados.gob.mx/LeyesBiblio/",
+  "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+  "phase": 6,
+  "event": "checkpoint",
+  "error": null,
+  "details": {
+    "status": "verified_with_open_gaps",
+    "documents": 127,
+    "articles": 9050,
+    "raw_objects_read_back": 255,
+    "raw_hashes_passed": 255,
+    "template_body_checks": 128,
+    "template_body_passed": 128,
+    "citation_checks": 491,
+    "citation_checks_passed": 491,
+    "searches_passed": 4,
+    "missing_source_url": 0,
+    "reviewed_rows": 0,
+    "technical_checks_passed": false,
+    "all_acceptance_criteria_met": false,
+    "ci_run": 51119792077,
+    "ci_attempt": 2,
+    "aurora_tests": 108,
+    "content_ci_run": 51119792443,
+    "loader_tests": 19,
+    "legal_pr": "https://github.com/vivercan/aria27/pull/172",
+    "open_gaps": [
+      "LFT 353-Ñ not separated",
+      "One Coahuila OCR article index mismatch",
+      "Nine NOM status unconfirmed",
+      "State-law PDFs in 15/32 entities",
+      "Standalone CFCRL blank form unavailable",
+      "28 new draft preparation fiches require legal drafting/review"
+    ],
+    "replacement_migration": "not_applied; interrupted request not retried"
+  },
+  "fetched_at": "2026-12-22T19:00:42.369107+00:00",
+  "content_hash": null
+}

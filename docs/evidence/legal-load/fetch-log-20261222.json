@@ -3166,5 +3166,64 @@
     "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
     "status_code": null,
     "content_hash": null
+  },
+  {
+    "id": "da7af700-d0dd-4de3-a78c-8b2e3fc7ed3c",
+    "url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa41.pdf",
+    "source_url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa41.pdf",
+    "status_code": null,
+    "error": "Article 94 index differs from stored OCR extraction; reindex pending. No original PDF modified.",
+    "fetched_at": "2026-12-22T19:00:36.352061+00:00",
+    "content_hash": null,
+    "phase": 6,
+    "event": "verification_error",
+    "details": {
+      "article_id": "1ffcb8a5-a939-5265-a3ed-61ff00ecc2c4",
+      "document_id": "b77832fb-11a0-545a-aab4-c18df87b75f1",
+      "current_char_end": 70269,
+      "document_characters": 70261
+    }
+  },
+  {
+    "id": "1e278d2d-5e61-4c89-9b88-d0aa8bb4b6de",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "status_code": null,
+    "error": null,
+    "fetched_at": "2026-12-22T19:00:42.369107+00:00",
+    "content_hash": null,
+    "phase": 6,
+    "event": "checkpoint",
+    "details": {
+      "ci_run": 51119792077,
+      "status": "verified_with_open_gaps",
+      "articles": 9050,
+      "legal_pr": "https://github.com/vivercan/aria27/pull/172",
+      "documents": 127,
+      "open_gaps": [
+        "LFT 353-Ñ not separated",
+        "One Coahuila OCR article index mismatch",
+        "Nine NOM status unconfirmed",
+        "State-law PDFs in 15/32 entities",
+        "Standalone CFCRL blank form unavailable",
+        "28 new draft preparation fiches require legal drafting/review"
+      ],
+      "ci_attempt": 2,
+      "aurora_tests": 108,
+      "loader_tests": 19,
+      "reviewed_rows": 0,
+      "content_ci_run": 51119792443,
+      "citation_checks": 491,
+      "searches_passed": 4,
+      "raw_hashes_passed": 255,
+      "missing_source_url": 0,
+      "template_body_checks": 128,
+      "template_body_passed": 128,
+      "raw_objects_read_back": 255,
+      "replacement_migration": "not_applied; interrupted request not retried",
+      "citation_checks_passed": 491,
+      "technical_checks_passed": false,
+      "all_acceptance_criteria_met": false
+    }
   }
 ]

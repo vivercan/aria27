@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-22 19:01:25.610306+00",
+  "bucket": {
+    "id": "legal-raw",
+    "public": false
+  },
+  "applied_migrations": [
+    {
+      "name": "aurora_legal_content_archive",
+      "version": "20261222021556"
+    },
+    {
+      "name": "aurora_legal_article_reindex",
+      "version": "20261222022623"
+    },
+    {
+      "name": "aurora_legal_catalog_unknown_status",
+      "version": "20261222023235"
+    },
+    {
+      "name": "aurora_legal_verification_views",
+      "version": "20261222024029"
+    },
+    {
+      "name": "aurora_legal_audit_linear_readback",
+      "version": "20261222160202"
+    }
+  ],
+  "temporary_helper_present": true,
+  "linear_reindex_applied": false
+}
