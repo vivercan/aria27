@@ -4,12 +4,36 @@
     "hasta": "2026-12-27",
     "entradas": [
       {
+        "nombre": "OpenCode · Exporta una revisión y comprueba qué quedó pendiente",
+        "fecha": "2026-12-22",
+        "uso": "Guarda en Markdown o JSON una conversación completa con el agente.",
+        "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
+        "editor": "OpenCode",
+        "version": "v2.6.7"
+      },
+      {
         "nombre": "n8n · autor de la ejecución",
         "fecha": "2026-12-21",
         "uso": "La lista de ejecuciones muestra quién puso en marcha el flujo.",
         "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.17",
         "editor": "n8n",
         "version": "2.50.17"
+      },
+      {
+        "nombre": "n8n Werk · Corrige un importe directamente sobre el prototipo",
+        "fecha": "2026-12-21",
+        "uso": "Señala el importe y pide al agente que agregue la moneda y la vigencia.",
+        "url": "https://github.com/n8n-io/werk/releases/tag/v0.1.95",
+        "editor": "n8n Labs",
+        "version": "v0.1.95"
+      },
+      {
+        "nombre": "Claude Sonnet 5.6 · Contrasta dos propuestas y localiza las condiciones que faltan",
+        "fecha": "2026-12-21",
+        "uso": "Pide al modelo comparar dos propuestas ficticias y citar el fragmento que respalda cada diferencia.",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "editor": "Anthropic",
+        "version": "5.6"
       }
     ]
   },
@@ -26,20 +50,28 @@
         "version": "v0.3.0"
       },
       {
-        "nombre": "Noyce",
-        "fecha": "2026-12-19",
-        "uso": "Agrupa las sesiones activas por equipo y permite vincular un Android por Wi-Fi mediante QR.",
-        "url": "https://github.com/NoyceDev/noyce/releases/tag/v2.4.1",
-        "editor": "NoyceDev",
-        "version": "v2.4.1"
-      },
-      {
         "nombre": "SnapVerto · presentación de la traducción en Android",
         "fecha": "2026-12-20",
         "uso": "El autor presentó la lectura de etiquetas sin conexión después de descargar idiomas. Google Play solo atribuye a la actualización del día la opción de quitar banners.",
         "url": "https://news.ycombinator.com/item?id=50975483",
         "editor": "DevTrollo",
         "version": "Presentación pública"
+      },
+      {
+        "nombre": "Grok Bot · Pide el siguiente paso dentro de un hilo de Slack",
+        "fecha": "2026-12-20",
+        "uso": "Menciona a tu bot en el hilo y pide que identifique el acuerdo y su responsable.",
+        "url": "https://grok.com/product/bot/changelog",
+        "editor": "xAI",
+        "version": "Desktop 1.14.0+"
+      },
+      {
+        "nombre": "Noyce",
+        "fecha": "2026-12-19",
+        "uso": "Agrupa las sesiones activas por equipo y permite vincular un Android por Wi-Fi mediante QR.",
+        "url": "https://github.com/NoyceDev/noyce/releases/tag/v2.4.1",
+        "editor": "NoyceDev",
+        "version": "v2.4.1"
       },
       {
         "nombre": "Patchbay · Presentación pública del panel de sesiones locales",

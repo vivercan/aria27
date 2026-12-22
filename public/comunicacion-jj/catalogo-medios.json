@@ -440,5 +440,27 @@
     "mp4": "demos-catalogo/lmsafe.mp4",
     "subtitulos": "demos-catalogo/lmsafe.vtt",
     "titulo": "Consulta de inventario en modo lectura · ejemplo ilustrado de Comunicación JJ"
+  },
+  "opencode": {
+    "imagen": "fuentes/opencode.webp",
+    "imagenFuente": "https://github.com/anomalyco/opencode/blob/v2.6.7/services/site/public/v1/docs/assets/lander/screenshot.png",
+    "credito": "OpenCode · captura de la terminal en la documentación (MIT). Adaptada a WebP.",
+    "evidenciaUrl": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
+    "mp4": "demos-catalogo/opencode.mp4",
+    "subtitulos": "demos-catalogo/opencode.vtt",
+    "titulo": "Entrega una revisión con su transcripción · ejemplo ilustrado de Comunicación JJ",
+    "youtube": "uPMvOkaklQI",
+    "tituloTutorial": "Configura OpenCode con Ollama · tutorial en español de Fernando Herrera",
+    "canal": "Fernando Herrera",
+    "tipoVideo": "Tutorial complementario"
+  },
+  "n8n-werk": {
+    "imagen": "fuentes/n8n-werk.webp",
+    "imagenFuente": "https://github.com/n8n-io/werk/blob/v0.1.95/docs/assets/readme-hero.jpg",
+    "credito": "n8n Labs · captura del proyecto Werk en su documentación (Apache-2.0). Adaptada a WebP.",
+    "evidenciaUrl": "https://github.com/n8n-io/werk/releases/tag/v0.1.95",
+    "mp4": "demos-catalogo/n8n-werk.mp4",
+    "subtitulos": "demos-catalogo/n8n-werk.vtt",
+    "titulo": "Corrige una cotización sobre el prototipo · ejemplo ilustrado de Comunicación JJ"
   }
 }
