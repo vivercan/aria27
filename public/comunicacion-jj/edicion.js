@@ -1,6 +1,6 @@
 "use strict";
 const byId = id => document.getElementById(id);
-const remote = "https://raw.githubusercontent.com/vivercan/aria27/refs/heads/senal-catalogo/ediciones.json";
+const remote = "https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/ediciones.json";
 const niveles = {A:"Probar hoy",B:"Guardar",C:"Referencia",D:"Descartada"};
 const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const fmt = s => new Date(s+"T12:00:00Z").toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});

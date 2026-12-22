@@ -1,6 +1,6 @@
 "use strict";
 const feed =
-  "https://raw.githubusercontent.com/vivercan/aria27/refs/heads/senal-catalogo/catalogo.json";
+  "https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/catalogo.json";
 const $ = (s) => document.querySelector(s);
 const esc = (s) =>
   String(s ?? "").replace(
