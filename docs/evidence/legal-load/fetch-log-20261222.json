@@ -1,0 +1,3170 @@
+[
+  {
+    "id": "a5c049c2-4829-47d1-af71-fce77dedf6d6",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 4225835,
+      "resolved_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf"
+    },
+    "fetched_at": "2026-12-22T02:16:35.793424+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+    "status_code": 200,
+    "content_hash": "12f09393a1951a91c3f57f579bf611b034edf1a5f78cdbfb828e23ff3a9acbf7"
+  },
+  {
+    "id": "53d93142-ef8f-42ed-88c3-748ba8454964",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 2161638,
+      "resolved_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf"
+    },
+    "fetched_at": "2026-12-22T02:17:22.461214+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf",
+    "status_code": 200,
+    "content_hash": "8a28a16e1dce1f8e666f4cce5ed19745bc912b2ab1ca49787d5d4bef229398ed"
+  },
+  {
+    "id": "0bb91f08-7c7b-459c-b166-3b964f3d8e92",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIFNVT.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 1024529,
+      "resolved_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIFNVT.pdf"
+    },
+    "fetched_at": "2026-12-22T02:17:39.890981+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIFNVT.pdf",
+    "status_code": 200,
+    "content_hash": "9ee6e5ef336dee5700726bd3c570d24f91fc458136e298ae2e3806bd12217912"
+  },
+  {
+    "id": "9c3a5486-7288-4acc-904e-0ad24ab0f793",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIFNCT.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 333202,
+      "resolved_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIFNCT.pdf"
+    },
+    "fetched_at": "2026-12-22T02:17:50.828549+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIFNCT.pdf",
+    "status_code": 200,
+    "content_hash": "78fb5069898e5e58096511208e3cfa308922eb1c5c68f68c4ecd80b20c6f422f"
+  },
+  {
+    "id": "fbb7c13c-9a20-4b22-9a0c-00973dfb68f8",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 457399,
+      "resolved_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf"
+    },
+    "fetched_at": "2026-12-22T02:17:57.618248+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf",
+    "status_code": 200,
+    "content_hash": "04d67464e1efc0472040e2ff8012ced52c73ff4fc3573c8e2d3477fd976359c6"
+  },
+  {
+    "id": "cc7d280e-22a6-4651-8f4c-7bbdb43070ee",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPED.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 688437,
+      "resolved_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPED.pdf"
+    },
+    "fetched_at": "2026-12-22T02:18:05.258611+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPED.pdf",
+    "status_code": 200,
+    "content_hash": "f12e559ab950b52583c04f0ebddcf312054e07300f56b2c546028580e154a8d9"
+  },
+  {
+    "id": "3f252774-44ec-42be-bae7-de9084e5420e",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/regla/n152.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 260182,
+      "resolved_url": "https://www.diputados.gob.mx/LeyesBiblio/regla/n152.pdf"
+    },
+    "fetched_at": "2026-12-22T02:18:14.570263+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/regla/n152.pdf",
+    "status_code": 200,
+    "content_hash": "214211dad7cc0aae4f1d52765670a6655c9955420e56dbbf6c3d5243ed4d63df"
+  },
+  {
+    "id": "1ef1643d-8b62-4c64-874f-a4084271633b",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft.htm",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 111701,
+      "resolved_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft.htm"
+    },
+    "fetched_at": "2026-12-22T02:18:23.925985+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft.htm",
+    "status_code": 200,
+    "content_hash": "c3850d0e45b01726dbab4fd7a8c28b1cfb86efd890beba16af6f4284d5002b47"
+  },
+  {
+    "id": "515c88ee-e218-48da-9731-ad4089721e60",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref54_14may26.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 40837,
+      "resolved_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref54_14may26.pdf"
+    },
+    "fetched_at": "2026-12-22T02:18:25.868244+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref54_14may26.pdf",
+    "status_code": 200,
+    "content_hash": "65cc6591404e552fc02d8094b5524d6e486109fec979d62ce6d28b8e95b6afea"
+  },
+  {
+    "id": "d550aec1-3a63-47b3-bb1d-810f43cb4ab0",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref53_01may26.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 18589,
+      "resolved_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref53_01may26.pdf"
+    },
+    "fetched_at": "2026-12-22T02:18:32.874762+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref53_01may26.pdf",
+    "status_code": 200,
+    "content_hash": "b4795cc993c66936ab921148f3a566659840d37a150e10315a999eb82e6a679a"
+  },
+  {
+    "id": "a53d7a56-b611-4391-8f25-04b572eb666a",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref52_01may26.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 27335,
+      "resolved_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref52_01may26.pdf"
+    },
+    "fetched_at": "2026-12-22T02:18:39.88749+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref52_01may26.pdf",
+    "status_code": 200,
+    "content_hash": "3956ee7d5bae8f85249126e9b94e347c7598ac66384fff6d2d6dabea8d760241"
+  },
+  {
+    "id": "14446a12-c61a-4681-93c1-8b7f90e6f7d3",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref51_15ene26.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 217864,
+      "resolved_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref51_15ene26.pdf"
+    },
+    "fetched_at": "2026-12-22T02:18:46.967381+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref51_15ene26.pdf",
+    "status_code": 200,
+    "content_hash": "df5e175171f5dc57e9d54f3207ea902d0c41cee90e1d62881469be27e9035742"
+  },
+  {
+    "id": "c283362d-8d1d-4380-bbd8-6d234755c3d8",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref50_21feb25.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 112489,
+      "resolved_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref50_21feb25.pdf"
+    },
+    "fetched_at": "2026-12-22T02:18:57.638816+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref50_21feb25.pdf",
+    "status_code": 200,
+    "content_hash": "1c40229acc2567105f2c0446924f9b4dfac2e7e9789dc93f654acd55defc44f0"
+  },
+  {
+    "id": "01ecc335-07da-4d2b-b942-d2e200eb7d7f",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref49_24dic24.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 110807,
+      "resolved_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref49_24dic24.pdf"
+    },
+    "fetched_at": "2026-12-22T02:19:04.418252+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref49_24dic24.pdf",
+    "status_code": 200,
+    "content_hash": "75ab7d5ad8c079bf5a814271f50677e82a67626e98b9530741cd0319b536452a"
+  },
+  {
+    "id": "9a864117-8299-4920-9cc9-26de8bce0d3a",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref48_19dic24.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 19760,
+      "resolved_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref48_19dic24.pdf"
+    },
+    "fetched_at": "2026-12-22T02:19:11.345121+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft/LFT_ref48_19dic24.pdf",
+    "status_code": 200,
+    "content_hash": "c69dcb2af3c38bef3cce838f98f3af7ad1f737d47db23f8be2eab5969cfc0620"
+  },
+  {
+    "id": "a62b3dcb-2f59-410b-8c30-1901397fa0c0",
+    "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 30916,
+      "resolved_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537"
+    },
+    "fetched_at": "2026-12-22T02:19:22.092761+00:00",
+    "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+    "status_code": 200,
+    "content_hash": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26"
+  },
+  {
+    "id": "02738074-7e2c-4e67-8c42-0c5c4bd5131c",
+    "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5807804",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 237752,
+      "resolved_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5807804"
+    },
+    "fetched_at": "2026-12-22T02:19:28.687685+00:00",
+    "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5807804",
+    "status_code": 200,
+    "content_hash": "e0d279f0f1c8ff51c1028b4b9f87ff39a66300a2a6c19de0e757c93942db916a"
+  },
+  {
+    "id": "0ec12bd6-c965-42f0-90c1-636153d61f78",
+    "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5806460",
+    "error": null,
+    "event": "fetch",
+    "phase": 1,
+    "details": {
+      "bytes": 32699,
+      "resolved_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5806460"
+    },
+    "fetched_at": "2026-12-22T02:19:34.721656+00:00",
+    "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5806460",
+    "status_code": 200,
+    "content_hash": "ea59b63c5c799fd0bdba95db9b81711ef4168d621cf3d5cb08850edbeb700b1b"
+  },
+  {
+    "id": "b0a4e457-301f-4fe1-8961-8f3d046514fd",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "error": null,
+    "event": "checkpoint",
+    "phase": 1,
+    "details": {
+      "phase": 1,
+      "status": "completed_with_logged_gaps",
+      "documents_added": 17,
+      "documents_total": 17
+    },
+    "fetched_at": "2026-12-22T02:19:39.246966+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "a50dda97-bb21-4a30-bddf-1b427ebde0bf",
+    "url": "https://asinom.stps.gob.mx/centro/CentroMarcoNormativo.aspx",
+    "error": "ValueError: Empty document or access/challenge page",
+    "event": "fetch",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:19:56.009458+00:00",
+    "source_url": "https://asinom.stps.gob.mx/centro/CentroMarcoNormativo.aspx",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "f5382b6f-9d27-4246-8466-290e33dbf9e1",
+    "url": "https://www.stps.gob.mx/bp/secciones/conoce/areas_atencion/areas_atencion/seguridad_salud/normatividad/resumen.html",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 132745,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/conoce/areas_atencion/areas_atencion/seguridad_salud/normatividad/resumen.html"
+    },
+    "fetched_at": "2026-12-22T02:20:06.197169+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/conoce/areas_atencion/areas_atencion/seguridad_salud/normatividad/resumen.html",
+    "status_code": 200,
+    "content_hash": "4f0056630cab54b3f6e5ed30a8c0412558c1607fd9a0e9e0a01ff58a0d493ef5"
+  },
+  {
+    "id": "ec1d093a-b83c-427e-88c0-d9c441ca3989",
+    "url": "https://asinom.stps.gob.mx/centro/CentroMarcoNormativo.aspx",
+    "error": "El índice anuncia 41 NOM pero no enumera las normas de producto; cobertura completa requiere conciliar listado, abrogaciones y fechas.",
+    "event": "coverage_gap",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:20:10.37705+00:00",
+    "source_url": "https://asinom.stps.gob.mx/centro/CentroMarcoNormativo.aspx",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "f5f249b3-362d-4f12-91f6-5025b0f6b259",
+    "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5808309",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 908345,
+      "resolved_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5808309"
+    },
+    "fetched_at": "2026-12-22T02:20:15.759081+00:00",
+    "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5808309",
+    "status_code": 200,
+    "content_hash": "fbd9aeabe51bdcaaff24d8bf1f1b15064333b9a7cd09ee1b92d94f39a6f74571"
+  },
+  {
+    "id": "c5b9278d-2d92-4cac-9666-c9ddc65f6d76",
+    "url": "https://www.imss.gob.mx/sites/all/statics/pdf/formatos/AFIL-02.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 1997004,
+      "resolved_url": "https://www.imss.gob.mx/sites/all/statics/pdf/formatos/AFIL-02.pdf"
+    },
+    "fetched_at": "2026-12-22T02:20:32.060314+00:00",
+    "source_url": "https://www.imss.gob.mx/sites/all/statics/pdf/formatos/AFIL-02.pdf",
+    "status_code": 200,
+    "content_hash": "252d428def53fad714c7e1461aa7d781fccc6a7d661545297d71bf9d7786fc85"
+  },
+  {
+    "id": "15dc9c37-285e-4f79-8ce2-9514bdbccb7d",
+    "url": "https://www.imss.gob.mx/sites/all/statics/pdf/formatos/AFIL-03.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 669226,
+      "resolved_url": "https://www.imss.gob.mx/sites/all/statics/pdf/formatos/AFIL-03.pdf"
+    },
+    "fetched_at": "2026-12-22T02:20:37.987506+00:00",
+    "source_url": "https://www.imss.gob.mx/sites/all/statics/pdf/formatos/AFIL-03.pdf",
+    "status_code": 200,
+    "content_hash": "7882c8edd96777bd72c909548f38ddefa825a9ac99cfe58a536fee95afa550f3"
+  },
+  {
+    "id": "285ca11a-3e08-49e6-af98-2fdada08cc61",
+    "url": "https://www.imss.gob.mx/sites/all/statics/pdf/formatos/AFIL-04.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 611876,
+      "resolved_url": "https://www.imss.gob.mx/sites/all/statics/pdf/formatos/AFIL-04.pdf"
+    },
+    "fetched_at": "2026-12-22T02:20:43.600432+00:00",
+    "source_url": "https://www.imss.gob.mx/sites/all/statics/pdf/formatos/AFIL-04.pdf",
+    "status_code": 200,
+    "content_hash": "c06fcbac494dc5942fc76da74d93b3ed8ff90cfa96a960220092879cecc966a1"
+  },
+  {
+    "id": "a3fef90e-248b-4b9c-a3eb-93c1a7d44618",
+    "url": "https://sirceempresas.stps.gob.mx/Home/ObtenerGuiaRapidaBytes",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 536741,
+      "resolved_url": "https://sirceempresas.stps.gob.mx/Home/ObtenerGuiaRapidaBytes"
+    },
+    "fetched_at": "2026-12-22T02:20:52.608268+00:00",
+    "source_url": "https://sirceempresas.stps.gob.mx/Home/ObtenerGuiaRapidaBytes",
+    "status_code": 200,
+    "content_hash": "4406fb112a7e02922be1c59d12758bf51ca1bedc5b0bfd89e431cc46ed094996"
+  },
+  {
+    "id": "5d815190-0576-4d45-a849-bbf0a705dc55",
+    "url": "https://sirceempresas.stps.gob.mx/Home/ObtenerGuiaRapidaBytes",
+    "error": "DC-3: esta fuente es guía/portal; no se cuenta como formato original descargable.",
+    "event": "coverage_gap",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:20:57.753895+00:00",
+    "source_url": "https://sirceempresas.stps.gob.mx/Home/ObtenerGuiaRapidaBytes",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "7cea1213-2c68-4a0d-856c-9edaae380a09",
+    "url": "https://conciliacion.centrolaboral.gob.mx/",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 7730,
+      "resolved_url": "https://conciliacion.centrolaboral.gob.mx/"
+    },
+    "fetched_at": "2026-12-22T02:21:03.374781+00:00",
+    "source_url": "https://conciliacion.centrolaboral.gob.mx/",
+    "status_code": 200,
+    "content_hash": "79ebb2772b32794b3c6227cc555c65e9c0f42f461d05373b06cdf7ecb7bbcca0"
+  },
+  {
+    "id": "54ec6f3a-7307-4c18-b373-253b67f22c0a",
+    "url": "https://conciliacion.centrolaboral.gob.mx/",
+    "error": "Solicitud CFCRL: esta fuente es guía/portal; no se cuenta como formato original descargable.",
+    "event": "coverage_gap",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:21:07.501015+00:00",
+    "source_url": "https://conciliacion.centrolaboral.gob.mx/",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "dbb66215-c718-4127-8a40-affb103d8c5c",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "error": null,
+    "event": "checkpoint",
+    "phase": 2,
+    "details": {
+      "phase": 2,
+      "status": "completed_with_logged_gaps",
+      "documents_total": 24,
+      "nom_links_discovered": 0
+    },
+    "fetched_at": "2026-12-22T02:21:08.581159+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "f045f544-df53-4bfd-b971-756449dda208",
+    "url": "https://asinom.stps.gob.mx/centro/CentroMarcoNormativo.aspx",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 38658,
+      "resolved_url": "https://asinom.stps.gob.mx/centro/CentroMarcoNormativo.aspx"
+    },
+    "fetched_at": "2026-12-22T02:21:25.682611+00:00",
+    "source_url": "https://asinom.stps.gob.mx/centro/CentroMarcoNormativo.aspx",
+    "status_code": 200,
+    "content_hash": "508574a0f305962cb6d9051225850cf116b190e51fe3df0827f640a2e02f2299"
+  },
+  {
+    "id": "e7f09dcb-5451-4852-a6d4-270803712583",
+    "url": "https://asinom.stps.gob.mx/upload/noms/Nom-001.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 201190,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/noms/Nom-001.pdf"
+    },
+    "fetched_at": "2026-12-22T02:21:33.529566+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/noms/Nom-001.pdf",
+    "status_code": 200,
+    "content_hash": "de72aecef8d62c54fd3038f5105ac32d0950627e97fd8a74a8d315182639a4b3"
+  },
+  {
+    "id": "c6c68226-20a1-43ad-b43f-c73629013866",
+    "url": "https://asinom.stps.gob.mx/upload/nom/33.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 354852,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/33.pdf"
+    },
+    "fetched_at": "2026-12-22T02:21:40.428193+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/33.pdf",
+    "status_code": 200,
+    "content_hash": "c848acdf2a21438caa01121f14081520ec3fb7b9d250781db589f331c83a56f7"
+  },
+  {
+    "id": "49b6e65e-7e79-4e2e-a06f-6c6eac93a572",
+    "url": "https://asinom.stps.gob.mx/upload/noms/Nom-004.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 39733,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/noms/Nom-004.pdf"
+    },
+    "fetched_at": "2026-12-22T02:21:47.448503+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/noms/Nom-004.pdf",
+    "status_code": 200,
+    "content_hash": "6912be904eb3e8938f2945e68cd5328973d95c4d888fda71c02d96738b69e5c4"
+  },
+  {
+    "id": "df8ff839-7df6-45c1-96d0-c1119fe19e56",
+    "url": "https://asinom.stps.gob.mx/upload/noms/Nom-005.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 79133,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/noms/Nom-005.pdf"
+    },
+    "fetched_at": "2026-12-22T02:21:55.569333+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/noms/Nom-005.pdf",
+    "status_code": 200,
+    "content_hash": "1d53596419205984cf396d1e73e98a8c7063fa47aeff1c36a75ba17873375683"
+  },
+  {
+    "id": "894a7239-35f1-4c78-ae4d-39b3a292ba72",
+    "url": "https://asinom.stps.gob.mx/upload/nom/52.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 1284209,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/52.pdf"
+    },
+    "fetched_at": "2026-12-22T02:22:02.739786+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/52.pdf",
+    "status_code": 200,
+    "content_hash": "574619f6341c82fb7ee840ba185ceae593bf6b0746ab3462f116b2d519da365a"
+  },
+  {
+    "id": "a4f1ff04-1e0b-4102-90d0-7bbe407d6af0",
+    "url": "https://asinom.stps.gob.mx/upload/nom/35.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 383858,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/35.pdf"
+    },
+    "fetched_at": "2026-12-22T02:22:11.136716+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/35.pdf",
+    "status_code": 200,
+    "content_hash": "4fa9fdffc0fa016cc05c34535440b1ee1a31500fec911b4580069a711046099c"
+  },
+  {
+    "id": "73d6db7a-9ccf-4b96-a95c-062720d0fa2c",
+    "url": "https://asinom.stps.gob.mx/upload/nom/38.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 2017065,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/38.pdf"
+    },
+    "fetched_at": "2026-12-22T02:22:18.507354+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/38.pdf",
+    "status_code": 200,
+    "content_hash": "a2f06ffdc5fab1c55e8d32d5005bb2a8ed7143fd794c1b9424a409069d0432d9"
+  },
+  {
+    "id": "ab8315f7-5b2d-4380-a23b-ab3325a8c2f6",
+    "url": "https://asinom.stps.gob.mx/upload/nom/46.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 418718,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/46.pdf"
+    },
+    "fetched_at": "2026-12-22T02:22:25.578177+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/46.pdf",
+    "status_code": 200,
+    "content_hash": "17642eb537003c5abf5bdabc85f6f22b69c6b7403e2016d5bdf51bb1313cb80a"
+  },
+  {
+    "id": "d8db637a-6bb3-4115-8925-3e4a4e9af125",
+    "url": "https://asinom.stps.gob.mx/upload/noms/Nom-027.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 165568,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/noms/Nom-027.pdf"
+    },
+    "fetched_at": "2026-12-22T02:22:32.63881+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/noms/Nom-027.pdf",
+    "status_code": 200,
+    "content_hash": "424106dbe2b226bf85085c04c8b33ca650830a8f32192b13db71f42088723eca"
+  },
+  {
+    "id": "c0c8868b-994a-4a43-b44a-b3a4bed31cb0",
+    "url": "https://asinom.stps.gob.mx/upload/nom/NOM-029.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 225346,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/NOM-029.pdf"
+    },
+    "fetched_at": "2026-12-22T02:22:39.763677+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/NOM-029.pdf",
+    "status_code": 200,
+    "content_hash": "a99bf27cb6fc5b187a2bad5339bff880bd26e7c1d30d84e28881e34956fddf1f"
+  },
+  {
+    "id": "723cd5cb-2c38-4e14-8d84-4ddc9fe66972",
+    "url": "https://asinom.stps.gob.mx/upload/nom/44.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 451856,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/44.pdf"
+    },
+    "fetched_at": "2026-12-22T02:22:46.825638+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/44.pdf",
+    "status_code": 200,
+    "content_hash": "c419aec735043ff663ce1fe738d5d78933a56d9bf81506b115d73b1b2a2d8464"
+  },
+  {
+    "id": "5470ec8f-a802-4d7c-96f8-5eb25afa4d5a",
+    "url": "https://asinom.stps.gob.mx/upload/nom/47.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 142047,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/47.pdf"
+    },
+    "fetched_at": "2026-12-22T02:22:55.002877+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/47.pdf",
+    "status_code": 200,
+    "content_hash": "ee501fb72c892f5c3a7ea65852bde3848fc2441579b7b66e5dd027a55e04b046"
+  },
+  {
+    "id": "f6682a50-d567-4b41-9e9f-8e3718a02b5a",
+    "url": "https://asinom.stps.gob.mx/upload/nom/45.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 1633829,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/45.pdf"
+    },
+    "fetched_at": "2026-12-22T02:23:02.154689+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/45.pdf",
+    "status_code": 200,
+    "content_hash": "367c616884f58799e020b3d08a72b1b4ee69bcefd5b3fa55f3612407ec9c5be4"
+  },
+  {
+    "id": "2599aa04-0edf-4e61-8e5e-b087f48defbb",
+    "url": "https://asinom.stps.gob.mx/upload/noms/Nom-011.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 181630,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/noms/Nom-011.pdf"
+    },
+    "fetched_at": "2026-12-22T02:23:14.25052+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/noms/Nom-011.pdf",
+    "status_code": 200,
+    "content_hash": "7b673c6052975e8ed76f16172c9d3fe803463a140500d05c595d062df11fa12e"
+  },
+  {
+    "id": "b6ae432a-4daf-41c4-b0eb-7397409ebafc",
+    "url": "https://asinom.stps.gob.mx/upload/nom/39.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 203652,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/39.pdf"
+    },
+    "fetched_at": "2026-12-22T02:23:21.311271+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/39.pdf",
+    "status_code": 200,
+    "content_hash": "b69b231fdcca03603acf62ab434de744400f807c71f4f190cfbf5fd5e662d3e0"
+  },
+  {
+    "id": "65d2494f-178e-4959-bbf2-10cd0345e31b",
+    "url": "https://asinom.stps.gob.mx/upload/noms/Nom-013.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 87103,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/noms/Nom-013.pdf"
+    },
+    "fetched_at": "2026-12-22T02:23:42.487501+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/noms/Nom-013.pdf",
+    "status_code": 200,
+    "content_hash": "87a9a9fa02cba4a411f7a9cb7d54c9abcd72646e0cf57b2d5f6e6791819c443c"
+  },
+  {
+    "id": "19d21cbb-d9df-4988-9cb9-804e183ba8fd",
+    "url": "https://asinom.stps.gob.mx/upload/noms/Nom-013.pdf",
+    "error": "Metadatos NOM incompletos: fecha DOF ámbito",
+    "event": "coverage_gap",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:23:49.367068+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/noms/Nom-013.pdf",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "83191fa1-cf17-4c52-b6c1-be797af80886",
+    "url": "https://asinom.stps.gob.mx/upload/noms/Nom-014.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 1224490,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/noms/Nom-014.pdf"
+    },
+    "fetched_at": "2026-12-22T02:23:51.901855+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/noms/Nom-014.pdf",
+    "status_code": 200,
+    "content_hash": "6aa389a00b533b2f3635a76c08b0fd0905f6374bc2aa8d852186559771f04388"
+  },
+  {
+    "id": "6e1ed394-a129-4f1d-bb22-c12a52b2e3e7",
+    "url": "https://asinom.stps.gob.mx/upload/noms/Nom-015.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 273768,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/noms/Nom-015.pdf"
+    },
+    "fetched_at": "2026-12-22T02:24:03.085316+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/noms/Nom-015.pdf",
+    "status_code": 200,
+    "content_hash": "5dd17fd5724afc853d416cc4f419c7028d99b6137dae95f41170fda42a22178d"
+  },
+  {
+    "id": "a0b29278-d046-4feb-a538-183b27f3ae92",
+    "url": "https://asinom.stps.gob.mx/upload/noms/Nom-024.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 737832,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/noms/Nom-024.pdf"
+    },
+    "fetched_at": "2026-12-22T02:24:10.216377+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/noms/Nom-024.pdf",
+    "status_code": 200,
+    "content_hash": "4cfb2d49a7d37fe2ee7e8105d156248a0f8681f8ed5436df081ab9e6db5e54b7"
+  },
+  {
+    "id": "7fd89efd-9400-4870-897e-17ea78ea974b",
+    "url": "https://asinom.stps.gob.mx/upload/noms/Nom-025.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 130820,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/noms/Nom-025.pdf"
+    },
+    "fetched_at": "2026-12-22T02:24:18.308506+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/noms/Nom-025.pdf",
+    "status_code": 200,
+    "content_hash": "ae83b9fe0959710ef6fd15083317451bc9cd06fa8161adc4f021c5dfd206b3f1"
+  },
+  {
+    "id": "56f01ce6-68c3-4dba-98fd-8eb932647163",
+    "url": "https://asinom.stps.gob.mx/upload/nom/48.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 731568,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/48.pdf"
+    },
+    "fetched_at": "2026-12-22T02:24:25.488057+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/48.pdf",
+    "status_code": 200,
+    "content_hash": "a9db3a25ee21f8097e931c97cde198cd5647dfeb0cc394c764692823a030bd4a"
+  },
+  {
+    "id": "ad66459e-1c1f-4213-92f9-48d3247efdcc",
+    "url": "https://asinom.stps.gob.mx/upload/nom/49.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 902841,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/49.pdf"
+    },
+    "fetched_at": "2026-12-22T02:24:33.171191+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/49.pdf",
+    "status_code": 200,
+    "content_hash": "65b02828c4c6d5f19d8df6cab8e84ca1d3f7f0767e2b6f29c857a0e79fdb08bc"
+  },
+  {
+    "id": "bae909af-0489-42aa-9049-7af2809ef6bc",
+    "url": "https://asinom.stps.gob.mx/upload/nom/49.pdf",
+    "error": "legal_documents HTTP 400: {\"code\":\"22P05\",\"details\":\"\\\\u0000 cannot be converted to text.\",\"hint\":null,\"message\":\"unsupported Unicode escape sequence\"}",
+    "event": "processing_error",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:24:37.927832+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/49.pdf",
+    "status_code": 200,
+    "content_hash": "65b02828c4c6d5f19d8df6cab8e84ca1d3f7f0767e2b6f29c857a0e79fdb08bc"
+  },
+  {
+    "id": "478d1f1f-fdac-4860-b7f7-268f0c77bad8",
+    "url": "https://asinom.stps.gob.mx/upload/nom/.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 746119,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/.pdf"
+    },
+    "fetched_at": "2026-12-22T02:24:40.204119+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/.pdf",
+    "status_code": 200,
+    "content_hash": "49ee145222fa6552f873a918e9d36aaa59066a05dae36220e7ef05f377c1f4fd"
+  },
+  {
+    "id": "2992d144-2d0f-4a3f-b069-e6e7adecf4ef",
+    "url": "https://asinom.stps.gob.mx/upload/nom/50.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 1064020,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/50.pdf"
+    },
+    "fetched_at": "2026-12-22T02:24:47.454818+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/50.pdf",
+    "status_code": 200,
+    "content_hash": "b0682d60394a4e5b75fcde3972aae96143b52226df77734c08e920d1e49b0932"
+  },
+  {
+    "id": "2c1466c5-e09a-40e4-ad8d-f25b4c895922",
+    "url": "https://asinom.stps.gob.mx/upload/nom/34.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 183571,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/34.pdf"
+    },
+    "fetched_at": "2026-12-22T02:24:57.045959+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/34.pdf",
+    "status_code": 200,
+    "content_hash": "43e434320084ca06866f6edcfdb25e3f5efa9d08abba9e9b76276d2f4bf4fb5a"
+  },
+  {
+    "id": "090aeff0-af2d-47b3-99dc-342460e52d4f",
+    "url": "https://asinom.stps.gob.mx/upload/noms/Nom-026.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 503696,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/noms/Nom-026.pdf"
+    },
+    "fetched_at": "2026-12-22T02:25:04.163188+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/noms/Nom-026.pdf",
+    "status_code": 200,
+    "content_hash": "bc2b43cfe46fe8e7496e0e7daebc17b9e16739bd8be64ff498fac50979dc66ee"
+  },
+  {
+    "id": "a7457e8f-a5b5-4ef8-8ab4-8ce1fa59034f",
+    "url": "https://asinom.stps.gob.mx/upload/nom/NOM-028-STPS-2012.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 441146,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/NOM-028-STPS-2012.pdf"
+    },
+    "fetched_at": "2026-12-22T02:25:12.236364+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/NOM-028-STPS-2012.pdf",
+    "status_code": 200,
+    "content_hash": "f6e2f061a1598850c8a5e7ac1852c1a1ad51a54b4f52fe07c619f32ebaf1d93d"
+  },
+  {
+    "id": "22d3695b-11e5-4e90-97fa-475107096ea7",
+    "url": "https://asinom.stps.gob.mx/upload/nom/32.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 87060,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/32.pdf"
+    },
+    "fetched_at": "2026-12-22T02:25:20.215063+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/32.pdf",
+    "status_code": 200,
+    "content_hash": "4dbf29c3174d01d6f5411dedb03f79b365037fd71a911a9d39607635693781a0"
+  },
+  {
+    "id": "603dcf24-adb5-47da-9f01-68f56d1a7824",
+    "url": "https://asinom.stps.gob.mx/upload/nom/53.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 2000784,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/53.pdf"
+    },
+    "fetched_at": "2026-12-22T02:25:27.59362+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/53.pdf",
+    "status_code": 200,
+    "content_hash": "d5433ec12560bfbcfb80e70e8f43a3db2dc489725c22896d5c3882e38d0972cb"
+  },
+  {
+    "id": "042ccb39-8693-49c8-b163-f59a4979ea95",
+    "url": "https://asinom.stps.gob.mx/upload/nom/53.pdf",
+    "error": "(1, 'Error opening data file /usr/share/tesseract-ocr/5/tessdata/spa.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your \"tessdata\" directory. Failed loading language \\'spa\\' Tesseract couldn\\'t load any languages! Could not initialize tesseract.')",
+    "event": "processing_error",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:25:31.736494+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/53.pdf",
+    "status_code": 200,
+    "content_hash": "d5433ec12560bfbcfb80e70e8f43a3db2dc489725c22896d5c3882e38d0972cb"
+  },
+  {
+    "id": "a79bff3f-36fc-46d5-b48b-fc60fff9d487",
+    "url": "https://asinom.stps.gob.mx/upload/nom/43.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 508610,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/43.pdf"
+    },
+    "fetched_at": "2026-12-22T02:25:33.246267+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/43.pdf",
+    "status_code": 200,
+    "content_hash": "f5bb54b7a1f6f2514799b790e8029e9e05a5eb66c2f8213149b255273eb03d1b"
+  },
+  {
+    "id": "b3cc634c-f143-4828-865c-d8b097cbee51",
+    "url": "https://asinom.stps.gob.mx/upload/noms/Nom-016.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 78940,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/noms/Nom-016.pdf"
+    },
+    "fetched_at": "2026-12-22T02:25:41.375235+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/noms/Nom-016.pdf",
+    "status_code": 200,
+    "content_hash": "bb8b58afc4f5facf37d4965b2ddbd7cab24797c8a7ab135dc3e1e13adbe62e61"
+  },
+  {
+    "id": "d8326416-6ffc-434d-81a0-36aa96d9ecc3",
+    "url": "https://asinom.stps.gob.mx/upload/nom/40.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 1006708,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/40.pdf"
+    },
+    "fetched_at": "2026-12-22T02:25:49.706351+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/40.pdf",
+    "status_code": 200,
+    "content_hash": "10cab546f7a5abebc30163de9c12d06a35753965c946a89759fee2dbaa560197"
+  },
+  {
+    "id": "08c74aa8-de40-4183-a6ae-0c3d8cac4aca",
+    "url": "https://asinom.stps.gob.mx/upload/noms/NOM-031.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 363882,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/noms/NOM-031.pdf"
+    },
+    "fetched_at": "2026-12-22T02:26:23.194084+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/noms/NOM-031.pdf",
+    "status_code": 200,
+    "content_hash": "4c7892fbef9545df6d1938108da33da4224170b174f5e452360b1a6b0ece8647"
+  },
+  {
+    "id": "5de22ccf-2259-4976-b9ab-2180b45b82c9",
+    "url": "https://asinom.stps.gob.mx/upload/noms/Nom-032.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 414509,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/noms/Nom-032.pdf"
+    },
+    "fetched_at": "2026-12-22T02:26:30.588817+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/noms/Nom-032.pdf",
+    "status_code": 200,
+    "content_hash": "68eaa16acead0bbc1df6df9740ac6c392ba14b0b651426dab17dce5209cf5ae9"
+  },
+  {
+    "id": "ff89e27a-cf20-48d9-9b7e-00b65e51e4ef",
+    "url": "https://asinom.stps.gob.mx/upload/nom/51.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 2244553,
+      "resolved_url": "https://asinom.stps.gob.mx/upload/nom/51.pdf"
+    },
+    "fetched_at": "2026-12-22T02:26:38.535645+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/51.pdf",
+    "status_code": 200,
+    "content_hash": "dbb1e85d6f44c982ca53bd9097a82d8bcfdb4432abcd9f01c7d5715947d8e1dd"
+  },
+  {
+    "id": "1d2119f8-2a13-49c5-984a-482c64863850",
+    "url": "https://asinom.stps.gob.mx/centro/CentroMarcoNormativo.aspx",
+    "error": "El índice anuncia 41 NOM pero no enumera las normas de producto; cobertura completa requiere conciliar listado, abrogaciones y fechas.",
+    "event": "coverage_gap",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:26:46.79569+00:00",
+    "source_url": "https://asinom.stps.gob.mx/centro/CentroMarcoNormativo.aspx",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "1ce474e3-451d-4767-a1bc-7c66ac07b2e2",
+    "url": "https://sirceempresas.stps.gob.mx/Home/ObtenerGuiaRapidaBytes",
+    "error": "DC-3: esta fuente es guía/portal; no se cuenta como formato original descargable.",
+    "event": "coverage_gap",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:26:53.798739+00:00",
+    "source_url": "https://sirceempresas.stps.gob.mx/Home/ObtenerGuiaRapidaBytes",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "6c05e17b-3fac-4b9b-9208-d3d379534d07",
+    "url": "https://conciliacion.centrolaboral.gob.mx/",
+    "error": "Solicitud CFCRL: esta fuente es guía/portal; no se cuenta como formato original descargable.",
+    "event": "coverage_gap",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:26:54.786838+00:00",
+    "source_url": "https://conciliacion.centrolaboral.gob.mx/",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "a865498a-50ab-4e70-8fe8-2e4bf5a59fbe",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "error": null,
+    "event": "checkpoint",
+    "phase": 2,
+    "details": {
+      "phase": 2,
+      "status": "completed_with_logged_gaps",
+      "documents_total": 58,
+      "nom_links_discovered": 35
+    },
+    "fetched_at": "2026-12-22T02:26:55.821488+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "4495c56b-d2a5-4abe-b1b1-055ac6708261",
+    "url": "https://asinom.stps.gob.mx/upload/nom/49.pdf",
+    "error": null,
+    "event": "extraction_fallback",
+    "phase": 2,
+    "details": {
+      "page": 44,
+      "parser": "pdfplumber",
+      "reason": "pypdf emitted NUL; source PDF unchanged"
+    },
+    "fetched_at": "2026-12-22T02:31:35.737238+00:00",
+    "source_url": "https://asinom.stps.gob.mx/upload/nom/49.pdf",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "c24fdf80-afbb-41ae-865d-449d99a1b7be",
+    "url": "https://asinom.stps.gob.mx/centro/CentroMarcoNormativo.aspx",
+    "error": "El índice anuncia 41 NOM pero no enumera las normas de producto; cobertura completa requiere conciliar listado, abrogaciones y fechas.",
+    "event": "coverage_gap",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:32:02.660274+00:00",
+    "source_url": "https://asinom.stps.gob.mx/centro/CentroMarcoNormativo.aspx",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "9c9ec8ad-f451-43a9-a288-81548c344e3c",
+    "url": "https://sirceempresas.stps.gob.mx/Home/ObtenerGuiaRapidaBytes",
+    "error": "DC-3: esta fuente es guía/portal; no se cuenta como formato original descargable.",
+    "event": "coverage_gap",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:32:09.667544+00:00",
+    "source_url": "https://sirceempresas.stps.gob.mx/Home/ObtenerGuiaRapidaBytes",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "30c98433-4cfa-42aa-bbcd-2b5a7b00a542",
+    "url": "https://conciliacion.centrolaboral.gob.mx/",
+    "error": "Solicitud CFCRL: esta fuente es guía/portal; no se cuenta como formato original descargable.",
+    "event": "coverage_gap",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:32:10.642705+00:00",
+    "source_url": "https://conciliacion.centrolaboral.gob.mx/",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "1036076d-30df-4343-8af7-547e95bb17eb",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "error": null,
+    "event": "checkpoint",
+    "phase": 2,
+    "details": {
+      "phase": 2,
+      "status": "completed_with_logged_gaps",
+      "documents_total": 60,
+      "nom_links_discovered": 35
+    },
+    "fetched_at": "2026-12-22T02:32:11.642839+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "3bc22666-9d1a-4917-bf39-fef9c033256c",
+    "url": "https://www.stps.gob.mx/bp/secciones/conoce/areas_atencion/areas_atencion/seguridad_salud/normatividad/g_5.html",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 50764,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/conoce/areas_atencion/areas_atencion/seguridad_salud/normatividad/g_5.html"
+    },
+    "fetched_at": "2026-12-22T02:32:39.899077+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/conoce/areas_atencion/areas_atencion/seguridad_salud/normatividad/g_5.html",
+    "status_code": 200,
+    "content_hash": "6490aa5bf80cab0fe3410a388a2c40ae90e05762f2ef77fed79bf4f135839a17"
+  },
+  {
+    "id": "2c75365c-a7d2-4a1d-a341-ee08afae9c95",
+    "url": "https://www.stps.gob.mx/bp/secciones/conoce/areas_atencion/areas_atencion/inclusion_laboral/capacitacion/ConstanciadeHabilidadesLaborales_STPS.html",
+    "error": "HTTPError: 404 Client Error: Not Found for url: https://www.stps.gob.mx/bp/secciones/conoce/areas_atencion/areas_atencion/inclusion_laboral/capacitacion/ConstanciadeHabilidadesLaborales_STPS.html",
+    "event": "fetch",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:32:44.636704+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/conoce/areas_atencion/areas_atencion/inclusion_laboral/capacitacion/ConstanciadeHabilidadesLaborales_STPS.html",
+    "status_code": 404,
+    "content_hash": null
+  },
+  {
+    "id": "2970e5fc-a6ca-4e6a-b51a-d812b4a5ce5f",
+    "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5302582",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 291226,
+      "resolved_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5302582"
+    },
+    "fetched_at": "2026-12-22T02:32:49.606262+00:00",
+    "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5302582",
+    "status_code": 200,
+    "content_hash": "df595db1ebcda33ffa30a688ce8ec0d921e18dbe1da03c2934f798e2c8f257b3"
+  },
+  {
+    "id": "3e4acf38-6c34-46e9-b172-0d85cd674147",
+    "url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-100.pdf",
+    "error": "HTTPError: 404 Client Error: Not Found for url: https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-100.pdf",
+    "event": "fetch",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:35:47.542104+00:00",
+    "source_url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-100.pdf",
+    "status_code": 404,
+    "content_hash": null
+  },
+  {
+    "id": "25d2a340-48a0-42f1-a5c3-753170ffe3fa",
+    "url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-101.pdf",
+    "error": "HTTPError: 404 Client Error: Not Found for url: https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-101.pdf",
+    "event": "fetch",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:35:49.643884+00:00",
+    "source_url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-101.pdf",
+    "status_code": 404,
+    "content_hash": null
+  },
+  {
+    "id": "caa5ae31-3b6d-4476-b003-39fb88728e26",
+    "url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-102.pdf",
+    "error": "HTTPError: 404 Client Error: Not Found for url: https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-102.pdf",
+    "event": "fetch",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:35:52.652048+00:00",
+    "source_url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-102.pdf",
+    "status_code": 404,
+    "content_hash": null
+  },
+  {
+    "id": "1e378512-15a7-4d7b-a02b-089671dbae21",
+    "url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-103.pdf",
+    "error": "HTTPError: 404 Client Error: Not Found for url: https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-103.pdf",
+    "event": "fetch",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:35:55.744363+00:00",
+    "source_url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-103.pdf",
+    "status_code": 404,
+    "content_hash": null
+  },
+  {
+    "id": "fd88261a-c6a7-4724-a0a0-f03521976306",
+    "url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-104.pdf",
+    "error": "HTTPError: 404 Client Error: Not Found for url: https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-104.pdf",
+    "event": "fetch",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:35:58.648701+00:00",
+    "source_url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-104.pdf",
+    "status_code": 404,
+    "content_hash": null
+  },
+  {
+    "id": "6ef9f7e9-5c9a-4154-a987-34f7bf9f4f11",
+    "url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-106.pdf",
+    "error": "HTTPError: 404 Client Error: Not Found for url: https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-106.pdf",
+    "event": "fetch",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:36:01.645564+00:00",
+    "source_url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-106.pdf",
+    "status_code": 404,
+    "content_hash": null
+  },
+  {
+    "id": "78318a20-9db9-400b-9a50-4923b544421a",
+    "url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-113.pdf",
+    "error": "HTTPError: 404 Client Error: Not Found for url: https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-113.pdf",
+    "event": "fetch",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:36:04.649831+00:00",
+    "source_url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-113.pdf",
+    "status_code": 404,
+    "content_hash": null
+  },
+  {
+    "id": "e71c1833-5af7-4327-90a3-0037d4ad8d85",
+    "url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-115.pdf",
+    "error": "HTTPError: 404 Client Error: Not Found for url: https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-115.pdf",
+    "event": "fetch",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:36:07.654486+00:00",
+    "source_url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-115.pdf",
+    "status_code": 404,
+    "content_hash": null
+  },
+  {
+    "id": "c3b6950e-2bb6-4b96-b977-36ccfcffcb1d",
+    "url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-116.pdf",
+    "error": "HTTPError: 404 Client Error: Not Found for url: https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-116.pdf",
+    "event": "fetch",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:36:10.64732+00:00",
+    "source_url": "https://www.stps.gob.mx/DGSST/normatividad/noms/Nom-116.pdf",
+    "status_code": 404,
+    "content_hash": null
+  },
+  {
+    "id": "4fd352e6-15df-46c3-ae84-1b82d2b925f1",
+    "url": "https://www.stps.gob.mx/gobmx/masinfo/documentos/STPSFormato_DC4_DOF28122015.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 394646,
+      "resolved_url": "https://www.stps.gob.mx/gobmx/masinfo/documentos/STPSFormato_DC4_DOF28122015.pdf"
+    },
+    "fetched_at": "2026-12-22T02:36:13.971395+00:00",
+    "source_url": "https://www.stps.gob.mx/gobmx/masinfo/documentos/STPSFormato_DC4_DOF28122015.pdf",
+    "status_code": 200,
+    "content_hash": "6c9858190f7edfd8d7168294c945347627411391c3a22bd0040e3a42d6132fda"
+  },
+  {
+    "id": "1117647f-5644-4059-8872-f2c5e31d7d19",
+    "url": "https://www.dof.gob.mx/abrirPDF.php?anio=2013&archivo=14062013-MAT.pdf&repo=repositorio%2F",
+    "error": "HTTPError: 503 Server Error: Service Unavailable for url: https://www.dof.gob.mx/abrirPDF.php?anio=2013&archivo=14062013-MAT.pdf&repo=repositorio%2F",
+    "event": "fetch",
+    "phase": 2,
+    "details": {},
+    "fetched_at": "2026-12-22T02:36:35.631465+00:00",
+    "source_url": "https://www.dof.gob.mx/abrirPDF.php?anio=2013&archivo=14062013-MAT.pdf&repo=repositorio%2F",
+    "status_code": 503,
+    "content_hash": null
+  },
+  {
+    "id": "ff070acb-4437-45e6-b5e6-161e31512c00",
+    "url": "https://cilab.centrolaboral.gob.mx/wp-content/uploads/2024/12/MOP_CGCI_2024-.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 6995847,
+      "resolved_url": "https://cilab.centrolaboral.gob.mx/wp-content/uploads/2024/12/MOP_CGCI_2024-.pdf"
+    },
+    "fetched_at": "2026-12-22T02:36:41.385597+00:00",
+    "source_url": "https://cilab.centrolaboral.gob.mx/wp-content/uploads/2024/12/MOP_CGCI_2024-.pdf",
+    "status_code": 200,
+    "content_hash": "4d0b6738fcd26c1c26b72921e34c4476c56cae3050959b4b1aae46572be1113c"
+  },
+  {
+    "id": "57068d61-8def-4114-880a-b947da37690b",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "error": null,
+    "event": "checkpoint",
+    "phase": 2,
+    "details": {
+      "phase": 2,
+      "status": "completed_with_logged_gaps",
+      "nom_main_codes": 35,
+      "documents_total": 64,
+      "nom_product_codes_pending_status": 9
+    },
+    "fetched_at": "2026-12-22T02:50:30.752379+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "bcab4c88-3107-413b-9706-223e81582cdd",
+    "url": "https://reformalaboral.stps.gob.mx/sedes",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 433544,
+      "resolved_url": "https://reformalaboral.stps.gob.mx/sedes"
+    },
+    "fetched_at": "2026-12-22T02:53:50.873727+00:00",
+    "source_url": "https://reformalaboral.stps.gob.mx/sedes",
+    "status_code": 200,
+    "content_hash": "2d137f22f3e9bea45ccb5bc4ddbce14f19523e011b0aab50ec3c0d7cce6e1b69"
+  },
+  {
+    "id": "a20519d2-bff4-47cb-952a-30de44196ca6",
+    "url": "https://www.inegi.org.mx/contenidos/programas/rellaborales/doc/laborales_directorio.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 2382167,
+      "resolved_url": "https://www.inegi.org.mx/contenidos/programas/rellaborales/doc/laborales_directorio.pdf"
+    },
+    "fetched_at": "2026-12-22T02:54:09.603681+00:00",
+    "source_url": "https://www.inegi.org.mx/contenidos/programas/rellaborales/doc/laborales_directorio.pdf",
+    "status_code": 200,
+    "content_hash": "6dd39ea682b82e72f2eb847efa9dc799de7a3bc13c13841d17d4e93cb55fc56a"
+  },
+  {
+    "id": "2b51e3fe-81a7-4b1a-9e8b-e1bd5968b980",
+    "url": "https://siaat.stps.gob.mx/directorio_siaat.html",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 135872,
+      "resolved_url": "https://siaat.stps.gob.mx/directorio_siaat.html"
+    },
+    "fetched_at": "2026-12-22T02:54:23.268351+00:00",
+    "source_url": "https://siaat.stps.gob.mx/directorio_siaat.html",
+    "status_code": 200,
+    "content_hash": "f0c92c32c6c25663f39af93261e80277695e3113a6a45217a6bdbcc79a1fb60c"
+  },
+  {
+    "id": "7e071c2c-68ae-45af-bab3-e43a7a332a1f",
+    "url": "https://siaat.stps.gob.mx/pdf/directorio_oficinas.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 174552,
+      "resolved_url": "https://siaat.stps.gob.mx/pdf/directorio_oficinas.pdf"
+    },
+    "fetched_at": "2026-12-22T02:54:28.602719+00:00",
+    "source_url": "https://siaat.stps.gob.mx/pdf/directorio_oficinas.pdf",
+    "status_code": 200,
+    "content_hash": "71bad63122d80fa66beb076e457ae0e83f1185f923a808e215d612c380459d69"
+  },
+  {
+    "id": "de70b5cf-07d3-46ec-8897-034bbb7513d6",
+    "url": "https://conciliacion.centrolaboral.gob.mx/asesoria/inicio",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 161056,
+      "resolved_url": "https://conciliacion.centrolaboral.gob.mx/asesoria/inicio"
+    },
+    "fetched_at": "2026-12-22T02:54:36.990427+00:00",
+    "source_url": "https://conciliacion.centrolaboral.gob.mx/asesoria/inicio",
+    "status_code": 200,
+    "content_hash": "764adabd28ff97b88e425ac863ddd06af03dcd5d1659febf4f8fff67a29bbe19"
+  },
+  {
+    "id": "65c296f7-8abc-4134-b247-9d2ea3fa6bcf",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/gobiernos.htm",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 131658,
+      "resolved_url": "https://www.diputados.gob.mx/LeyesBiblio/gobiernos.htm"
+    },
+    "fetched_at": "2026-12-22T02:54:46.017+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/gobiernos.htm",
+    "status_code": 200,
+    "content_hash": "8dae23487cd066293bc1e7bf5aa3488e78559b9d8f710afacc1707a71bfaa7b0"
+  },
+  {
+    "id": "2c90ccf2-cb6b-4075-85c4-d5fc85941249",
+    "url": "https://congresoags.gob.mx/agenda_legislativa/leyes",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 590961,
+      "resolved_url": "https://congresoags.gob.mx/agenda_legislativa/leyes"
+    },
+    "fetched_at": "2026-12-22T02:54:55.505521+00:00",
+    "source_url": "https://congresoags.gob.mx/agenda_legislativa/leyes",
+    "status_code": 200,
+    "content_hash": "aef997cb550e1c18a61686c2ae286f233239a5015b4dc7172e51954596dea2cf"
+  },
+  {
+    "id": "0a6e184c-45cd-4e48-b604-bb4f44b9a555",
+    "url": "https://congresoags.gob.mx/agenda_legislativa/leyes/descargarPdf/273",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 416113,
+      "resolved_url": "https://congresoags.gob.mx/agenda_legislativa/leyes/descargarPdf/273"
+    },
+    "fetched_at": "2026-12-22T02:54:56.695886+00:00",
+    "source_url": "https://congresoags.gob.mx/agenda_legislativa/leyes/descargarPdf/273",
+    "status_code": 200,
+    "content_hash": "6776597ee788894e3be279baa53b4fa0bbc7a38e9cf698ea76b4bf266ccde1d4"
+  },
+  {
+    "id": "bd807076-4f5e-4d4b-82fc-9cd88be8188a",
+    "url": "https://congresoags.gob.mx/agenda_legislativa/leyes/descargarPdf/2493",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 815589,
+      "resolved_url": "https://congresoags.gob.mx/agenda_legislativa/leyes/descargarPdf/2493"
+    },
+    "fetched_at": "2026-12-22T02:55:03.807484+00:00",
+    "source_url": "https://congresoags.gob.mx/agenda_legislativa/leyes/descargarPdf/2493",
+    "status_code": 200,
+    "content_hash": "731ab8251ab451068b66f37e22be21d4ea89e81cad3f7550e0a014f540573856"
+  },
+  {
+    "id": "843e0c5d-2591-4791-809f-f0205ef36a02",
+    "url": "https://www.congresobc.gob.mx/TrabajoLegislativo/Leyes",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 246885,
+      "resolved_url": "https://www.congresobc.gob.mx/TrabajoLegislativo/Leyes"
+    },
+    "fetched_at": "2026-12-22T02:55:19.077699+00:00",
+    "source_url": "https://www.congresobc.gob.mx/TrabajoLegislativo/Leyes",
+    "status_code": 200,
+    "content_hash": "539c5bb882e39653f9cb6c06c4913927460f023b50d111a3c02922f36b5237ec"
+  },
+  {
+    "id": "a02a78fc-b6e3-42f2-aa8a-0083e7094da7",
+    "url": "https://www.congresobc.gob.mx/Documentos/ProcesoParlamentario/Leyes/TOMO_VI/20230714_LEYISSSTECALI.PDF",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 481483,
+      "resolved_url": "https://www.congresobc.gob.mx/Documentos/ProcesoParlamentario/Leyes/TOMO_VI/20230714_LEYISSSTECALI.PDF"
+    },
+    "fetched_at": "2026-12-22T02:55:20.480359+00:00",
+    "source_url": "https://www.congresobc.gob.mx/Documentos/ProcesoParlamentario/Leyes/TOMO_VI/20230714_LEYISSSTECALI.PDF",
+    "status_code": 200,
+    "content_hash": "61d7434d9c67cee8bd43db765d507fa5fa660ed6b9f235a1cc70e9c177d6cef0"
+  },
+  {
+    "id": "d5cb17c8-f49d-4fd3-8aca-680f4681b012",
+    "url": "https://www.congresobc.gob.mx/Documentos/ProcesoParlamentario/Leyes/TOMO_I/20261127_LEYSERCI.PDF",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 1091708,
+      "resolved_url": "https://www.congresobc.gob.mx/Documentos/ProcesoParlamentario/Leyes/TOMO_I/20261127_LEYSERCI.PDF"
+    },
+    "fetched_at": "2026-12-22T02:55:31.360108+00:00",
+    "source_url": "https://www.congresobc.gob.mx/Documentos/ProcesoParlamentario/Leyes/TOMO_I/20261127_LEYSERCI.PDF",
+    "status_code": 200,
+    "content_hash": "f53cf270263b194bd16c4c17b8e31711cf6c0d8e42de5be5f6725aa9de0c2972"
+  },
+  {
+    "id": "7cdaeded-0382-4575-9a0d-9d8e95485531",
+    "url": "https://www.congresobc.gob.mx/Documentos/ProcesoParlamentario/Leyes/TOMO_VI/LEYREGULATRABFRACCIB_15ENE2016.PDF",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 227655,
+      "resolved_url": "https://www.congresobc.gob.mx/Documentos/ProcesoParlamentario/Leyes/TOMO_VI/LEYREGULATRABFRACCIB_15ENE2016.PDF"
+    },
+    "fetched_at": "2026-12-22T02:55:45.223297+00:00",
+    "source_url": "https://www.congresobc.gob.mx/Documentos/ProcesoParlamentario/Leyes/TOMO_VI/LEYREGULATRABFRACCIB_15ENE2016.PDF",
+    "status_code": 200,
+    "content_hash": "a7147a1e75561191b3e9840afe17f3540d937d11f918e2ef22b1f55ef6b00ddd"
+  },
+  {
+    "id": "b428be63-abc4-4793-814e-8f625d2f9b09",
+    "url": "https://www.congresobc.gob.mx/Documentos/ProcesoParlamentario/Leyes/TOMO_I/LEYREGULATRABB_11MAR2016.PDF",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 275972,
+      "resolved_url": "https://www.congresobc.gob.mx/Documentos/ProcesoParlamentario/Leyes/TOMO_I/LEYREGULATRABB_11MAR2016.PDF"
+    },
+    "fetched_at": "2026-12-22T02:55:52.317183+00:00",
+    "source_url": "https://www.congresobc.gob.mx/Documentos/ProcesoParlamentario/Leyes/TOMO_I/LEYREGULATRABB_11MAR2016.PDF",
+    "status_code": 200,
+    "content_hash": "547a59d2342730d5193ca22b646c9c36a182654b09b3481bb256cd9f7eda8ff4"
+  },
+  {
+    "id": "460c4052-3763-4685-9d7d-e5c0abaf4b6c",
+    "url": "https://www.cbcs.gob.mx/index.php/trabajos-legislativos/leyes",
+    "error": "HTTPError: 503 Server Error: Service Unavailable for url: https://www.cbcs.gob.mx/index.php/trabajos-legislativos/leyes",
+    "event": "fetch",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T02:56:10.177312+00:00",
+    "source_url": "https://www.cbcs.gob.mx/index.php/trabajos-legislativos/leyes",
+    "status_code": 503,
+    "content_hash": null
+  },
+  {
+    "id": "db177200-392e-412e-8002-80c4463610c9",
+    "url": "https://legislacion.congresocam.gob.mx/",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 147977,
+      "resolved_url": "https://legislacion.congresocam.gob.mx/"
+    },
+    "fetched_at": "2026-12-22T02:56:15.709698+00:00",
+    "source_url": "https://legislacion.congresocam.gob.mx/",
+    "status_code": 200,
+    "content_hash": "18a1b5375a675d5c6a81cb2373a4c3731af06cfe31fa032eb0a918b7463174c8"
+  },
+  {
+    "id": "b037a178-5461-4f92-97b6-a64a7f9ad385",
+    "url": "https://congresochiapas.gob.mx/legislaturalxvi/trabajo-legislativo/legislacion-vigente",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 141249,
+      "resolved_url": "https://web.congresochiapas.gob.mx/trabajo-legislativo/legislacion-vigente"
+    },
+    "fetched_at": "2026-12-22T02:56:24.362492+00:00",
+    "source_url": "https://congresochiapas.gob.mx/legislaturalxvi/trabajo-legislativo/legislacion-vigente",
+    "status_code": 200,
+    "content_hash": "877c3b6663331e95d6f6a58b697b66bb41a3c9aeb443374f6587c786d12bb407"
+  },
+  {
+    "id": "e0e919ed-c6ad-4e2a-b022-3f9a07e0977b",
+    "url": "https://www.congresochihuahua.gob.mx/biblioteca/constitucion/",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 20046,
+      "resolved_url": "https://www.congresochihuahua.gob.mx/biblioteca/constitucion/"
+    },
+    "fetched_at": "2026-12-22T02:56:30.373594+00:00",
+    "source_url": "https://www.congresochihuahua.gob.mx/biblioteca/constitucion/",
+    "status_code": 200,
+    "content_hash": "e6c11fe3c6965944b30f5cf360dad501c5d1afe3e5f428a88b99b3fd45e45d20"
+  },
+  {
+    "id": "c7b8b399-5fdb-4aed-9295-6f6ee7d8183f",
+    "url": "https://www.congresocdmx.gob.mx/marco-legal-cdmx-107-2.html",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 227794,
+      "resolved_url": "https://www.congresocdmx.gob.mx/marco-legal-cdmx-107-2.html"
+    },
+    "fetched_at": "2026-12-22T02:56:36.140064+00:00",
+    "source_url": "https://www.congresocdmx.gob.mx/marco-legal-cdmx-107-2.html",
+    "status_code": 200,
+    "content_hash": "735cc0b0800243f7305a3aed3565616eeaa3ff318992bd0b92c7153f145f09de"
+  },
+  {
+    "id": "736fafbd-57a4-4a7d-8031-42843193e996",
+    "url": "https://congresocoahuila.gob.mx/portal/leyes-estatales-vigentes/",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 202705,
+      "resolved_url": "https://www.congresocoahuila.gob.mx/portal/leyes-estatales-vigentes/"
+    },
+    "fetched_at": "2026-12-22T02:57:40.556168+00:00",
+    "source_url": "https://congresocoahuila.gob.mx/portal/leyes-estatales-vigentes/",
+    "status_code": 200,
+    "content_hash": "9efa31ea1faa14a3ebe4dc847729fe17d70880148a744aecf0fd40bd793201cf"
+  },
+  {
+    "id": "bc0c5127-7477-4bbe-ba48-fbe394e94c59",
+    "url": "https://congresocol.gob.mx/web/www/leyes/index.php",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 16188,
+      "resolved_url": "https://congresocol.gob.mx/web/www/leyes/index.php"
+    },
+    "fetched_at": "2026-12-22T02:57:45.234724+00:00",
+    "source_url": "https://congresocol.gob.mx/web/www/leyes/index.php",
+    "status_code": 200,
+    "content_hash": "dff58d629df83f2ba2ca452adcc8013882ae9d2d69d6868b1075ee78c66a086a"
+  },
+  {
+    "id": "4dde45f4-235c-43f4-8df2-ca17528f5634",
+    "url": "https://congresodurango.gob.mx/trabajo-legislativo/legislacion-estatal/",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 267387,
+      "resolved_url": "https://congresodurango.gob.mx/trabajo-legislativo/legislacion-estatal/"
+    },
+    "fetched_at": "2026-12-22T02:57:52.404417+00:00",
+    "source_url": "https://congresodurango.gob.mx/trabajo-legislativo/legislacion-estatal/",
+    "status_code": 200,
+    "content_hash": "69ee5c9bfbf9991fed4773bc22b56c57e8eda59ae6dc73c7965170fccddd79d5"
+  },
+  {
+    "id": "6dd4e25f-efaa-4ef7-bab6-e9e947953c9f",
+    "url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY DE LOS TRABAJADORES AL SERVICIO DE LOS TRES PODERES.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 619405,
+      "resolved_url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY DE LOS TRABAJADORES AL SERVICIO DE LOS TRES PODERES.pdf"
+    },
+    "fetched_at": "2026-12-22T02:57:53.811639+00:00",
+    "source_url": "https://congresodurango.gob.mx/Archivos/legislacion/LEY DE LOS TRABAJADORES AL SERVICIO DE LOS TRES PODERES.pdf",
+    "status_code": 200,
+    "content_hash": "a5187bb1492d8e9f5488868ec7f3797d22a4d4fff8a110d1839b6c7f2cf26d14"
+  },
+  {
+    "id": "9a374158-15af-460c-b1cc-214d5429b03c",
+    "url": "https://www.congresogto.gob.mx/legislacion",
+    "error": "HTTPError: 503 Server Error: Service Unavailable for url: https://www.congresogto.gob.mx/legislacion",
+    "event": "fetch",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T02:58:15.485231+00:00",
+    "source_url": "https://www.congresogto.gob.mx/legislacion",
+    "status_code": 503,
+    "content_hash": null
+  },
+  {
+    "id": "a649b074-bcfc-4e09-b7f4-515c37c8574f",
+    "url": "https://congresogro.gob.mx/legislacion/leyes-ordinarias.php",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 94079,
+      "resolved_url": "https://congresogro.gob.mx/legislacion/leyes-ordinarias.php"
+    },
+    "fetched_at": "2026-12-22T02:58:25.777736+00:00",
+    "source_url": "https://congresogro.gob.mx/legislacion/leyes-ordinarias.php",
+    "status_code": 200,
+    "content_hash": "2ecc24a92d8aa9be3428dc2fb91b9d483a45e5431b82b3e2175ce60950281beb"
+  },
+  {
+    "id": "9c040820-3667-4990-bd76-09816d96fdb3",
+    "url": "https://congresogro.gob.mx/legislacion/ordinarias/ARCHI/LEY-DEL-ESTATUTO-DE-LOS-TRABAJADORES-AL-SERVICIO-DEL-ESTADO-DE-LOS-MUNICIPIOS-Y-DE-LOS-ORGANISMOS-PUBLICOS-COORDINADOS-Y-DESCENTRALIZADOS-DEL-ESTADO-DE-GUERRERO-51.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 441586,
+      "resolved_url": "https://congresogro.gob.mx/legislacion/ordinarias/ARCHI/LEY-DEL-ESTATUTO-DE-LOS-TRABAJADORES-AL-SERVICIO-DEL-ESTADO-DE-LOS-MUNICIPIOS-Y-DE-LOS-ORGANISMOS-PUBLICOS-COORDINADOS-Y-DESCENTRALIZADOS-DEL-ESTADO-DE-GUERRERO-51.pdf"
+    },
+    "fetched_at": "2026-12-22T02:58:27.152291+00:00",
+    "source_url": "https://congresogro.gob.mx/legislacion/ordinarias/ARCHI/LEY-DEL-ESTATUTO-DE-LOS-TRABAJADORES-AL-SERVICIO-DEL-ESTADO-DE-LOS-MUNICIPIOS-Y-DE-LOS-ORGANISMOS-PUBLICOS-COORDINADOS-Y-DESCENTRALIZADOS-DEL-ESTADO-DE-GUERRERO-51.pdf",
+    "status_code": 200,
+    "content_hash": "24d3271a12d0403266d00cf648b8e50a287d261544fc3021bcc55ec94dae0d4a"
+  },
+  {
+    "id": "9ca0a082-60b8-4f3f-b358-964bd69131fd",
+    "url": "https://www.congreso-hidalgo.gob.mx/biblioteca_legislativa/LEYES_VIGENTES/leyes_vigentes-lxiv.html",
+    "error": "HTTPError: 503 Server Error: Service Unavailable for url: https://www.congreso-hidalgo.gob.mx/biblioteca_legislativa/LEYES_VIGENTES/leyes_vigentes-lxiv.html",
+    "event": "fetch",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T02:58:48.183524+00:00",
+    "source_url": "https://www.congreso-hidalgo.gob.mx/biblioteca_legislativa/LEYES_VIGENTES/leyes_vigentes-lxiv.html",
+    "status_code": 503,
+    "content_hash": null
+  },
+  {
+    "id": "0fc1c52f-7a9b-4ad3-976a-71d00e6172d3",
+    "url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/LeyesEstatales.cfm",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 18085,
+      "resolved_url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/LeyesEstatales.cfm"
+    },
+    "fetched_at": "2026-12-22T02:58:54.643539+00:00",
+    "source_url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/LeyesEstatales.cfm",
+    "status_code": 200,
+    "content_hash": "8c9ecf599468eddcbdd4ecbde19eebaebe18d657e903fd002b4af52b2d470bb2"
+  },
+  {
+    "id": "ecb447cf-0160-4a17-8070-d210d3046cbd",
+    "url": "https://legislativoedomex.gob.mx/revista",
+    "error": "ValueError: Domain not authorized: www.congresoedomex.gob.mx",
+    "event": "fetch",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T02:58:59.555566+00:00",
+    "source_url": "https://legislativoedomex.gob.mx/revista",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "212b30c4-e3b9-4a03-bda7-9ec272013793",
+    "url": "https://congresomich.gob.mx/trabajo-legislativo/marco-normativo/",
+    "error": "HTTPError: 503 Server Error: Service Unavailable for url: https://congresomich.gob.mx/trabajo-legislativo/marco-normativo/",
+    "event": "fetch",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T02:59:24.922997+00:00",
+    "source_url": "https://congresomich.gob.mx/trabajo-legislativo/marco-normativo/",
+    "status_code": 503,
+    "content_hash": null
+  },
+  {
+    "id": "6355f828-34f7-46f2-b369-a0eaeae76cbc",
+    "url": "https://marcojuridico.morelos.gob.mx/",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 344657,
+      "resolved_url": "https://marcojuridico.morelos.gob.mx/"
+    },
+    "fetched_at": "2026-12-22T02:59:30.345063+00:00",
+    "source_url": "https://marcojuridico.morelos.gob.mx/",
+    "status_code": 200,
+    "content_hash": "9d2463ac549b37842070997a4ef3364b1263d1b0335ee72a36d7d7ae3702b5ae"
+  },
+  {
+    "id": "f9d93324-6763-41dd-95b2-03290d829a16",
+    "url": "https://congresonayarit.gob.mx/legislacion-estatal/",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 1581505,
+      "resolved_url": "https://congresonayarit.gob.mx/legislacion-estatal/"
+    },
+    "fetched_at": "2026-12-22T02:59:37.81439+00:00",
+    "source_url": "https://congresonayarit.gob.mx/legislacion-estatal/",
+    "status_code": 200,
+    "content_hash": "e6fc9d0d42012ba022274249f6f5bd91d852df21d0a3f4ff546db6452a1e66f4"
+  },
+  {
+    "id": "f57d7314-17bd-4e2a-8014-b4a149ea6a70",
+    "url": "https://congresonayarit.gob.mx/wp-content/uploads/QUE_HACEMOS/LEGISLACION_ESTATAL/leyes/derechos_y_justicia_laboral_para_los_trabajadores_al_servicio_del_estado_de_nayarit_ley_de.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 1049648,
+      "resolved_url": "https://congresonayarit.gob.mx/wp-content/uploads/QUE_HACEMOS/LEGISLACION_ESTATAL/leyes/derechos_y_justicia_laboral_para_los_trabajadores_al_servicio_del_estado_de_nayarit_ley_de.pdf"
+    },
+    "fetched_at": "2026-12-22T02:59:39.344767+00:00",
+    "source_url": "https://congresonayarit.gob.mx/wp-content/uploads/QUE_HACEMOS/LEGISLACION_ESTATAL/leyes/derechos_y_justicia_laboral_para_los_trabajadores_al_servicio_del_estado_de_nayarit_ley_de.pdf",
+    "status_code": 200,
+    "content_hash": "54fe0e59c1b1cd0fb9093b0661a491619b9d0ac95fa6b6084f8fe91acb09eeb9"
+  },
+  {
+    "id": "92bc26ae-7628-413f-b0a8-60f96d18b087",
+    "url": "https://congresonayarit.gob.mx/wp-content/uploads/QUE_HACEMOS/LEGISLACION_ESTATAL/leyes/fondo_de_ahorro_para_el_retiro_digno_de_las_trabajadoras_y_de_los_trabajadores_del_estado_libre_y_soberano_de_nayarit_ley_del.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 684179,
+      "resolved_url": "https://congresonayarit.gob.mx/wp-content/uploads/QUE_HACEMOS/LEGISLACION_ESTATAL/leyes/fondo_de_ahorro_para_el_retiro_digno_de_las_trabajadoras_y_de_los_trabajadores_del_estado_libre_y_soberano_de_nayarit_ley_del.pdf"
+    },
+    "fetched_at": "2026-12-22T02:59:53.062445+00:00",
+    "source_url": "https://congresonayarit.gob.mx/wp-content/uploads/QUE_HACEMOS/LEGISLACION_ESTATAL/leyes/fondo_de_ahorro_para_el_retiro_digno_de_las_trabajadoras_y_de_los_trabajadores_del_estado_libre_y_soberano_de_nayarit_ley_del.pdf",
+    "status_code": 200,
+    "content_hash": "dde7241111218b33ccd2fa947c1e00b5651e74cc70be586e39bb3bc0e4cf7859"
+  },
+  {
+    "id": "7d7d9501-c855-46f9-bbc9-205d5cd87ec3",
+    "url": "https://congresonayarit.gob.mx/wp-content/uploads/QUE_HACEMOS/LEGISLACION_ESTATAL/ordenamientos_abrogados/estatuto_juridico_para_los_trabajadores_al_servicio_del_estado_municipio_e_Instituciones_descentralizadas_de_caracter_estatal_abrogado.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 192856,
+      "resolved_url": "https://congresonayarit.gob.mx/wp-content/uploads/QUE_HACEMOS/LEGISLACION_ESTATAL/ordenamientos_abrogados/estatuto_juridico_para_los_trabajadores_al_servicio_del_estado_municipio_e_Instituciones_descentralizadas_de_caracter_estatal_abrogado.pdf"
+    },
+    "fetched_at": "2026-12-22T03:00:04.521209+00:00",
+    "source_url": "https://congresonayarit.gob.mx/wp-content/uploads/QUE_HACEMOS/LEGISLACION_ESTATAL/ordenamientos_abrogados/estatuto_juridico_para_los_trabajadores_al_servicio_del_estado_municipio_e_Instituciones_descentralizadas_de_caracter_estatal_abrogado.pdf",
+    "status_code": 200,
+    "content_hash": "dca4717c492b76c2f44f8d17701d9284e0b743b3c957c60ba7db33b2d72ef575"
+  },
+  {
+    "id": "65d58fd8-5489-4221-8ad5-06797ebc6522",
+    "url": "https://congresonayarit.gob.mx/wp-content/uploads/QUE_HACEMOS/LEGISLACION_ESTATAL/ordenamientos_abrogados/laboral_burocratica_del_estado_de_nayarit_ley.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 1299540,
+      "resolved_url": "https://congresonayarit.gob.mx/wp-content/uploads/QUE_HACEMOS/LEGISLACION_ESTATAL/ordenamientos_abrogados/laboral_burocratica_del_estado_de_nayarit_ley.pdf"
+    },
+    "fetched_at": "2026-12-22T03:00:14.292031+00:00",
+    "source_url": "https://congresonayarit.gob.mx/wp-content/uploads/QUE_HACEMOS/LEGISLACION_ESTATAL/ordenamientos_abrogados/laboral_burocratica_del_estado_de_nayarit_ley.pdf",
+    "status_code": 200,
+    "content_hash": "ca9e566783e54fecdd4d219872e5a053bffc8be34a3b0e618fcf40d463db352b"
+  },
+  {
+    "id": "5de6eee1-483b-41a7-9968-f30d5a99b0e1",
+    "url": "https://congresonayarit.gob.mx/wp-content/uploads/QUE_HACEMOS/LEGISLACION_ESTATAL/ordenamientos_abrogados/pensiones_para_los_trabajadores_al_servicio_del_estado_ley_de.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 156126,
+      "resolved_url": "https://congresonayarit.gob.mx/wp-content/uploads/QUE_HACEMOS/LEGISLACION_ESTATAL/ordenamientos_abrogados/pensiones_para_los_trabajadores_al_servicio_del_estado_ley_de.pdf"
+    },
+    "fetched_at": "2026-12-22T03:00:35.859739+00:00",
+    "source_url": "https://congresonayarit.gob.mx/wp-content/uploads/QUE_HACEMOS/LEGISLACION_ESTATAL/ordenamientos_abrogados/pensiones_para_los_trabajadores_al_servicio_del_estado_ley_de.pdf",
+    "status_code": 200,
+    "content_hash": "91620c67a1fd2e7d9dd8a13044d1d04045fccee2698462d2cfb2a11a3ba37877"
+  },
+  {
+    "id": "8bca5e54-1b8a-4932-a71b-a14f53b38eaf",
+    "url": "https://www.cbcs.gob.mx/index.php/trabajos-legislativos/leyes",
+    "error": "HTTPError: 503 Server Error: Service Unavailable for url: https://www.cbcs.gob.mx/index.php/trabajos-legislativos/leyes",
+    "event": "fetch",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T03:01:54.868662+00:00",
+    "source_url": "https://www.cbcs.gob.mx/index.php/trabajos-legislativos/leyes",
+    "status_code": 503,
+    "content_hash": null
+  },
+  {
+    "id": "2378bf29-dce9-4b9b-a0eb-28f93d2f4612",
+    "url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa09.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 551051,
+      "resolved_url": "https://www.congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa09.pdf"
+    },
+    "fetched_at": "2026-12-22T03:02:09.859389+00:00",
+    "source_url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa09.pdf",
+    "status_code": 200,
+    "content_hash": "42eeb3f8751f339df61723f209896016eef2840e41af4e42d09c58629310b529"
+  },
+  {
+    "id": "f0709ebd-1c41-455e-96d5-bdc89e9bc438",
+    "url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa212.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 309921,
+      "resolved_url": "https://www.congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa212.pdf"
+    },
+    "fetched_at": "2026-12-22T03:02:21.601772+00:00",
+    "source_url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa212.pdf",
+    "status_code": 200,
+    "content_hash": "3e265a521d769da9c9fc8830193fb7926c6593f28cd47da15ad4e4f440e6830b"
+  },
+  {
+    "id": "4a076e82-e605-4652-918b-22a7d1163882",
+    "url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa29.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 336672,
+      "resolved_url": "https://www.congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa29.pdf"
+    },
+    "fetched_at": "2026-12-22T03:02:30.684848+00:00",
+    "source_url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa29.pdf",
+    "status_code": 200,
+    "content_hash": "60eb0c5c8f32b42e76fcdcc78e006b761ad28f66298f72432fdd59966c8ccb8e"
+  },
+  {
+    "id": "a6d4716f-dd96-4faf-938a-1501cf0a23e3",
+    "url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa30.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 594128,
+      "resolved_url": "https://www.congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa30.pdf"
+    },
+    "fetched_at": "2026-12-22T03:02:39.715413+00:00",
+    "source_url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa30.pdf",
+    "status_code": 200,
+    "content_hash": "6e7efa7d52f8e05b04486f4b6440b24099dfe5f3b8fa7ac21f3f2ab1811a9d9d"
+  },
+  {
+    "id": "f7facce1-a486-4372-bc35-7a01074cf467",
+    "url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa41.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 285221,
+      "resolved_url": "https://www.congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa41.pdf"
+    },
+    "fetched_at": "2026-12-22T03:02:50.416632+00:00",
+    "source_url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa41.pdf",
+    "status_code": 200,
+    "content_hash": "df911ccd8a1c617c41a4e96417bc9702cec593691e37d45ad8f8e17fda84c5ff"
+  },
+  {
+    "id": "981f46a5-d712-4707-9ba0-c737538496be",
+    "url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa236.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 278636,
+      "resolved_url": "https://www.congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa236.pdf"
+    },
+    "fetched_at": "2026-12-22T03:02:59.596515+00:00",
+    "source_url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa236.pdf",
+    "status_code": 200,
+    "content_hash": "78d77dbf36dfbc00489ed4027d10922b5e8aa181aa345a5d2dc0f93111ea07ce"
+  },
+  {
+    "id": "d450e903-1bf2-459a-b020-b5088bf1dd8e",
+    "url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa46.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 221801,
+      "resolved_url": "https://www.congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa46.pdf"
+    },
+    "fetched_at": "2026-12-22T03:03:08.515078+00:00",
+    "source_url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa46.pdf",
+    "status_code": 200,
+    "content_hash": "7ec22c9d1cf8bee4cb8e28dee80917d9d6f01d566e802f4d878daed31fe0eeed"
+  },
+  {
+    "id": "860f55cf-9010-493a-98d2-62313c2370c0",
+    "url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa47.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 301225,
+      "resolved_url": "https://www.congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa47.pdf"
+    },
+    "fetched_at": "2026-12-22T03:03:16.997373+00:00",
+    "source_url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa47.pdf",
+    "status_code": 200,
+    "content_hash": "181835970f6962cfc6d21932281fb6e83c5e3f4e9aaee43545927bba912d4702"
+  },
+  {
+    "id": "a82f64e0-55f3-4f29-81d9-9e83ae528a07",
+    "url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa232.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 488385,
+      "resolved_url": "https://www.congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa232.pdf"
+    },
+    "fetched_at": "2026-12-22T03:03:25.375438+00:00",
+    "source_url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa232.pdf",
+    "status_code": 200,
+    "content_hash": "061b7fe75a906a68204d7eaa2f061a60aa59a57089c0749a1448ffd4db372256"
+  },
+  {
+    "id": "02e7f7e4-78dd-4193-89e5-ecc882fe7c44",
+    "url": "https://www.congresogto.gob.mx/legislacion",
+    "error": "HTTPError: 503 Server Error: Service Unavailable for url: https://www.congresogto.gob.mx/legislacion",
+    "event": "fetch",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T03:03:51.467649+00:00",
+    "source_url": "https://www.congresogto.gob.mx/legislacion",
+    "status_code": 503,
+    "content_hash": null
+  },
+  {
+    "id": "6ff9341c-3627-441d-937a-7efda9f390fb",
+    "url": "https://www.congreso-hidalgo.gob.mx/biblioteca_legislativa/LEYES_VIGENTES/leyes_vigentes-lxiv.html",
+    "error": "HTTPError: 503 Server Error: Service Unavailable for url: https://www.congreso-hidalgo.gob.mx/biblioteca_legislativa/LEYES_VIGENTES/leyes_vigentes-lxiv.html",
+    "event": "fetch",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T03:04:05.498073+00:00",
+    "source_url": "https://www.congreso-hidalgo.gob.mx/biblioteca_legislativa/LEYES_VIGENTES/leyes_vigentes-lxiv.html",
+    "status_code": 503,
+    "content_hash": null
+  },
+  {
+    "id": "a931d40d-96c7-4191-946a-24ccae07fe46",
+    "url": "https://legislativoedomex.gob.mx/revista",
+    "error": "ValueError: Domain not authorized: www.congresoedomex.gob.mx",
+    "event": "fetch",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T03:04:12.272337+00:00",
+    "source_url": "https://legislativoedomex.gob.mx/revista",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "e150a25f-6340-4b22-82ba-250ec8a5c7cc",
+    "url": "https://congresomich.gob.mx/trabajo-legislativo/marco-normativo/",
+    "error": "HTTPError: 503 Server Error: Service Unavailable for url: https://congresomich.gob.mx/trabajo-legislativo/marco-normativo/",
+    "event": "fetch",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T03:04:39.380061+00:00",
+    "source_url": "https://congresomich.gob.mx/trabajo-legislativo/marco-normativo/",
+    "status_code": 503,
+    "content_hash": null
+  },
+  {
+    "id": "6f728e2a-f0a3-47fd-87a1-90fff1ed7877",
+    "url": "https://www.hcnl.gob.mx/trabajo_legislativo/leyes/",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 307037,
+      "resolved_url": "https://www.hcnl.gob.mx/trabajo_legislativo/leyes/"
+    },
+    "fetched_at": "2026-12-22T03:04:47.161057+00:00",
+    "source_url": "https://www.hcnl.gob.mx/trabajo_legislativo/leyes/",
+    "status_code": 200,
+    "content_hash": "d9aecfed1ee9df5b8ff6f97a147f7db28cccddd22234acb45eecbef1b21b4f56"
+  },
+  {
+    "id": "2a33be37-a57a-4dd5-9ff4-8b06153c21f8",
+    "url": "https://www.hcnl.gob.mx/trabajo_legislativo/leyes/pdf/LEY%20DEL%20SERVICIO%20CIVIL%20DEL%20ESTADO%20DE%20NUEVO%20LEON.pdf?2025-11-14",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 280699,
+      "resolved_url": "https://www.hcnl.gob.mx/trabajo_legislativo/leyes/pdf/LEY%20DEL%20SERVICIO%20CIVIL%20DEL%20ESTADO%20DE%20NUEVO%20LEON.pdf?2025-11-14"
+    },
+    "fetched_at": "2026-12-22T03:04:48.515096+00:00",
+    "source_url": "https://www.hcnl.gob.mx/trabajo_legislativo/leyes/pdf/LEY%20DEL%20SERVICIO%20CIVIL%20DEL%20ESTADO%20DE%20NUEVO%20LEON.pdf?2025-11-14",
+    "status_code": 200,
+    "content_hash": "a17f9eeed82db5c2e06c810854a67b1903b0617d8d16d413e0f1e9f3bbdd833f"
+  },
+  {
+    "id": "1fd010d9-dcfd-4616-8705-fb117a6da3d5",
+    "url": "https://www.hcnl.gob.mx/trabajo_legislativo/leyes/pdf/LEY%20DEL%20INSTITUTO%20DE%20SEGURIDAD%20Y%20SERVICIOS%20SOCIALES%20DE%20LOS%20TRABAJADORES%20DEL%20ESTADO%20DE%20NUEVO%20LEON.pdf?2023-06-23",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 415301,
+      "resolved_url": "https://www.hcnl.gob.mx/trabajo_legislativo/leyes/pdf/LEY%20DEL%20INSTITUTO%20DE%20SEGURIDAD%20Y%20SERVICIOS%20SOCIALES%20DE%20LOS%20TRABAJADORES%20DEL%20ESTADO%20DE%20NUEVO%20LEON.pdf?2023-06-23"
+    },
+    "fetched_at": "2026-12-22T03:04:56.266721+00:00",
+    "source_url": "https://www.hcnl.gob.mx/trabajo_legislativo/leyes/pdf/LEY%20DEL%20INSTITUTO%20DE%20SEGURIDAD%20Y%20SERVICIOS%20SOCIALES%20DE%20LOS%20TRABAJADORES%20DEL%20ESTADO%20DE%20NUEVO%20LEON.pdf?2023-06-23",
+    "status_code": 200,
+    "content_hash": "0888cac809587c48d3be92c6f1700dbd94adadb9dff6a532f4c1d364807fb319"
+  },
+  {
+    "id": "b91ed8bb-6492-46e7-aef3-7f7337a65b0d",
+    "url": "https://www.congresooaxaca.gob.mx/legislaciones/legislacion_estatal.html",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 181236,
+      "resolved_url": "https://www.congresooaxaca.gob.mx/legislaciones/legislacion_estatal.html"
+    },
+    "fetched_at": "2026-12-22T03:05:09.995896+00:00",
+    "source_url": "https://www.congresooaxaca.gob.mx/legislaciones/legislacion_estatal.html",
+    "status_code": 200,
+    "content_hash": "572d28276f6e62c1bf00531deae384e061b40f3ffb52553807eb853db928e822"
+  },
+  {
+    "id": "419c10d6-31a1-4dd1-acb2-870c6bedd5c2",
+    "url": "https://www.congresooaxaca.gob.mx/docs66.congresooaxaca.gob.mx/legislacion_estatal/Ley%2bde%2bPensiones%2bpara%2blos%2bTrabajadores%2bal%2bServicio%2bdel%2bAyuntamiento%2bdel%2bMunicipio%2bde%2bOaxaca%2bde%2bJu%c3%a1rez%2b(Dto%2bref%2bLXIV%2bLegis%2b15%2bjul%2b2020%2bPO.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 115213,
+      "resolved_url": "https://www.congresooaxaca.gob.mx/docs66.congresooaxaca.gob.mx/legislacion_estatal/Ley%2bde%2bPensiones%2bpara%2blos%2bTrabajadores%2bal%2bServicio%2bdel%2bAyuntamiento%2bdel%2bMunicipio%2bde%2bOaxaca%2bde%2bJu%c3%a1rez%2b(Dto%2bref%2bLXIV%2bLegis%2b15%2bjul%2b2020%2bPO.pdf"
+    },
+    "fetched_at": "2026-12-22T03:05:11.524142+00:00",
+    "source_url": "https://www.congresooaxaca.gob.mx/docs66.congresooaxaca.gob.mx/legislacion_estatal/Ley%2bde%2bPensiones%2bpara%2blos%2bTrabajadores%2bal%2bServicio%2bdel%2bAyuntamiento%2bdel%2bMunicipio%2bde%2bOaxaca%2bde%2bJu%c3%a1rez%2b(Dto%2bref%2bLXIV%2bLegis%2b15%2bjul%2b2020%2bPO.pdf",
+    "status_code": 200,
+    "content_hash": "314a4de6f28ec49e10be88d34299739ddef1d2158a8e95933b9d73bb47da3939"
+  },
+  {
+    "id": "364b506a-fc2f-4b31-9f07-e97d9f82dcc8",
+    "url": "https://www.congresooaxaca.gob.mx/docs66.congresooaxaca.gob.mx/legislacion_estatal/Ley_de_Pensiones_para_los_Trabajadores_del_Gobierno_del_Estado_de_Oaxaca_(Dto_Ref_2773_aprob_LXIV_Legis_22_sep_2021_PO_43_10a_Secc_23_oct_2021).pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 299776,
+      "resolved_url": "https://www.congresooaxaca.gob.mx/docs66.congresooaxaca.gob.mx/legislacion_estatal/Ley_de_Pensiones_para_los_Trabajadores_del_Gobierno_del_Estado_de_Oaxaca_(Dto_Ref_2773_aprob_LXIV_Legis_22_sep_2021_PO_43_10a_Secc_23_oct_2021).pdf"
+    },
+    "fetched_at": "2026-12-22T03:05:18.632311+00:00",
+    "source_url": "https://www.congresooaxaca.gob.mx/docs66.congresooaxaca.gob.mx/legislacion_estatal/Ley_de_Pensiones_para_los_Trabajadores_del_Gobierno_del_Estado_de_Oaxaca_(Dto_Ref_2773_aprob_LXIV_Legis_22_sep_2021_PO_43_10a_Secc_23_oct_2021).pdf",
+    "status_code": 200,
+    "content_hash": "aef0f27e7b9458b94ba3db69129606eff81bb2f76ba3f60595b49709eaf06f87"
+  },
+  {
+    "id": "fec2dd73-f361-4e6e-8093-754099166f1d",
+    "url": "https://www.congresooaxaca.gob.mx/docs66.congresooaxaca.gob.mx/legislacion_estatal/Ley_del_Servicio_Civil_para_los_Empleados_de_los_Ayuntamientos_del_Estado_de_Oaxaca_de_Juarez_(Ref_dto_1159_LXVI_Legis_20_ene_2026_PO_13_12a_secc_28_mzo_2026).pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 178693,
+      "resolved_url": "https://www.congresooaxaca.gob.mx/docs66.congresooaxaca.gob.mx/legislacion_estatal/Ley_del_Servicio_Civil_para_los_Empleados_de_los_Ayuntamientos_del_Estado_de_Oaxaca_de_Juarez_(Ref_dto_1159_LXVI_Legis_20_ene_2026_PO_13_12a_secc_28_mzo_2026).pdf"
+    },
+    "fetched_at": "2026-12-22T03:05:26.613516+00:00",
+    "source_url": "https://www.congresooaxaca.gob.mx/docs66.congresooaxaca.gob.mx/legislacion_estatal/Ley_del_Servicio_Civil_para_los_Empleados_de_los_Ayuntamientos_del_Estado_de_Oaxaca_de_Juarez_(Ref_dto_1159_LXVI_Legis_20_ene_2026_PO_13_12a_secc_28_mzo_2026).pdf",
+    "status_code": 200,
+    "content_hash": "ea47311dc84616313e8e75b868a5bf82ef0fe4d79b3a3fd2803d3700dc6e010d"
+  },
+  {
+    "id": "062fdb11-a5ee-4302-be27-89fc38837234",
+    "url": "https://www.congresooaxaca.gob.mx/docs66.congresooaxaca.gob.mx/legislacion_estatal/Ley_del_Servicio_Civil_para_los_Empleados_de_Gobierno_del_Estado_(Ref_dto_1620_aprob_LXVI_Legis_14_julio_2026_PO_31_11a_secc_1_agosto_2026).pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 374027,
+      "resolved_url": "https://www.congresooaxaca.gob.mx/docs66.congresooaxaca.gob.mx/legislacion_estatal/Ley_del_Servicio_Civil_para_los_Empleados_de_Gobierno_del_Estado_(Ref_dto_1620_aprob_LXVI_Legis_14_julio_2026_PO_31_11a_secc_1_agosto_2026).pdf"
+    },
+    "fetched_at": "2026-12-22T03:05:34.6871+00:00",
+    "source_url": "https://www.congresooaxaca.gob.mx/docs66.congresooaxaca.gob.mx/legislacion_estatal/Ley_del_Servicio_Civil_para_los_Empleados_de_Gobierno_del_Estado_(Ref_dto_1620_aprob_LXVI_Legis_14_julio_2026_PO_31_11a_secc_1_agosto_2026).pdf",
+    "status_code": 200,
+    "content_hash": "e9a2c9a1d2c3cef2b1f2ff89cb4ec10082c00429f83631de3c9d2ff12382cdcc"
+  },
+  {
+    "id": "d81db916-7cef-4879-80b5-276b376637ee",
+    "url": "https://www.congresopuebla.gob.mx/index.php?option=com_content&view=article&id=10857&Itemid=577",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 180759,
+      "resolved_url": "https://www.congresopuebla.gob.mx/index.php?option=com_content&view=article&id=10857&Itemid=577"
+    },
+    "fetched_at": "2026-12-22T03:05:48.306091+00:00",
+    "source_url": "https://www.congresopuebla.gob.mx/index.php?option=com_content&view=article&id=10857&Itemid=577",
+    "status_code": 200,
+    "content_hash": "fd6419eacc12907589c4e3a62fb32e8527839da8ca796cec4ea5ca6aa8ad42d7"
+  },
+  {
+    "id": "5c81e04c-13c4-40cb-8aa0-037c802d2176",
+    "url": "https://legislaturaqueretaro.gob.mx/leyes/",
+    "error": "HTTPError: 503 Server Error: Service Unavailable for url: https://legislaturaqueretaro.gob.mx/leyes/",
+    "event": "fetch",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T03:06:00.165816+00:00",
+    "source_url": "https://legislaturaqueretaro.gob.mx/leyes/",
+    "status_code": 503,
+    "content_hash": null
+  },
+  {
+    "id": "9a9c4e08-7935-4bd9-8789-8407ee4a2b59",
+    "url": "https://www.congresoqroo.gob.mx/#leyes",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 63139,
+      "resolved_url": "https://www.congresoqroo.gob.mx/#leyes"
+    },
+    "fetched_at": "2026-12-22T03:06:07.581743+00:00",
+    "source_url": "https://www.congresoqroo.gob.mx/#leyes",
+    "status_code": 200,
+    "content_hash": "23ce787f94845d2a10904f54628fae77eb30769cc65f3930b6085fb93cda4a58"
+  },
+  {
+    "id": "6d8c164b-4c97-442d-82b8-d4a21948e05e",
+    "url": "https://congresosanluis.gob.mx/legislacion/leyes",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 1275,
+      "resolved_url": "https://congresosanluis.gob.mx/legislacion/leyes"
+    },
+    "fetched_at": "2026-12-22T03:06:13.1965+00:00",
+    "source_url": "https://congresosanluis.gob.mx/legislacion/leyes",
+    "status_code": 307,
+    "content_hash": "e1715a9254c444f5f34593787b283b04d2d93aaf7dbf99224217bbffe15b7a9b"
+  },
+  {
+    "id": "d9f12f12-3a73-4a3e-b78a-bc2ba470fd96",
+    "url": "https://www.congresosinaloa.gob.mx/leyes-estatales/",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 44022,
+      "resolved_url": "https://www.congresosinaloa.gob.mx/leyes-estatales/"
+    },
+    "fetched_at": "2026-12-22T03:06:19.368518+00:00",
+    "source_url": "https://www.congresosinaloa.gob.mx/leyes-estatales/",
+    "status_code": 200,
+    "content_hash": "804f68470df4c77eb55bf51c4ef97df379d082bcdce8edc652ad278e2e9214ae"
+  },
+  {
+    "id": "242d1ca8-99cb-446e-874e-992c45fdb2c8",
+    "url": "https://www.congresoson.gob.mx/Transparencia/Leyes",
+    "error": "HTTPError: 503 Server Error: Service Unavailable for url: https://www.congresoson.gob.mx/Transparencia/Leyes",
+    "event": "fetch",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T03:06:31.194832+00:00",
+    "source_url": "https://www.congresoson.gob.mx/Transparencia/Leyes",
+    "status_code": 503,
+    "content_hash": null
+  },
+  {
+    "id": "bb0e5155-d6aa-4f77-bad4-8ec7e4487561",
+    "url": "https://congresotabasco.gob.mx/leyes/",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 258798,
+      "resolved_url": "https://congresotabasco.gob.mx/leyes/"
+    },
+    "fetched_at": "2026-12-22T03:06:39.805923+00:00",
+    "source_url": "https://congresotabasco.gob.mx/leyes/",
+    "status_code": 200,
+    "content_hash": "a1bde24a4e8a18a2f75c2a324678b476c7d5d87e3dfad7e4ed9f672e34e92df3"
+  },
+  {
+    "id": "c850e795-3542-4c39-95dc-a6a0147b5d70",
+    "url": "https://congresotabasco.gob.mx/wp-content/uploads/2026/07/Ley-de-los-Trabajadores-al-Servicio-del-Estado-de-Tabasco.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 291200,
+      "resolved_url": "https://congresotabasco.gob.mx/wp-content/uploads/2026/07/Ley-de-los-Trabajadores-al-Servicio-del-Estado-de-Tabasco.pdf"
+    },
+    "fetched_at": "2026-12-22T03:06:40.947161+00:00",
+    "source_url": "https://congresotabasco.gob.mx/wp-content/uploads/2026/07/Ley-de-los-Trabajadores-al-Servicio-del-Estado-de-Tabasco.pdf",
+    "status_code": 200,
+    "content_hash": "933f532647a3c2a96c75f80b4294c19dbe25f8fd8d0c5dd12647e2f67c9e0d15"
+  },
+  {
+    "id": "c6ec2cfc-8e18-4ed1-93f0-9abfbec68eaf",
+    "url": "https://www.congresotamaulipas.gob.mx/LegislacionEstatal/LegislacionVigente/Vigente.asp?idtipoArchivo=1",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 315900,
+      "resolved_url": "https://www.congresotamaulipas.gob.mx/LegislacionEstatal/LegislacionVigente/Vigente.asp?idtipoArchivo=1"
+    },
+    "fetched_at": "2026-12-22T03:06:58.223049+00:00",
+    "source_url": "https://www.congresotamaulipas.gob.mx/LegislacionEstatal/LegislacionVigente/Vigente.asp?idtipoArchivo=1",
+    "status_code": 200,
+    "content_hash": "fd81ad9a75ee1a410d22d46745da934e8eb2b900b903725c4ab394ec93357668"
+  },
+  {
+    "id": "4d6a94d4-9240-473a-8572-64fa2ba10893",
+    "url": "https://congresodetlaxcala.gob.mx/legislacion/",
+    "error": "HTTPError: 503 Server Error: Service Unavailable for url: https://congresodetlaxcala.gob.mx/legislacion/",
+    "event": "fetch",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T03:07:10.969954+00:00",
+    "source_url": "https://congresodetlaxcala.gob.mx/legislacion/",
+    "status_code": 503,
+    "content_hash": null
+  },
+  {
+    "id": "2bf0f441-b49d-4e0d-9796-1cd3f8a798be",
+    "url": "https://www.legisver.gob.mx/Inicio.php?p=le",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 203907,
+      "resolved_url": "https://www.legisver.gob.mx/Inicio.php?p=le"
+    },
+    "fetched_at": "2026-12-22T03:07:16.662781+00:00",
+    "source_url": "https://www.legisver.gob.mx/Inicio.php?p=le",
+    "status_code": 200,
+    "content_hash": "4addeda7efe4c193b5737e0005d46587f20aa837ee7b45edc6ff460b2db8b028"
+  },
+  {
+    "id": "ba63efc9-4ed0-4ee0-a886-4736012400ab",
+    "url": "http://www.legisver.gob.mx/leyes/LeyesPDF/LeySeguroSocTrabEduc.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 68338,
+      "resolved_url": "https://www.legisver.gob.mx"
+    },
+    "fetched_at": "2026-12-22T03:07:22.716853+00:00",
+    "source_url": "http://www.legisver.gob.mx/leyes/LeyesPDF/LeySeguroSocTrabEduc.pdf",
+    "status_code": 200,
+    "content_hash": "742ba23928ea6dd761316215ac81dec442ace60985d08b6b8b69ad91a9870de6"
+  },
+  {
+    "id": "29d545e1-f4f7-4fdb-bb90-2d002fec219e",
+    "url": "http://www.legisver.gob.mx/leyes/LeyesPDF/LEYESTATALDELSERVICIOCIVILDEVERACRUZ07102026.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 68338,
+      "resolved_url": "https://www.legisver.gob.mx"
+    },
+    "fetched_at": "2026-12-22T03:07:31.303769+00:00",
+    "source_url": "http://www.legisver.gob.mx/leyes/LeyesPDF/LEYESTATALDELSERVICIOCIVILDEVERACRUZ07102026.pdf",
+    "status_code": 200,
+    "content_hash": "742ba23928ea6dd761316215ac81dec442ace60985d08b6b8b69ad91a9870de6"
+  },
+  {
+    "id": "b9d48c43-a3b4-4d91-9c20-997ec12dac04",
+    "url": "http://www.legisver.gob.mx/leyes/LeyesPDF/CONDICIONESTRABAJO.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 68338,
+      "resolved_url": "https://www.legisver.gob.mx"
+    },
+    "fetched_at": "2026-12-22T03:07:40.218534+00:00",
+    "source_url": "http://www.legisver.gob.mx/leyes/LeyesPDF/CONDICIONESTRABAJO.pdf",
+    "status_code": 200,
+    "content_hash": "742ba23928ea6dd761316215ac81dec442ace60985d08b6b8b69ad91a9870de6"
+  },
+  {
+    "id": "6095a778-2c47-404a-870c-4c06dc0631c7",
+    "url": "https://www.congresoyucatan.gob.mx/legislacion/leyes",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 822590,
+      "resolved_url": "https://www.congresoyucatan.gob.mx/legislacion/leyes"
+    },
+    "fetched_at": "2026-12-22T03:07:53.201458+00:00",
+    "source_url": "https://www.congresoyucatan.gob.mx/legislacion/leyes",
+    "status_code": 200,
+    "content_hash": "fd4a6a5aabdda95765a2aef0a017395c9c0497810a49c8a2adc72aee3fa0e1ad"
+  },
+  {
+    "id": "e7424640-c6a6-4a63-8e09-719dcbd4be19",
+    "url": "https://www.congresoyucatan.gob.mx/storage/legislacion/leyes/e5ab497f87b8dad56532e95c7f5cf769_2024-01-25.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 747569,
+      "resolved_url": "https://www.congresoyucatan.gob.mx/storage/legislacion/leyes/e5ab497f87b8dad56532e95c7f5cf769_2024-01-25.pdf"
+    },
+    "fetched_at": "2026-12-22T03:08:03.845309+00:00",
+    "source_url": "https://www.congresoyucatan.gob.mx/storage/legislacion/leyes/e5ab497f87b8dad56532e95c7f5cf769_2024-01-25.pdf",
+    "status_code": 200,
+    "content_hash": "057a36b143dffb3f512fcec36f256ea9a69ce8f2e0048ae1b30315cb83da4193"
+  },
+  {
+    "id": "c544a5a5-a606-47b2-a3f6-e77d301806f6",
+    "url": "https://www.congresoyucatan.gob.mx/storage/legislacion/leyes/be1c4a356e57124906e5247c89468181_2026-01-07.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 890956,
+      "resolved_url": "https://www.congresoyucatan.gob.mx/storage/legislacion/leyes/be1c4a356e57124906e5247c89468181_2026-01-07.pdf"
+    },
+    "fetched_at": "2026-12-22T03:08:18.908172+00:00",
+    "source_url": "https://www.congresoyucatan.gob.mx/storage/legislacion/leyes/be1c4a356e57124906e5247c89468181_2026-01-07.pdf",
+    "status_code": 200,
+    "content_hash": "8f5bc85bb87db930f83d28dc1890a2efdcfa343f3fddc2abb10c7c987e24be60"
+  },
+  {
+    "id": "db994b05-62bf-4215-a9b6-7d4e9332c9c6",
+    "url": "https://www.congresozac.gob.mx/64/esen",
+    "error": "HTTPError: 503 Server Error: Service Unavailable for url: https://www.congresozac.gob.mx/64/esen",
+    "event": "fetch",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T03:08:53.537677+00:00",
+    "source_url": "https://www.congresozac.gob.mx/64/esen",
+    "status_code": 503,
+    "content_hash": null
+  },
+  {
+    "id": "e35e4a60-bf64-4d66-a468-960db7cb6a56",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "error": null,
+    "event": "checkpoint",
+    "phase": 3,
+    "details": {
+      "phase": 3,
+      "status": "completed_with_logged_gaps",
+      "entities": 32,
+      "state_laws": 35,
+      "authorities": 527,
+      "entities_center_and_tribunal": 32
+    },
+    "fetched_at": "2026-12-22T03:09:00.734916+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "4a1e7e8c-c796-4af0-ab7e-0d70c7ffa9d5",
+    "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5754179",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 89637,
+      "resolved_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5754179"
+    },
+    "fetched_at": "2026-12-22T03:10:17.567082+00:00",
+    "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5754179",
+    "status_code": 200,
+    "content_hash": "314dc5cf8c702407d928e9f2e93e26bd0a0f83c6f48889096132d4811c5b2e38"
+  },
+  {
+    "id": "5eadbd4e-9662-4c63-b76a-85a642d87f10",
+    "url": "https://dof.gob.mx/abrirPDF.php?anio=2013&archivo=14062013-MAT.pdf&repo=repositorio%2F",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 6672617,
+      "resolved_url": "https://dof.gob.mx/abrirPDF.php?anio=2013&archivo=14062013-MAT.pdf&repo=repositorio%2F"
+    },
+    "fetched_at": "2026-12-22T03:10:29.935565+00:00",
+    "source_url": "https://dof.gob.mx/abrirPDF.php?anio=2013&archivo=14062013-MAT.pdf&repo=repositorio%2F",
+    "status_code": 200,
+    "content_hash": "c44981130ea791803ccadf06b4081d7e7830e423ac08f815db7819c56c663e0e"
+  },
+  {
+    "id": "ffeccada-b1f5-4e4c-915f-3eaa61f7a330",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "error": null,
+    "event": "checkpoint",
+    "phase": 2,
+    "details": {
+      "at": "2026-12-22T02:50:30.746701+00:00",
+      "phase": 2,
+      "status": "completed_with_logged_gaps",
+      "nom_main_codes": 35,
+      "documents_total": 106,
+      "historical_dc4_annotated": true,
+      "nom_product_codes_pending_status": 9
+    },
+    "fetched_at": "2026-12-22T03:10:42.636355+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "7b74dd7c-1406-44bd-b265-995faab80010",
+    "url": "http://www.legisver.gob.mx/leyes/LeyesPDF/LeySeguroSocTrabEduc.pdf",
+    "error": "PDF URL returned a portal HTML response; rejected from legal_documents",
+    "event": "processing_error",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T03:10:42.76508+00:00",
+    "source_url": "http://www.legisver.gob.mx/leyes/LeyesPDF/LeySeguroSocTrabEduc.pdf",
+    "status_code": 200,
+    "content_hash": "742ba23928ea6dd761316215ac81dec442ace60985d08b6b8b69ad91a9870de6"
+  },
+  {
+    "id": "3afa943f-fdde-4212-97b2-9f5373ffe90c",
+    "url": "http://www.legisver.gob.mx/leyes/LeyesPDF/LEYESTATALDELSERVICIOCIVILDEVERACRUZ07102026.pdf",
+    "error": "PDF URL returned a portal HTML response; rejected from legal_documents",
+    "event": "processing_error",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T03:10:47.772696+00:00",
+    "source_url": "http://www.legisver.gob.mx/leyes/LeyesPDF/LEYESTATALDELSERVICIOCIVILDEVERACRUZ07102026.pdf",
+    "status_code": 200,
+    "content_hash": "742ba23928ea6dd761316215ac81dec442ace60985d08b6b8b69ad91a9870de6"
+  },
+  {
+    "id": "8ee60cef-f74a-450d-8627-7a1781a85249",
+    "url": "http://www.legisver.gob.mx/leyes/LeyesPDF/CONDICIONESTRABAJO.pdf",
+    "error": "PDF URL returned a portal HTML response; rejected from legal_documents",
+    "event": "processing_error",
+    "phase": 3,
+    "details": {},
+    "fetched_at": "2026-12-22T03:10:52.771873+00:00",
+    "source_url": "http://www.legisver.gob.mx/leyes/LeyesPDF/CONDICIONESTRABAJO.pdf",
+    "status_code": 200,
+    "content_hash": "742ba23928ea6dd761316215ac81dec442ace60985d08b6b8b69ad91a9870de6"
+  },
+  {
+    "id": "50d302ca-57a5-474c-b90e-3539e2107c7d",
+    "url": "https://www.congresochiapas.gob.mx/new/Info-Parlamentaria/LEY_0105.pdf?v=Nw==",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 643518,
+      "resolved_url": "https://www.congresochiapas.gob.mx/new/Info-Parlamentaria/LEY_0105.pdf?v=Nw=="
+    },
+    "fetched_at": "2026-12-22T03:11:10.40676+00:00",
+    "source_url": "https://www.congresochiapas.gob.mx/new/Info-Parlamentaria/LEY_0105.pdf?v=Nw==",
+    "status_code": 200,
+    "content_hash": "d573a1b3452e5094c5e626d66605a6e7e2605de0c82abdb0a640e7dc202c8a66"
+  },
+  {
+    "id": "5279f9f0-f978-41c1-b9ca-57b8aeabfc74",
+    "url": "https://www.congresochiapas.gob.mx/new/Info-Parlamentaria/LEY_0058.pdf?v=MjI=",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 551145,
+      "resolved_url": "https://www.congresochiapas.gob.mx/new/Info-Parlamentaria/LEY_0058.pdf?v=MjI="
+    },
+    "fetched_at": "2026-12-22T03:11:22.829907+00:00",
+    "source_url": "https://www.congresochiapas.gob.mx/new/Info-Parlamentaria/LEY_0058.pdf?v=MjI=",
+    "status_code": 200,
+    "content_hash": "9e4e4e2b91a4612922690fdc34acbc678480d56102f6c1d501ac0395bea710d4"
+  },
+  {
+    "id": "cd25cc64-acd0-4fb9-8efe-ecee2354f977",
+    "url": "https://www.ordenjuridico.gob.mx/Documentos/Estatal/Baja%20California%20Sur/wo120340.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 354152,
+      "resolved_url": "https://www.ordenjuridico.gob.mx/Documentos/Estatal/Baja%20California%20Sur/wo120340.pdf"
+    },
+    "fetched_at": "2026-12-22T03:11:38.184498+00:00",
+    "source_url": "https://www.ordenjuridico.gob.mx/Documentos/Estatal/Baja%20California%20Sur/wo120340.pdf",
+    "status_code": 200,
+    "content_hash": "6b56151db9c7a7fdc23da3e4bd04513afb5e9270f035fb5cdb43aa09291d0936"
+  },
+  {
+    "id": "e4a2d1b4-786c-48cb-97dd-52370f579dc9",
+    "url": "https://www.ordenjuridico.gob.mx/Documentos/Estatal/Campeche/wo20356.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 219684,
+      "resolved_url": "https://www.ordenjuridico.gob.mx/Documentos/Estatal/Campeche/wo20356.pdf"
+    },
+    "fetched_at": "2026-12-22T03:11:47.673079+00:00",
+    "source_url": "https://www.ordenjuridico.gob.mx/Documentos/Estatal/Campeche/wo20356.pdf",
+    "status_code": 200,
+    "content_hash": "73324478bd7be4bb972a366e9c765b254e5ef5c208d82cf8a86d81d280630266"
+  },
+  {
+    "id": "ef0e21ae-edcc-4649-899e-645b1002e856",
+    "url": "https://congresocol.gob.mx/web/Sistema/uploads/LegislacionEstatal/LeyesEstatales/trabajadores%20_servicio_gobierno_26mar2022.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 328808,
+      "resolved_url": "https://congresocol.gob.mx/web/Sistema/uploads/LegislacionEstatal/LeyesEstatales/trabajadores%20_servicio_gobierno_26mar2022.pdf"
+    },
+    "fetched_at": "2026-12-22T03:11:58.746377+00:00",
+    "source_url": "https://congresocol.gob.mx/web/Sistema/uploads/LegislacionEstatal/LeyesEstatales/trabajadores%20_servicio_gobierno_26mar2022.pdf",
+    "status_code": 200,
+    "content_hash": "814207b3ab5e815e301eb851ee957f6ca6073bd7ec4d450a123f93673cb60d40"
+  },
+  {
+    "id": "780b1669-ad06-45a8-b811-933791dbbc2e",
+    "url": "https://www.legisver.gob.mx/leyes/LeyesPDF/LeySeguroSocTrabEduc.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 28682,
+      "resolved_url": "https://www.legisver.gob.mx/leyes/LeyesPDF/LeySeguroSocTrabEduc.pdf"
+    },
+    "fetched_at": "2026-12-22T03:12:10.476884+00:00",
+    "source_url": "https://www.legisver.gob.mx/leyes/LeyesPDF/LeySeguroSocTrabEduc.pdf",
+    "status_code": 200,
+    "content_hash": "c944dc4cfef1bdeb53176fd98d822a4a06ec6e733c1c1275b7a831260e29e38c"
+  },
+  {
+    "id": "6609f58d-3c0a-4138-b40b-1a30b93901b1",
+    "url": "https://www.legisver.gob.mx/leyes/LeyesPDF/LEYESTATALDELSERVICIOCIVILDEVERACRUZ07102026.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 1110178,
+      "resolved_url": "https://www.legisver.gob.mx/leyes/LeyesPDF/LEYESTATALDELSERVICIOCIVILDEVERACRUZ07102026.pdf"
+    },
+    "fetched_at": "2026-12-22T03:12:17.877236+00:00",
+    "source_url": "https://www.legisver.gob.mx/leyes/LeyesPDF/LEYESTATALDELSERVICIOCIVILDEVERACRUZ07102026.pdf",
+    "status_code": 200,
+    "content_hash": "4bf0c2738f61243826f127e2ce7992be6585a084fac6ddaf5e86c373fbce10e9"
+  },
+  {
+    "id": "e402a87a-a7fa-4698-924d-fa6243a8e3e6",
+    "url": "https://www.legisver.gob.mx/leyes/LeyesPDF/CONDICIONESTRABAJO.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 3,
+    "details": {
+      "bytes": 74375,
+      "resolved_url": "https://www.legisver.gob.mx/leyes/LeyesPDF/CONDICIONESTRABAJO.pdf"
+    },
+    "fetched_at": "2026-12-22T03:12:28.604678+00:00",
+    "source_url": "https://www.legisver.gob.mx/leyes/LeyesPDF/CONDICIONESTRABAJO.pdf",
+    "status_code": 200,
+    "content_hash": "30d0fecf3d7f1367cf90e22971abce7913fd6288fe19f7082a4b840a12b45c82"
+  },
+  {
+    "id": "2a9115d8-3ad6-4417-96a0-68184cbe6686",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "error": null,
+    "event": "checkpoint",
+    "phase": 3,
+    "details": {
+      "at": "2026-12-22T03:09:00.729411+00:00",
+      "phase": 3,
+      "status": "completed_with_logged_gaps",
+      "entities": 32,
+      "state_laws": 40,
+      "authorities": 527,
+      "entities_with_state_law": 15,
+      "entities_center_and_tribunal": 32,
+      "invalid_pdf_responses_removed": 3
+    },
+    "fetched_at": "2026-12-22T03:12:33.969382+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "6d8e8d8d-ea9a-441e-9af3-f10418e9ac65",
+    "url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa41.pdf",
+    "error": null,
+    "event": "extraction_repair",
+    "phase": 2,
+    "details": {
+      "ocr": true,
+      "pages": [
+        25
+      ],
+      "text_hash": "98b25d2c634f3b880b554f3f47094c1891a8968a10d484f91d82c99ce406e2d3",
+      "source_url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa41.pdf",
+      "original_hash": "df911ccd8a1c617c41a4e96417bc9702cec593691e37d45ad8f8e17fda84c5ff"
+    },
+    "fetched_at": "2026-12-22T03:15:54.407748+00:00",
+    "source_url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa41.pdf",
+    "status_code": null,
+    "content_hash": "df911ccd8a1c617c41a4e96417bc9702cec593691e37d45ad8f8e17fda84c5ff"
+  },
+  {
+    "id": "3d7bc6c3-124b-471b-8f2d-3ebc325852e2",
+    "url": "https://dof.gob.mx/abrirPDF.php?anio=2013&archivo=14062013-MAT.pdf&repo=repositorio%2F",
+    "error": null,
+    "event": "extraction_repair",
+    "phase": 2,
+    "details": {
+      "ocr": true,
+      "pages": [
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128
+      ],
+      "text_hash": "c350a4daed21cbcbfa51b49514f450623087fb9423f25112c673a34cca60c403",
+      "source_url": "https://dof.gob.mx/abrirPDF.php?anio=2013&archivo=14062013-MAT.pdf&repo=repositorio%2F",
+      "original_hash": "c44981130ea791803ccadf06b4081d7e7830e423ac08f815db7819c56c663e0e"
+    },
+    "fetched_at": "2026-12-22T03:16:29.635269+00:00",
+    "source_url": "https://dof.gob.mx/abrirPDF.php?anio=2013&archivo=14062013-MAT.pdf&repo=repositorio%2F",
+    "status_code": null,
+    "content_hash": "c44981130ea791803ccadf06b4081d7e7830e423ac08f815db7819c56c663e0e"
+  },
+  {
+    "id": "a36a1ff4-135f-47e2-bf38-7c09b7e98f6c",
+    "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5806460",
+    "error": null,
+    "event": "metadata_correction",
+    "phase": 2,
+    "details": {
+      "new": "Disposiciones sobre factores de riesgo y descanso en bipedestación (Ley Silla)",
+      "old": "Reglamento relacionado con el derecho al descanso durante la jornada (Ley Silla)",
+      "field": "title/name",
+      "original_unchanged": true
+    },
+    "fetched_at": "2026-12-22T03:16:31.963905+00:00",
+    "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5806460",
+    "status_code": null,
+    "content_hash": "ea59b63c5c799fd0bdba95db9b81711ef4168d621cf3d5cb08850edbeb700b1b"
+  },
+  {
+    "id": "3dc995cf-fdec-48fa-96b7-e8a20a72c746",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "error": null,
+    "event": "checkpoint",
+    "phase": 2,
+    "details": {
+      "at": "2026-12-22T02:50:30.746701+00:00",
+      "phase": 2,
+      "status": "completed_with_logged_gaps",
+      "nom_main_codes": 35,
+      "documents_total": 106,
+      "dc3_original_registered": true,
+      "historical_dc4_annotated": true,
+      "nom_product_codes_pending_status": 9
+    },
+    "fetched_at": "2026-12-22T03:16:32.972725+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "9a795f95-f0cc-41ab-96aa-814ee1a1473e",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/g_5.html",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 48763,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/g_5.html"
+    },
+    "fetched_at": "2026-12-22T03:17:21.416363+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/g_5.html",
+    "status_code": 200,
+    "content_hash": "2aada9b4fe469da53acf42e9e267c2f35ed47d003d4aa351f9b843a8d17b0f91"
+  },
+  {
+    "id": "f4757981-6019-43c8-91d7-9bb4799bc46c",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-100.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 52769,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-100.pdf"
+    },
+    "fetched_at": "2026-12-22T03:17:29.646034+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-100.pdf",
+    "status_code": 200,
+    "content_hash": "8cc996d37572f998150522f3a8a644ac5197ae063ee1b1d09673d61201b7db64"
+  },
+  {
+    "id": "ff081b8c-2d6a-458f-98fb-b9b3a5d64408",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-101.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 37753,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-101.pdf"
+    },
+    "fetched_at": "2026-12-22T03:17:36.823405+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-101.pdf",
+    "status_code": 200,
+    "content_hash": "46ce8fde6a936e6d6c23fc1d7e11d3eca77a2ff01744cb802d0025361d68d14d"
+  },
+  {
+    "id": "197fcdcd-bd4e-4433-85ad-50f6c7bc19f8",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-102.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 60486,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-102.pdf"
+    },
+    "fetched_at": "2026-12-22T03:17:43.819321+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-102.pdf",
+    "status_code": 200,
+    "content_hash": "4a1c6e7d7225999b0f5666c0b1f8110358d844802600da80fe58570496469f40"
+  },
+  {
+    "id": "d23871b9-e410-4358-a22e-a1c37ecce58e",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-103.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 105259,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-103.pdf"
+    },
+    "fetched_at": "2026-12-22T03:17:51.448179+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-103.pdf",
+    "status_code": 200,
+    "content_hash": "008433c7db00f2792253087ebb9a8d9181213dd5fcc70e1494261324efc12eec"
+  },
+  {
+    "id": "558ac85e-5e43-4f65-9540-44e272a0f98a",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-104.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 60116,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-104.pdf"
+    },
+    "fetched_at": "2026-12-22T03:17:58.8776+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-104.pdf",
+    "status_code": 200,
+    "content_hash": "2600afa87781955b4749517151b0b7421f85ac955a9defb2108be702f87fb71f"
+  },
+  {
+    "id": "c9b4a0bb-1435-4484-9512-226b7f5a49fa",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-106.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 105570,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-106.pdf"
+    },
+    "fetched_at": "2026-12-22T03:18:05.831402+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-106.pdf",
+    "status_code": 200,
+    "content_hash": "c8b18978aff04e1d1da67f13f64aab027c6293ec85615e46cbbacab4de7ccdcd"
+  },
+  {
+    "id": "17f74e43-8e02-471b-a016-f65a328f7495",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-113.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 584612,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-113.pdf"
+    },
+    "fetched_at": "2026-12-22T03:18:14.270064+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-113.pdf",
+    "status_code": 200,
+    "content_hash": "304638eadc6698c070e5119756efd851efbd52dc7fecf46e1b1b0f4a8d27a815"
+  },
+  {
+    "id": "d6d18128-21e3-40d0-b51b-cc1d36e3ca5e",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-115.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 170437,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-115.pdf"
+    },
+    "fetched_at": "2026-12-22T03:18:21.145075+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-115.pdf",
+    "status_code": 200,
+    "content_hash": "55a32b2a6f519052e1d6d0a963fff7619f116c9e16330d540fc3f3bb08ba6685"
+  },
+  {
+    "id": "04fd02e7-446c-4b62-bd00-566cbf54e458",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-116.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 117171,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-116.pdf"
+    },
+    "fetched_at": "2026-12-22T03:18:28.297096+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-116.pdf",
+    "status_code": 200,
+    "content_hash": "8d7edaa587bb5c89debff26d2d649b7643f39565ab1ef9e5cd72aadcb7d31f67"
+  },
+  {
+    "id": "8b98e32d-2ec5-4b24-b181-a1d6d9415d1d",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACLARACION-NOM-104-STPS-2001-DOF-140502.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 91083,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACLARACION-NOM-104-STPS-2001-DOF-140502.pdf"
+    },
+    "fetched_at": "2026-12-22T03:18:35.158908+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACLARACION-NOM-104-STPS-2001-DOF-140502.pdf",
+    "status_code": 200,
+    "content_hash": "c5db9eddac4e1f92c46ff2ca80a2d927fef602046f673c31edc9af43ca7fc8bc"
+  },
+  {
+    "id": "04988383-6493-4503-93be-024fb6466def",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACUERDO-NOM-113-DOF-241210.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 22275,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACUERDO-NOM-113-DOF-241210.pdf"
+    },
+    "fetched_at": "2026-12-22T03:18:41.111684+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACUERDO-NOM-113-DOF-241210.pdf",
+    "status_code": 200,
+    "content_hash": "bfd801eb7311eb11bad2b28916226933eebdc06d83d7686cb294e9e51ce8e736"
+  },
+  {
+    "id": "5bcb1b92-23ad-4c23-9474-0dc162d4225d",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACLARACION-NOM-113-STPS-DOF-250111.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 16478,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACLARACION-NOM-113-STPS-DOF-250111.pdf"
+    },
+    "fetched_at": "2026-12-22T03:18:47.116317+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACLARACION-NOM-113-STPS-DOF-250111.pdf",
+    "status_code": 200,
+    "content_hash": "c7897fd5b50a71049bd74e18ec8e74cafd7584540b6e24f36f3320914ddf987b"
+  },
+  {
+    "id": "401f4825-2bcd-45b9-97f3-f648d01d50e9",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACUERDO-NOM-115-DOF-241210.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 22215,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACUERDO-NOM-115-DOF-241210.pdf"
+    },
+    "fetched_at": "2026-12-22T03:18:53.105078+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACUERDO-NOM-115-DOF-241210.pdf",
+    "status_code": 200,
+    "content_hash": "f840293be0b3aa7dfa641de1066b8f4b6435533e61212758c65592e06cde8f7a"
+  },
+  {
+    "id": "5953487b-ab5c-43fb-9036-98536ab074df",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACUERDO-MODIFICA-NOM-115-DOF-070613.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 70303,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACUERDO-MODIFICA-NOM-115-DOF-070613.pdf"
+    },
+    "fetched_at": "2026-12-22T03:18:59.162635+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACUERDO-MODIFICA-NOM-115-DOF-070613.pdf",
+    "status_code": 200,
+    "content_hash": "e61b4425b97a9ec541ec118307b1485462067e3f899440f86877e851f142113b"
+  },
+  {
+    "id": "f8b5dc84-0545-40ab-8987-9084d2e07bfd",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACUERDO-NOM-116-DOF-241210.pdf",
+    "error": null,
+    "event": "fetch",
+    "phase": 2,
+    "details": {
+      "bytes": 22807,
+      "resolved_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACUERDO-NOM-116-DOF-241210.pdf"
+    },
+    "fetched_at": "2026-12-22T03:19:05.139968+00:00",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/ACUERDO-NOM-116-DOF-241210.pdf",
+    "status_code": 200,
+    "content_hash": "c746352a4a03ef0530866720e0caf78ccf9941cd1f989afcb8e6f248d18354c8"
+  },
+  {
+    "id": "ef7a3b03-deec-4182-be7f-59ae0c31358e",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "error": null,
+    "event": "checkpoint",
+    "phase": 2,
+    "details": {
+      "at": "2026-12-22T02:50:30.746701+00:00",
+      "phase": 2,
+      "status": "completed_with_logged_gaps",
+      "nom_main_codes": 35,
+      "documents_total": 106,
+      "dc3_original_registered": true,
+      "historical_dc4_annotated": true,
+      "product_originals_recovered": 9,
+      "nom_product_codes_pending_status": 9
+    },
+    "fetched_at": "2026-12-22T03:19:10.095404+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "584b1511-52e4-4b55-aee8-2a13392d2b5c",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "error": null,
+    "event": "checkpoint",
+    "phase": 4,
+    "details": {
+      "phase": 4,
+      "status": "completed",
+      "preserved": 36,
+      "new_drafts": 28,
+      "draft_files": 128,
+      "distinct_drafts": 64,
+      "export_failures": [],
+      "official_originals": 6
+    },
+    "fetched_at": "2026-12-22T03:25:49.988719+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "5454ce39-af4b-4dcf-bfe2-01a1d9b59459",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "error": null,
+    "event": "checkpoint",
+    "phase": 5,
+    "details": {
+      "cases": 8,
+      "phase": 5,
+      "status": "completed",
+      "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+      "lawyer_reviewed": 0
+    },
+    "fetched_at": "2026-12-22T03:25:58.993525+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "8e14e97a-58f2-4731-a7cc-827034eb36b7",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+    "error": "Reindex 500: {\"code\":\"57014\",\"details\":null,\"hint\":null,\"message\":\"canceling statement due to statement timeout\"}",
+    "event": "verification_error",
+    "phase": 6,
+    "details": {},
+    "fetched_at": "2026-12-22T03:26:46.825443+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+    "status_code": null,
+    "content_hash": null
+  },
+  {
+    "id": "2489f9f7-7383-429c-a6f4-fd8cf335c167",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "error": "Final verification interrupted: execution environment offline, exec-server HTTP 502; LFT reindex timed out; replacement migration not applied.",
+    "event": "checkpoint",
+    "phase": 6,
+    "details": {
+      "status": "blocked_environment_offline",
+      "documents": 127,
+      "salary_rows": 2,
+      "overtime_rows": 4,
+      "reviewed_rows": 0,
+      "private_bucket": true,
+      "template_files": 134,
+      "draft_templates": 64,
+      "termination_cases": 8,
+      "authorities_unique": 526,
+      "missing_source_url": 0,
+      "nom_status_pending": 9,
+      "official_templates": 6,
+      "nom_current_catalog": 35,
+      "production_searches": [
+        "horas extra 2027",
+        "NOM-035",
+        "prima de antigüedad",
+        "conciliación CDMX"
+      ],
+      "invalid_sha256_format": 0,
+      "production_searches_passed": 4,
+      "states_center_and_tribunal": 32,
+      "articles_pending_final_reindex": 9050,
+      "scripts_and_report_git_delivery": "pending_environment_reconnection",
+      "final_tests_and_full_storage_readback": "pending"
+    },
+    "fetched_at": "2026-12-22T05:34:33.088403+00:00",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+    "status_code": null,
+    "content_hash": null
+  }
+]
