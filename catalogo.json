@@ -1,5 +1,39 @@
 [
   {
+    "id": "opencode",
+    "nombre": "OpenCode",
+    "editor": "OpenCode",
+    "tipo": "Desarrollo",
+    "funcion": "Guarda el diálogo completo de una revisión de código o datos. Markdown sirve para compartirlo con otra persona y JSON para procesarlo en otra herramienta.",
+    "prueba": "Abre OpenCode Desktop o Web con un modelo configurado. Pídele revisar dos tarifas ficticias, una sin moneda. Desde Export guarda la sesión y busca esa fila en el archivo.",
+    "accion": "Abrir instalación y guía en español",
+    "url": "https://github.com/anomalyco/opencode/blob/v2.6.7/README.es.md",
+    "incorporada": "2026-12-22",
+    "novedad": {
+      "fecha": "2026-12-22",
+      "version": "v2.6.7",
+      "cambio": "Desktop y Web exportan transcripciones completas en Markdown o JSON desde el menú Export o la paleta de comandos.",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7"
+    }
+  },
+  {
+    "id": "n8n-werk",
+    "nombre": "n8n Werk",
+    "editor": "n8n Labs",
+    "tipo": "Agentes",
+    "funcion": "Dibuja un prototipo con un agente y pide cambios comentando directamente sobre el elemento que quieres corregir.",
+    "prueba": "En una Mac con Apple Silicon y macOS 12 o posterior, conecta tu proveedor de IA. Pide una pantalla de cotización con dos opciones. Sobre el importe deja el comentario «agrega moneda y vigencia» y comprueba ambas opciones.",
+    "accion": "Abrir guía e instalador para Mac",
+    "url": "https://github.com/n8n-io/werk",
+    "incorporada": "2026-12-22",
+    "novedad": {
+      "fecha": "2026-12-21",
+      "version": "v0.1.95",
+      "cambio": "n8n Labs publicó esta versión de prueba con instalador para Mac. La configuración inicial indica su carácter experimental y las condiciones de uso y telemetría.",
+      "url": "https://github.com/n8n-io/werk/releases/tag/v0.1.95"
+    }
+  },
+  {
     "id": "noyce",
     "nombre": "Noyce",
     "editor": "NoyceDev",
