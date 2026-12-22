@@ -1,6 +1,6 @@
 # Fase 1 — ARIA, asistencias, acceso y lector biométrico
 
-**Estado: WP1 publicado y comprobado con sesión real en producción. Las migraciones están aplicadas. El corte facial y las pruebas físicas siguen pendientes.**
+**Estado: WP1 publicado, conexión facial protegida activa y corte de accesos heredados comprobado. Las pruebas físicas siguen pendientes.**
 
 Fecha de corte: 21 de diciembre de 2026, America/Mexico_City. Base de código: `85a53b4cdfa63069ec4f5973e0a74512a581db76`. Publicación de código: `8096fe7a8f89d9c281e4123d8a146985cb1128b7`, [PR 169](https://github.com/vivercan/aria27/pull/169).
 
@@ -12,7 +12,18 @@ GitHub Actions ya quedó desbloqueado después de la actualización de pago indi
 
 El firewall **aria-faceid-protected** ya está creado y aplicado al droplet existente. ID `1b73db30-8453-453a-bc41-dd2d7d9ea459`; DigitalOcean devuelve `succeeded`, sin cambios pendientes. Permite TCP 22/80/443, UDP 443 e ICMP desde IPv4/IPv6; salida TCP/UDP/ICMP. El puerto 8000 queda fuera de las reglas entrantes permitidas. HTTPS sigue respondiendo 200. La prueba externa a 8000 agotó el tiempo: es consistente con el cierre, pero no constituye evidencia independiente de su causa. La evidencia de aplicación proviene del plano de control de DigitalOcean.
 
-El conector conserva alcance OAuth `read` y rechazó la escritura con 403. El firewall se creó mediante el panel autenticado ya autorizado. La consola nueva funciona. Se prepararon un respaldo privado, una redirección validada por Caddy y un procedimiento interactivo de renovación; **todavía no se cambió la clave, no se recargó Caddy y no se activó FaceID**. No se crearon servicios de cómputo ni recursos de pago.
+El conector conserva alcance OAuth `read` y rechazó la escritura con 403. El firewall se creó mediante el panel autenticado ya autorizado. El propietario renovó la clave desde la sesión administrativa existente y la guardó en Aurora. La API autenticada comprobó la conexión nueva y activó FaceID. Caddy se recargó después de validar la configuración y comparar el archivo activo con el respaldo privado. No se crearon servicios de cómputo ni recursos de pago.
+
+### Corte facial comprobado el 21 de diciembre
+
+- Renovación administrativa confirmada a las 18:24 (America/Mexico_City); clave distinta, mismo modelo FaceID27, una persona y cinco imágenes antes y después. El procedimiento alternativo de consola no ejecutó ninguna renovación.
+- Guardado en Vault comprobado a las 18:33:56; activación a las 18:37:48 mediante `/api/aurora/faceid`, después de verificar contraseña y respuesta del proveedor. La sesión HTTP temporal se cerró. La pantalla muestra **ACTIVO**.
+- Las claves presentes en las dos páginas heredadas devolvieron HTTP 404 en `/api/v1/recognition/subjects/`, después de comprobar que la conexión nueva funciona. No se imprimieron claves ni cuerpos de error del proveedor.
+- `/checador.html` y `/enroll.html` responden 307 hacia `https://aurora.jjcrm27.com/aurora-rh/checador`. Caddy sigue activo; recarga con código 0, sin reinicio. Configuración final SHA-256: `f1c874f8826e27e6ada5f215cc529e10afb222394e4db714540335887d2704fd`.
+- CompreFace y la página de Aurora responden 200; la API facial sin sesión responde 401. El RPC heredado ya no permite ejecución a `anon` ni `authenticated`; `service_role` conserva acceso. RLS está activo en `face_enrollments`, sin lectura anónima ni inserción por `authenticated`.
+- Se conserva una fila de enrolamiento de ARIA. No se crearon asistencias ni altas durante este corte. Sincronizador y sincronización automática apagados; cero empleados vinculados y cero operaciones faciales de Aurora.
+
+Esta comprobación cubre configuración, credencial, permisos y rutas. No acredita reconocimiento con cámara, entrada/salida real, instalación móvil, WebAuthn, SMTP, adaptadores físicos ni una auditoría exhaustiva de todos los bundles o despliegues históricos.
 
 ## Qué incorpora
 
@@ -34,11 +45,11 @@ La sincronización ocurre en el servidor. No necesita una nueva clave porque los
 | Migraciones en Supabase | Aplicadas: `20261221221131` (asistencias) y `20261221221136` (FaceID); integración y FaceID inicialmente apagados |
 | Doble sincronización contra datos reales | PASS en Supabase: sin duplicados; conserva correcciones manuales y reporta conflictos. Todo el ensayo terminó en ROLLBACK |
 | Webhook desplegado | No verificado; pruebas unitarias de firma, rechazo, duplicado y conflicto aprobadas |
-| Rotación de la credencial FaceID | Administrador conectado, servicio existente confirmado, API e interfaz protegidas preparadas; renovación y corte todavía pendientes |
+| Rotación de la credencial FaceID | Completada por el propietario; conexión nueva comprobada, claves heredadas rechazadas y colección conservada |
 | Rutas FaceID compiladas | Inicio 200, API sin sesión 401 y origen ajeno 403 con configuración ficticia local |
 | WebAuthn en teléfono/lector real | No verificado |
 | Recuperación por SMTP | Código preparado, apagado por defecto; falta comprobar recepción |
-| Producción | WP1 READY, sesión y navegación comprobadas; FaceID y sincronizador siguen apagados |
+| Producción | WP1 READY; FaceID activo, páginas antiguas redirigidas y acceso anónimo revocado; sincronizador apagado |
 
 Las pruebas HTTP del webhook utilizan un doble de la base de datos. La persistencia, los reintentos y los permisos se comprobaron con las dos pruebas SQL de rollback en Supabase. No se ha ejecutado una prueba de carga concurrente con múltiples clientes. No se ha usado un emulador para afirmar una prueba biométrica física.
 
@@ -48,7 +59,7 @@ Evidencia resumida reproducible: [aurora-wp1-2026-12-21.json](evidence/aurora-wp
 
 La API de la cuenta conectada y el panel confirmaron `aria-faceid`, ID `596934195`, activo en `nyc1`, con IP pública `104.248.119.60`. Panel: https://cloud.digitalocean.com/droplets/596934195. La conexión de DigitalOcean ya está disponible; el bloqueo HTTP 403 observado anteriormente en otro navegador no describe este acceso actual.
 
-Inicialmente Web Console no respondió. Después de la intervención de Juan respondió a `pwd` y al inventario de solo lectura. La herramienta conectada identifica el droplet; las consultas administrativas se realizaron en la consola web del propietario. No se cambió el servicio ni su credencial.
+Inicialmente Web Console no respondió. Después de la intervención de Juan respondió a `pwd` y al inventario de solo lectura. La herramienta conectada identifica el droplet; las consultas administrativas y la recarga posterior de Caddy se realizaron en la consola web del propietario. El inventario inicial no cambió el servicio ni su credencial; el corte posterior se documenta arriba.
 
 `scripts/aurora/inspect-faceid-host.py` informa nombres de servicios relevantes, puertos TCP, directorios de instalación y presencia de directivas del proxy. No imprime archivos de configuración, cabeceras, credenciales, registros, expedientes ni material biométrico. No instala componentes, no modifica archivos, no reinicia servicios y no ejecuta Docker. Su sintaxis y cinco comprobaciones locales de salida limitada fueron aprobadas. Se ejecutó en el droplet mediante Python, sin guardar allí un archivo.
 
@@ -60,13 +71,13 @@ Hallazgos verificados:
 - Puerto 8000 ligado a `0.0.0.0` y `[::]`; el puerto administrativo de Caddy, 2019, está ligado a `127.0.0.1`. El inventario inicial devolvió cero firewalls; ahora está aplicado `aria-faceid-protected` y no permite 8000. No se modificaron las reglas locales ni la escucha del proceso.
 - `checador.html` llama a `/api/v1/recognition/recognize` con `x-api-key` y registra la asistencia mediante `registrar_checada_facial` en Supabase. `enroll.html` llama a `/api/v1/recognition/faces`, consulta empleados y registra `face_enrollments` directamente. La revisión ocultó valores de claves, JWT e identificadores; no se consultaron imágenes ni plantillas biométricas.
 
-La versión oficial 1.2.0 tiene una operación administrativa para renovar la clave del modelo, conservando el modelo existente: [ModelController](https://github.com/exadel-inc/CompreFace/blob/v1.2.0/java/admin/src/main/java/com/exadel/frs/controller/ModelController.java) y [ModelService](https://github.com/exadel-inc/CompreFace/blob/v1.2.0/java/admin/src/main/java/com/exadel/frs/service/ModelService.java), referencia `d3a324aff0504b010c9f076e9a43a1fd6a50cc5c`. No se ha invocado. El acceso administrador ya está confirmado; la colección debe conservarse.
+La versión oficial 1.2.0 tiene una operación administrativa para renovar la clave del modelo, conservando el modelo existente: [ModelController](https://github.com/exadel-inc/CompreFace/blob/v1.2.0/java/admin/src/main/java/com/exadel/frs/controller/ModelController.java) y [ModelService](https://github.com/exadel-inc/CompreFace/blob/v1.2.0/java/admin/src/main/java/com/exadel/frs/service/ModelService.java), referencia `d3a324aff0504b010c9f076e9a43a1fd6a50cc5c`. El propietario la invocó una vez desde Swagger con su sesión administrativa; se comprobó la conservación del modelo y los recuentos.
 
-El acceso autenticado del checador y enrolamiento ya está publicado. Falta renovar la clave, guardarla en Vault y coordinar la redirección y activación. El puerto directo ya está protegido por el firewall de DigitalOcean. Cambiar solamente la clave publicada en JavaScript repetiría la exposición. Se deben conservar el modelo y sus registros, y comprobar el rechazo de la clave anterior sin imprimirla. La prueba física sigue pendiente.
+El acceso autenticado del checador y enrolamiento está publicado y activo, con clave renovada en Vault y redirecciones comprobadas. El puerto directo está protegido por el firewall de DigitalOcean. La colección se conservó y se comprobó el rechazo de las claves anteriores sin imprimirlas. La prueba física sigue pendiente.
 
 Se resolvieron los 224 errores generales. El lint completo termina con cero errores y 534 advertencias; TypeScript, las 684 pruebas y la compilación también terminan correctamente.
 
-## FaceID protegido: publicado, pendiente de activación
+## FaceID protegido: publicado y activo
 
 La ruta `/aurora-rh/checador` abre Biométricos después del acceso habitual de Aurora. El panel permite abrir cámara, marcar entrada/salida, agregar una foto al empleado de ARIA y guardar la conexión. Solicita cámara y ubicación al pulsar las acciones correspondientes. La credencial facial no forma parte del cliente.
 
@@ -74,23 +85,23 @@ El servidor restringe el proveedor al dominio HTTPS existente, impide redireccio
 
 El registro de asistencia recibe un UUID de solicitud; el RPC lo deduplica y serializa por empleado antes de invocar la función de ARIA. Las altas se reservan antes de la petición externa, requieren contraseña y referencia/fecha de consentimiento, y solo anuncian éxito después de escribir el registro de ARIA. Un resultado incierto queda para conciliación; no se borra una imagen del proveedor ni se repite automáticamente. La deduplicación y los permisos SQL pasaron la verificación transaccional. La concurrencia entre múltiples clientes y los equipos físicos aún requieren prueba real.
 
-### Orden de corte pendiente
+### Corte completado y validación física pendiente
 
-1. **Completado:** calidad global aprobada; las dos migraciones WP1 aplicadas y las dos pruebas SQL de rollback aprobadas. FaceID permanece apagado. La preparación no revocó accesos heredados.
-2. **Completado:** interfaz autenticada publicada y permisos comprobados con sesión real. Preparar la ventana de cambio antes de tocar la clave existente.
-3. Guardar y comprobar la conexión desde la pantalla de configuración. La aplicación solo devuelve si la clave está configurada; no la muestra ni permite un destino arbitrario.
-4. Coordinar el corte: redirigir `/checador.html` y `/enroll.html` hacia `https://aurora.jjcrm27.com/aurora-rh/checador`, proteger el acceso directo al puerto 8000 y activar el servidor protegido. La activación revoca el RPC público y el acceso directo a altas; las páginas antiguas dejan de poder registrar anónimamente.
-5. Renovar la clave del modelo existente y guardarla inmediatamente en Vault por la configuración. Esta operación puede requerir una pausa breve; no se promete una rotación atómica entre dos proveedores. Cuando se haga desde la interfaz, el propietario realiza la confirmación de la credencial. Nunca escribir la clave en chat, Notion o GitHub.
-6. Verificar rechazo de la clave anterior, ausencia de claves en páginas y bundles servidos, acceso bloqueado al puerto directo, recuento de colección conservado, reconocimiento/alta autorizados y una entrada/salida real en ARIA. Repetir la solicitud y la sincronización para comprobar deduplicación en producción.
+1. **Completado:** calidad global, migraciones, pruebas SQL de rollback y publicación autenticada. La preparación mantuvo el servicio apagado hasta el corte explícito.
+2. **Completado:** renovación por el propietario, guardado y comprobación en Vault; no se volvió a pulsar Execute. La aplicación no devuelve la clave.
+3. **Completado:** activación protegida y revocación de permisos heredados, comprobadas mediante API, base de datos e interfaz.
+4. **Completado:** firewall y redirecciones 307 de ambas páginas antiguas. Respaldo privado conservado y recarga de Caddy aprobada.
+5. **Completado:** rechazo HTTP 404 de las claves heredadas y conservación del modelo, una persona y cinco imágenes.
+6. **Pendiente:** prueba autorizada con cámara y entrada/salida real en ARIA, alta si corresponde y reintento deduplicado. La sincronización operativa requiere vínculos explícitos; sigue apagada. La revisión exhaustiva de bundles y despliegues históricos no forma parte de la evidencia obtenida.
 
 Pausar FaceID mantiene el cierre del acceso anónimo. Si falla el corte, usar captura manual autorizada mientras se repara; no restaurar una clave pública ni permisos anónimos como reversión.
 
 
 ### Procedimiento del propietario preparado
 
-En el servidor existente, `/root/aurora-faceid-cutover` tiene permisos 0700. Contiene el respaldo `Caddyfile.before`, su SHA-256 y `Caddyfile.prepared` (archivos 0600). La redirección de `/checador.html` y `/enroll.html` hacia Aurora pasó `caddy validate`; el archivo activo no se modificó. Antes de aplicar, comparar el SHA-256 actual con el respaldo y volver a validar. No sobrescribir si cambió.
+En el servidor existente, `/root/aurora-faceid-cutover` tiene permisos 0700. Contiene el respaldo `Caddyfile.before`, su SHA-256 y `Caddyfile.prepared` (archivos 0600). La redirección pasó `caddy validate`; después se comparó el archivo activo con el respaldo, se instaló la configuración de forma atómica conservando propietario/permisos y se recargó Caddy. No volver a aplicar el respaldo como si fuera la configuración actual.
 
-El procedimiento revisable está en `scripts/aurora/rotate-faceid-owner.py`; copia idéntica preparada en ese directorio privado del servidor, SHA-256 `0bd35e139c4d5a6c0640392b1f9efc28d2ac483a77b3cc43ec5d1934f3323a3e`. No está programado ni se ejecuta al arrancar. El propietario lo ejecuta en la consola existente:
+El procedimiento alternativo está en `scripts/aurora/rotate-faceid-owner.py`; copia idéntica preparada en ese directorio privado del servidor, SHA-256 `0bd35e139c4d5a6c0640392b1f9efc28d2ac483a77b3cc43ec5d1934f3323a3e`. No está programado ni se ejecuta al arrancar. **No se utilizó para este corte y no debe ejecutarse de nuevo para completarlo.** Se conserva como referencia para una futura ventana autorizada, con FaceID previamente pausado:
 
 ```bash
 python3 /root/aurora-faceid-cutover/rotate-faceid-owner.py
@@ -100,9 +111,9 @@ Solicita el correo y contraseña propios de CompreFace, luego la contraseña de 
 
 Si el guardado se interrumpe después de confirmar, usar el mismo comando con `--resume` y confirmar `GUARDAR`. Consulta la clave actual con la cuenta administradora y vuelve a guardar sin renovar otra vez. En ese caso no declara haber comprobado el rechazo de una clave anterior que ya no tiene en memoria. La sesión temporal de Aurora se cierra al finalizar; si no se confirma ese cierre, informa que conserva su vencimiento normal.
 
-El Swagger instalado anuncia su token URL como `http://localhost:8080/admin/oauth/token`; una consulta de modelo desde ese panel devolvió 401. Por eso no se deja al propietario un botón de renovación sin un acceso funcional. El procedimiento usa el endpoint HTTPS real documentado por la versión oficial.
+El Swagger instalado anuncia su token URL como `http://localhost:8080/admin/oauth/token`; una consulta inicial devolvió 401. Tras iniciar sesión en la interfaz normal de CompreFace, Swagger utilizó la sesión existente y respondió 200. Esa fue la vía utilizada por el propietario para renovar una sola vez.
 
-**Verificación del procedimiento:** 11 pruebas offline aprobadas, incluidas cancelación, gateway activo, respuesta incierta, conservación de colección, rechazo antiguo y recuperación sin segunda renovación; sintaxis Python aprobada. La ejecución real sigue pendiente del propietario. La activación, recarga de Caddy, ausencia de claves en páginas públicas y pruebas físicas se verifican después. No se declara FaceID operativo por haber preparado archivos.
+**Verificación del procedimiento alternativo:** 11 pruebas offline aprobadas, incluidas cancelación, gateway activo, respuesta incierta, conservación de colección, rechazo antiguo y recuperación sin segunda renovación; sintaxis Python y CI 50928085873 aprobadas. Su ejecución real no fue necesaria. La evidencia del corte real está al inicio; siguen pendientes las pruebas físicas.
 
 ## Archivos completos
 
@@ -212,8 +223,8 @@ Esperado: primera recepción `accepted_test`, segunda `duplicate`; ambas con `at
 ## Cierre que todavía falta
 
 - Firewall de DigitalOcean aplicado y CI de GitHub aprobado. La conexión OAuth sigue siendo de lectura; el panel autenticado permitió completar la protección de red.
-- Con el acceso autenticado ya publicado, cerrar la exposición directa, renovar la credencial conservando la colección y verificar el checador durante el corte coordinado. La rotación desde el navegador requiere que el propietario confirme la credencial.
-- Buscar el valor antiguo, sin imprimirlo, en repositorio y archivos públicos del checador. Registrar ausencia y rechazo de la clave antigua sin exponerla. La rama actual no incorpora esa clave.
+- Corte técnico completado: clave renovada en Vault, gateway activo, permisos heredados revocados, páginas antiguas redirigidas y colección conservada. Falta verificar cámara y entrada/salida real.
+- El rechazo de las claves antiguas está comprobado y las dos páginas ya no sirven el HTML anterior. Una revisión exhaustiva de bundles y despliegues históricos sigue sin acreditarse.
 - Registrar y utilizar una llave WebAuthn en un dispositivo físico, guardar evidencia; repetir al revocarla para confirmar rechazo.
 - Verificar correo real y enlace de recuperación, caducidad y segundo uso rechazado.
 - Identificar marca/modelo del reloj para implementar y probar su adaptador nativo.
