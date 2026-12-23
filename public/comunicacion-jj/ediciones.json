@@ -1,5 +1,58 @@
 [
   {
+    "fecha": "2026-12-23",
+    "entradas": [
+      {
+        "id": "rowsurf",
+        "nombre": "RowSurf",
+        "titulo": "Clasifica prospectos en una hoja y revisa la razón de cada decisión",
+        "resuelve": "Pide al agente que añada una columna de actividad y otra con el motivo para priorizar cada empresa.",
+        "breve": "Puedes revisar las filas antes de contactar a alguien. Empieza con datos ficticios.",
+        "prueba": "La demo pública mostró empresas de ejemplo y el panel del agente. Enriquecimiento real sin probar.",
+        "limite": "El enriquecimiento externo requiere el proveedor correspondiente y puede enviarle datos de cada fila.",
+        "nivel": "A",
+        "categoria": "Plataformas",
+        "idioma": "Guía del editor en inglés",
+        "region": "Región sin verificar",
+        "url": "https://github.com/williampeterpaul/RowSurf",
+        "fuente": "https://github.com/williampeterpaul/RowSurf/releases/tag/v0.1.4",
+        "lanzamiento": "2026-12-22"
+      },
+      {
+        "id": "pintaste",
+        "nombre": "Pintaste",
+        "titulo": "Dale a tu agente la paleta y las formas de un tablero de diseño",
+        "resuelve": "Extrae reglas visuales de Pinterest para mantener un mismo estilo al crear pantallas.",
+        "breve": "Un tablero público sirve de referencia. En la versión 0.9.0 también puedes comentar el tablero y enviar el ajuste a Claude Code.",
+        "prueba": "Revisión del ejemplo visual del editor. Extracción de un tablero nuevo y envío de comentarios sin probar.",
+        "limite": "El tablero debe ser público. La CLI requiere Node.js 20 o posterior. El envío directo de comentarios necesita una sesión compatible de Claude Code.",
+        "nivel": "A",
+        "categoria": "Desarrollo",
+        "idioma": "Documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://github.com/MohamedFekryyy/pintaste",
+        "fuente": "https://github.com/MohamedFekryyy/pintaste/releases/tag/v0.9.0",
+        "lanzamiento": "2026-12-16"
+      },
+      {
+        "id": "jade-020",
+        "nombre": "Jade",
+        "titulo": "Guarda notas de trabajo en Markdown para consultarlas sin conexión",
+        "resuelve": "Organiza documentos locales e imágenes y exporta una nota como PDF.",
+        "breve": "Descartada para delegar consultas a un agente. La versión 0.2.0 aún carece de acceso para agentes y de búsqueda semántica.",
+        "prueba": "Sin probar",
+        "limite": "Descártala si necesitas que un agente consulte las notas por MCP hoy.",
+        "nivel": "D",
+        "categoria": "Documentos",
+        "idioma": "Documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://github.com/ianchitdas/Jade/releases/tag/v0.2.0",
+        "fuente": "https://github.com/ianchitdas/Jade/releases/tag/v0.2.0",
+        "lanzamiento": "2026-12-22"
+      }
+    ]
+  },
+  {
     "fecha": "2026-12-22",
     "entradas": [
       {

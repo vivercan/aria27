@@ -12,6 +12,14 @@
         "version": "v2.6.7"
       },
       {
+        "nombre": "RowSurf · Clasifica prospectos en una hoja y revisa la razón de cada decisión",
+        "fecha": "2026-12-22",
+        "uso": "Pide al agente que añada una columna de actividad y otra con el motivo para priorizar cada empresa.",
+        "url": "https://github.com/williampeterpaul/RowSurf/releases/tag/v0.1.4",
+        "editor": "RowSurf",
+        "version": "v0.1.4"
+      },
+      {
         "nombre": "n8n · autor de la ejecución",
         "fecha": "2026-12-21",
         "uso": "La lista de ejecuciones muestra quién puso en marcha el flujo.",
@@ -160,6 +168,14 @@
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
         "editor": "Google DeepMind",
         "version": "Gemini Live Duplex 1"
+      },
+      {
+        "nombre": "Pintaste · Dale a tu agente la paleta y las formas de un tablero de diseño",
+        "fecha": "2026-12-16",
+        "uso": "Extrae reglas visuales de Pinterest para mantener un mismo estilo al crear pantallas.",
+        "url": "https://github.com/MohamedFekryyy/pintaste/releases/tag/v0.9.0",
+        "editor": "Mohamed Fekry",
+        "version": "v0.9.0"
       },
       {
         "nombre": "PixVerse V7 · Marca los cortes de un anuncio de producto",
