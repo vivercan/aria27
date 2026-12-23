@@ -1,5 +1,39 @@
 [
   {
+    "id": "rowsurf",
+    "nombre": "RowSurf",
+    "editor": "RowSurf",
+    "tipo": "Plataformas",
+    "funcion": "Pide al agente que añada una columna de actividad y otra con el motivo para priorizar cada empresa.",
+    "prueba": "En la app de escritorio importa un CSV con empresas ficticias y su actividad. Pide al agente que indique si podrían contratar fletes y por qué. Deja pendiente cada fila sin evidencia.",
+    "accion": "Ver la hoja de ejemplo",
+    "url": "https://www.rowsurf.com/",
+    "incorporada": "2026-12-23",
+    "novedad": {
+      "fecha": "2026-12-22",
+      "version": "v0.1.4",
+      "cambio": "Se publicaron instaladores de la hoja comercial para Windows, macOS y Linux.",
+      "url": "https://github.com/williampeterpaul/RowSurf/releases/tag/v0.1.4"
+    }
+  },
+  {
+    "id": "pintaste",
+    "nombre": "Pintaste",
+    "editor": "Mohamed Fekry",
+    "tipo": "Desarrollo",
+    "funcion": "Extrae reglas visuales de Pinterest para mantener un mismo estilo al crear pantallas.",
+    "prueba": "Con un tablero público, abre el ejemplo de Pintaste y elige un color y una regla de forma. Pide al agente que los use en una tarjeta de cotización. Revisa contraste y moneda.",
+    "accion": "Abrir el tablero de muestra",
+    "url": "https://pintaste.design/",
+    "incorporada": "2026-12-23",
+    "novedad": {
+      "fecha": "2026-12-16",
+      "version": "v0.9.0",
+      "cambio": "El tablero local puede enviar comentarios a una sesión compatible de Claude Code. Versión del 16 de diciembre, incorporada el 23.",
+      "url": "https://github.com/MohamedFekryyy/pintaste/releases/tag/v0.9.0"
+    }
+  },
+  {
     "id": "opencode",
     "nombre": "OpenCode",
     "editor": "OpenCode",
