@@ -7,6 +7,8 @@ Carga de contenido, catálogos y reglas como datos. No modifica pantallas, multi
 - `manifests/`: instantánea de procedencia recuperada de las tablas reales. Incluye URL oficial, SHA-256, descarga, jurisdicción, fechas explícitas y evidencias. Fechas desconocidas permanecen `null`.
 - `archive.py`: descarga secuencial, lista cerrada de hosts oficiales, control de redirecciones, tres intentos con backoff y mínimo un segundo entre solicitudes. Extracción literal, alternativa pdfplumber y OCR español por página cuando hace falta.
 - `load.py`: fases 1–6, simulación sin red, reanudación e inserción por `(source_url, content_hash)` con conflictos ignorados. No cambia registros revisados por personas.
+- `intake.py`: añade fuentes oficiales seleccionadas con título y hash esperados. Las fechas sólo se aceptan con cita literal. Descarga y verifica cada objeto; reanuda sin reescribir versiones ni índices anteriores. Los manuales conservan texto completo sin convertir referencias en artículos propios.
+- `nom_fields.py`: crea versiones del catálogo con el ámbito literal completo (incluidas excepciones), sin confundir el índice de contenido con el cuerpo. Toda afirmación adicional de vigencia conserva su fuente; no reemplaza revisión humana.
 - `export-templates.mjs`: reutiliza `src/lib/aurora/export-document.ts`. Conserva los cuerpos heredados; no redacta cláusulas. Los seis formatos oficiales se conservan como PDF original, sin simular Word oficial.
 - `verify.py`: relee filas y bytes de producción, compara hashes, substrings y citas; comprueba las cuatro búsquedas y los cuerpos de PDF/Word.
 - `reindex.py`: prepara el índice corregido de artículos con reconstrucción exacta del texto completo. **Requiere la migración pendiente descrita abajo.**
@@ -39,6 +41,18 @@ npm run lint
 npm test -- tests/aurora
 ```
 
+Para repetir las incorporaciones complementarias, primero simular y luego aplicar. `--apply` es necesario en estas dos utilidades; omitirlo sólo prepara archivos locales o verifica datos:
+
+```powershell
+& ./_local/.venv-legal/Scripts/python.exe scripts/legal-load/intake.py --sources scripts/legal-load/manifests/supplemental-sources-20261222.json --dry-run --only=3
+& ./_local/.venv-legal/Scripts/python.exe scripts/legal-load/intake.py --sources scripts/legal-load/manifests/supplemental-sources-20261222.json --resume --only=3 --apply
+& ./_local/.venv-legal/Scripts/python.exe scripts/legal-load/intake.py --sources scripts/legal-load/manifests/supplemental-manuals-20261222.json --resume --only=1 --apply
+& ./_local/.venv-legal/Scripts/python.exe scripts/legal-load/nom_fields.py --dry-run --only=2
+& ./_local/.venv-legal/Scripts/python.exe scripts/legal-load/nom_fields.py --resume --only=2 --apply
+```
+
+Para OCR, `TESSDATA_PREFIX` puede apuntar al directorio local que contiene `spa.traineddata`. La reanudación del complemento verifica las extracciones ya guardadas y se detiene por documento si difieren; no convierte diferencias del OCR en nuevas versiones silenciosas.
+
 El OCR requiere Tesseract, su modelo español `spa` y Poppler (`pdftoppm`) en PATH. Se instalan desde sus distribuciones oficiales; no se usa Docker ni PostgreSQL local. Sin OCR disponible, el documento afectado se registra como fallo, no se inventa su contenido.
 
 ## Reanudación y límites
@@ -61,4 +75,4 @@ No ejecutar `reindex.py` contra el RPC anterior: la LFT puede agotar el tiempo. 
 
 ## Evidencia y cobertura pendiente
 
-Ver [reporte de carga](../../docs/AURORA_LEGAL_LOAD_20261222.md) y [PR 172](https://github.com/vivercan/aria27/pull/172). La carga no sustituye los catálogos de la interfaz; esa conexión requiere trabajo posterior fuera de este alcance. Los 28 documentos nuevos son fichas de preparación con citas, no 28 contratos listos para firmar. Los 36 cuerpos previos se conservaron íntegros y sus citas son contextuales, no un dictamen de cada cláusula.
+Ver [reporte actual y continuación](../../docs/AURORA_LEGAL_SUPPLEMENT_20261222.md), [corte anterior](../../docs/AURORA_LEGAL_LOAD_20261222.md) y [PR 172](https://github.com/vivercan/aria27/pull/172). La carga no sustituye los catálogos de la interfaz; esa conexión requiere trabajo posterior fuera de este alcance. Los 28 documentos nuevos son fichas de preparación con citas, no 28 contratos listos para firmar. Los 36 cuerpos previos se conservaron íntegros y sus citas son contextuales, no un dictamen de cada cláusula.

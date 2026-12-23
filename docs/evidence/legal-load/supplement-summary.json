@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-23T01:55:01.367783+00:00",
+  "local_time": "2026-12-22T19:55:01.367783-06:00",
+  "documents_before": 127,
+  "documents_after": 141,
+  "documents_added": 14,
+  "articles_before": 9050,
+  "articles_after": 12138,
+  "articles_added": 3088,
+  "state_entities_before": 15,
+  "state_entities_after": 29,
+  "state_documents": 53,
+  "nom_status": {
+    "vigencia_no_confirmada": 6,
+    "vigente": 38
+  },
+  "originals_read_back": 269,
+  "missing_source_url": 0,
+  "reviewed_rows": 0,
+  "error_events": 54,
+  "error_urls": 41,
+  "all_acceptance_criteria_met": false,
+  "technical_checks_passed": false
+}

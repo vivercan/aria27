@@ -77,14 +77,31 @@ def verify(client,directory):
     missing=[n for n in range(1,1011) if str(n) not in numbers]
     current_nom=client.rows('legal_nom_current')
     pending_nom=[r['code'] for r in current_nom if r['status']=='vigencia_no_confirmada']
+    nom_scope_checks=[]
+    for row in current_nom:
+        ev=row.get('evidence',{}).get('scope_span',{})
+        d=docs.get(ev.get('document_id'))
+        ok=bool(d and d['content_hash']==ev.get('source_hash') and
+                d['full_text'][ev['start']:ev['end']]==row.get('scope')==row.get('applies_to'))
+        ref=row.get('evidence',{}).get('status_reference')
+        reference_ok=None
+        if ref:
+            original=docs.get(ref.get('document_id'))
+            reference_ok=bool(original and original['content_hash']==ref.get('source_hash') and
+                              original['source_url']==ref.get('source_url') and ref.get('quote') and
+                              ref['quote'] in original['full_text'])
+        nom_scope_checks.append({'code':row['code'],'status':row['status'],'scope_ok':ok,
+                                 'status_reference_ok':reference_ok})
     counts={t:len(rows) for t,rows in tables.items()}
     counts['documents']=len(docs);counts['template_keys']=len({t['template_key'] for t in tables['template_catalog']})
     result={'checked_at':now(),'counts':counts,'missing_source_url':no_source,'invalid_hash':bad_hash,'reviewed_rows':reviewed,
         'article_substring_mismatches':mismatches,'lft_missing_numeric_articles':missing,'lft_353_enye_present':'353-Ñ' in numbers,
         'storage':storage,'template_bodies':body_checks,'citations':citation_checks,'searches':searches,'entities':entities,
-        'nom_status_pending':pending_nom,'all_raw_objects_read_back':len(storage)==len(objects) and all(s['ok'] for s in storage)}
+        'nom_status_pending':pending_nom,'nom_scope_checks':nom_scope_checks,
+        'all_raw_objects_read_back':len(storage)==len(objects) and all(s['ok'] for s in storage)}
     result['technical_checks_passed']=(no_source==bad_hash==reviewed==0 and not mismatches and not missing and '353-Ñ' in numbers and
         result['all_raw_objects_read_back'] and all(x['ok'] for x in body_checks+citation_checks) and all(x['expected_result'] for x in searches) and
+        all(x['scope_ok'] and x['status_reference_ok'] is not False for x in nom_scope_checks) and
         len(entities)==32 and all(e.get('centro_conciliacion') and e.get('tribunal') for e in entities.values()))
     result['all_acceptance_criteria_met']=False # Catalog vigency, CFCRL blank form and application tests require independent closure.
     write_json(directory/'verification.json',result)

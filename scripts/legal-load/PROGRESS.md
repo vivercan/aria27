@@ -1,5 +1,18 @@
 # AURORA RH · checkpoints de carga legal
 
+## Continuación verificada · 2026-12-22T19:55:01.367783-06:00
+
+- Documentos: 127 → 141; fragmentos: 9,050 → 12,138.
+- PDFs estatales: 39 → 53; entidades: 15 → 29/32.
+- NOM: 38 con respaldo documental de vigencia y 6 pendientes; 44 ámbitos literales comprobados.
+- 269/269 objetos recuperados; 128 cuerpos, 491 citas y 4 búsquedas comprobadas.
+- Reanudación sin duplicar IDs; 34 pruebas de cargador y 108 de Aurora aprobadas.
+- Pendientes: dos errores de índice, tres entidades sin PDF, seis vigencias NOM, versiones históricas y revisión/redacción jurídica.
+- Todo no_revisado; criterios integrales incumplidos.
+
+[Reporte actual](../../docs/AURORA_LEGAL_SUPPLEMENT_20261222.md).
+
+
 Corte 22/12/2026. Todos los contenidos no_revisado. Checkpoints históricos preservados; los conteos de etapas intermedias no sustituyen el reporte final.
 
 | Fase | Fecha UTC | Estado / detalles |

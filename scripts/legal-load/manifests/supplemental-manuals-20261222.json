@@ -1,0 +1,13 @@
+[
+  {
+    "url": "https://cilab.centrolaboral.gob.mx/wp-content/uploads/2024/12/MOP_CGCI_2024-.pdf",
+    "title": "CFCRL · Manual de Organización y Procedimientos de la Coordinación General de Conciliación Individual · 2024",
+    "jurisdiction": "MX",
+    "type": "manual_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "required_text": ["COORDINACIÓN GENERAL DE CONCILIACIÓN INDIVIDUAL", "MANUAL DE ORGANIZACIÓN Y PROCEDIMIENTOS"],
+    "expected_hash": "4d0b6738fcd26c1c26b72921e34c4476c56cae3050959b4b1aae46572be1113c",
+    "notes": "PDF oficial íntegro de 105 páginas. Texto obtenido por OCR automático español, sin corrección generativa y no revisado: puede contener errores de reconocimiento. Describe procedimientos y formatos generados por SINACOL; no se presenta como solicitud independiente en blanco. Fechas legales no normalizadas por falta de revisión."
+  }
+]

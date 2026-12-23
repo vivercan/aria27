@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 from archive import manifest, split_articles, reconstruction, sha, ROOT, OfficialFetcher
-from intake import records
+from intake import records, indexed_articles
 from nom_fields import scope_span
 
 def doc(text):
@@ -68,6 +68,12 @@ class IntakeTests(unittest.TestCase):
         self.assertIn(sha(self.data),first[1]['storage_path'])
     def test_mismatched_digest_rejected(self):
         with self.assertRaises(ValueError):records(self.entry,self.data,{**self.meta,'hash':'b'*64},self.text,False)
+    def test_manual_replay_does_not_index_cited_articles(self):
+        entry={**self.entry,'index_articles':False}
+        source,document,articles=records(entry,self.data,self.meta,self.text,True)
+        self.assertEqual(articles,[])
+        self.assertEqual(indexed_articles(entry,document),[])
+        self.assertTrue(document['ocr'])
 
 class NomFieldTests(unittest.TestCase):
     def test_contents_index_excluded(self):
@@ -84,6 +90,9 @@ class NomFieldTests(unittest.TestCase):
     def test_bundled_dof_standards_do_not_mix(self):
         text='NORMA Oficial Mexicana: NOM-013-STPS-1993.\n1.1 Campo de aplicación.\nEsta Norma aplica a la exposición de radiaciones no ionizantes.\n2. Referencias\nNORMA Oficial Mexicana: NOM-018-STPS-1993.\n1.1 Campo de aplicación.\nEsta Norma aplica a los vestidores y regaderas indicados.\n2. Referencias'
         self.assertNotIn('vestidores',scope_span(text,'NOM-013-STPS-1993')[2])
+    def test_replaced_norm_in_preamble_does_not_truncate(self):
+        text='NORMA Oficial Mexicana NOM-030-STPS-2009\nConsiderando la modificación de la\nNorma Oficial Mexicana NOM-030-STPS-2006\n2. Campo de aplicación\nLa presente Norma rige en todo el territorio nacional y aplica en todos los centros de trabajo.\n3. Definiciones'
+        self.assertIn('territorio nacional',scope_span(text,'NOM-030-STPS-2009')[2])
 class ManifestTests(unittest.TestCase):
     def test_every_content_row_has_provenance(self):
         for t in ('legal_sources','legal_documents','nom_catalog','authorities','salary_tables','overtime_rules','template_catalog','termination_rules'):

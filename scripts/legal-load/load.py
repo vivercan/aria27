@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-from archive import Client, OfficialFetcher, ROOT, manifest, write_json, now, sha, extract, split_articles
+from archive import Client, OfficialFetcher, ROOT, manifest, write_json, now, sha, extract
+from intake import indexed_articles
 
 def arguments():
     p=argparse.ArgumentParser()
@@ -20,6 +21,8 @@ def clean(row):
     return {k:v for k,v in row.items() if k not in ('tsv','created_at')}
 def main():
     args=arguments();phases=phases_for(args);mapping=manifest('phase-map')
+    intake_options={r['url']:r for name in ('supplemental-sources-20261222','supplemental-manuals-20261222')
+                    for r in manifest(name)}
     seeds={t:manifest(t) for t in ('legal_sources','legal_documents','nom_catalog','authorities',
                                   'salary_tables','overtime_rules','template_catalog','termination_rules')}
     for table,rows in seeds.items():
@@ -68,7 +71,7 @@ def main():
                     row={**clean(entry),'full_text':text,'ocr':ocr,'fetched_at':meta['fetched_at']}
                     client.upload(row['storage_path'],data,row['media_type'])
                     client.upsert('legal_documents',[row]);docs[row['id']]=row;verified_hashes.add(row['content_hash'])
-                    client.upsert('legal_articles',split_articles(row));count+=1
+                    client.upsert('legal_articles',indexed_articles(intake_options.get(row['source_url'],{}),row));count+=1
                 except Exception as e:fail(entry['source_url'],phase,e)
         tables={2:('nom_catalog','salary_tables','overtime_rules'),3:('authorities',),
                 4:('template_catalog',),5:('termination_rules',)}.get(phase,())

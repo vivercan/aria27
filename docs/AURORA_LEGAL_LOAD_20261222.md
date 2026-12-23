@@ -1,3 +1,5 @@
+> Corte histórico. La continuación y los conteos actuales están en [AURORA_LEGAL_SUPPLEMENT_20261222.md](AURORA_LEGAL_SUPPLEMENT_20261222.md).
+
 # AURORA RH · carga legal y documental · 22 de diciembre de 2026
 
 Corte de lectura de producción: **2026-12-22T12:59:45.672540-06:00** (America/Mexico_City). Estado general: **carga parcial verificable; criterios completos NO cumplidos**. Todos los registros permanecen `no_revisado`. No existe dictamen de abogado en esta entrega.

@@ -1,7 +1,6 @@
 """Append explicitly selected official originals. Never rewrites existing content."""
 import argparse
 import json
-import re
 import unicodedata
 import uuid
 from pathlib import Path
@@ -11,6 +10,10 @@ from archive import (Client, OfficialFetcher, ROOT, extract, split_articles,
 def normalized(text):
     return ' '.join(''.join(c for c in unicodedata.normalize('NFKD',text.casefold())
                             if not unicodedata.combining(c)).split())
+
+def indexed_articles(entry, document):
+    """Manuals keep full text without mistaking cited laws for their own articles."""
+    return split_articles(document) if entry.get('index_articles', True) else []
 
 def records(entry,data,meta,text,ocr):
     """Metadata is explicit; unknown legal dates remain NULL, never inferred."""
@@ -40,7 +43,7 @@ def records(entry,data,meta,text,ocr):
               'published_date':entry.get('published_date'),
               'storage_path':'legal-raw/originals/'+digest[:2]+'/'+digest+('.pdf' if pdf else '.html'),
               'full_text':text,'ocr':ocr,'media_type':'application/pdf' if pdf else 'text/html'}
-    articles=split_articles(document) if entry.get('index_articles',True) else []
+    articles=indexed_articles(entry,document)
     if entry.get('index_articles',True) and not articles:raise ValueError('No article headings identified')
     reconstruction(document,articles)
     return source,document,articles
@@ -71,7 +74,7 @@ def main():
                 if existing:
                     if existing[0]['full_text']!=text:raise ValueError('Extraction differs from existing version; no overwrite permitted')
                     # Replay uses original IDs and does not mutate human review metadata.
-                    document=existing[0];articles=split_articles(document)
+                    document=existing[0];articles=indexed_articles(entry,document)
                     if document['review_status']!='no_revisado':raise ValueError('Human-reviewed record left untouched')
                     source=client.rows('legal_sources',{'id':'eq.'+document['source_id']})[0]
                 client.upload(document['storage_path'],data,document['media_type'])

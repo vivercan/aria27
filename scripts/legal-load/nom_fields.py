@@ -11,12 +11,6 @@ NEXT=re.compile(r'(?m)^[ \t]*(\d+(?:\.\d+)*)[.]?[ \t]+\S')
 
 def scope_span(text,code=None):
     original=text
-    if code:
-        # A DOF PDF can contain several standards; stop at the next named standard.
-        active=False
-        for header in re.finditer(r'(?mi)^[ \t]*NORMA Oficial Mexicana[ :]*(NOM-\d{3}(?:-\d+)?-STPS-\d{4})',text):
-            if header[1].upper()==code:active=True
-            elif active:text=text[:header.start()];break
     candidates=[]
     for heading in HEADING.finditer(text):
         level=tuple(map(int,heading[1].split('.')));end=len(text)
@@ -32,6 +26,14 @@ def scope_span(text,code=None):
             candidates.append((start,end,body))
     distinct={re.sub(r'\s+',' ',r[2]) for r in candidates}
     if not candidates:raise ValueError('No unambiguous field-of-application body')
+    if len(distinct)>1 and code:
+        # Bundled DOF standards begin after the first operative body. References
+        # to a replaced standard in the preamble must not truncate the current one.
+        named=list(re.finditer(r'(?mi)^[ \t]*NORMA Oficial Mexicana[ :]*(NOM-\d{3}(?:-\d+)?-STPS-\d{4})',text))
+        if named and named[0][1].upper()==code:
+            boundary=next((h.start() for h in named if h.start()>candidates[0][1] and h[1].upper()!=code),len(text))
+            candidates=[c for c in candidates if c[1]<=boundary]
+            distinct={re.sub(r'\s+',' ',r[2]) for r in candidates}
     if len(distinct)>1:raise ValueError('Multiple different application bodies; manual review needed')
     start,end,body=candidates[-1]
     if original[start:end]!=body:raise ValueError('Scope is not an original slice')

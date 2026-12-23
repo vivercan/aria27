@@ -156,5 +156,34 @@
     ],
     "expected_hash": "fb08906ec66c311c3dd31ebe7884263a244fd94b31b1d8046534b5e3816b8a34",
     "notes": "Compilación gubernamental; debe cotejarse con el periódico oficial. No revisada por abogado."
+  },
+  {
+    "url": "https://www.congresotamaulipas.gob.mx/Parlamentario/Archivos/Leyes/Ley%20del%20Trabajo%20de%20los%20Servidores%20Publicos%2004-12-2026.pdf",
+    "jurisdiction": "MX-Tamaulipas",
+    "title": "Ley del Trabajo de los Servidores Públicos del Estado de Tamaulipas",
+    "required_text": [
+      "LEY DEL TRABAJO DE LOS SERVIDORES PÚBLICOS DEL ESTADO DE TAMAULIPAS"
+    ],
+    "expected_hash": "52a9b35a92e582b67c83210aa941e2eaefb5f10f9939509bb30fc4e78b5ce7ae",
+    "notes": "Compilación recuperada desde la ficha del Congreso; no revisada por abogado. Fecha de reforma anunciada en el portal: 04/12/2026; cotejo de aplicabilidad pendiente."
+  },
+  {
+    "url": "https://www.congresochihuahua2.gob.mx/biblioteca/codigos/archivosCodigos/9.pdf",
+    "title": "Código Administrativo del Estado de Chihuahua · incluye relaciones del Estado con sus trabajadores",
+    "jurisdiction": "MX-Chihuahua",
+    "type": "codigo_estatal",
+    "pdf": true,
+    "expected_hash": "3234d6bf08bf6a44a8483ca98237e1753d1844058e87b94c0191173f76e03575",
+    "required_text": [
+      "Código Administrativo",
+      "DE LAS RELACIONES DEL ESTADO CON SUS TRABAJADORES"
+    ],
+    "published_date": "1974-08-21",
+    "last_amendment": "2026-08-29",
+    "date_evidence": {
+      "published_date": "Publicado en el Periódico Oficial del Estado No. 67 del 21 de agosto de 1974",
+      "last_amendment": "Última Reforma POE 2026.08.29/No. 69"
+    },
+    "notes": "Código íntegro, no sólo el capítulo laboral burocrático. Contiene disposiciones expresamente derogadas y otros regímenes; no se interpreta su aplicabilidad. Recuperado del servidor oficial alterno del Congreso de Chihuahua."
   }
 ]
