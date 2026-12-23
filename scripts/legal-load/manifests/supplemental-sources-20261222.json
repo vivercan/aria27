@@ -1,0 +1,160 @@
+[
+  {
+    "url": "https://www.congresopuebla.gob.mx/index.php?Itemid=394&gid=122&option=com_docman&task=doc_download",
+    "jurisdiction": "MX-Puebla",
+    "title": "Ley de los Trabajadores al Servicio del Estado de Puebla",
+    "required_text": [
+      "LEY DE LOS TRABAJADORES AL SERVICIO DEL ESTADO"
+    ],
+    "expected_hash": "f81bb6d5ad94b5ec4f40062d732fb028e5a60ddab33d668ec7ba1a2de75df539",
+    "notes": "Compilación del portal gubernamental; no sustituye el periódico oficial. Fechas no identificadas con certeza permanecen nulas."
+  },
+  {
+    "url": "https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/ley/vig/leyvig083.pdf",
+    "jurisdiction": "MX-México",
+    "title": "Ley del Trabajo de los Servidores Públicos del Estado y Municipios de México",
+    "required_text": [
+      "LEY DEL TRABAJO"
+    ],
+    "expected_hash": "5f8e6fc5b58e3e406adf93ed75b96adca8563da5afc77feef8be1527b1955491",
+    "notes": "Compilación del portal gubernamental; no sustituye el periódico oficial. Fechas no identificadas con certeza permanecen nulas.",
+    "last_amendment": "2026-04-28",
+    "date_evidence": {
+      "last_amendment": "Última reforma POGG: 28 de abril de 2026."
+    }
+  },
+  {
+    "url": "https://site.legislaturaqueretaro.gob.mx/CloudPLQ/InvEst/Leyes/LEY-ID-040.pdf",
+    "jurisdiction": "MX-Querétaro",
+    "title": "Ley de los Trabajadores del Estado de Querétaro",
+    "required_text": [
+      "LEY DE LOS TRABAJADORES"
+    ],
+    "expected_hash": "685371880b57c85fff8baa16655b5988e94b13cc9ec302d0e6d2ba0bb611e06a",
+    "notes": "Compilación del portal gubernamental; no sustituye el periódico oficial. Fechas no identificadas con certeza permanecen nulas."
+  },
+  {
+    "url": "https://www.ordenjuridico.gob.mx/Documentos/Estatal/Michoacan/wo33287.pdf",
+    "jurisdiction": "MX-Michoacán",
+    "title": "Ley de los Trabajadores al Servicio del Estado de Michoacán de Ocampo y de sus Municipios",
+    "required_text": [
+      "LEY DE LOS TRABAJADORES"
+    ],
+    "expected_hash": "b2f989a533b5176f36b02f59cb9b8fbbcbebac68b8142137b32ba54c2de07ab6",
+    "notes": "VERSIÓN HISTÓRICA 2008. Recuperada del Orden Jurídico Nacional. No se acredita actualización a 2026; requiere cotejo con el Congreso estatal.",
+    "last_amendment": "2008-10-20",
+    "date_evidence": {
+      "last_amendment": "ÚLTIMA REFORMA PUBLICADA EN EL PERIODICO OFICIAL: 20 DE OCTUBRE DE 2008"
+    }
+  },
+  {
+    "url": "https://gestion.api.congresoson.gob.mx/assets/archivos/2026/03/qMRTW6TiqZ1ttILRU1EuXH3biN7g2C2.pdf",
+    "jurisdiction": "MX-Sonora",
+    "title": "Ley del Servicio Civil del Estado de Sonora",
+    "required_text": [
+      "LEY DEL SERVICIO CIVIL"
+    ],
+    "expected_hash": "d974c59c0301728171fa2e2ea7496be15fa88727a7cdbaa8fc858d8ed07f5c33",
+    "notes": "Compilación del portal gubernamental; no sustituye el periódico oficial. Fechas no identificadas con certeza permanecen nulas.",
+    "last_amendment": "2026-02-26",
+    "date_evidence": {
+      "last_amendment": "Decreto No. 94, B. O. No. 17, sección IX, de fecha 26 de febrero de 2026"
+    }
+  },
+  {
+    "url": "https://www.congresozac.gob.mx/63/ley%26cual%3D46%26tipo%3Dpdf",
+    "jurisdiction": "MX-Zacatecas",
+    "title": "Ley del Servicio Civil del Estado de Zacatecas",
+    "required_text": [
+      "LEY DEL SERVICIO CIVIL"
+    ],
+    "expected_hash": "8f5c54957fdf5ca836b232eb02baff9077fea7c39b1482d62090b9b8a2864a53",
+    "notes": "Compilación del portal gubernamental; no sustituye el periódico oficial. Fechas no identificadas con certeza permanecen nulas.",
+    "last_amendment": "2026-11-25",
+    "effective_date": "1996-09-14",
+    "date_evidence": {
+      "last_amendment": "Última actualización 25-11-2026 Decreto 662",
+      "effective_date": "TEXTO VIGENTE A PARTIR DEL 14 DE SEPTIEMBRE DE 1996"
+    }
+  },
+  {
+    "url": "https://documentos.congresoqroo.gob.mx/leyes/L159-XVIII-20261207-L1820261207200-Ley-de-los-Trabajadores-al-Serv.pdf",
+    "jurisdiction": "MX-Quintana Roo",
+    "title": "Ley de los Trabajadores al Servicio de los Poderes Legislativo, Ejecutivo y Judicial, de los Ayuntamientos y Organismos Descentralizados del Estado de Quintana Roo",
+    "required_text": [
+      "LEY DE LOS TRABAJADORES"
+    ],
+    "expected_hash": "6264c2370210dbb5cb176ca5f2e3633554c5132398a44d7faf8d90fc0fd15f83",
+    "notes": "Compilación gubernamental; debe cotejarse con el periódico oficial. No revisada por abogado.",
+    "last_amendment": "2026-12-07",
+    "date_evidence": {
+      "last_amendment": "Ultima reforma publicada en el Periódico Oficial del Estado de Quintana Roo el 07 de diciembre de 2026"
+    }
+  },
+  {
+    "url": "https://marcojuridico.morelos.gob.mx/documentos/2791/download",
+    "jurisdiction": "MX-Morelos",
+    "title": "Ley del Servicio Civil del Estado de Morelos",
+    "required_text": [
+      "LEY DEL SERVICIO CIVIL"
+    ],
+    "expected_hash": "17b5f449f5371df82aa8ce8cdada8af048cf0613145e0955079ec5150d44c410",
+    "notes": "Compilación gubernamental; debe cotejarse con el periódico oficial. No revisada por abogado.",
+    "last_amendment": "2026-03-02",
+    "date_evidence": {
+      "last_amendment": "Última Reforma: 02-03-2026"
+    }
+  },
+  {
+    "url": "https://congresosanluis.gob.mx/sites/default/files/unpload/legislacion/leyes/2026/03/Ley%20de%20los%20Trabajadores%20al_Servicio%20de%20las%20Instituciones%20P%C3%BAblicas%20del%20Estado%20(al%2025%20de%20marzo%20de%202026).pdf",
+    "jurisdiction": "MX-San Luis Potosí",
+    "title": "Ley de los Trabajadores al Servicio de las Instituciones Públicas del Estado de San Luis Potosí",
+    "required_text": [
+      "LEY DE LOS TRABAJADORES"
+    ],
+    "expected_hash": "9d448d1aa91401f09500c7632986c3a280306770dbf5f084e9efde6022f84a19",
+    "notes": "Compilación gubernamental; debe cotejarse con el periódico oficial. No revisada por abogado.",
+    "last_amendment": "2026-03-25",
+    "date_evidence": {
+      "last_amendment": "Fecha Ultima Reforma 25 DE MARZO DE 2026"
+    }
+  },
+  {
+    "url": "https://gaceta.congresosinaloa.gob.mx:3001/pdfs/leyes/Ley_57.pdf",
+    "jurisdiction": "MX-Sinaloa",
+    "title": "Ley de los Trabajadores al Servicio del Estado de Sinaloa",
+    "required_text": [
+      "LEY DE LOS TRABAJADORES"
+    ],
+    "expected_hash": "6ddf5b3cfb8aa8ab40a832924b275bf9eaf84de1f446cbcc9a16ddaeadba3010",
+    "notes": "Compilación gubernamental; debe cotejarse con el periódico oficial. No revisada por abogado.",
+    "last_amendment": "2026-09-04",
+    "date_evidence": {
+      "last_amendment": "Última reforma publicada en el P.O. No. 106 del 4 de septiembre de 2026."
+    }
+  },
+  {
+    "url": "https://www.ordenjuridico.gob.mx/Documentos/Estatal/Todos%20los%20Municipios/wo41949.pdf",
+    "jurisdiction": "MX-Guanajuato",
+    "title": "Ley del Trabajo de los Servidores Públicos al Servicio del Estado y de los Municipios de Guanajuato",
+    "required_text": [
+      "LEY DEL TRABAJO"
+    ],
+    "expected_hash": "ad51e17937936954e3a05ecc34af86570793e36a8f5dd994e721902de3c13038",
+    "notes": "VERSIÓN HISTÓRICA 2006. El portal legislativo anuncia reforma 29/06/2026 pero devolvió HTTP 503. No acredita vigencia a 2026.",
+    "last_amendment": "2006-08-29",
+    "date_evidence": {
+      "last_amendment": "ÚLTIMA REFORMA PUBLICADA EN EL PERIÓDICO OFICIAL: 138, TERCERA PARTE DE 29 DE AGOSTO DE 2006."
+    }
+  },
+  {
+    "url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/legislacion/Leyes/Documentos_PDF-Leyes/Ley%20para%20los%20Servidores%20P%C3%BAblicos%20del%20Estado%20de%20Jalisco%20y%20sus%20Municipios-130623.pdf",
+    "jurisdiction": "MX-Jalisco",
+    "title": "Ley para los Servidores Públicos del Estado de Jalisco y sus Municipios",
+    "required_text": [
+      "LEY PARA LOS SERVIDORES PÚBLICOS"
+    ],
+    "expected_hash": "fb08906ec66c311c3dd31ebe7884263a244fd94b31b1d8046534b5e3816b8a34",
+    "notes": "Compilación gubernamental; debe cotejarse con el periódico oficial. No revisada por abogado."
+  }
+]

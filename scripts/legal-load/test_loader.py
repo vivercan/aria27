@@ -2,6 +2,8 @@ import json
 import unittest
 from pathlib import Path
 from archive import manifest, split_articles, reconstruction, sha, ROOT, OfficialFetcher
+from intake import records
+from nom_fields import scope_span
 
 def doc(text):
     return {'id':'00000000-0000-0000-0000-000000000001','full_text':text,'content_hash':'a'*64,
@@ -34,6 +36,54 @@ class ParsingTests(unittest.TestCase):
     def test_identity_stable(self):
         d=doc('Artículo 1.- texto\n')
         self.assertEqual(split_articles(d),split_articles(d))
+    def test_table_of_contents_is_not_an_article(self):
+        rows=split_articles(doc('ARTÍCULO 1 ................................ 8\nARTÍCULO 2 ........ 9\nARTÍCULO 1\nTexto real\nARTÍCULO 2\nTexto final\n'))
+        self.assertEqual([(r['article_number'],r['occurrence']) for r in rows],[('1',1),('2',1)])
+    def test_compound_state_article_suffix(self):
+        rows=split_articles(doc('Artículo 46-bis-4.- texto\nARTICULO 35-Septies.- otro\n'))
+        self.assertEqual([r['article_number'] for r in rows],['46-Bis-4','35-Septies'])
+    def test_puebla_footnote_header(self):
+        rows=split_articles(doc('ARTÍCULO 1 1\nTexto real\nARTÍCULO 2\nOtro\n'))
+        self.assertEqual([r['article_number'] for r in rows],['1','2'])
+
+class IntakeTests(unittest.TestCase):
+    def setUp(self):
+        self.entry={'url':'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf',
+                    'title':'Ley de prueba','jurisdiction':'MX','required_text':['Ley de prueba']}
+        self.data=b'%PDF-original';self.meta={'hash':sha(self.data),'fetched_at':'2026-12-22T00:00:00Z'}
+        self.text='Ley de prueba\nArtículo 1.- contenido\n'
+    def test_wrong_document_rejected(self):
+        with self.assertRaises(ValueError):records(self.entry,self.data,self.meta,'Documento ajeno',False)
+    def test_unknown_dates_stay_null(self):
+        s,d,a=records(self.entry,self.data,self.meta,self.text,False)
+        self.assertIsNone(d['effective_date']);self.assertIsNone(d['last_amendment'])
+        self.assertTrue(all(r['review_status']=='no_revisado' for r in [s,d,*a]))
+    def test_date_without_quote_rejected(self):
+        with self.assertRaises(ValueError):records({**self.entry,'last_amendment':'2026-01-01'},self.data,self.meta,self.text,False)
+    def test_quote_not_in_original_rejected(self):
+        with self.assertRaises(ValueError):records({**self.entry,'last_amendment':'2026-01-01','date_evidence':{'last_amendment':'Primero de enero de 2026'}},self.data,self.meta,self.text,False)
+    def test_ids_and_storage_are_deterministic(self):
+        first=records(self.entry,self.data,self.meta,self.text,False)
+        self.assertEqual(first,records(self.entry,self.data,self.meta,self.text,False))
+        self.assertIn(sha(self.data),first[1]['storage_path'])
+    def test_mismatched_digest_rejected(self):
+        with self.assertRaises(ValueError):records(self.entry,self.data,{**self.meta,'hash':'b'*64},self.text,False)
+
+class NomFieldTests(unittest.TestCase):
+    def test_contents_index_excluded(self):
+        text='2. Campo de aplicación\n3. Referencias\n1. Objetivo\nUn objetivo.\n2. Campo de aplicación\nEsta Norma aplica a todos los centros de trabajo indicados.\n3. Referencias\nOtras normas.'
+        start,end,body=scope_span(text)
+        self.assertEqual(body,'Esta Norma aplica a todos los centros de trabajo indicados.')
+        self.assertEqual(text[start:end],body)
+    def test_subclauses_and_exceptions_preserved(self):
+        text='2. Campo de aplicación\n2.1 Esta Norma aplica a los centros indicados.\n2.2 Esta Norma no aplica a los casos exceptuados.\n3. Referencias\nTexto.'
+        self.assertIn('2.2 Esta Norma no aplica',scope_span(text)[2])
+    def test_ambiguous_bodies_rejected(self):
+        text='2. Campo de aplicación\nEsta Norma aplica al sector primero indicado.\n3. Referencias\n2. Campo de aplicación\nEsta Norma aplica al sector segundo indicado.\n3. Referencias'
+        with self.assertRaises(ValueError):scope_span(text)
+    def test_bundled_dof_standards_do_not_mix(self):
+        text='NORMA Oficial Mexicana: NOM-013-STPS-1993.\n1.1 Campo de aplicación.\nEsta Norma aplica a la exposición de radiaciones no ionizantes.\n2. Referencias\nNORMA Oficial Mexicana: NOM-018-STPS-1993.\n1.1 Campo de aplicación.\nEsta Norma aplica a los vestidores y regaderas indicados.\n2. Referencias'
+        self.assertNotIn('vestidores',scope_span(text,'NOM-013-STPS-1993')[2])
 class ManifestTests(unittest.TestCase):
     def test_every_content_row_has_provenance(self):
         for t in ('legal_sources','legal_documents','nom_catalog','authorities','salary_tables','overtime_rules','template_catalog','termination_rules'):

@@ -174,12 +174,23 @@ def extract(data,cache):
     return '\n\f\n'.join(pages),ocr
 
 # Case-sensitive headers avoid lowercase references inside paragraphs.
-NUMERIC=re.compile(r'(?m)^[ \t]*(?:Artículo|Articulo|ARTÍCULO|ARTICULO)[ \t]+(\d+)(?:[oº°])?(?:[ \t]*-[ \t]*([A-ZÑ]))?(?:[ \t]+(Bis|BIS|Ter|TER|Quáter|QUÁTER|Quinquies|Sexies|Septies|Octies|Nonies|Decies))?(?=[ \t]*(?:[.\-:–—]|\r?$))')
+LATIN=r'(?:Bis|BIS|bis|Ter|TER|ter|Quáter|QUÁTER|quáter|Quater|QUATER|quater|Quinquies|QUINQUIES|Sexies|SEXIES|Septies|SEPTIES|Octies|OCTIES|Nonies|NONIES|Decies|DECIES)'
+NUMERIC=re.compile(r'(?m)^[ \t]*(?:Artículo|Articulo|ARTÍCULO|ARTICULO)[ \t]+(?P<number>\d+)(?:[oº°])?(?P<suffix>(?:[ \t]*-[ \t]*(?:'+LATIN+r'|[A-ZÑ])(?:[ \t]*-[ \t]*\d+)?|[ \t]+'+LATIN+r'))?(?=[ \t]*(?:[.\-:–—]|(?:\d+[ \t]*)?\r?$))')
 ORDINAL=re.compile(r'(?m)^[ \t]*(?:Artículo[ \t]+)?(ÚNICO|Único|Primero|PRIMERO|Segundo|SEGUNDO|Tercero|TERCERO|Cuarto|CUARTO|Quinto|QUINTO|Sexto|SEXTO|Séptimo|SÉPTIMO|Octavo|OCTAVO|Noveno|NOVENO|Décimo|DÉCIMO)(?=[ \t]*[.\-:–—])')
 def split_articles(doc):
     text=doc['full_text'];trans=re.search(r'(?m)^[ \t]*TRANSITORIOS[ \t]*$',text)
     boundary=trans.start() if trans else len(text)
-    headers=[(m.start(),m.group(1)+(('-'+m.group(2)) if m.group(2) else '')+((' '+m.group(3).title()) if m.group(3) else '')) for m in NUMERIC.finditer(text)]
+    headers=[]
+    for m in NUMERIC.finditer(text):
+        line=text[m.start():text.find('\n',m.start()) if '\n' in text[m.start():] else len(text)]
+        # Index/table-of-contents entries are not operative article text.
+        if re.search(r'\.{3,}\s*\d+\s*$',line):continue
+        suffix=m.group('suffix') or ''
+        suffix=re.sub(r'\s*-\s*','-',suffix.strip()).title()
+        if suffix and not suffix.startswith('-'):suffix=' '+suffix
+        # Single-letter suffixes retain legal capitals (including Ñ).
+        suffix=re.sub(r'^-([a-zñ])$',lambda x:'-'+x[1].upper(),suffix)
+        headers.append((m.start(),m.group('number')+suffix))
     headers.extend((m.start(),m.group(1).title()) for m in ORDINAL.finditer(text) if m.start()>=boundary)
     headers.sort();out=[];seen={}
     for index,(start,number) in enumerate(headers):
