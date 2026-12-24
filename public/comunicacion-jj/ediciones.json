@@ -1,5 +1,55 @@
 [
   {
+    "fecha": "2026-12-24",
+    "entradas": [
+      {
+        "id": "findchats",
+        "nombre": "FindChats",
+        "titulo": "Recupera la respuesta exacta entre tres historiales de IA",
+        "resuelve": "Busca una frase en las exportaciones de ChatGPT, Claude y Gemini desde Chrome.",
+        "breve": "El índice funciona sin conexión después de importar los historiales. Puedes saltar del resultado al mensaje de origen. La tienda registra la versión 1.31.4 el 23 de diciembre.",
+        "prueba": "Escribimos una cadena sin coincidencias en la demo pública y el contador pasó a cero chats. La importación de historiales personales queda sin probar.",
+        "limite": "Requiere Chrome y los archivos exportados de cada servicio. Una conversación ausente del índice no aparecerá en los resultados.",
+        "nivel": "A",
+        "categoria": "Plataformas",
+        "idioma": "Guía en inglés",
+        "region": "Región sin verificar",
+        "url": "https://getfindchats.com/",
+        "fuente": "https://news.ycombinator.com/item?id=51036499"
+      },
+      {
+        "id": "trama",
+        "nombre": "Trama",
+        "titulo": "Corrige un paso del plan antes de que Claude Code edite archivos",
+        "resuelve": "Revisa qué pasos propone el agente y pide un cambio puntual antes de aprobar el trabajo.",
+        "breve": "La versión 0.5.0 permite corregir un paso y consultar el modelo y el esfuerzo utilizados.",
+        "prueba": "Comprobamos las notas de versión, los instaladores y el plan de ejemplo del editor. Ejecución con Claude Code sin probar.",
+        "limite": "Necesitas Claude Code configurado. Para revisar los comandos individualmente, utiliza el modo de confirmación manual.",
+        "nivel": "A",
+        "categoria": "Desarrollo",
+        "idioma": "Guía en inglés",
+        "region": "Región sin verificar",
+        "url": "https://github.com/marciocadev/trama",
+        "fuente": "https://github.com/marciocadev/trama/releases/tag/v0.5.0",
+        "lanzamiento": "2026-12-24"
+      },
+      {
+        "id": "voyager-animacion-3d",
+        "nombre": "OpenAI Voyager",
+        "titulo": "Consulta cómo se crea y edita una animación 3D con GPT-Ada",
+        "resuelve": "Muestra un flujo de animación editable para equipos de producción.",
+        "breve": "La demostración es pública. El acceso anticipado a los modelos está limitado a organizaciones seleccionadas.",
+        "prueba": "Sin probar",
+        "limite": "Descártalo como herramienta de producción inmediata si tu organización carece de acceso a Voyager.",
+        "nivel": "C",
+        "categoria": "Audio y video",
+        "idioma": "Presentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://openai.com/index/animating-worlds/"
+      }
+    ]
+  },
+  {
     "fecha": "2026-12-23",
     "entradas": [
       {

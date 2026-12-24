@@ -4,6 +4,22 @@
     "hasta": "2026-12-27",
     "entradas": [
       {
+        "nombre": "FindChats · Busca en tres historiales locales",
+        "fecha": "2026-12-23",
+        "uso": "La tienda fecha esta actualización el 23. El índice local permite localizar un mensaje entre conversaciones exportadas.",
+        "url": "https://chromewebstore.google.com/detail/findchats/gmcbjonnojkdchgepncdihhemdndohcf",
+        "editor": "Arunkumar Sri Sailapathi",
+        "version": "1.31.4"
+      },
+      {
+        "nombre": "Trama · Corrige un paso del plan",
+        "fecha": "2026-12-24",
+        "uso": "Revisa qué pasos propone el agente y pide un cambio puntual antes de aprobar el trabajo.",
+        "url": "https://github.com/marciocadev/trama/releases/tag/v0.5.0",
+        "editor": "marciocadev",
+        "version": "v0.5.0"
+      },
+      {
         "nombre": "OpenCode · Exporta una revisión y comprueba qué quedó pendiente",
         "fecha": "2026-12-22",
         "uso": "Guarda en Markdown o JSON una conversación completa con el agente.",
