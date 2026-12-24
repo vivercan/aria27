@@ -1,0 +1,40 @@
+{
+  "id": "dpl_GxyUfb1qzEfwFcBdjk9Vuwy3bCEz",
+  "name": "aria-jjcrm27",
+  "url": "aria-jjcrm27-ig9mmzgte-fx-4e44875e.vercel.app",
+  "type": "LAMBDAS",
+  "state": "READY",
+  "createdAt": 1798140358865,
+  "creator": {
+    "uid": "DfWgQ1dGf92KwTUd8hoVMW7d",
+    "username": "juanviverosv-2106"
+  },
+  "project": {
+    "id": "prj_RROumHa9clv96zSuDA9M56knAHzI",
+    "name": "aria-jjcrm27",
+    "framework": "nextjs"
+  },
+  "meta": {
+    "githubCommitRef": "main",
+    "githubCommitSha": "5c2588f23f194bf7ecded00999c390adfea26d7a",
+    "githubCommitMessage": "Publish AURORA sourced legal archive and cited draft catalog (#172)\n\nAURORA: archivo legal con fuentes, búsqueda y 64 modelos PDF/Word",
+    "githubRepo": "aria27",
+    "githubOrg": "vivercan"
+  },
+  "alias": [
+    "aria.jjcrm27.com",
+    "aurora.jjcrm27.com",
+    "aria-jjcrm27.vercel.app",
+    "aria-jjcrm27-fx-4e44875e.vercel.app",
+    "aria-jjcrm27-git-main-fx-4e44875e.vercel.app"
+  ],
+  "target": "production",
+  "regions": [
+    "iad1"
+  ],
+  "buildingAt": 1798140359756,
+  "ready": 1798140426631,
+  "readyState": "READY",
+  "source": "git",
+  "aliasError": null
+}

@@ -50,7 +50,7 @@ def main():
             data = r.json()
             rows.extend(data['items'])
             if data['next'] is None:
-                record(mode + '_pagination', len(rows) == data['total'] == len({x['id'] for x in rows}),
+                record(mode + '_pagination', len(rows) == data['total'] == len({x['id'] for x in rows}) and 'no-store' in r.headers.get('Cache-Control', ''),
                        rows=len(rows), total=data['total'], private_cache='no-store' in r.headers.get('Cache-Control', ''))
                 return rows
             offset = data['next']
@@ -61,7 +61,7 @@ def main():
         record('unauthenticated_' + path.split('?')[0], r.status_code == 401, status=r.status_code)
     templates = get('/api/aurora/templates').json()
     included, official = templates.get('included', []), templates.get('official', [])
-    record('template_catalog', len(included) == 64 and len(official) == 6 and not templates.get('catalog_error'),
+    record('template_catalog', len(included) == 64 and len(official) == 6 and not templates.get('catalog_error') and all(t['review_status'] == 'borrador' for t in included),
            included=len(included), official=len(official), custom_count=templates.get('total'),
            all_drafts=all(t['review_status'] == 'borrador' for t in included))
     docs = pages('documents')

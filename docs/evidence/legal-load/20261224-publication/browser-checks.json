@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-24",
+  "timezone": "America/Mexico_City",
+  "url": "https://aurora.jjcrm27.com/aurora-rh",
+  "environment": "Chrome, navegador remoto; no dispositivo físico del usuario",
+  "method": "Inicio de sesión normal y controles visibles; observaciones de accesibilidad y eventos de descarga",
+  "tested_by": "Codex",
+  "production_commit": "5c2588f23f194bf7ecded00999c390adfea26d7a",
+  "checks": [
+    {"name": "Inicio de sesión normal", "ok": true, "observed": "Panel Inicio de Aurora; menú de módulos visible"},
+    {"name": "Catálogo actual", "ok": true, "observed": "64 machotes incluidos; búsqueda teletrabajo con tres modelos"},
+    {"name": "Usar modelo nuevo", "ok": true, "observed": "Contrato de teletrabajo, campos de captura, vista previa, fuente y marca no revisado; 47 campos pendientes"},
+    {"name": "Descarga PDF desde interfaz", "ok": true, "observed": "Evento download recibido y mensaje Documento descargado en PDF"},
+    {"name": "Descarga Word desde interfaz", "ok": true, "observed": "Evento download recibido y mensaje Documento descargado en Word editable"},
+    {"name": "Búsqueda en Biblioteca legal", "ok": true, "observed": "prima de antigüedad devolvió 60 coincidencias, incluido Ley Federal del Trabajo · Artículo 162"},
+    {"name": "Leer artículo archivado", "ok": true, "observed": "Artículo 162, texto principal, fuente Diputados y nota de extracción no revisada"},
+    {"name": "NOM", "ok": true, "observed": "44 fichas con estado documentado en la fuente"},
+    {"name": "Filtro de autoridades", "ok": true, "observed": "Estado de México devuelve centros federales Naucalpan/Toluca y locales Ecatepec/Texcoco/Tlalnepantla/Toluca"}
+  ],
+  "created_business_records": 0,
+  "sent_messages": 0,
+  "signed_or_submitted_legal_documents": 0,
+  "limitations": ["No prueba un teléfono o lector biométrico físico", "No acredita revisión jurídica ni operación completa de un expediente"]
+}

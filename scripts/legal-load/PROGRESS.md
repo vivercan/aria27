@@ -1,5 +1,18 @@
 # AURORA RH · checkpoints de carga legal
 
+## Continuación de contenido · 2026-12-24T13:18:45-06:00
+
+- 152 documentos (131 PDF, 21 HTML), 12,924 fragmentos y 188 fuentes; Hidalgo y Michoacán recientes más lineamientos CFCRL incorporados.
+- 28 fichas sustituidas por modelos desarrollados: 56 PDF/Word nuevos; 36 modelos anteriores conservados. Catálogo actual 64 modelos y 6 originales, 190 versiones históricas totales.
+- Reanudación: 56/56 retomados, cero nuevas versiones, cero fallos.
+- Producción: 336/336 hashes, 184 cuerpos, 637 citas, 44 ámbitos NOM y cuatro búsquedas comprobados; 0 fuentes vacías en 14,130 filas.
+- Directorio: 526 autoridades, 32/32 entidades con centro y tribunal. 57 PDF estatales en 31 entidades, incluidas copias históricas.
+- Pendientes: consolidaciones estatales recientes (Guanajuato 503), texto burocrático local CDMX, blanco oficial CFCRL y revisión humana. Todos no_revisado.
+- PR 172 fusionado; producción READY con commit 5c2588f2. 31/31 pruebas API públicas autenticadas y 9 comprobaciones de interfaz Chrome remota; PDF y Word descargados desde la pantalla.
+- CI: 696/696 aplicación, 47/47 cargador, 128/128 exportaciones, typecheck/lint/build pasan. No se prueba dispositivo físico ni revisión jurídica.
+
+[Informe de publicación](../../docs/AURORA_LEGAL_PUBLICATION_20261224.md) · [Evidencia](../../docs/evidence/legal-load/20261224-publication/production-verification.json).
+
 ## Continuación verificada · 2026-12-24T10:51:43.820817-06:00
 
 - PLATIICA autorizado expresamente; seis fichas oficiales archivadas y seis estados NOM confirmados. 44 códigos con estado documentado; cero pendientes de estado en el catálogo.
