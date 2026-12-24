@@ -1,5 +1,49 @@
 [
   {
+    "id": "02ce25cc-ec39-55c6-b195-4c2cb95a2d33",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-106.pdf",
+    "fetched_at": "2026-12-24T16:42:23.092304+00:00",
+    "content_hash": "cdca0d021ea200a0ba5af6999a811ae86947a346d6c1b29b290b5d53622a419d",
+    "source_content_hash": "c8b18978aff04e1d1da67f13f64aab027c6293ec85615e46cbbacab4de7ccdcd",
+    "jurisdiction": "MX",
+    "effective_date": null,
+    "last_amendment": null,
+    "review_status": "no_revisado",
+    "notes": "Ámbito copiado literalmente de la sección operativa; índice de contenido excluido. No revisado por abogado. Vigencia contrastada con ficha oficial PLATIICA; revisión humana pendiente.",
+    "code": "NOM-106-STPS-1994",
+    "title": "NOM-106-STPS-1994",
+    "dof_date": "1996-01-11",
+    "status": "vigente",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-106.pdf",
+    "scope": "Esta Norma Oficial Mexicana establece las especificaciones que debe cumplir el producto denominado \npolvo químico seco tipo BC, a base de bicarbonato de sodio, destinado para uso en extintores como \nagente extinguidor de fuegos B y C y sus métodos de prueba correspondientes, para ser utilizados en \nconatos de incendio de los centros de trabajo. \nNota: Esta Norma no es aplicable a equipos desechables.",
+    "applies_to": "Esta Norma Oficial Mexicana establece las especificaciones que debe cumplir el producto denominado \npolvo químico seco tipo BC, a base de bicarbonato de sodio, destinado para uso en extintores como \nagente extinguidor de fuegos B y C y sus métodos de prueba correspondientes, para ser utilizados en \nconatos de incendio de los centros de trabajo. \nNota: Esta Norma no es aplicable a equipos desechables.",
+    "evidence": {
+      "scope_span": {
+        "end": 3320,
+        "start": 2917,
+        "literal": true,
+        "document_id": "89fd99b7-b474-5416-96b1-001f1f402977",
+        "source_hash": "c8b18978aff04e1d1da67f13f64aab027c6293ec85615e46cbbacab4de7ccdcd"
+      },
+      "catalog_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/g_5.html",
+      "catalog_hash": "2aada9b4fe469da53acf42e9e267c2f35ed47d003d4aa351f9b843a8d17b0f91",
+      "status_basis": "Ficha oficial PLATIICA, Secretaría de Economía. Fuente autorizada el 24/12/2026.",
+      "status_reference": {
+        "basis": "Estado expresamente declarado por el catálogo oficial PLATIICA; no es revisión de abogado.",
+        "quote": "Clave de la Norma: NOM-106-STPS-1994 Título de la Norma: Seguridad  Agentes extinguidores  Polvo químico seco tipo BC, a base de bicarbonato de sodio Estado de la Norma: Vigente Fecha de publicación en el DOF: 11/1/1996 Fecha de entrada en vigor: 12/1/1996",
+        "char_end": 1362,
+        "char_start": 1104,
+        "checked_at": "2026-12-24T16:38:11.957241+00:00",
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/nom-106-stps-1994/",
+        "document_id": "a4a2863a-ea04-50be-85d2-ebd2d3ea061a",
+        "source_hash": "9ead84f9de3cac5aedb049030ccc5ff143c025ce91a9c3faa0af6f141501405c",
+        "literal_status": "Vigente"
+      },
+      "publication_header": "1      DIARIO OFICIAL Jueves 11 Enero 1996 \n \nNORMA Oficial Mexicana NOM-106-STPS-1994, Seguridad-Agentes extinguidores-Polvo químico seco tipo \nBC, a base de bicarbonato de sodio. \nAl margen un sello con el Escudo Nacional, que dice: Estados Unidos Mexicanos.- Secretaría del Trabajo \ny Previsión Social. \nNORMA OFICIAL MEXICANA NOM-106-STPS-1994, SEGURIDAD-AGENTES EXTINGUIDORES-\nPOLVO QUIMICO SECO TIPO BC, A BASE DE BICARBONATO DE SODIO. \nJAVIER BONILLA GARCIA, Secretario del Trabajo y Prevision Social, con fundamento en los artículos \n16, 40 fracciones I y XI de la Ley Orgánica de la Administración Pública Federal; 512, 523 fracción I, 524 y \n527 último párrafo de la Ley Federal del Trabajo; 3o. fracción XI, 38 fracción II, 40 fracciones I y VII, 41, \n43 a 47, 52 y 62 a 64 de la Ley Federal sobre Metrología y Normalización; 2o., 3o. y 5o. del Reglamento \nGeneral de Seguridad e Higiene en el Trabajo y 5o. y 22o. fracciones I, XV y XVIII del Reglamento Interior \nde la Secretaría del Tra",
+      "original_downloaded": true
+    }
+  },
+  {
     "id": "04885a0f-e172-5db6-ab82-22948627e465",
     "source_url": "https://www.stps.gob.mx/bp/secciones/conoce/areas_atencion/areas_atencion/seguridad_salud/normatividad/g_5.html",
     "fetched_at": "2026-12-22T02:32:39.893573+00:00",
@@ -22,6 +66,50 @@
       "catalog_url": "https://www.stps.gob.mx/bp/secciones/conoce/areas_atencion/areas_atencion/seguridad_salud/normatividad/g_5.html",
       "catalog_hash": "6490aa5bf80cab0fe3410a388a2c40ae90e05762f2ef77fed79bf4f135839a17",
       "original_downloaded": false
+    }
+  },
+  {
+    "id": "08082ab8-1aa8-5eb1-ab59-daade5f7a86b",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-101.pdf",
+    "fetched_at": "2026-12-24T16:42:07.16674+00:00",
+    "content_hash": "daad04bb3b699136647d15cfb467036a9e7d354038a4c5c849afdf3ba65665c8",
+    "source_content_hash": "46ce8fde6a936e6d6c23fc1d7e11d3eca77a2ff01744cb802d0025361d68d14d",
+    "jurisdiction": "MX",
+    "effective_date": null,
+    "last_amendment": null,
+    "review_status": "no_revisado",
+    "notes": "Ámbito copiado literalmente de la sección operativa; índice de contenido excluido. No revisado por abogado. Vigencia contrastada con ficha oficial PLATIICA; revisión humana pendiente.",
+    "code": "NOM-101-STPS-1994",
+    "title": "NOM-101-STPS-1994",
+    "dof_date": "1996-01-08",
+    "status": "vigente",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-101.pdf",
+    "scope": "Esta Norma establece las especificaciones y métodos de prueba para el funcionamiento de los \nextintores a base de espuma química que serán utilizados para combatir conatos de incendio clase B en \nlos centros de trabajo.",
+    "applies_to": "Esta Norma establece las especificaciones y métodos de prueba para el funcionamiento de los \nextintores a base de espuma química que serán utilizados para combatir conatos de incendio clase B en \nlos centros de trabajo.",
+    "evidence": {
+      "scope_span": {
+        "end": 3035,
+        "start": 2816,
+        "literal": true,
+        "document_id": "6d5180ac-34dc-5898-ad99-9935eb1e86f6",
+        "source_hash": "46ce8fde6a936e6d6c23fc1d7e11d3eca77a2ff01744cb802d0025361d68d14d"
+      },
+      "catalog_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/g_5.html",
+      "catalog_hash": "2aada9b4fe469da53acf42e9e267c2f35ed47d003d4aa351f9b843a8d17b0f91",
+      "status_basis": "Ficha oficial PLATIICA, Secretaría de Economía. Fuente autorizada el 24/12/2026.",
+      "status_reference": {
+        "basis": "Estado expresamente declarado por el catálogo oficial PLATIICA; no es revisión de abogado.",
+        "quote": "Clave de la Norma: NOM-101-STPS-1994 Título de la Norma: Seguridad  Extintores a base de espuma química Estado de la Norma: Vigente Fecha de publicación en el DOF: 8/1/1996 Fecha de entrada en vigor: 9/1/1996",
+        "char_end": 1313,
+        "char_start": 1104,
+        "checked_at": "2026-12-24T16:38:07.880842+00:00",
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/nom-101-stps-1994/",
+        "document_id": "25506868-a887-5fda-a0b2-d8e4fe60bde0",
+        "source_hash": "ebda19e467f5be1a8ba339dc058ab9f7402d56cac06e05d17340be4a0874ced0",
+        "literal_status": "Vigente"
+      },
+      "publication_header": "1      DIARIO OFICIAL Lunes 08 Enero 1996 \n \n \nNORMA Oficial Mexicana NOM-101-STPS-1994, Seguridad-Extintores a base de espuma química. \n \nAl margen un sello con el Escudo Nacional, que dice: Estados Unidos Mexicanos.- Secretaría del Trabajo \ny Previsión Social. \nNORMA OFICIAL MEXICANA NOM-101-STPS-1994, SEGURIDAD-EXTINTORES A BASE DE \nESPUMA QUIMICA. \nJAVIER BONILLA GARCIA, Secretario del Trabajo y Previsión Social, con fundamento en los artículos \n16, 40 fracciones I y XI de la Ley Orgánica de la Administración Pública Federal; 512, 523 fracción I, 524 y \n527 último párrafo, de la Ley Federal del Trabajo; 3o. fracción XI, 38 fracción II, 40 fracciones I y VII, 41, \n43 a 47, 52 y 62 a 64, de la Ley Federal sobre Metrología y Normalización; 2o., 3o. y 5o. del Reglamento \nGeneral de Seguridad e Higiene en el Trabajo; y 5o. y 22 fracciones I, XV y XVIII del Reglamento Interior \nde la Secretaría del Trabajo y Previsión Social, y \nCONSIDERANDO \nQue con fecha 21 de junio de 1994, en cumplim",
+      "original_downloaded": true
     }
   },
   {
@@ -384,6 +472,50 @@
       "catalog_hash": "508574a0f305962cb6d9051225850cf116b190e51fe3df0827f640a2e02f2299",
       "status_basis": "Incluida en el listado oficial consultado; sin dictamen de vigencia.",
       "publication_header": "Miércoles 20 de julio de 2016 DIARIO OFICIAL (Primera Sección)      \nSECRETARIA DEL TRABAJO Y PREVISION SOCIAL \nNORMA Oficial Mexicana NOM-034-STPS-2016, Condiciones de seguridad para el acceso y desarrollo de \nactividades de trabajadores con discapacidad en los centros de trabajo. \nAl margen un sello con el Escudo Nacional, que dice: Estados Unidos Mexicanos.- Secretaría del Trabajo y \nPrevisión Social. \nJESÚS ALFONSO NAVARRETE PRIDA, Secretario del Trabajo y Previsión Social, con fundamento en los \nartículos 40, fracciones I y XI, de la Ley Orgánica de la Administración Pública Federal; 512, 523, fracción I, \n524 y 527, último párrafo, de la Ley Federal del Trabajo; 1o., 3o., fracción XI, 38, fracción II, 40, fracción VII, \n41, 47, fracción IV, 51, primer párrafo, 62, 68 y 87, de la Ley Federal sobre Metrología y Normalización; 28 del \nReglamento de la Ley Federal sobre Metrología y Normalización; 5o., fracción III, 7, fracciones I, VI, VII, XI y \nXII, 8, fracciones I, VI, VIII y XI,"
+    }
+  },
+  {
+    "id": "1666ecd0-db88-569e-8ab3-027dddccac3f",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-102.pdf",
+    "fetched_at": "2026-12-24T16:42:11.142325+00:00",
+    "content_hash": "fc8806a53cab8045104459b57c201419ac0bc1cc6d317c73d6f3b40e74ab180d",
+    "source_content_hash": "4a1c6e7d7225999b0f5666c0b1f8110358d844802600da80fe58570496469f40",
+    "jurisdiction": "MX",
+    "effective_date": null,
+    "last_amendment": null,
+    "review_status": "no_revisado",
+    "notes": "Ámbito copiado literalmente de la sección operativa; índice de contenido excluido. No revisado por abogado. Vigencia contrastada con ficha oficial PLATIICA; revisión humana pendiente.",
+    "code": "NOM-102-STPS-1994",
+    "title": "NOM-102-STPS-1994",
+    "dof_date": "1996-01-10",
+    "status": "vigente",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-102.pdf",
+    "scope": "Esta Norma Oficial Mexicana establece las especificaciones y métodos de prueba que deben cumplir \nlos recipientes destinados para extintores a base de bióxido de carbono, aplicándose también para los \nrecipientes de aluminio que sean utilizados para conatos de incendio, en los centros de trabajo.",
+    "applies_to": "Esta Norma Oficial Mexicana establece las especificaciones y métodos de prueba que deben cumplir \nlos recipientes destinados para extintores a base de bióxido de carbono, aplicándose también para los \nrecipientes de aluminio que sean utilizados para conatos de incendio, en los centros de trabajo.",
+    "evidence": {
+      "scope_span": {
+        "end": 3353,
+        "start": 3056,
+        "literal": true,
+        "document_id": "55a72d66-f39c-52ec-b603-cb96c087668d",
+        "source_hash": "4a1c6e7d7225999b0f5666c0b1f8110358d844802600da80fe58570496469f40"
+      },
+      "catalog_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/g_5.html",
+      "catalog_hash": "2aada9b4fe469da53acf42e9e267c2f35ed47d003d4aa351f9b843a8d17b0f91",
+      "status_basis": "Ficha oficial PLATIICA, Secretaría de Economía. Fuente autorizada el 24/12/2026.",
+      "status_reference": {
+        "basis": "Estado expresamente declarado por el catálogo oficial PLATIICA; no es revisión de abogado.",
+        "quote": "Clave de la Norma: NOM-102-STPS-1994 Título de la Norma: Seguridad  Extintores contra incendio a base de bióxido de carbono  Parte 1: recipientes Estado de la Norma: Vigente Fecha de publicación en el DOF: 10/1/1996 Fecha de entrada en vigor: 11/1/1996",
+        "char_end": 1358,
+        "char_start": 1104,
+        "checked_at": "2026-12-24T16:38:08.859103+00:00",
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/nom-102-stps-1994/",
+        "document_id": "83a9228f-aee5-5e4b-ab4e-f6e6391aba4a",
+        "source_hash": "3f8d1851ca89d49f642f66b4ecc7b5202f6325ea77ac40378d4e22358952d74b",
+        "literal_status": "Vigente"
+      },
+      "publication_header": "1      DIARIO OFICIAL Miércoles 10 Enero 1996 \n \nSECRETARIA DEL TRABAJO Y PREVISION SOCIAL \nNORMA Oficial Mexicana NOM-102-STPS-1994, Seguridad-Extintores contra incendio a base de bióxido de \ncarbono-Parte 1: Recipientes. \n \nAl margen un sello con el Escudo Nacional, que dice: Estados Unidos Mexicanos.- Secretaría del Trabajo \ny Previsión Social. \nNORMA OFICIAL MEXICANA NOM-102-STPS-1994, SEGURIDAD - EXTINTORES CONTRA \nINCENDIO A BASE DE BIOXIDO DE CARBONO - PARTE 1: RECIPIENTES \nJAVIER BONILLA GARCIA, Secretario del Trabajo y Previsión Social, con fundamento en los artículos \n16, 40 fracciones I y XI de la Ley Orgánica de la Administración Pública Federal; 512, 523 fracción I, 524 y \n527 último párrafo de la Ley Federal del Trabajo; 3o. fracción XI, 38 fracción II, 40 fracciones I y VII, 41, \n43 a 47, 52 y 62 a 64 de la Ley Federal sobre Metrología y Normalización; 2o., 3o. y 5o. del Reglamento \nGeneral de Seguridad e Higiene en el Trabajo; y 5o. y 22o. fracciones I, XV y XVIII, del ",
+      "original_downloaded": true
     }
   },
   {
@@ -1521,6 +1653,50 @@
       "catalog_hash": "508574a0f305962cb6d9051225850cf116b190e51fe3df0827f640a2e02f2299",
       "status_basis": "Incluida en el listado oficial consultado; sin dictamen de vigencia.",
       "publication_header": "32      DIARIO OFICIAL                       Lunes 10 de abril de 2000 \n \nSECRETARIA DEL TRABAJO Y PREVISION SOCIAL \nNORMA Oficial Mexicana NOM-014-STPS-2000, Exposición laboral a presiones ambientales  \nanormales-Condiciones de seguridad e higiene. \nAl margen un sello con el Escudo Nacional, que dice: Estados Unidos Mexicanos.- Secretaría del Trabajo  \ny Previsión Social. \nNORMA OFICIAL MEXICANA NOM-014-STPS-2000, EXPOSICION LABORAL A PRESIONES AMBIENTALES \nANORMALES-CONDICIONES DE SEGURIDAD E HIGIENE \nMARIANO PALACIOS ALCOCER, Secretario del Trabajo y Previsión Social, con fundamento en los \nartículos 16 y 40 fracciones I y XI de la Ley Orgánica de la Administración Pública Federal; 512, 523 \nfracción I, 524 y 527 último párrafo de la Ley Federal del Trabajo; 3o. fracción XI, 38 fracción II, 40 \nfracción VII, 41, 43 a 47 y 52 de la Ley Federal sobre Metrología y Normalización; 3o., 4o. y 35 del \nReglamento Federal de Seguridad, Higiene y Medio Ambiente de Trabajo; y 3o., 5o. y 22 fra"
+    }
+  },
+  {
+    "id": "7292acf4-f3f2-533d-b1bf-071ab8084682",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-103.pdf",
+    "fetched_at": "2026-12-24T16:42:15.117609+00:00",
+    "content_hash": "1c5827738f88696515a94c37a29ae1c2ee973950c8f64ed297d81fc70e8bd80b",
+    "source_content_hash": "008433c7db00f2792253087ebb9a8d9181213dd5fcc70e1494261324efc12eec",
+    "jurisdiction": "MX",
+    "effective_date": null,
+    "last_amendment": null,
+    "review_status": "no_revisado",
+    "notes": "Ámbito copiado literalmente de la sección operativa; índice de contenido excluido. No revisado por abogado. Vigencia contrastada con ficha oficial PLATIICA; revisión humana pendiente.",
+    "code": "NOM-103-STPS-1994",
+    "title": "NOM-103-STPS-1994",
+    "dof_date": "1996-01-10",
+    "status": "vigente",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-103.pdf",
+    "scope": "Esta Norma Oficial Mexicana establece las especificaciones mínimas de seguridad que deben cumplir \nlos extintores contra incendio a base de agua con presión contenida, incluido el uso de aditivos \nespumantes y otros utilizados para aumentar su efectividad, para fuego clase A y B que serán utilizados \npara combatir conatos de incendio, en los centros de trabajo.",
+    "applies_to": "Esta Norma Oficial Mexicana establece las especificaciones mínimas de seguridad que deben cumplir \nlos extintores contra incendio a base de agua con presión contenida, incluido el uso de aditivos \nespumantes y otros utilizados para aumentar su efectividad, para fuego clase A y B que serán utilizados \npara combatir conatos de incendio, en los centros de trabajo.",
+    "evidence": {
+      "scope_span": {
+        "end": 3245,
+        "start": 2882,
+        "literal": true,
+        "document_id": "18560e52-0333-5a58-ac90-bec51d9a7397",
+        "source_hash": "008433c7db00f2792253087ebb9a8d9181213dd5fcc70e1494261324efc12eec"
+      },
+      "catalog_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/g_5.html",
+      "catalog_hash": "2aada9b4fe469da53acf42e9e267c2f35ed47d003d4aa351f9b843a8d17b0f91",
+      "status_basis": "Ficha oficial PLATIICA, Secretaría de Economía. Fuente autorizada el 24/12/2026.",
+      "status_reference": {
+        "basis": "Estado expresamente declarado por el catálogo oficial PLATIICA; no es revisión de abogado.",
+        "quote": "Clave de la Norma: NOM-103-STPS-1994 Título de la Norma: Seguridad  Extintores contra incendio a base de agua con presión contenida Estado de la Norma: Vigente Fecha de publicación en el DOF: 10/1/1996 Fecha de entrada en vigor: 11/1/1996",
+        "char_end": 1343,
+        "char_start": 1104,
+        "checked_at": "2026-12-24T16:38:09.849787+00:00",
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/nom-103-stps-1994/",
+        "document_id": "7dc146c1-2d2e-52d7-beb0-589506001fef",
+        "source_hash": "bebcd3317a63ba1981d89b8b203544a229f2cc8ef671ac682be17fee073089a2",
+        "literal_status": "Vigente"
+      },
+      "publication_header": "20      DIARIO OFICIAL Miércoles 10 Enero 1996 \n \nNORMA Oficial Mexicana NOM-103-STPS-1994, Seguridad-Extintores contra incendio a base de agua con \npresión contenida. \nAl margen un sello con el Escudo Nacional, que dice: Estados Unidos Mexicanos.- Secretaría del Trabajo \ny Previsión Social. \nNORMA OFICIAL MEXICANA NOM-103-STPS-1994, SEGURIDAD-EXTINTORES CONTRA \nINCENDIO A BASE DE AGUA CON PRESION CONTENIDA. \nJAVIER BONILLA GARCIA, Secretario del Trabajo y Previsión Social, con fundamento en los artículos \n16, 40, fracciones I y XI, de la Ley Orgánica de la Administración Pública Federal; 512, 523 fracción I, 524 \ny 527 último párrafo, de la Ley Federal del Trabajo; 3o. fracción XI, 38 fracción II, 40 fracciones I y VII, 41, \n43 a 47, 52 y 62 a 64, de la Ley Federal sobre Metrología y Normalización; 2o., 3o. y 5o. del Reglamento \nGeneral de Seguridad e Higiene en el Trabajo; y 5o. y 22o., fracciones I, XV y XVIII, del Reglamento \nInterior de la Secretaría del Trabajo y Previsión Social",
+      "original_downloaded": true
     }
   },
   {
@@ -2950,6 +3126,50 @@
     }
   },
   {
+    "id": "d9947c60-c254-5d76-a0d5-37b389f0d27c",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-104.pdf",
+    "fetched_at": "2026-12-24T16:42:19.119864+00:00",
+    "content_hash": "c9caaada4c69a0a6ce6426cc187fcb99ebee82cb8e0f13b50b7d022814f6d0cd",
+    "source_content_hash": "2600afa87781955b4749517151b0b7421f85ac955a9defb2108be702f87fb71f",
+    "jurisdiction": "MX",
+    "effective_date": null,
+    "last_amendment": null,
+    "review_status": "no_revisado",
+    "notes": "Ámbito copiado literalmente de la sección operativa; índice de contenido excluido. No revisado por abogado. Vigencia contrastada con ficha oficial PLATIICA; revisión humana pendiente.",
+    "code": "NOM-104-STPS-2001",
+    "title": "NOM-104-STPS-2001",
+    "dof_date": "2002-04-17",
+    "status": "vigente",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-104.pdf",
+    "scope": "Esta Norma rige en todo el territorio nacional y aplica a los fabricantes, importadores y comercializadores \nde polvo químico seco tipo ABC a base de fosfato mono amónico.",
+    "applies_to": "Esta Norma rige en todo el territorio nacional y aplica a los fabricantes, importadores y comercializadores \nde polvo químico seco tipo ABC a base de fosfato mono amónico.",
+    "evidence": {
+      "scope_span": {
+        "end": 4725,
+        "start": 4554,
+        "literal": true,
+        "document_id": "4e31f3c3-44f7-5965-a10e-1a7d3e516f2b",
+        "source_hash": "2600afa87781955b4749517151b0b7421f85ac955a9defb2108be702f87fb71f"
+      },
+      "catalog_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/g_5.html",
+      "catalog_hash": "2aada9b4fe469da53acf42e9e267c2f35ed47d003d4aa351f9b843a8d17b0f91",
+      "status_basis": "Ficha oficial PLATIICA, Secretaría de Economía. Fuente autorizada el 24/12/2026.",
+      "status_reference": {
+        "basis": "Estado expresamente declarado por el catálogo oficial PLATIICA; no es revisión de abogado.",
+        "quote": "Clave de la Norma: NOM-104-STPS-2001 Título de la Norma: Agentes extinguidores  Polvo quimico seco tipo ABC a base de fosfato mono amonico Estado de la Norma: Vigente Fecha de publicación en el DOF: 17/4/2002 Fecha de entrada en vigor: 16/6/2002",
+        "char_end": 1350,
+        "char_start": 1104,
+        "checked_at": "2026-12-24T16:38:10.887225+00:00",
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/NOM-104-STPS-2001/",
+        "document_id": "82ba4cc7-3c9d-5867-ab0d-f7a113da01f3",
+        "source_hash": "efdeb18ab75fa8bb67c70508964a7107ce064480dca265ba9c28e9d520e0d1d3",
+        "literal_status": "Vigente"
+      },
+      "publication_header": "Miércoles 17 de abril de 2002 DIARIO OFICIAL (Primera Sección)       \n \nSECRETARIA DEL TRABAJO Y PREVISION SOCIAL \nNORMA Oficial Mexicana NOM-104-STPS-2001, Agentes extinguidores-Polvo químico seco tipo ABC a base de \nfosfato mono amónico. \nAl margen un sello con el Escudo Nacional, que dice: Estados Unidos Mexicanos.- Secretaría del Trabajo y \nPrevisión Social. \nCARLOS MARIA ABASCAL CARRANZA, Secretario del Trabajo y Previsión Social, con fundamento en los \nartículos 16 y 40 fracciones I y XI de la Ley Orgánica de la Administración Pública Federal; 512, 523 fracción I, \n524 y 527 último párrafo de la Ley Federal del Trabajo; 3o. fracción XI, 38 fracción II, 40 fracción VII, 41, 43 a \n47 y 52 de la Ley Federal sobre Metrología y Normalización; 28 y 34 del Reglamento de la Ley Federal sobre \nMetrología y Normalización; 3o., 4o. y 13 del Reglamento Federal de Seguridad, Higiene y Medio Ambiente de \nTrabajo; 3o., 5o. y 22 fracciones III, VIII y XVII del Reglamento Interior de la Secretarí",
+      "original_downloaded": true
+    }
+  },
+  {
     "id": "da921c41-b3d5-552c-8fe8-57375e9e53d7",
     "source_url": "https://asinom.stps.gob.mx/upload/nom/44.pdf",
     "fetched_at": "2026-12-22T02:22:46.823412+00:00",
@@ -3136,6 +3356,50 @@
       "catalog_hash": "508574a0f305962cb6d9051225850cf116b190e51fe3df0827f640a2e02f2299",
       "status_basis": "Incluida en el listado oficial consultado; sin dictamen de vigencia.",
       "publication_header": "Lunes 31 de mayo de 1999 DIARIO OFICIAL  \n \nSECRETARIA DEL TRABAJO Y PREVISION SOCIAL \nNORMA Oficial Mexicana NOM-004-STPS-1999, Sistemas de protección y dispositivos de seguridad en la \nmaquinaria y equipo que se utilice en los centros de trabajo. \nAl margen un sello con el Escudo Nacional, que dice: Estados Unidos Mexicanos.- Secretaría del Trabajo y \nPrevisión Social. \nNORMA OFICIAL MEXICANA NOM-004-STPS-1999, SISTEMAS DE PROTECCION Y DISPOSITIVOS \nDE SEGURIDAD EN LA MAQUINARIA Y EQUIPO QUE SE UTILICE EN LOS CENTROS DE TRABAJO \nMARIANO PALACIOS ALCOCER, Secretario del Trabajo y Previsión Social, con fundamento en los \nartículos 16 y 40 fracciones I y XI de la Ley Orgánica de la Administración Pública Federal; 512, 523 fracción I, \n524 y 527 último párrafo de la Ley Federal del Trabajo; 3o. fracción XI, 38 fracción II, 40 fracción VII, 41, 43 a \n47 y 52 de la Ley Federal sobre Metrología y Normalización; 3o., 4o. y 35 del Reglamento Federal de \nSeguridad, Higiene y Medio Ambiente de "
+    }
+  },
+  {
+    "id": "e2effa8f-0a96-5a6e-8425-f67e97b8aa14",
+    "source_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-100.pdf",
+    "fetched_at": "2026-12-24T16:42:03.140248+00:00",
+    "content_hash": "aa54c21d568a6aebded0b998386854a326e4f5699ed2c58109417df2698053a3",
+    "source_content_hash": "8cc996d37572f998150522f3a8a644ac5197ae063ee1b1d09673d61201b7db64",
+    "jurisdiction": "MX",
+    "effective_date": null,
+    "last_amendment": null,
+    "review_status": "no_revisado",
+    "notes": "Ámbito copiado literalmente de la sección operativa; índice de contenido excluido. No revisado por abogado. Vigencia contrastada con ficha oficial PLATIICA; revisión humana pendiente.",
+    "code": "NOM-100-STPS-1994",
+    "title": "NOM-100-STPS-1994",
+    "dof_date": "1996-01-08",
+    "status": "vigente",
+    "url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/normas/Nom-100.pdf",
+    "scope": "Esta Norma Oficial Mexicana establece las especificaciones de seguridad que deben cumplir los \nextintores contra fuegos clases A, B y C con presión contenida de nitrógeno o gases inertes secos y que \nusan como agente extinguidor el polvo químico seco, para combatir conatos de incendio en los centros de \ntrabajo. \nNota: esta Norma no se aplica a equipos desechables.",
+    "applies_to": "Esta Norma Oficial Mexicana establece las especificaciones de seguridad que deben cumplir los \nextintores contra fuegos clases A, B y C con presión contenida de nitrógeno o gases inertes secos y que \nusan como agente extinguidor el polvo químico seco, para combatir conatos de incendio en los centros de \ntrabajo. \nNota: esta Norma no se aplica a equipos desechables.",
+    "evidence": {
+      "scope_span": {
+        "end": 3620,
+        "start": 3253,
+        "literal": true,
+        "document_id": "6cd6c0ba-60d3-5474-abea-b3b5c991de18",
+        "source_hash": "8cc996d37572f998150522f3a8a644ac5197ae063ee1b1d09673d61201b7db64"
+      },
+      "catalog_url": "https://www.stps.gob.mx/bp/secciones/dgsst/normatividad/g_5.html",
+      "catalog_hash": "2aada9b4fe469da53acf42e9e267c2f35ed47d003d4aa351f9b843a8d17b0f91",
+      "status_basis": "Ficha oficial PLATIICA, Secretaría de Economía. Fuente autorizada el 24/12/2026.",
+      "status_reference": {
+        "basis": "Estado expresamente declarado por el catálogo oficial PLATIICA; no es revisión de abogado.",
+        "quote": "Clave de la Norma: NOM-100-STPS-1994 Título de la Norma: Seguridad  Extintores contra incendio a base de polvo químico seco con presión contenida  Especificaciones Estado de la Norma: Vigente Fecha de publicación en el DOF: 8/1/1996 Fecha de entrada en vigor: 9/1/1996",
+        "char_end": 1374,
+        "char_start": 1104,
+        "checked_at": "2026-12-24T16:38:07.165076+00:00",
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/nom-100-stps-1994/",
+        "document_id": "f7529e6a-2d86-5d10-a279-886752d7012e",
+        "source_hash": "883bacede7ffd3309009b30bfe9a6cf28742f3a2712ecac8b6cfd69228b3260f",
+        "literal_status": "Vigente"
+      },
+      "publication_header": "1      DIARIO OFICIAL Lunes 08 Enero 1996 \n \nSECRETARIA DEL TRABAJO Y PREVISION SOCIAL \nNORMA Oficial Mexicana NOM-100-STPS-1994, Seguridad-Extintores contra incendio a base de polvo \nquímico seco con presión contenida-Especificaciones. \n \nAl margen un sello con el Escudo Nacional, que dice: Estados Unidos Mexicanos.- Secretaría del Trabajo \ny Previsión Social. \nNORMA OFICIAL MEXICANA NOM-100-STPS-1994, SEGURIDAD-EXTINTORES CONTRA \nINCENDIO A BASE DE POLVO QUIMICO SECO CON PRESION CONTENIDA - ESPECIFICACIONES. \nJAVIER BONILLA GARCIA, Secretario del Trabajo y Previsión Social, con fundamento en los artículos \n16, 40 fracciones I y XI de la Ley Orgánica de la Administración Pública Federal; 512, 523 fracción I, 524 y \n527 último párrafo, de la Ley Federal del Trabajo; 3o. fracción XI, 38 fracción II, 40 fracciones I y VII, 41, \n43 a 47, 52 y 62 a 64 de la Ley Federal sobre Metrología y Normalización; 2o., 3o. y 5o. del Reglamento \nGeneral de Seguridad e Higiene en el Trabajo, y 5o. y 22o",
+      "original_downloaded": true
     }
   },
   {

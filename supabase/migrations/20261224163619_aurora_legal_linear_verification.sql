@@ -1,15 +1,17 @@
--- PENDING: not yet applied; the executor disconnected before final verification.
+-- Literal reconstruction before atomic reindex. Originals and human review are preserved.
 begin;
-set local lock_timeout='5s';
+set local lock_timeout='3s';
+set local statement_timeout='30s';
 create or replace function public.aurora_legal_reindex(document uuid, expected_hash text, items jsonb)
-returns integer language plpgsql security invoker set search_path=public,pg_catalog as $$
+returns integer language plpgsql security invoker set search_path=public,pg_catalog set statement_timeout='30s' set lock_timeout='3s' as $$
 declare original text; original_url text; reconstructed text; n integer;
 begin
  select full_text,source_url into original,original_url from legal_documents
  where id=document and content_hash=expected_hash for update;
  if not found then raise exception 'Document/hash mismatch'; end if;
  if jsonb_typeof(items) is distinct from 'array' then raise exception 'Expected article array'; end if;
- if exists(select 1 from legal_articles where document_id=document and review_status<>'no_revisado') then
+ if exists(select 1 from legal_documents where id=document and review_status<>'no_revisado') or
+    exists(select 1 from legal_articles where document_id=document and review_status<>'no_revisado') then
    raise exception 'Human-reviewed articles cannot be replaced'; end if;
  if jsonb_array_length(items)=0 then
    if exists(select 1 from legal_articles where document_id=document) then raise exception 'Empty replacement rejected'; end if;

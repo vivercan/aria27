@@ -4,6 +4,8 @@ from pathlib import Path
 from archive import manifest, split_articles, reconstruction, sha, ROOT, OfficialFetcher
 from intake import records, indexed_articles
 from nom_fields import scope_span
+from nom_status import enrich as enrich_status, status_evidence
+from reindex import prepare, signature
 
 def doc(text):
     return {'id':'00000000-0000-0000-0000-000000000001','full_text':text,'content_hash':'a'*64,
@@ -93,6 +95,55 @@ class NomFieldTests(unittest.TestCase):
     def test_replaced_norm_in_preamble_does_not_truncate(self):
         text='NORMA Oficial Mexicana NOM-030-STPS-2009\nConsiderando la modificación de la\nNorma Oficial Mexicana NOM-030-STPS-2006\n2. Campo de aplicación\nLa presente Norma rige en todo el territorio nacional y aplica en todos los centros de trabajo.\n3. Definiciones'
         self.assertIn('territorio nacional',scope_span(text,'NOM-030-STPS-2009')[2])
+class ReindexTests(unittest.TestCase):
+    def sample(self):
+        d=doc('cabecera\nArtículo 1.- literal ñ\nArtículo 2.- final\n')
+        d.update(source_url='https://www.diputados.gob.mx/example.pdf',review_status='no_revisado')
+        return d,split_articles(d)
+    def test_reviewed_document_rejected(self):
+        d,rows=self.sample();d['review_status']='revisado_abogado'
+        with self.assertRaises(ValueError):prepare(d,rows)
+    def test_reviewed_article_rejected(self):
+        d,rows=self.sample();rows[0]['review_status']='revisado_abogado'
+        with self.assertRaises(ValueError):prepare(d,rows)
+    def test_manual_without_index_rejected(self):
+        d,_=self.sample()
+        with self.assertRaises(ValueError):prepare(d,[])
+    def test_exact_preparation_is_idempotent(self):
+        d,rows=self.sample();new,payload=prepare(d,rows)
+        self.assertEqual(signature(rows),signature(new))
+        self.assertEqual(''.join(r['gap_before']+r['text']+r['tail_after'] for r in payload),d['full_text'])
+
+class NomStatusTests(unittest.TestCase):
+    def sample(self):
+        row={'id':'old','code':'NOM-100-STPS-1994','dof_date':'1996-01-08','status':'vigencia_no_confirmada',
+             'review_status':'no_revisado','source_url':'https://www.stps.gob.mx/original.pdf',
+             'source_content_hash':'a'*64,'evidence':{'scope_span':{'literal':True}},'notes':'Literal'}
+        d=doc('Clave de la Norma: NOM-100-STPS-1994 Título de la Norma: X Estado de la Norma: Vigente Fecha de publicación en el DOF: 8/1/1996 Información general')
+        d.update(source_url='https://platiica.economia.gob.mx/normalizacion/nom-100-stps-1994/',review_status='no_revisado')
+        return row,d
+    def test_explicit_status_and_original_preserved(self):
+        row,d=self.sample();new=enrich_status(row,d)
+        self.assertEqual(new['status'],'vigente')
+        self.assertEqual(new['source_content_hash'],row['source_content_hash'])
+        self.assertEqual(new['evidence']['scope_span'],row['evidence']['scope_span'])
+        self.assertEqual(new['review_status'],'no_revisado')
+    def test_replay_does_not_create_version(self):
+        row,d=self.sample();new=enrich_status(row,d)
+        self.assertIsNone(enrich_status(new,d))
+    def test_wrong_code_rejected(self):
+        row,d=self.sample();d['full_text']=d['full_text'].replace('NOM-100','NOM-101')
+        with self.assertRaises(ValueError):status_evidence(row,d)
+    def test_date_conflict_rejected(self):
+        row,d=self.sample();row['dof_date']='1996-01-09'
+        with self.assertRaises(ValueError):status_evidence(row,d)
+    def test_human_review_never_changed(self):
+        row,d=self.sample();row['review_status']='revisado_abogado'
+        with self.assertRaises(ValueError):enrich_status(row,d)
+    def test_future_cancellation_is_not_current_status(self):
+        row,d=self.sample();d['full_text']=d['full_text'].replace('Estado de la Norma: Vigente','Se cancelará esta norma')
+        with self.assertRaises(ValueError):status_evidence(row,d)
+
 class ManifestTests(unittest.TestCase):
     def test_every_content_row_has_provenance(self):
         for t in ('legal_sources','legal_documents','nom_catalog','authorities','salary_tables','overtime_rules','template_catalog','termination_rules'):

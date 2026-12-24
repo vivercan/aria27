@@ -1,4 +1,4 @@
-> Corte histórico. La continuación y los conteos actuales están en [AURORA_LEGAL_SUPPLEMENT_20261222.md](AURORA_LEGAL_SUPPLEMENT_20261222.md).
+> Corte histórico. El estado y los conteos posteriores están en [AURORA_LEGAL_CONTINUATION_20261224.md](AURORA_LEGAL_CONTINUATION_20261224.md).
 
 # AURORA RH · carga legal y documental · 22 de diciembre de 2026
 

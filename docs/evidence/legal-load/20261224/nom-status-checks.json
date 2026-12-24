@@ -1,0 +1,102 @@
+{
+  "applied": {
+    "checked_at": "2026-12-24T16:42:25.064679+00:00",
+    "applied": true,
+    "checks": [
+      {
+        "code": "NOM-100-STPS-1994",
+        "changed": true,
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/nom-100-stps-1994/",
+        "source_hash": "883bacede7ffd3309009b30bfe9a6cf28742f3a2712ecac8b6cfd69228b3260f",
+        "checked_at": "2026-12-24T16:42:05.058042+00:00"
+      },
+      {
+        "code": "NOM-101-STPS-1994",
+        "changed": true,
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/nom-101-stps-1994/",
+        "source_hash": "ebda19e467f5be1a8ba339dc058ab9f7402d56cac06e05d17340be4a0874ced0",
+        "checked_at": "2026-12-24T16:42:09.067188+00:00"
+      },
+      {
+        "code": "NOM-102-STPS-1994",
+        "changed": true,
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/nom-102-stps-1994/",
+        "source_hash": "3f8d1851ca89d49f642f66b4ecc7b5202f6325ea77ac40378d4e22358952d74b",
+        "checked_at": "2026-12-24T16:42:13.057936+00:00"
+      },
+      {
+        "code": "NOM-103-STPS-1994",
+        "changed": true,
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/nom-103-stps-1994/",
+        "source_hash": "bebcd3317a63ba1981d89b8b203544a229f2cc8ef671ac682be17fee073089a2",
+        "checked_at": "2026-12-24T16:42:17.059029+00:00"
+      },
+      {
+        "code": "NOM-104-STPS-2001",
+        "changed": true,
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/NOM-104-STPS-2001/",
+        "source_hash": "efdeb18ab75fa8bb67c70508964a7107ce064480dca265ba9c28e9d520e0d1d3",
+        "checked_at": "2026-12-24T16:42:21.075000+00:00"
+      },
+      {
+        "code": "NOM-106-STPS-1994",
+        "changed": true,
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/nom-106-stps-1994/",
+        "source_hash": "9ead84f9de3cac5aedb049030ccc5ff143c025ce91a9c3faa0af6f141501405c",
+        "checked_at": "2026-12-24T16:42:25.063633+00:00"
+      }
+    ],
+    "changed": 6,
+    "errors": []
+  },
+  "resume": {
+    "checked_at": "2026-12-24T16:44:35.652638+00:00",
+    "applied": true,
+    "checks": [
+      {
+        "code": "NOM-100-STPS-1994",
+        "changed": false,
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/nom-100-stps-1994/",
+        "source_hash": "883bacede7ffd3309009b30bfe9a6cf28742f3a2712ecac8b6cfd69228b3260f",
+        "checked_at": "2026-12-24T16:44:25.649145+00:00"
+      },
+      {
+        "code": "NOM-101-STPS-1994",
+        "changed": false,
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/nom-101-stps-1994/",
+        "source_hash": "ebda19e467f5be1a8ba339dc058ab9f7402d56cac06e05d17340be4a0874ced0",
+        "checked_at": "2026-12-24T16:44:27.652293+00:00"
+      },
+      {
+        "code": "NOM-102-STPS-1994",
+        "changed": false,
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/nom-102-stps-1994/",
+        "source_hash": "3f8d1851ca89d49f642f66b4ecc7b5202f6325ea77ac40378d4e22358952d74b",
+        "checked_at": "2026-12-24T16:44:29.631140+00:00"
+      },
+      {
+        "code": "NOM-103-STPS-1994",
+        "changed": false,
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/nom-103-stps-1994/",
+        "source_hash": "bebcd3317a63ba1981d89b8b203544a229f2cc8ef671ac682be17fee073089a2",
+        "checked_at": "2026-12-24T16:44:31.636446+00:00"
+      },
+      {
+        "code": "NOM-104-STPS-2001",
+        "changed": false,
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/NOM-104-STPS-2001/",
+        "source_hash": "efdeb18ab75fa8bb67c70508964a7107ce064480dca265ba9c28e9d520e0d1d3",
+        "checked_at": "2026-12-24T16:44:33.612236+00:00"
+      },
+      {
+        "code": "NOM-106-STPS-1994",
+        "changed": false,
+        "source_url": "https://platiica.economia.gob.mx/normalizacion/nom-106-stps-1994/",
+        "source_hash": "9ead84f9de3cac5aedb049030ccc5ff143c025ce91a9c3faa0af6f141501405c",
+        "checked_at": "2026-12-24T16:44:35.650542+00:00"
+      }
+    ],
+    "changed": 0,
+    "errors": []
+  }
+}

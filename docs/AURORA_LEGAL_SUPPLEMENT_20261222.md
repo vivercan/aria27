@@ -1,3 +1,5 @@
+> Corte histórico. El estado y los conteos posteriores están en [AURORA_LEGAL_CONTINUATION_20261224.md](AURORA_LEGAL_CONTINUATION_20261224.md).
+
 # AURORA RH · complemento de carga legal · 22 de diciembre de 2026
 
 Corte de producción: **2026-12-22T19:55:01.367783-06:00**. Datos de backend comprobados por lectura posterior; carga integral **incompleta**. Todos los contenidos siguen `no_revisado`. No se modificaron diseño, multitenencia, asistente ni motor de cálculo.

@@ -1,5 +1,21 @@
 # AURORA RH · checkpoints de carga legal
 
+## Continuación verificada · 2026-12-24T10:51:43.820817-06:00
+
+- PLATIICA autorizado expresamente; seis fichas oficiales archivadas y seis estados NOM confirmados. 44 códigos con estado documentado; cero pendientes de estado en el catálogo.
+- Migración 20261224163619 aplicada. LFT y Coahuila reindexados; originales conservados y 6 solicitudes inválidas rechazadas sin cambios.
+- Documentos: 141 → 149; fragmentos: 12,138 → 12,596; cero discrepancias literales.
+- PDFs estatales: 53 → 55; entidades: 29 → 31/32. Tlaxcala corte junio 2026; Hidalgo histórico 2022. Autoridades: 526 en 32 entidades.
+- 277/277 objetos, 128 cuerpos, 491 citas, 44 ámbitos NOM y cuatro búsquedas comprobados en producción.
+- Reanudación sin duplicar; 44 pruebas del cargador y 684 de aplicación (incluye 108 Aurora) aprobadas; typecheck/lint pasan con 534 advertencias.
+- 0 source_url vacíos en 13,740 registros de contenido; 0 revisados por abogado.
+- Pendientes: 28 fichas que no son machotes completos, blanco CFCRL, consolidaciones estatales recientes, identificación de texto burocrático local CDMX y conexión del archivo con la interfaz fuera de este alcance.
+- technical_checks_passed=true; all_acceptance_criteria_met=false. 58 eventos históricos de error en 43 URLs.
+
+[Reporte actual](../../docs/AURORA_LEGAL_CONTINUATION_20261224.md) · [Evidencia](../../docs/evidence/legal-load/20261224/production-verification.json).
+
+Los checkpoints anteriores se conservan como historial; no describen el estado actual.
+
 ## Continuación verificada · 2026-12-22T19:55:01.367783-06:00
 
 - Documentos: 127 → 141; fragmentos: 9,050 → 12,138.

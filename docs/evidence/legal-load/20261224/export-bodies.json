@@ -1,0 +1,770 @@
+[
+  {
+    "template_key": "fonacot-descuentos",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.557132+00:00"
+  },
+  {
+    "template_key": "revision-nomina",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.557612+00:00"
+  },
+  {
+    "template_key": "solicitud-estudio",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.565246+00:00"
+  },
+  {
+    "template_key": "contrato-obra",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.566029+00:00"
+  },
+  {
+    "template_key": "aclaracion-jornada",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.566455+00:00"
+  },
+  {
+    "template_key": "reversion-teletrabajo",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.570186+00:00"
+  },
+  {
+    "template_key": "solicitud-estudio",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.570827+00:00"
+  },
+  {
+    "template_key": "contrato-indeterminado",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.577971+00:00"
+  },
+  {
+    "template_key": "contrato-obra",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.585052+00:00"
+  },
+  {
+    "template_key": "oferta",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.589034+00:00"
+  },
+  {
+    "template_key": "entrega-puesto",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.593339+00:00"
+  },
+  {
+    "template_key": "comision-seguridad",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.594227+00:00"
+  },
+  {
+    "template_key": "solicitud-conciliacion",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.595190+00:00"
+  },
+  {
+    "template_key": "entrega-epp",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.602372+00:00"
+  },
+  {
+    "template_key": "aguinaldo",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.603450+00:00"
+  },
+  {
+    "template_key": "prima-vacacional",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.610852+00:00"
+  },
+  {
+    "template_key": "modificacion-condiciones",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.611664+00:00"
+  },
+  {
+    "template_key": "solicitud-anticipo",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.615621+00:00"
+  },
+  {
+    "template_key": "objeciones-ptu",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.616250+00:00"
+  },
+  {
+    "template_key": "aviso-rescision-47",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.616956+00:00"
+  },
+  {
+    "template_key": "descanso-semanal",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.622136+00:00"
+  },
+  {
+    "template_key": "modificacion-condiciones",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.629641+00:00"
+  },
+  {
+    "template_key": "renuncia",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.641518+00:00"
+  },
+  {
+    "template_key": "salarios-pendientes",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.643331+00:00"
+  },
+  {
+    "template_key": "aviso-rescision-47",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.651727+00:00"
+  },
+  {
+    "template_key": "contrato-plataformas",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.673392+00:00"
+  },
+  {
+    "template_key": "aguinaldo",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.685533+00:00"
+  },
+  {
+    "template_key": "induccion",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.692092+00:00"
+  },
+  {
+    "template_key": "desglose-finiquito",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.693954+00:00"
+  },
+  {
+    "template_key": "contrato-indeterminado",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.696044+00:00"
+  },
+  {
+    "template_key": "solicitud-arco",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.703111+00:00"
+  },
+  {
+    "template_key": "designacion-beneficiarios",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.714822+00:00"
+  },
+  {
+    "template_key": "acta-administrativa",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.715431+00:00"
+  },
+  {
+    "template_key": "renuncia",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.716327+00:00"
+  },
+  {
+    "template_key": "permiso",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.724383+00:00"
+  },
+  {
+    "template_key": "reversion-teletrabajo",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.725124+00:00"
+  },
+  {
+    "template_key": "contrato-determinado",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.737327+00:00"
+  },
+  {
+    "template_key": "convenio-terminacion",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.738120+00:00"
+  },
+  {
+    "template_key": "autorizacion-horas-extra",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.745724+00:00"
+  },
+  {
+    "template_key": "licencia-maternidad",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.746448+00:00"
+  },
+  {
+    "template_key": "derecho-desconexion",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.746945+00:00"
+  },
+  {
+    "template_key": "entrega-equipo",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.750874+00:00"
+  },
+  {
+    "template_key": "referencias",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.751538+00:00"
+  },
+  {
+    "template_key": "vacaciones",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.752081+00:00"
+  },
+  {
+    "template_key": "anexo-periodo-prueba",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.752819+00:00"
+  },
+  {
+    "template_key": "entrega-epp",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.753369+00:00"
+  },
+  {
+    "template_key": "aviso-biometrico",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.754351+00:00"
+  },
+  {
+    "template_key": "contrato-capacitacion-inicial",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.763423+00:00"
+  },
+  {
+    "template_key": "revision-nomina",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.767146+00:00"
+  },
+  {
+    "template_key": "contrato-determinado",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.768043+00:00"
+  },
+  {
+    "template_key": "ptu-reparto",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.768833+00:00"
+  },
+  {
+    "template_key": "capacitacion",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.775350+00:00"
+  },
+  {
+    "template_key": "referencias",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.778926+00:00"
+  },
+  {
+    "template_key": "oferta",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.779588+00:00"
+  },
+  {
+    "template_key": "checklist-ingreso",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.783294+00:00"
+  },
+  {
+    "template_key": "comision-capacitacion",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.783839+00:00"
+  },
+  {
+    "template_key": "vacaciones",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.788049+00:00"
+  },
+  {
+    "template_key": "desglose-finiquito",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.792506+00:00"
+  },
+  {
+    "template_key": "comision-capacitacion",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.796187+00:00"
+  },
+  {
+    "template_key": "retroalimentacion",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.801512+00:00"
+  },
+  {
+    "template_key": "aclaracion-jornada",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.805904+00:00"
+  },
+  {
+    "template_key": "vacante",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.806472+00:00"
+  },
+  {
+    "template_key": "contrato-capacitacion-inicial",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.807075+00:00"
+  },
+  {
+    "template_key": "reporte-incidencia",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.812915+00:00"
+  },
+  {
+    "template_key": "constancia",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.813824+00:00"
+  },
+  {
+    "template_key": "objeciones-ptu",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.818988+00:00"
+  },
+  {
+    "template_key": "baja-biometrica",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.819628+00:00"
+  },
+  {
+    "template_key": "entrega-equipo",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.820072+00:00"
+  },
+  {
+    "template_key": "entrevista",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.824437+00:00"
+  },
+  {
+    "template_key": "comision-seguridad",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.828507+00:00"
+  },
+  {
+    "template_key": "incidencia-biometrica",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.829113+00:00"
+  },
+  {
+    "template_key": "derecho-desconexion",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.833664+00:00"
+  },
+  {
+    "template_key": "constancia-vacaciones",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.839272+00:00"
+  },
+  {
+    "template_key": "retroalimentacion",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.839972+00:00"
+  },
+  {
+    "template_key": "checklist-ingreso",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.840383+00:00"
+  },
+  {
+    "template_key": "solicitud-anticipo",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.841420+00:00"
+  },
+  {
+    "template_key": "entrevista",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.842007+00:00"
+  },
+  {
+    "template_key": "registro-jornada",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.874894+00:00"
+  },
+  {
+    "template_key": "eliminacion-biometrica",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.879128+00:00"
+  },
+  {
+    "template_key": "actualizacion-salario",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.879621+00:00"
+  },
+  {
+    "template_key": "prima-vacacional",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.880175+00:00"
+  },
+  {
+    "template_key": "ptu-reparto",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.887141+00:00"
+  },
+  {
+    "template_key": "acta-administrativa",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.892174+00:00"
+  },
+  {
+    "template_key": "aviso-biometrico",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.897442+00:00"
+  },
+  {
+    "template_key": "designacion-beneficiarios",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.898052+00:00"
+  },
+  {
+    "template_key": "registro-jornada",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.899000+00:00"
+  },
+  {
+    "template_key": "convenio-terminacion",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.908260+00:00"
+  },
+  {
+    "template_key": "plan-capacitacion",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.909478+00:00"
+  },
+  {
+    "template_key": "fonacot-descuentos",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.914717+00:00"
+  },
+  {
+    "template_key": "eliminacion-biometrica",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.915607+00:00"
+  },
+  {
+    "template_key": "salarios-pendientes",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.923003+00:00"
+  },
+  {
+    "template_key": "entrevista-salida",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.927108+00:00"
+  },
+  {
+    "template_key": "consentimiento-biometrico",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.933011+00:00"
+  },
+  {
+    "template_key": "anexo-periodo-prueba",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.940175+00:00"
+  },
+  {
+    "template_key": "hechos",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.947666+00:00"
+  },
+  {
+    "template_key": "vacante",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.959116+00:00"
+  },
+  {
+    "template_key": "entrega-puesto",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.959827+00:00"
+  },
+  {
+    "template_key": "constancia-vacaciones",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.960309+00:00"
+  },
+  {
+    "template_key": "solicitud-conciliacion",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.968473+00:00"
+  },
+  {
+    "template_key": "contrato-teletrabajo",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.970084+00:00"
+  },
+  {
+    "template_key": "induccion",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.970481+00:00"
+  },
+  {
+    "template_key": "baja-biometrica",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.974354+00:00"
+  },
+  {
+    "template_key": "alta-biometrica",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.979201+00:00"
+  },
+  {
+    "template_key": "aviso-privacidad-laboral",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.980817+00:00"
+  },
+  {
+    "template_key": "alta-biometrica",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.981465+00:00"
+  },
+  {
+    "template_key": "actualizacion-salario",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.987510+00:00"
+  },
+  {
+    "template_key": "plan-capacitacion",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.992570+00:00"
+  },
+  {
+    "template_key": "entrevista-salida",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:50.993176+00:00"
+  },
+  {
+    "template_key": "contrato-teletrabajo",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.001936+00:00"
+  },
+  {
+    "template_key": "contrato-plataformas",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.003591+00:00"
+  },
+  {
+    "template_key": "reporte-incidencia",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.004117+00:00"
+  },
+  {
+    "template_key": "descanso-bipedestacion",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.004715+00:00"
+  },
+  {
+    "template_key": "incidencia-biometrica",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.008999+00:00"
+  },
+  {
+    "template_key": "solicitud-arco",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.009657+00:00"
+  },
+  {
+    "template_key": "descanso-bipedestacion",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.014586+00:00"
+  },
+  {
+    "template_key": "constancia",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.018531+00:00"
+  },
+  {
+    "template_key": "aviso-privacidad-laboral",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.025885+00:00"
+  },
+  {
+    "template_key": "autorizacion-horas-extra",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.026711+00:00"
+  },
+  {
+    "template_key": "aviso-infonavit",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.031800+00:00"
+  },
+  {
+    "template_key": "descanso-semanal",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.032800+00:00"
+  },
+  {
+    "template_key": "permiso-paternidad",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.033475+00:00"
+  },
+  {
+    "template_key": "aviso-infonavit",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.033997+00:00"
+  },
+  {
+    "template_key": "permiso",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.034430+00:00"
+  },
+  {
+    "template_key": "hechos",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.034890+00:00"
+  },
+  {
+    "template_key": "permiso-paternidad",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.039985+00:00"
+  },
+  {
+    "template_key": "consentimiento-biometrico",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.040538+00:00"
+  },
+  {
+    "template_key": "licencia-maternidad",
+    "format": "pdf",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.044312+00:00"
+  },
+  {
+    "template_key": "capacitacion",
+    "format": "docx",
+    "ok": true,
+    "checked_at": "2026-12-24T16:44:51.045244+00:00"
+  }
+]

@@ -8,10 +8,11 @@ Carga de contenido, catálogos y reglas como datos. No modifica pantallas, multi
 - `archive.py`: descarga secuencial, lista cerrada de hosts oficiales, control de redirecciones, tres intentos con backoff y mínimo un segundo entre solicitudes. Extracción literal, alternativa pdfplumber y OCR español por página cuando hace falta.
 - `load.py`: fases 1–6, simulación sin red, reanudación e inserción por `(source_url, content_hash)` con conflictos ignorados. No cambia registros revisados por personas.
 - `intake.py`: añade fuentes oficiales seleccionadas con título y hash esperados. Las fechas sólo se aceptan con cita literal. Descarga y verifica cada objeto; reanuda sin reescribir versiones ni índices anteriores. Los manuales conservan texto completo sin convertir referencias en artículos propios.
+- `nom_status.py`: incorpora el estado explícito de las fichas oficiales PLATIICA archivadas, sin alterar el texto ni el ámbito de las NOM. Rechaza discrepancias de identidad o fecha DOF.
 - `nom_fields.py`: crea versiones del catálogo con el ámbito literal completo (incluidas excepciones), sin confundir el índice de contenido con el cuerpo. Toda afirmación adicional de vigencia conserva su fuente; no reemplaza revisión humana.
 - `export-templates.mjs`: reutiliza `src/lib/aurora/export-document.ts`. Conserva los cuerpos heredados; no redacta cláusulas. Los seis formatos oficiales se conservan como PDF original, sin simular Word oficial.
 - `verify.py`: relee filas y bytes de producción, compara hashes, substrings y citas; comprueba las cuatro búsquedas y los cuerpos de PDF/Word.
-- `reindex.py`: prepara el índice corregido de artículos con reconstrucción exacta del texto completo. **Requiere la migración pendiente descrita abajo.**
+- `reindex.py`: prepara el índice corregido de artículos con reconstrucción exacta del texto completo. Exige `--document-id` y `--apply`; sin este último no modifica la base.
 - `test_loader.py` y `check_exports.py`: pruebas de datos y de los archivos realmente generados. No certifican revisión jurídica ni pruebas de dispositivo.
 
 ## PowerShell 7
@@ -65,14 +66,22 @@ La lista de hosts incluye el dominio real del CFCRL (`centrolaboral.gob.mx`) y p
 
 Los textos íntegros están en `legal_documents`, los fragmentos literales en `legal_articles`, y los originales en el bucket privado `legal-raw`. Los registros de autoridades representan verificación documental; no acreditan llamadas, visita o actualización de teléfonos. Las juntas se marcan como legado.
 
-## Migración pendiente
+## Reindexación aplicada
 
-`pending-linear-verification.sql` **no está aplicado**. El intento quedó interrumpido y el historial de Supabase lo confirmó. Debe conservarse fuera del directorio de migraciones aplicadas hasta que se ejecute y se registre su versión real. Sustituye la comprobación cuadrática del reindexado por una reconstrucción completa del original, conserva el bloqueo de artículos revisados y retira un helper temporal de comprobación. El audit SQL devuelve `null` para la comparación de substrings: sólo `verify.py` puede cerrar esa comprobación con una lectura real.
+La migración `20261224163619_aurora_legal_linear_verification.sql` está registrada y aplicada en Supabase. Sustituye la validación cuadrática por reconstrucción exacta del original, mantiene acceso exclusivo del servicio, protege documentos/artículos revisados por humanos y elimina el helper temporal. Límites: bloqueo 3 segundos y sentencia 30 segundos.
 
-Las cinco migraciones presentes en `supabase/migrations/*aurora_legal*` reproducen exactamente las registradas en Supabase. La quinta sólo incorporó el helper temporal `aurora_legal_readback_pending`; no reparó el índice.
+El 24/12/2026 se reindexaron LFT (1,321 → 1,411 fragmentos, incluidos sufijos e historial) y la ley de vivienda de trabajadores de la educación de Coahuila (94 → 94). Se preservaron texto completo y hash de ambos documentos. Seis solicitudes inválidas fueron rechazadas sin modificar filas.
 
-No ejecutar `reindex.py` contra el RPC anterior: la LFT puede agotar el tiempo. No confundir la existencia de 1–1010 con integridad de sufijos: el índice actual no separa 353-Ñ.
+```powershell
+& ./_local/.venv-legal/Scripts/python.exe scripts/legal-load/reindex.py --document-id 4d2d7009-6b49-52ab-acb3-5767f717c1a1 --document-id b77832fb-11a0-545a-aab4-c18df87b75f1 --dry-run
+& ./_local/.venv-legal/Scripts/python.exe scripts/legal-load/reindex.py --document-id 4d2d7009-6b49-52ab-acb3-5767f717c1a1 --document-id b77832fb-11a0-545a-aab4-c18df87b75f1 --apply --resume
+& ./_local/.venv-legal/Scripts/python.exe scripts/legal-load/intake.py --sources scripts/legal-load/manifests/supplemental-nom-status-20261224.json --only=2 --apply --resume
+& ./_local/.venv-legal/Scripts/python.exe scripts/legal-load/nom_status.py --only=2 --apply --resume
+& ./_local/.venv-legal/Scripts/python.exe scripts/legal-load/intake.py --sources scripts/legal-load/manifests/supplemental-states-20261224.json --only=3 --apply --resume
+```
+
+PLATIICA (`platiica.economia.gob.mx`) fue autorizado expresamente como fuente adicional el 24/12/2026. Las fichas se conservan completas; los estados anteriores permanecen en el historial. El catálogo no equivale a revisión por abogado. Las nuevas copias estatales son de portales oficiales: Tlaxcala declara corte 05/06/2026; Hidalgo conserva explícitamente una copia **histórica de 2022**.
 
 ## Evidencia y cobertura pendiente
 
-Ver [reporte actual y continuación](../../docs/AURORA_LEGAL_SUPPLEMENT_20261222.md), [corte anterior](../../docs/AURORA_LEGAL_LOAD_20261222.md) y [PR 172](https://github.com/vivercan/aria27/pull/172). La carga no sustituye los catálogos de la interfaz; esa conexión requiere trabajo posterior fuera de este alcance. Los 28 documentos nuevos son fichas de preparación con citas, no 28 contratos listos para firmar. Los 36 cuerpos previos se conservaron íntegros y sus citas son contextuales, no un dictamen de cada cláusula.
+Ver [cierre técnico del 24/12](../../docs/AURORA_LEGAL_CONTINUATION_20261224.md), [continuación anterior](../../docs/AURORA_LEGAL_SUPPLEMENT_20261222.md), [corte anterior](../../docs/AURORA_LEGAL_LOAD_20261222.md) y [PR 172](https://github.com/vivercan/aria27/pull/172). La carga no sustituye los catálogos de la interfaz; esa conexión requiere trabajo posterior fuera de este alcance. Los 28 documentos nuevos son fichas de preparación con citas, no 28 contratos listos para firmar. Los 36 cuerpos previos se conservaron íntegros y sus citas son contextuales, no un dictamen de cada cláusula.

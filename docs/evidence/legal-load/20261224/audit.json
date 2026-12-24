@@ -1,0 +1,256 @@
+{
+  "counts": {
+    "articles": 12596,
+    "documents": 149,
+    "nom_codes": 44,
+    "authorities": 526,
+    "nom_vigente": 44,
+    "salary_rows": 2,
+    "nom_versions": 136,
+    "overtime_rows": 4,
+    "template_files": 134,
+    "template_drafts": 64,
+    "template_official": 6,
+    "termination_cases": 8,
+    "nom_status_pending": 0,
+    "templates_distinct": 70
+  },
+  "entities": [
+    {
+      "entity": "Aguascalientes",
+      "centers": 2,
+      "tribunals": 2,
+      "inspection": 1,
+      "legacy_boards": 1
+    },
+    {
+      "entity": "Baja California",
+      "centers": 9,
+      "tribunals": 6,
+      "inspection": 3,
+      "legacy_boards": 5
+    },
+    {
+      "entity": "Baja California Sur",
+      "centers": 7,
+      "tribunals": 7,
+      "inspection": 1,
+      "legacy_boards": 4
+    },
+    {
+      "entity": "Campeche",
+      "centers": 4,
+      "tribunals": 4,
+      "inspection": 1,
+      "legacy_boards": 2
+    },
+    {
+      "entity": "Chiapas",
+      "centers": 5,
+      "tribunals": 4,
+      "inspection": 2,
+      "legacy_boards": 3
+    },
+    {
+      "entity": "Chihuahua",
+      "centers": 8,
+      "tribunals": 5,
+      "inspection": 3,
+      "legacy_boards": 6
+    },
+    {
+      "entity": "Ciudad de México",
+      "centers": 3,
+      "tribunals": 2,
+      "inspection": 2,
+      "legacy_boards": 20
+    },
+    {
+      "entity": "Coahuila",
+      "centers": 8,
+      "tribunals": 8,
+      "inspection": 3,
+      "legacy_boards": 6
+    },
+    {
+      "entity": "Colima",
+      "centers": 4,
+      "tribunals": 2,
+      "inspection": 1,
+      "legacy_boards": 3
+    },
+    {
+      "entity": "Durango",
+      "centers": 3,
+      "tribunals": 3,
+      "inspection": 1,
+      "legacy_boards": 2
+    },
+    {
+      "entity": "Guanajuato",
+      "centers": 5,
+      "tribunals": 5,
+      "inspection": 2,
+      "legacy_boards": 3
+    },
+    {
+      "entity": "Guerrero",
+      "centers": 6,
+      "tribunals": 5,
+      "inspection": 2,
+      "legacy_boards": 5
+    },
+    {
+      "entity": "Hidalgo",
+      "centers": 2,
+      "tribunals": 2,
+      "inspection": 1,
+      "legacy_boards": 1
+    },
+    {
+      "entity": "Jalisco",
+      "centers": 8,
+      "tribunals": 7,
+      "inspection": 2,
+      "legacy_boards": 9
+    },
+    {
+      "entity": "México",
+      "centers": 7,
+      "tribunals": 11,
+      "inspection": 2,
+      "legacy_boards": 10
+    },
+    {
+      "entity": "Michoacán",
+      "centers": 6,
+      "tribunals": 4,
+      "inspection": 1,
+      "legacy_boards": 4
+    },
+    {
+      "entity": "Morelos",
+      "centers": 4,
+      "tribunals": 4,
+      "inspection": 1,
+      "legacy_boards": 5
+    },
+    {
+      "entity": "Nayarit",
+      "centers": 3,
+      "tribunals": 3,
+      "inspection": 1,
+      "legacy_boards": 2
+    },
+    {
+      "entity": "Nuevo León",
+      "centers": 4,
+      "tribunals": 2,
+      "inspection": 1,
+      "legacy_boards": 1
+    },
+    {
+      "entity": "Oaxaca",
+      "centers": 4,
+      "tribunals": 4,
+      "inspection": 2,
+      "legacy_boards": 4
+    },
+    {
+      "entity": "Puebla",
+      "centers": 3,
+      "tribunals": 3,
+      "inspection": 1,
+      "legacy_boards": 14
+    },
+    {
+      "entity": "Querétaro",
+      "centers": 3,
+      "tribunals": 3,
+      "inspection": 1,
+      "legacy_boards": 1
+    },
+    {
+      "entity": "Quintana Roo",
+      "centers": 5,
+      "tribunals": 4,
+      "inspection": 2,
+      "legacy_boards": 6
+    },
+    {
+      "entity": "San Luis Potosí",
+      "centers": 5,
+      "tribunals": 2,
+      "inspection": 1,
+      "legacy_boards": 1
+    },
+    {
+      "entity": "Sinaloa",
+      "centers": 5,
+      "tribunals": 4,
+      "inspection": 2,
+      "legacy_boards": 5
+    },
+    {
+      "entity": "Sonora",
+      "centers": 9,
+      "tribunals": 8,
+      "inspection": 2,
+      "legacy_boards": 1
+    },
+    {
+      "entity": "Tabasco",
+      "centers": 2,
+      "tribunals": 4,
+      "inspection": 1,
+      "legacy_boards": 1
+    },
+    {
+      "entity": "Tamaulipas",
+      "centers": 10,
+      "tribunals": 9,
+      "inspection": 3,
+      "legacy_boards": 12
+    },
+    {
+      "entity": "Tlaxcala",
+      "centers": 2,
+      "tribunals": 2,
+      "inspection": 1,
+      "legacy_boards": 1
+    },
+    {
+      "entity": "Veracruz",
+      "centers": 16,
+      "tribunals": 13,
+      "inspection": 5,
+      "legacy_boards": 13
+    },
+    {
+      "entity": "Yucatán",
+      "centers": 2,
+      "tribunals": 2,
+      "inspection": 1,
+      "legacy_boards": 6
+    },
+    {
+      "entity": "Zacatecas",
+      "centers": 3,
+      "tribunals": 3,
+      "inspection": 1,
+      "legacy_boards": 1
+    }
+  ],
+  "checked_at": "2026-12-24T16:45:44.615468+00:00",
+  "invalid_hash": 0,
+  "lawyer_reviewed": 0,
+  "nom_metadata_gaps": [],
+  "missing_source_url": 0,
+  "raw_bucket_private": true,
+  "lft_principal_articles": 1266,
+  "article_substring_mismatch": null,
+  "templates_missing_citations": 0,
+  "article_source_hash_mismatch": 0,
+  "lft_missing_numeric_articles": [],
+  "article_substring_verification": "client_readback_required"
+}

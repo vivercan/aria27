@@ -103,6 +103,6 @@ def verify(client,directory):
         result['all_raw_objects_read_back'] and all(x['ok'] for x in body_checks+citation_checks) and all(x['expected_result'] for x in searches) and
         all(x['scope_ok'] and x['status_reference_ok'] is not False for x in nom_scope_checks) and
         len(entities)==32 and all(e.get('centro_conciliacion') and e.get('tribunal') for e in entities.values()))
-    result['all_acceptance_criteria_met']=False # Catalog vigency, CFCRL blank form and application tests require independent closure.
+    result['all_acceptance_criteria_met']=False # Complete document templates, current state texts and CFCRL blank form remain independently open.
     write_json(directory/'verification.json',result)
     return result
