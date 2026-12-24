@@ -13,9 +13,10 @@ function card(h) {
   const stars=h.votes==null?"Sin cifra individual":h.votes.toLocaleString("es-MX");
   const tests=checks.length?passes+" de "+checks.length:"Pendiente";
   const title=e(h.name), author=e(h.author);
-  const img=m.imagen ? '<img loading="lazy" decoding="async" src="medios/'+e(m.imagen)+'" alt="" width="120" height="68">' : '<span class="file-mark" aria-hidden="true">ZIP</span>';
+  const poster=m.imagen ? '<img loading="lazy" decoding="async" src="medios/'+e(m.imagen)+'" alt="" width="120" height="68">' : '<span class="file-mark" aria-hidden="true">ZIP</span>';
   const localVideos=(m.clips||[]).map(([slug,label])=>'<button data-clip="'+e(slug)+'" aria-pressed="false">'+e(label)+'</button>').join("");
   const extras=(m.tutoriales||[]).filter(v=>/^[\w-]{11}$/.test(v[0])).map(([key,label])=>'<button data-canal="'+e(key)+'" aria-pressed="false">'+e(label)+'</button>').join("");
+  const img=localVideos||extras?'<button type="button" class="signal-mini skill-mini" data-preview aria-label="Reproducir video de '+title+'" aria-expanded="false">'+poster+'<span class="signal-mini-play" aria-hidden="true">▶</span></button>':poster;
   const films=localVideos||extras?'<details class="media-panel"><summary>Ver videos <span>('+((m.clips||[]).length+(m.tutoriales||[]).length)+')</span></summary><div class="video-options">'+localVideos+extras+'</div><div class="viewer"></div></details>':'';
   return `<article class="skill-card" id="${id}"><div class="skill-row"><div class="skill-identity">${img}<div><span class="byline">${author}</span><h3>${title}</h3></div></div><div class="skill-use"><p>${e(m.uso||h.desc)}</p></div><div class="metrics"><div><b>${e(stars)}</b><span>Estrellas en GitHub</span></div><div><b>${e(tests)}</b><span>Criterios cumplidos</span></div></div><a class="download" download href="descargas/${id}.zip" aria-label="Descargar ZIP de ${title}"><span aria-hidden="true">↓</span> Descargar ZIP</a></div><div class="skill-links"><details><summary>Uso y evidencia</summary><div class="detalle"><p>${e(h.desc)}</p><blockquote>${e(h.task)}</blockquote><p>${e(h.how)}</p><p><strong>${checks.length?"Prueba del":"Incorporación del"} ${e(dateLabel(h.date))}</strong><br>${e(m.alcance||h.scope)}</p><ul>${checks.map(([label,ok])=>'<li><b>'+(ok?'Cumplió':'No cumplió')+'</b> · '+e(label)+'</li>').join("")}</ul><p>Licencia: ${e(h.licencia||"Consulta el paquete")} ${h.fechaInstantanea?"· Versión verificada: "+e(dateLabel(h.fechaInstantanea)):""}</p><a href="${e(h.source)}" target="_blank" rel="noopener">Fuente de esta versión</a></div></details>${films}</div></article>`;
 }
@@ -44,7 +45,7 @@ function showFilm(button){
   const local=button.dataset.clip;
   if(local){
     const v=document.createElement("video");
-    v.src="medios/"+local+".mp4";v.controls=true;v.playsInline=true;v.setAttribute("aria-label",title);
+    v.src="medios/"+local+".mp4";v.controls=true;v.playsInline=true;v.preload="metadata";v.setAttribute("aria-label",title);
     viewer.replaceChildren(v);v.play().catch(()=>{});
   } else {
     const key=button.dataset.canal, frame=document.createElement("iframe");
@@ -53,8 +54,11 @@ function showFilm(button){
     viewer.replaceChildren(frame,link);
   }
 }
-list.addEventListener("click",ev=>{const b=ev.target.closest("[data-clip],[data-canal]");if(b)showFilm(b);});
-list.addEventListener("toggle",ev=>{const d=ev.target;if(!d.matches(".media-panel"))return;if(d.open){const b=d.querySelector("button");if(b)showFilm(b);}else{d.querySelector(".viewer").replaceChildren();}},true);
+list.addEventListener("click",ev=>{
+  const p=ev.target.closest("[data-preview]");if(p){const d=p.closest("article").querySelector(".media-panel");if(d)d.open=true;return;}
+  const b=ev.target.closest("[data-clip],[data-canal]");if(b)showFilm(b);
+});
+list.addEventListener("toggle",ev=>{const d=ev.target;if(!d.matches(".media-panel"))return;const p=d.closest("article")?.querySelector("[data-preview]");if(p)p.setAttribute("aria-expanded",String(d.open));if(d.open){const b=d.querySelector("button");if(b)showFilm(b);}else{d.querySelector(".viewer").replaceChildren();}},true);
 document.querySelector("#skill-buscar").addEventListener("input",()=>{limit=16;render()});
 document.querySelector("#skill-categoria").addEventListener("change",()=>{limit=16;render()});
 document.querySelector("#skill-mas").addEventListener("click",()=>{limit+=32;render()});

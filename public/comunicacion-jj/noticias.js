@@ -47,3 +47,9 @@ function revealLinkedStory() {
 }
 window.addEventListener("hashchange", revealLinkedStory);
 revealLinkedStory();
+
+// Carga la primera imagen de videos cercanos a la pantalla sin reproducirlos.
+if("IntersectionObserver" in window){
+ const observer=new IntersectionObserver(items=>{for(const item of items){if(!item.isIntersecting)continue;const v=item.target;observer.unobserve(v);if(v.poster||!v.paused)continue;v.addEventListener("loadedmetadata",()=>{if(v.paused&&v.currentTime===0&&Number.isFinite(v.duration)&&v.duration>0.2){try{v.currentTime=0.12;}catch{}}},{once:true});v.preload="metadata";}},{rootMargin:"180px"});
+ document.querySelectorAll("#titulares video").forEach(v=>observer.observe(v));
+}
