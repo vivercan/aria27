@@ -19,12 +19,21 @@ beforeEach(() => {
   mocks.from.mockImplementation((table: string) => {
     mocks.filters.push(["table", table]);
     const result = () => Promise.resolve({ data: mocks.row, error: mocks.error, count: Array.isArray(mocks.row) ? mocks.row.length : 1 });
-    const query = { select: () => query, eq: (k: string, v: unknown) => { mocks.filters.push([k, v]); return query; }, order: () => query, range: result, maybeSingle: result, then: (resolve: (x: unknown) => unknown) => result().then(resolve) };
+    const query = { select: () => query, eq: (k: string, v: unknown) => { mocks.filters.push([k, v]); return query; }, in: (k: string, v: unknown) => { mocks.filters.push([k, v]); return query; }, order: () => query, range: result, maybeSingle: result, then: (resolve: (x: unknown) => unknown) => result().then(resolve) };
     return query;
   });
   mocks.exportPdf.mockResolvedValue(new Uint8Array([37, 80, 68, 70]));
 });
 describe("API del archivo legal, sin operaciones reales", () => {
+  it("incluye jurisdicciones históricas y nuevas al filtrar una entidad", async () => {
+    mocks.row = [];
+    expect((await legal(request("mode=documents&jurisdiction=MX-MIC"))).status).toBe(200);
+    expect(mocks.filters).toContainEqual(["jurisdiction", ["MX-MIC", "MX-Michoacán"]]);
+    expect((await legal(request("mode=documents&jurisdiction=MX-MEX"))).status).toBe(200);
+    expect(mocks.filters).toContainEqual(["jurisdiction", ["MX-MEX", "MX-Estado de México", "MX-México"]]);
+    expect((await legal(request("mode=authorities&entity=Estado%20de%20M%C3%A9xico"))).status).toBe(200);
+    expect(mocks.filters).toContainEqual(["entity", ["México", "Estado de México"]]);
+  });
   it("exige la sesión existente antes de consultar o descargar", async () => {
     mocks.authorized = false;
     expect((await legal(request("mode=documents"))).status).toBe(401);

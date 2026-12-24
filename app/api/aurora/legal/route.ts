@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase-server";
 import { requireAurora, json, dbError } from "@/lib/aurora/server";
-import { legalQuerySchema } from "@/lib/aurora/legal-catalog";
+import { legalQuerySchema, documentJurisdictionAliases, authorityEntityAliases } from "@/lib/aurora/legal-catalog";
 import { DOCUMENT_COLUMNS } from "@/lib/aurora/legal-catalog-server";
 export const dynamic = "force-dynamic";
 export async function GET(req: NextRequest) {
@@ -28,7 +28,7 @@ export async function GET(req: NextRequest) {
   }
   if (p.mode === "authorities") {
     let query = db.from("authorities").select("id,entity,type,name,address,phone,source_url,url,verified_at,status,competence", { count: "exact" });
-    if (p.entity) query = query.eq("entity", p.entity);
+    if (p.entity) query = query.in("entity", authorityEntityAliases(p.entity));
     const r = await query.order("entity").order("type").order("name").order("id").range(p.offset, end);
     return r.error ? dbError(r.error) : json({ items: r.data, total: r.count, next: (r.count || 0) > end + 1 ? end + 1 : null });
   }
@@ -46,7 +46,7 @@ export async function GET(req: NextRequest) {
     return error ? dbError(error) : json({ salary: salary.data, overtime: overtime.data, termination: termination.data });
   }
   let query = db.from("legal_documents").select(DOCUMENT_COLUMNS, { count: "exact" });
-  if (p.jurisdiction) query = query.eq("jurisdiction", p.jurisdiction);
+  if (p.jurisdiction) query = query.in("jurisdiction", documentJurisdictionAliases(p.jurisdiction));
   const r = await query.order("jurisdiction").order("title").order("fetched_at", { ascending: false }).order("id").range(p.offset, end);
   return r.error ? dbError(r.error) : json({ items: r.data, total: r.count, next: (r.count || 0) > end + 1 ? end + 1 : null });
 }

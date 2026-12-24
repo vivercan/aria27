@@ -25,6 +25,17 @@ export const legalQuerySchema = z.object({
   { message: "Falta el identificador del documento o artículo" });
 export function archiveTemplateId(id: string) { return id.startsWith("archive:") ? z.uuid().safeParse(id.slice(8)) : null; }
 export function isCatalogTemplate(id: string) { return id.startsWith("base:") || id.startsWith("archive:"); }
+// Earlier ingestions stored state names; newer ones use the jurisdiction code.
+// Query both without rewriting the provenance of archived originals.
+export function documentJurisdictionAliases(value: string) {
+  if (value === "MX") return [value];
+  const key = value.replace(/^MX-/, "") as keyof typeof jurisdictions;
+  const name = jurisdictions[key];
+  return name ? [...new Set([value, "MX-" + name, ...(key === "MEX" ? ["MX-México"] : [])])] : [value];
+}
+export function authorityEntityAliases(value: string) {
+  return ["México", "Estado de México"].includes(value) ? ["México", "Estado de México"] : [value];
+}
 export function combineTemplates(custom: TemplateRecord[], included: TemplateRecord[]) {
   return [...custom, ...included.filter(base => !custom.some(item => item.active && item.base_key === base.base_key && item.jurisdiction === base.jurisdiction))];
 }
