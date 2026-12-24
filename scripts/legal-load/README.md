@@ -85,3 +85,30 @@ PLATIICA (`platiica.economia.gob.mx`) fue autorizado expresamente como fuente ad
 ## Evidencia y cobertura pendiente
 
 Ver [cierre técnico del 24/12](../../docs/AURORA_LEGAL_CONTINUATION_20261224.md), [continuación anterior](../../docs/AURORA_LEGAL_SUPPLEMENT_20261222.md), [corte anterior](../../docs/AURORA_LEGAL_LOAD_20261222.md) y [PR 172](https://github.com/vivercan/aria27/pull/172). La carga no sustituye los catálogos de la interfaz; esa conexión requiere trabajo posterior fuera de este alcance. Los 28 documentos nuevos son fichas de preparación con citas, no 28 contratos listos para firmar. Los 36 cuerpos previos se conservaron íntegros y sus citas son contextuales, no un dictamen de cada cláusula.
+# Continuación del 24 de diciembre: modelos y acceso al archivo
+
+Los 28 modelos nuevos se amplían con redacción propia, campos concretos y citas
+por sección. Siguen `no_revisado`; no se convierten en formatos oficiales ni en
+documentos aprobados para firma. Las 36 bases previas y las versiones históricas
+permanecen intactas. `upgrade_templates.py` agrega versiones inmutables y compara
+el cuerpo de PDF/DOCX después de exportar. `--resume` reconoce el hash del modelo
+para no generar otra versión por las fechas internas del PDF o Word.
+
+```powershell
+python scripts/legal-load/upgrade_templates.py --dry-run --only=4 --directory ./_local/modelos
+python scripts/legal-load/upgrade_templates.py --apply --resume --only=4 --directory ./_local/modelos
+python scripts/legal-load/intake.py --sources scripts/legal-load/manifests/supplemental-current-20261224.json --apply --resume --only=3 --directory ./_local/actualizaciones
+python scripts/legal-load/intake.py --sources scripts/legal-load/manifests/supplemental-hidalgo-20261224.json --apply --resume --only=3 --directory ./_local/hidalgo
+python -m unittest discover -s scripts/legal-load -p 'test_*.py' -v
+```
+
+Usar las mismas variables privadas de conexión descritas abajo. Nunca guardar sus
+valores en GitHub. El endpoint nuevo `/api/aurora/legal` utiliza la sesión Aurora
+existente, pagina documentos y artículos, consulta el índice de texto completo y
+expone directorios, NOM y reglas como datos. `/api/aurora/legal/download` comprueba
+SHA-256 antes de devolver el original privado. No admite rutas libres.
+
+Los machotes archivados se personalizan como copia del espacio existente. No se
+modifican los registros globales desde el editor. Las fuentes originales de las
+pantallas se conservan como referencias adicionales y respaldo.
+

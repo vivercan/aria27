@@ -462,5 +462,41 @@
     "mp4": "demos-catalogo/n8n-werk.mp4",
     "subtitulos": "demos-catalogo/n8n-werk.vtt",
     "titulo": "Corrige una cotización sobre el prototipo · ejemplo ilustrado de Comunicación JJ"
+  },
+  "rowsurf": {
+    "imagen": "fuentes/rowsurf.webp",
+    "imagenFuente": "https://github.com/williampeterpaul/RowSurf/blob/v0.1.4/.github/assets/demo.gif",
+    "credito": "RowSurf · fotograma de la demostración del editor, adaptado a WebP (AGPL-3.0).",
+    "evidenciaUrl": "https://github.com/williampeterpaul/RowSurf/releases/tag/v0.1.4",
+    "mp4": "demos-catalogo/rowsurf.mp4",
+    "subtitulos": "demos-catalogo/rowsurf.vtt",
+    "titulo": "Clasifica prospectos y señala qué dato falta · ejemplo ilustrado de Comunicación JJ"
+  },
+  "pintaste": {
+    "imagen": "fuentes/pintaste.webp",
+    "imagenFuente": "https://github.com/MohamedFekryyy/pintaste/blob/v0.9.0/assets/readme/pins-dark.png",
+    "credito": "Mohamed Fekry · tablero ilustrado de la documentación, adaptado a WebP (MIT).",
+    "evidenciaUrl": "https://github.com/MohamedFekryyy/pintaste/releases/tag/v0.9.0",
+    "mp4": "demos-catalogo/pintaste.mp4",
+    "subtitulos": "demos-catalogo/pintaste.vtt",
+    "titulo": "Convierte una referencia visual en dos reglas para una cotización · ejemplo ilustrado de Comunicación JJ"
+  },
+  "findchats": {
+    "imagen": "fuentes/findchats.webp",
+    "imagenFuente": "https://getfindchats.com/",
+    "credito": "FindChats · captura del editor al localizar un mensaje.",
+    "evidenciaUrl": "https://getfindchats.com/",
+    "mp4": "demos-catalogo/findchats.mp4",
+    "subtitulos": "demos-catalogo/findchats.vtt",
+    "titulo": "Recupera la vigencia de una cotización · ejemplo ilustrado de Comunicación JJ"
+  },
+  "trama": {
+    "imagen": "fuentes/trama.webp",
+    "imagenFuente": "https://github.com/marciocadev/trama/blob/v0.5.0/docs/images/plan.png",
+    "credito": "Trama · captura del plan publicada por marciocadev.",
+    "evidenciaUrl": "https://github.com/marciocadev/trama/releases/tag/v0.5.0",
+    "mp4": "demos-catalogo/trama.mp4",
+    "subtitulos": "demos-catalogo/trama.vtt",
+    "titulo": "Corrige el alcance de un filtro por fecha · ejemplo ilustrado de Comunicación JJ"
   }
 }

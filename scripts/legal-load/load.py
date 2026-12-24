@@ -22,7 +22,7 @@ def clean(row):
 def main():
     args=arguments();phases=phases_for(args);mapping=manifest('phase-map')
     intake_options={r['url']:r for name in ('supplemental-sources-20261222','supplemental-manuals-20261222',
-                                         'supplemental-nom-status-20261224','supplemental-states-20261224')
+                                         'supplemental-nom-status-20261224','supplemental-states-20261224','supplemental-current-20261224','supplemental-hidalgo-20261224')
                     for r in manifest(name)}
     seeds={t:manifest(t) for t in ('legal_sources','legal_documents','nom_catalog','authorities',
                                   'salary_tables','overtime_rules','template_catalog','termination_rules')}

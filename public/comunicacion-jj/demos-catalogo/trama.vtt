@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Plantea una mejora. Pide a Claude Code un filtro de pedidos por fecha. Usa un proyecto de prueba.
+
+00:00:06.000 --> 00:00:12.000
+Revisa el plan. Paso 1: leer los pedidos. Paso 2: modificar los originales. El segundo paso excede lo que pediste.
+
+00:00:12.000 --> 00:00:18.000
+Corrige ese paso. Pide «filtra una copia y conserva el archivo original». Lee el plan corregido antes de aprobar la ejecución.

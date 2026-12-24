@@ -12,7 +12,7 @@ try {
   await build({ entryPoints: [path.join(root, "src/lib/aurora/export-document.ts")], bundle: true,
     platform: "node", format: "esm", packages: "external", outfile: compiled });
   const exporter = await import(pathToFileURL(compiled).href);
-  const records = JSON.parse(await fs.readFile(path.join(import.meta.dirname, "manifests/template_catalog.json"), "utf8"));
+  const records = JSON.parse(await fs.readFile(process.argv[3] || path.join(import.meta.dirname, "manifests/template_catalog.json"), "utf8"));
   for (const r of records.filter(x => x.source_type === "borrador")) {
     const target = path.join(output, r.template_key + "." + r.format);
     try { await fs.access(target); continue; } catch { /* first generation */ }

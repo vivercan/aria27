@@ -1,0 +1,32 @@
+{
+  "started_at": "2026-12-24T19:03:27.432550+00:00",
+  "phase": 3,
+  "applied": true,
+  "success": [
+    {
+      "url": "https://so.secoem.michoacan.gob.mx/wp-content/uploads/2026/04/Ley-de-Trabajadores-al-servicio-del-Estado-de-Michoacan-de-Ocampo-y-sus-Municipios_2026.pdf",
+      "id": "01050c6d-5573-5864-b223-8c2a350d5bf9",
+      "hash": "fdedcb703479eeb5dce6fd8c9850d316f8047c1d4fae017c0edc97e7eae3a754",
+      "jurisdiction": "MX-MIC",
+      "articles": 127,
+      "ocr": false,
+      "database_readback": true
+    },
+    {
+      "url": "https://centrolaboral.gob.mx/documentos/lconciliacion_viaremota.pdf",
+      "id": "66e0e129-d1e4-518e-8c04-481e20cc5751",
+      "hash": "40f096ddecfd9ecb2630b5860dcfb565ccdabf3a139f39833493e9e1ee76912c",
+      "jurisdiction": "MX",
+      "articles": 0,
+      "ocr": false,
+      "database_readback": true
+    }
+  ],
+  "failures": [
+    {
+      "url": "https://www.poderjudicial-gto.gob.mx/pdfs/Ley%20del%20Trabajo%20de%20los%20Servidores%20Publicos%20al%20Servicio%20del%20Estado%20y%20de%20los%20Municipios.pdf",
+      "error": "503 Server Error: Service Unavailable for url: https://www.poderjudicial-gto.gob.mx/pdfs/Ley%20del%20Trabajo%20de%20los%20Servidores%20Publicos%20al%20Servicio%20del%20Estado%20y%20de%20los%20Municipios.pdf"
+    }
+  ],
+  "checked_at": "2026-12-24T19:04:18.324039+00:00"
+}

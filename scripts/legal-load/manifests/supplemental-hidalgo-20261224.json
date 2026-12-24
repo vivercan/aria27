@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://www.aseh.gob.mx/consulta/leyes/33",
+    "title": "Ley de los Trabajadores al Servicio de los Gobiernos Estatal y Municipales, así como de los Organismos Descentralizados del Estado de Hidalgo",
+    "jurisdiction": "MX-HID",
+    "type": "ley_estatal",
+    "pdf": true,
+    "required_text": [
+      "LEY DE LOS TRABAJADORES AL SERVICIO",
+      "Artículo 1"
+    ],
+    "notes": "Copia oficial de la Auditoría Superior del Estado de Hidalgo. El original declara reforma en Alcance UNO del Periódico Oficial de 08/07/2026. Se conserva por separado la copia histórica de 2022; no se reconstruye ni mezcla su texto.",
+    "last_amendment": "2026-07-08",
+    "published_date": "1987-12-31",
+    "date_evidence": {
+      "last_amendment": "8 DE JULIO DE 2026",
+      "published_date": "31 de diciembre de 1987"
+    },
+    "expected_hash": "ee8ec59c112b942ebf1673ef4847529b29c629cc78e021d7785de888a864ad2e"
+  }
+]
