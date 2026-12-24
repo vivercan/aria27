@@ -19,7 +19,7 @@ function openItem(item,day){
   if(asset(m.mp4)){const v=el("video");v.controls=true;v.playsInline=true;v.preload="none";v.src=m.mp4;if(asset(m.imagen))v.poster=m.imagen;if(asset(m.subtitulos)){const t=el("track");t.kind="captions";t.srclang="es";t.label="Español";t.src=m.subtitulos;v.append(t);}box.append(el("p",m.titulo||"Demostración en español","eyebrow"),v);}
   if(asset(item.zip)){const a=link("Descargar ZIP",item.zip);a.download="";box.append(a);}
   if(safeUrl(item.url))box.append(link("Abrir fuente oficial",item.url));
-  if(safeUrl(item.fuente))box.append(link("Ver lanzamiento · "+item.lanzamiento,item.fuente));
+  if(safeUrl(item.fuente))box.append(link(item.lanzamiento ? "Ver lanzamiento · "+item.lanzamiento : "Ver fuente complementaria",item.fuente));
   if(safeUrl(m.imagenFuente))box.append(link("Crédito de imagen",m.imagenFuente));
   if(/^[\w-]{11}$/.test(m.youtube||""))box.append(link(m.tituloTutorial || "Ver video complementario","https://www.youtube.com/watch?v="+m.youtube));
   byId("detail").showModal();
