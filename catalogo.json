@@ -1,5 +1,33 @@
 [
   {
+    "id": "findchats",
+    "nombre": "FindChats",
+    "editor": "Arunkumar Sri Sailapathi",
+    "tipo": "Plataformas",
+    "funcion": "Busca una frase en las exportaciones de ChatGPT, Claude y Gemini desde Chrome.",
+    "prueba": "En Chrome, importa una exportación de prueba y busca «vigencia de tarifa». Abre la coincidencia y coteja el texto con el mensaje original.",
+    "accion": "Abrir el buscador y su demo",
+    "url": "https://getfindchats.com/",
+    "incorporada": "2026-12-24"
+  },
+  {
+    "id": "trama",
+    "nombre": "Trama",
+    "editor": "marciocadev",
+    "tipo": "Desarrollo",
+    "funcion": "Revisa qué pasos propone el agente y pide un cambio puntual antes de aprobar el trabajo.",
+    "prueba": "En un proyecto de prueba, pide un filtro por fecha. Si el plan propone modificar archivos de datos, pide que filtre una copia y revisa el paso corregido.",
+    "accion": "Ver versión e instaladores",
+    "url": "https://github.com/marciocadev/trama/releases/tag/v0.5.0",
+    "incorporada": "2026-12-24",
+    "novedad": {
+      "fecha": "2026-12-24",
+      "version": "v0.5.0",
+      "cambio": "Permite pedir cambios en un paso concreto del plan de Claude Code.",
+      "url": "https://github.com/marciocadev/trama/releases/tag/v0.5.0"
+    }
+  },
+  {
     "id": "rowsurf",
     "nombre": "RowSurf",
     "editor": "RowSurf",
