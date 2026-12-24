@@ -56,3 +56,48 @@ dialog{overscroll-behavior:contain}
 @media(max-width:900px){.row-actions{flex-direction:column;align-items:flex-end;gap:2px}.top nav{gap:15px;flex-wrap:wrap}}
 @media(max-width:680px){.top,main{padding-inline:15px}.top{min-height:0}.issue{padding:15px 0}.date{width:100%}.date select{max-width:100%}.date label{display:block}.ledger-actions{width:100%;gap:8px}.ledger-actions button{flex:1;min-width:0;padding-inline:8px}.row{gap:10px;min-height:84px;padding:10px 8px;align-items:flex-start}.thumb{width:72px;height:52px;margin-top:3px;align-self:flex-start}.copy{flex-basis:calc(100% - 90px)}.row-actions{flex-direction:row;justify-content:flex-end;flex-basis:100%;gap:8px}.row .title,.copy>strong{font-size:15px}.row .sub{font-size:13px}.edition-heading{font-size:14px}.entry-meta{font-size:12px}.source-link{padding:8px 0}.row-actions .tiny{min-height:40px}#edition-count{padding-left:7px;margin-left:1px}.edition-group{contain-intrinsic-size:auto 900px}.search input{min-height:42px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Dirección editorial cinematográfica · TIMONFX27 */
+:root{--bg:#0e131a;--ink:#f1f3f6;--muted:#b5c0cc;--blue:#9acbff;--accent:#2783DE;--line:#35404c;--panel:#141c25;--panel-hover:#1a2633}
+body{background:var(--bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{isolation:isolate;position:relative;overflow:hidden;border-bottom:1px solid #445465;background-color:#111a25;background-image:linear-gradient(90deg,#0d1521f5 0%,#101822d6 33%,#0c152555 72%,#0d152570 100%),linear-gradient(0deg,#101720ef 0%,transparent 45%),url("medios/signal-masthead.webp");background-size:cover;background-position:center,center,center 48%}
+header::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#5ba9f9aa,transparent);pointer-events:none}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:start;gap:12px;min-height:229px;padding-block:15px 24px}
+.brand{grid-column:1/-1;grid-row:2;align-self:end;justify-self:start;text-shadow:0 2px 22px #000a;text-decoration:none}
+.brand:hover{text-decoration:none}
+.signal-name{gap:6px;padding:0}
+.signal-name strong{font-size:13px;color:#b8d9ff;font-weight:700;letter-spacing:.19em}
+.signal-name>span{font-family:Georgia,"Times New Roman",serif;font-size:clamp(27px,4.4vw,61px);font-weight:400;letter-spacing:-.044em;line-height:.99;color:#f6f7f9}
+.signal-name small{font-size:13px;color:#d2dce6;font-weight:400;letter-spacing:.005em}
+.top nav{grid-row:1;grid-column:2;justify-self:end;gap:5px;max-width:100%;padding:5px;background:#c6d6e61b;border:1px solid #bbcee34d;border-radius:13px;box-shadow:0 8px 24px #0004,inset 0 1px #e8f2fb20;backdrop-filter:blur(17px) saturate(85%);-webkit-backdrop-filter:blur(17px) saturate(85%)}
+.top nav a{display:block;font-size:13px;font-weight:550;color:#e0eaf5;white-space:nowrap;padding:9px 12px;border-radius:8px}
+.top nav a:hover,.top nav a:focus-visible{background:#cfdeec24;text-decoration:none;color:white}
+.search{padding-block:11px;border-bottom:1px solid #3c4958;box-shadow:0 4px 10px #0002}
+.search input{background:#17212d;border-color:#405166;box-shadow:inset 0 1px 3px #0005}
+.search input:focus{border-color:var(--accent)}
+.issue{padding:19px 0 16px}
+.eyebrow{font-size:11px;color:#9bc5ef;letter-spacing:.11em;font-weight:650}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(33px,3.7vw,51px);letter-spacing:-.045em;line-height:1.03}
+.ledger{border-top:1px solid #7ba9dd95;border-bottom:1px solid var(--line);padding-block:10px;min-height:58px}
+.ledger-actions button{font-size:13px;border-radius:999px;padding:9px 15px}
+#all-days{background:linear-gradient(180deg,#3c94e6,#2062a2);color:#fff;border-color:#79b9f7;box-shadow:0 3px 12px #0005,inset 0 1px #c3e2ff55;font-weight:700}
+#all-days:hover,#all-days[aria-pressed="true"]{background:linear-gradient(180deg,#287cc7,#194d81)}
+#archive{background:#c2d7f00d;border-color:#56677b;color:#d4e3f4}
+#archive:hover{background:#a8c8e722}
+.date select,#level{border:1px solid #4c6075;background:#1b2734;color:#ecf2fa}
+#filter{background:#151f2a;border-color:#41536a}
+.row{padding:13px 15px;gap:18px;min-height:103px;background:#131b24;border-bottom:1px solid #35404c}
+.row:nth-of-type(even){background:#111821}
+.row:hover,.row:focus-within{background:#1a2633}
+.thumb{width:124px;height:77px;border-color:#526174;border-radius:5px;box-shadow:0 3px 12px #0006}
+.title,.copy>strong{font-weight:650;color:#eef3f8;letter-spacing:-.015em}
+.entry-name{color:#b8d5f5;font-weight:600}
+.entry-level{border-radius:999px;padding:2px 8px}
+.row-actions .tiny{border-radius:999px;background:#a9bfd312;border:1px solid #60738b;box-shadow:inset 0 1px #b2cdf21a,0 2px 5px #0004;color:#dceaf9}
+.row-actions .tiny:hover{background:#acc7e333;border-color:#9acbff}
+.edition-group{margin-top:19px}
+.edition-heading{font-weight:600;background:linear-gradient(90deg,#24364a,#19232e 75%);border-left:2px solid var(--accent);border-radius:3px;font-size:15px;padding:10px 13px}
+.edition-total{font-weight:460;color:#c2ceda}
+@media(max-width:900px){.top{min-height:200px}.top nav{grid-column:1/-1;justify-self:start;gap:3px}.top nav a{padding:8px 10px}.signal-name>span{font-size:clamp(28px,6vw,45px)}}
+@media(max-width:680px){header{background-position:center,center,68% center}.top{min-height:178px;padding-block:11px 17px;gap:10px}.top nav{padding:4px;gap:2px;border-radius:9px;justify-content:space-between}.top nav a{font-size:12px;padding:7px 7px;white-space:normal}.signal-name strong{font-size:11px}.signal-name>span{font-size:clamp(26px,6.4vw,38px);line-height:1.05}.signal-name small{font-size:11px}.issue{padding:13px 0}.search{padding-block:9px}.ledger-actions button{font-size:13px;padding:8px 7px}.thumb{width:76px;height:50px}.row{padding:10px 8px;gap:10px;min-height:80px}.row-actions .tiny{min-width:80px}.edition-heading{font-size:14px}}
+@media(max-width:360px){.top nav a{font-size:11px;padding:7px 5px}}
