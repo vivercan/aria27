@@ -1,0 +1,49 @@
+test_date_without_quote_rejected (test_loader.IntakeTests.test_date_without_quote_rejected) ... ok
+test_ids_and_storage_are_deterministic (test_loader.IntakeTests.test_ids_and_storage_are_deterministic) ... ok
+test_manual_replay_does_not_index_cited_articles (test_loader.IntakeTests.test_manual_replay_does_not_index_cited_articles) ... ok
+test_mismatched_digest_rejected (test_loader.IntakeTests.test_mismatched_digest_rejected) ... ok
+test_quote_not_in_original_rejected (test_loader.IntakeTests.test_quote_not_in_original_rejected) ... ok
+test_unknown_dates_stay_null (test_loader.IntakeTests.test_unknown_dates_stay_null) ... ok
+test_wrong_document_rejected (test_loader.IntakeTests.test_wrong_document_rejected) ... ok
+test_32_entities_center_and_tribunal (test_loader.ManifestTests.test_32_entities_center_and_tribunal) ... ok
+test_36_legacy_bodies (test_loader.ManifestTests.test_36_legacy_bodies) ... ok
+test_all_templates_cited_and_unreviewed (test_loader.ManifestTests.test_all_templates_cited_and_unreviewed) ... ok
+test_article_439_is_four_months (test_loader.ManifestTests.test_article_439_is_four_months) ... ok
+test_eight_cases_no_automatic_classification (test_loader.ManifestTests.test_eight_cases_no_automatic_classification) ... ok
+test_every_content_row_has_provenance (test_loader.ManifestTests.test_every_content_row_has_provenance) ... ok
+test_known_nom_status_gap_is_preserved (test_loader.ManifestTests.test_known_nom_status_gap_is_preserved) ... ok
+test_overtime_years_limits (test_loader.ManifestTests.test_overtime_years_limits) ... ok
+test_salary_values_and_evidence (test_loader.ManifestTests.test_salary_values_and_evidence) ... ok
+test_termination_sources (test_loader.ManifestTests.test_termination_sources) ... ok
+test_ambiguous_bodies_rejected (test_loader.NomFieldTests.test_ambiguous_bodies_rejected) ... ok
+test_bundled_dof_standards_do_not_mix (test_loader.NomFieldTests.test_bundled_dof_standards_do_not_mix) ... ok
+test_contents_index_excluded (test_loader.NomFieldTests.test_contents_index_excluded) ... ok
+test_replaced_norm_in_preamble_does_not_truncate (test_loader.NomFieldTests.test_replaced_norm_in_preamble_does_not_truncate) ... ok
+test_subclauses_and_exceptions_preserved (test_loader.NomFieldTests.test_subclauses_and_exceptions_preserved) ... ok
+test_date_conflict_rejected (test_loader.NomStatusTests.test_date_conflict_rejected) ... ok
+test_explicit_status_and_original_preserved (test_loader.NomStatusTests.test_explicit_status_and_original_preserved) ... ok
+test_future_cancellation_is_not_current_status (test_loader.NomStatusTests.test_future_cancellation_is_not_current_status) ... ok
+test_human_review_never_changed (test_loader.NomStatusTests.test_human_review_never_changed) ... ok
+test_replay_does_not_create_version (test_loader.NomStatusTests.test_replay_does_not_create_version) ... ok
+test_wrong_code_rejected (test_loader.NomStatusTests.test_wrong_code_rejected) ... ok
+test_bis (test_loader.ParsingTests.test_bis) ... ok
+test_compound_state_article_suffix (test_loader.ParsingTests.test_compound_state_article_suffix) ... ok
+test_enye_suffix (test_loader.ParsingTests.test_enye_suffix) ... ok
+test_exact_slices_unicode (test_loader.ParsingTests.test_exact_slices_unicode) ... ok
+test_identity_stable (test_loader.ParsingTests.test_identity_stable) ... ok
+test_lowercase_reference_not_header (test_loader.ParsingTests.test_lowercase_reference_not_header) ... ok
+test_ordinal_transitorio (test_loader.ParsingTests.test_ordinal_transitorio) ... ok
+test_puebla_footnote_header (test_loader.ParsingTests.test_puebla_footnote_header) ... ok
+test_reconstruction (test_loader.ParsingTests.test_reconstruction) ... ok
+test_table_of_contents_is_not_an_article (test_loader.ParsingTests.test_table_of_contents_is_not_an_article) ... ok
+test_tampered_slice_rejected (test_loader.ParsingTests.test_tampered_slice_rejected) ... ok
+test_transitorios_duplicate (test_loader.ParsingTests.test_transitorios_duplicate) ... ok
+test_exact_preparation_is_idempotent (test_loader.ReindexTests.test_exact_preparation_is_idempotent) ... ok
+test_manual_without_index_rejected (test_loader.ReindexTests.test_manual_without_index_rejected) ... ok
+test_reviewed_article_rejected (test_loader.ReindexTests.test_reviewed_article_rejected) ... ok
+test_reviewed_document_rejected (test_loader.ReindexTests.test_reviewed_document_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.121s
+
+OK

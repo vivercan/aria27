@@ -1,0 +1,18 @@
+{
+  "started_at": "2026-12-24T19:10:42.390710+00:00",
+  "phase": 3,
+  "applied": true,
+  "success": [
+    {
+      "url": "https://www.aseh.gob.mx/consulta/leyes/33",
+      "id": "4a97e432-f897-5f86-890c-3221e418888a",
+      "hash": "ee8ec59c112b942ebf1673ef4847529b29c629cc78e021d7785de888a864ad2e",
+      "jurisdiction": "MX-HID",
+      "articles": 201,
+      "ocr": false,
+      "database_readback": true
+    }
+  ],
+  "failures": [],
+  "checked_at": "2026-12-24T19:10:58.000969+00:00"
+}

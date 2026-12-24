@@ -1,0 +1,133 @@
+
+=== loader-tests-supplement ===
+test_date_without_quote_rejected (test_loader.IntakeTests.test_date_without_quote_rejected) ... ok
+test_ids_and_storage_are_deterministic (test_loader.IntakeTests.test_ids_and_storage_are_deterministic) ... ok
+test_manual_replay_does_not_index_cited_articles (test_loader.IntakeTests.test_manual_replay_does_not_index_cited_articles) ... ok
+test_mismatched_digest_rejected (test_loader.IntakeTests.test_mismatched_digest_rejected) ... ok
+test_quote_not_in_original_rejected (test_loader.IntakeTests.test_quote_not_in_original_rejected) ... ok
+test_unknown_dates_stay_null (test_loader.IntakeTests.test_unknown_dates_stay_null) ... ok
+test_wrong_document_rejected (test_loader.IntakeTests.test_wrong_document_rejected) ... ok
+test_32_entities_center_and_tribunal (test_loader.ManifestTests.test_32_entities_center_and_tribunal) ... ok
+test_36_legacy_bodies (test_loader.ManifestTests.test_36_legacy_bodies) ... ok
+test_all_templates_cited_and_unreviewed (test_loader.ManifestTests.test_all_templates_cited_and_unreviewed) ... ok
+test_article_439_is_four_months (test_loader.ManifestTests.test_article_439_is_four_months) ... ok
+test_eight_cases_no_automatic_classification (test_loader.ManifestTests.test_eight_cases_no_automatic_classification) ... ok
+test_every_content_row_has_provenance (test_loader.ManifestTests.test_every_content_row_has_provenance) ... ok
+test_known_nom_status_gap_is_preserved (test_loader.ManifestTests.test_known_nom_status_gap_is_preserved) ... ok
+test_overtime_years_limits (test_loader.ManifestTests.test_overtime_years_limits) ... ok
+test_salary_values_and_evidence (test_loader.ManifestTests.test_salary_values_and_evidence) ... ok
+test_termination_sources (test_loader.ManifestTests.test_termination_sources) ... ok
+test_ambiguous_bodies_rejected (test_loader.NomFieldTests.test_ambiguous_bodies_rejected) ... ok
+test_bundled_dof_standards_do_not_mix (test_loader.NomFieldTests.test_bundled_dof_standards_do_not_mix) ... ok
+test_contents_index_excluded (test_loader.NomFieldTests.test_contents_index_excluded) ... ok
+test_replaced_norm_in_preamble_does_not_truncate (test_loader.NomFieldTests.test_replaced_norm_in_preamble_does_not_truncate) ... ok
+test_subclauses_and_exceptions_preserved (test_loader.NomFieldTests.test_subclauses_and_exceptions_preserved) ... ok
+test_bis (test_loader.ParsingTests.test_bis) ... ok
+test_compound_state_article_suffix (test_loader.ParsingTests.test_compound_state_article_suffix) ... ok
+test_enye_suffix (test_loader.ParsingTests.test_enye_suffix) ... ok
+test_exact_slices_unicode (test_loader.ParsingTests.test_exact_slices_unicode) ... ok
+test_identity_stable (test_loader.ParsingTests.test_identity_stable) ... ok
+test_lowercase_reference_not_header (test_loader.ParsingTests.test_lowercase_reference_not_header) ... ok
+test_ordinal_transitorio (test_loader.ParsingTests.test_ordinal_transitorio) ... ok
+test_puebla_footnote_header (test_loader.ParsingTests.test_puebla_footnote_header) ... ok
+test_reconstruction (test_loader.ParsingTests.test_reconstruction) ... ok
+test_table_of_contents_is_not_an_article (test_loader.ParsingTests.test_table_of_contents_is_not_an_article) ... ok
+test_tampered_slice_rejected (test_loader.ParsingTests.test_tampered_slice_rejected) ... ok
+test_transitorios_duplicate (test_loader.ParsingTests.test_transitorios_duplicate) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.076s
+
+OK
+
+=== aurora-tests-supplement ===
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> aria27@0.1.0 test
+> vitest run tests/aurora
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /workspace/scratch/49b15a420e18/aria27-source
+
+ ✓ tests/aurora-passkeys.test.ts (7 tests) 40ms
+ ✓ tests/aurora-protocol.test.ts (5 tests) 47ms
+ ✓ tests/aurora-reader.test.ts (12 tests) 71ms
+stderr | tests/aurora-attendance.test.ts > Worker aria_sync > no reintenta permisos ni ignora un fallo permanente
+[aria_sync] { runId: 'run-1', code: '42501', attempt: 1, logSaved: true }
+
+stderr | tests/aurora-attendance.test.ts > Worker aria_sync > se detiene tras tres intentos y deja el código del error
+[aria_sync] { runId: 'run-1', code: '57014', attempt: 3, logSaved: true }
+
+ ✓ tests/aurora-attendance.test.ts (7 tests) 120ms
+ ✓ tests/aurora.test.ts (12 tests) 38ms
+ ✓ tests/aurora-mail-send.test.ts (6 tests) 58ms
+ ✓ tests/aurora-faceid.test.ts (23 tests) 441ms
+ ✓ tests/aurora-recovery.test.ts (7 tests) 52ms
+ ✓ tests/aurora-login.test.ts (6 tests) 40ms
+ ✓ tests/aurora-workspace.test.ts (7 tests) 76ms
+ ✓ tests/aurora-legal-navigation.test.ts (4 tests) 88ms
+ ✓ tests/aurora-documents-news.test.ts (6 tests) 374ms
+ ✓ tests/aurora-access.test.ts (6 tests) 2097ms
+   ✓ Acceso único de Aurora > acepta la contraseña configurada y rechaza una diferente 1391ms
+
+ Test Files  13 passed (13)
+      Tests  108 passed (108)
+   Start at  01:34:55
+   Duration  3.06s (transform 1.84s, setup 342ms, collect 5.36s, tests 3.54s, environment 9ms, prepare 1.86s)
+
+
+=== typecheck-supplement ===
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> aria27@0.1.0 typecheck
+> tsc --noEmit
+
+
+=== lint-supplement (final) ===
+  1:36  warning  'beforeEach' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 534 problems (0 errors, 534 warnings)
+  0 errors and 4 warnings potentially fixable with the `--fix` option.
+
+
+=== loader tests after refreshed production manifests ===
+test_date_without_quote_rejected (test_loader.IntakeTests.test_date_without_quote_rejected) ... ok
+test_ids_and_storage_are_deterministic (test_loader.IntakeTests.test_ids_and_storage_are_deterministic) ... ok
+test_manual_replay_does_not_index_cited_articles (test_loader.IntakeTests.test_manual_replay_does_not_index_cited_articles) ... ok
+test_mismatched_digest_rejected (test_loader.IntakeTests.test_mismatched_digest_rejected) ... ok
+test_quote_not_in_original_rejected (test_loader.IntakeTests.test_quote_not_in_original_rejected) ... ok
+test_unknown_dates_stay_null (test_loader.IntakeTests.test_unknown_dates_stay_null) ... ok
+test_wrong_document_rejected (test_loader.IntakeTests.test_wrong_document_rejected) ... ok
+test_32_entities_center_and_tribunal (test_loader.ManifestTests.test_32_entities_center_and_tribunal) ... ok
+test_36_legacy_bodies (test_loader.ManifestTests.test_36_legacy_bodies) ... ok
+test_all_templates_cited_and_unreviewed (test_loader.ManifestTests.test_all_templates_cited_and_unreviewed) ... ok
+test_article_439_is_four_months (test_loader.ManifestTests.test_article_439_is_four_months) ... ok
+test_eight_cases_no_automatic_classification (test_loader.ManifestTests.test_eight_cases_no_automatic_classification) ... ok
+test_every_content_row_has_provenance (test_loader.ManifestTests.test_every_content_row_has_provenance) ... ok
+test_known_nom_status_gap_is_preserved (test_loader.ManifestTests.test_known_nom_status_gap_is_preserved) ... ok
+test_overtime_years_limits (test_loader.ManifestTests.test_overtime_years_limits) ... ok
+test_salary_values_and_evidence (test_loader.ManifestTests.test_salary_values_and_evidence) ... ok
+test_termination_sources (test_loader.ManifestTests.test_termination_sources) ... ok
+test_ambiguous_bodies_rejected (test_loader.NomFieldTests.test_ambiguous_bodies_rejected) ... ok
+test_bundled_dof_standards_do_not_mix (test_loader.NomFieldTests.test_bundled_dof_standards_do_not_mix) ... ok
+test_contents_index_excluded (test_loader.NomFieldTests.test_contents_index_excluded) ... ok
+test_replaced_norm_in_preamble_does_not_truncate (test_loader.NomFieldTests.test_replaced_norm_in_preamble_does_not_truncate) ... ok
+test_subclauses_and_exceptions_preserved (test_loader.NomFieldTests.test_subclauses_and_exceptions_preserved) ... ok
+test_bis (test_loader.ParsingTests.test_bis) ... ok
+test_compound_state_article_suffix (test_loader.ParsingTests.test_compound_state_article_suffix) ... ok
+test_enye_suffix (test_loader.ParsingTests.test_enye_suffix) ... ok
+test_exact_slices_unicode (test_loader.ParsingTests.test_exact_slices_unicode) ... ok
+test_identity_stable (test_loader.ParsingTests.test_identity_stable) ... ok
+test_lowercase_reference_not_header (test_loader.ParsingTests.test_lowercase_reference_not_header) ... ok
+test_ordinal_transitorio (test_loader.ParsingTests.test_ordinal_transitorio) ... ok
+test_puebla_footnote_header (test_loader.ParsingTests.test_puebla_footnote_header) ... ok
+test_reconstruction (test_loader.ParsingTests.test_reconstruction) ... ok
+test_table_of_contents_is_not_an_article (test_loader.ParsingTests.test_table_of_contents_is_not_an_article) ... ok
+test_tampered_slice_rejected (test_loader.ParsingTests.test_tampered_slice_rejected) ... ok
+test_transitorios_duplicate (test_loader.ParsingTests.test_transitorios_duplicate) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.055s
+
+OK

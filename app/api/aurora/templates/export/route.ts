@@ -6,6 +6,8 @@ import { TEMPLATE_BASES } from "@/lib/aurora/template-bases";
 import { missingTemplateFields, renderTemplate, templateSchema, type TemplateValues } from "@/lib/aurora/workspace";
 import { jurisdictions } from "@/lib/aurora/jurisdictions";
 import { exportPdf, exportWord } from "@/lib/aurora/export-document";
+import { archiveTemplateId, archivedTemplate } from "@/lib/aurora/legal-catalog";
+import { TEMPLATE_COLUMNS } from "@/lib/aurora/legal-catalog-server";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 const inputSchema = z.object({ id: z.string().min(1).max(100), updated_at: z.string().max(80), format: z.enum(["pdf", "docx"]), values: z.record(z.string().max(80), z.string().max(5000)) }).strict().refine(v => Object.keys(v.values).length <= 120);
@@ -14,6 +16,16 @@ export async function POST(req: NextRequest) {
   const input = inputSchema.safeParse(await req.json().catch(() => null));
   if (!input.success) return json({ error: "Revisa los datos del documento" }, 400);
   let template: TemplateValues | undefined = TEMPLATE_BASES.find(t => t.id === input.data.id);
+  const archivedId = archiveTemplateId(input.data.id);
+  if (archivedId) {
+    if (!archivedId.success) return json({ error: "No se encontró el formato" }, 404);
+    const r = await getSupabaseAdmin().from("template_catalog").select(TEMPLATE_COLUMNS).eq("id", archivedId.data).eq("source_type", "borrador").eq("format", "docx").maybeSingle();
+    if (r.error) return dbError(r.error);
+    if (!r.data) return json({ error: "No se encontró el formato" }, 404);
+    if (r.data.content_hash !== input.data.updated_at) return json({ error: "La versión no coincide. Vuelve a abrir el machote." }, 409);
+    try { template = archivedTemplate(r.data); }
+    catch { return json({ error: "El formato requiere revisar sus metadatos antes de exportarse" }, 409); }
+  }
   if (!template) {
     if (!z.uuid().safeParse(input.data.id).success) return json({ error: "No se encontró el formato" }, 404);
     const result = await getSupabaseAdmin().from("aurora_templates").select("*").eq("id", input.data.id).maybeSingle();

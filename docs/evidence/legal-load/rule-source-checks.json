@@ -1,0 +1,68 @@
+[
+  {
+    "table": "salary_tables",
+    "record_id": "1eb301b1-443d-5730-a395-a756d5f61a3d",
+    "year": 2027,
+    "zone": "general",
+    "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5808309",
+    "source_content_hash": "fbd9aeabe51bdcaaff24d8bf1f1b15064333b9a7cd09ee1b92d94f39a6f74571",
+    "literal_quotes_checked": 2,
+    "pass": true,
+    "basis": "Original bytes independently downloaded from production and SHA-256 matched; literal quotes compared to stored extraction."
+  },
+  {
+    "table": "salary_tables",
+    "record_id": "c64ba75a-9845-54ba-a3fd-61891d7486e5",
+    "year": 2027,
+    "zone": "frontera_norte",
+    "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5808309",
+    "source_content_hash": "fbd9aeabe51bdcaaff24d8bf1f1b15064333b9a7cd09ee1b92d94f39a6f74571",
+    "literal_quotes_checked": 2,
+    "pass": true,
+    "basis": "Original bytes independently downloaded from production and SHA-256 matched; literal quotes compared to stored extraction."
+  },
+  {
+    "table": "overtime_rules",
+    "record_id": "233e7ad9-333d-59d3-b320-bed580cba77a",
+    "year": 2027,
+    "zone": null,
+    "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+    "source_content_hash": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26",
+    "literal_quotes_checked": 5,
+    "pass": true,
+    "basis": "Original bytes independently downloaded from production and SHA-256 matched; literal quotes compared to stored extraction."
+  },
+  {
+    "table": "overtime_rules",
+    "record_id": "44335fd1-20d1-5e20-aa44-5fbdd920743f",
+    "year": 2028,
+    "zone": null,
+    "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+    "source_content_hash": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26",
+    "literal_quotes_checked": 5,
+    "pass": true,
+    "basis": "Original bytes independently downloaded from production and SHA-256 matched; literal quotes compared to stored extraction."
+  },
+  {
+    "table": "overtime_rules",
+    "record_id": "e996a685-630b-5404-b458-90e76cdcf101",
+    "year": 2029,
+    "zone": null,
+    "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+    "source_content_hash": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26",
+    "literal_quotes_checked": 5,
+    "pass": true,
+    "basis": "Original bytes independently downloaded from production and SHA-256 matched; literal quotes compared to stored extraction."
+  },
+  {
+    "table": "overtime_rules",
+    "record_id": "585bc2ce-41ba-5eb2-a31a-b0d70d944826",
+    "year": 2030,
+    "zone": null,
+    "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+    "source_content_hash": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26",
+    "literal_quotes_checked": 5,
+    "pass": true,
+    "basis": "Original bytes independently downloaded from production and SHA-256 matched; literal quotes compared to stored extraction."
+  }
+]

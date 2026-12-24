@@ -1,0 +1,127 @@
+{
+  "dry_run": {
+    "checked_at": "2026-12-24T16:37:46.912083+00:00",
+    "results": [
+      {
+        "document_id": "4d2d7009-6b49-52ab-acb3-5767f717c1a1",
+        "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+        "document_hash": "12f09393a1951a91c3f57f579bf611b034edf1a5f78cdbfb828e23ff3a9acbf7",
+        "before": 1321,
+        "after": 1411,
+        "applied": false,
+        "unchanged": false,
+        "checked_at": "2026-12-24T16:37:45.347919+00:00",
+        "database_readback": false
+      },
+      {
+        "document_id": "b77832fb-11a0-545a-aab4-c18df87b75f1",
+        "source_url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa41.pdf",
+        "document_hash": "df911ccd8a1c617c41a4e96417bc9702cec593691e37d45ad8f8e17fda84c5ff",
+        "before": 94,
+        "after": 94,
+        "applied": false,
+        "unchanged": false,
+        "checked_at": "2026-12-24T16:37:46.912012+00:00",
+        "database_readback": false
+      }
+    ],
+    "errors": []
+  },
+  "applied": {
+    "checked_at": "2026-12-24T16:39:58.397610+00:00",
+    "results": [
+      {
+        "document_id": "4d2d7009-6b49-52ab-acb3-5767f717c1a1",
+        "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+        "document_hash": "12f09393a1951a91c3f57f579bf611b034edf1a5f78cdbfb828e23ff3a9acbf7",
+        "before": 1321,
+        "after": 1411,
+        "applied": true,
+        "unchanged": false,
+        "checked_at": "2026-12-24T16:39:38.390239+00:00",
+        "database_readback": true
+      },
+      {
+        "document_id": "b77832fb-11a0-545a-aab4-c18df87b75f1",
+        "source_url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa41.pdf",
+        "document_hash": "df911ccd8a1c617c41a4e96417bc9702cec593691e37d45ad8f8e17fda84c5ff",
+        "before": 94,
+        "after": 94,
+        "applied": true,
+        "unchanged": false,
+        "checked_at": "2026-12-24T16:39:53.483917+00:00",
+        "database_readback": true
+      }
+    ],
+    "errors": []
+  },
+  "resume": {
+    "checked_at": "2026-12-24T16:44:20.587665+00:00",
+    "results": [
+      {
+        "document_id": "4d2d7009-6b49-52ab-acb3-5767f717c1a1",
+        "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+        "document_hash": "12f09393a1951a91c3f57f579bf611b034edf1a5f78cdbfb828e23ff3a9acbf7",
+        "before": 1411,
+        "after": 1411,
+        "applied": true,
+        "unchanged": true,
+        "checked_at": "2026-12-24T16:44:05.938809+00:00",
+        "database_readback": true
+      },
+      {
+        "document_id": "b77832fb-11a0-545a-aab4-c18df87b75f1",
+        "source_url": "https://congresocoahuila.gob.mx/transparencia/03/Leyes_Coahuila/coa41.pdf",
+        "document_hash": "df911ccd8a1c617c41a4e96417bc9702cec593691e37d45ad8f8e17fda84c5ff",
+        "before": 94,
+        "after": 94,
+        "applied": true,
+        "unchanged": true,
+        "checked_at": "2026-12-24T16:44:17.695189+00:00",
+        "database_readback": true
+      }
+    ],
+    "errors": []
+  },
+  "negative_probes": {
+    "document_id": "b77832fb-11a0-545a-aab4-c18df87b75f1",
+    "cases": [
+      {
+        "name": "wrong_hash",
+        "rejected": true,
+        "rows_unchanged": true,
+        "checked_at": "2026-12-24T16:38:34.027415+00:00"
+      },
+      {
+        "name": "empty_array",
+        "rejected": true,
+        "rows_unchanged": true,
+        "checked_at": "2026-12-24T16:38:36.049120+00:00"
+      },
+      {
+        "name": "null_review",
+        "rejected": true,
+        "rows_unchanged": true,
+        "checked_at": "2026-12-24T16:38:38.022852+00:00"
+      },
+      {
+        "name": "null_source",
+        "rejected": true,
+        "rows_unchanged": true,
+        "checked_at": "2026-12-24T16:38:40.017132+00:00"
+      },
+      {
+        "name": "wrong_offset",
+        "rejected": true,
+        "rows_unchanged": true,
+        "checked_at": "2026-12-24T16:38:42.043787+00:00"
+      },
+      {
+        "name": "altered_literal",
+        "rejected": true,
+        "rows_unchanged": true,
+        "checked_at": "2026-12-24T16:38:44.030201+00:00"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "1eb301b1-443d-5730-a395-a756d5f61a3d",
+    "year": 2027,
+    "zone": "general",
+    "notes": null,
+    "amount": 348.12,
+    "evidence": {
+      "quote": "Zona del Salario Mínimo General (ZSMG), con lo que será de 348.12",
+      "units": "MXN por jornada diaria",
+      "effective_date_quote": "ales y profesionales que habrán de regir a partir del 1º de enero de 2027. Al margen un logotipo, que dice: Comisión Nacional de los Salarios Mínimos. RESOLUCIÓN DEL H. CONSEJO DE "
+    },
+    "fetched_at": "2026-12-22T02:20:15.757532+00:00",
+    "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5808309",
+    "content_hash": "566079d9a7e5b8ef181412e931ada7c6e147fc91b4650574d358eb258a52578b",
+    "jurisdiction": "MX",
+    "review_status": "no_revisado",
+    "effective_date": "2027-01-01",
+    "effective_from": "2027-01-01",
+    "last_amendment": null,
+    "source_content_hash": "fbd9aeabe51bdcaaff24d8bf1f1b15064333b9a7cd09ee1b92d94f39a6f74571"
+  },
+  {
+    "id": "c64ba75a-9845-54ba-a3fd-61891d7486e5",
+    "year": 2027,
+    "zone": "frontera_norte",
+    "notes": null,
+    "amount": 462.91,
+    "evidence": {
+      "quote": "Zona Libre de la Frontera Norte (ZLFN), con lo que será de 462.91",
+      "units": "MXN por jornada diaria",
+      "effective_date_quote": "ales y profesionales que habrán de regir a partir del 1º de enero de 2027. Al margen un logotipo, que dice: Comisión Nacional de los Salarios Mínimos. RESOLUCIÓN DEL H. CONSEJO DE "
+    },
+    "fetched_at": "2026-12-22T02:20:15.757532+00:00",
+    "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5808309",
+    "content_hash": "9811f43fea9ecbb7d67c84bfadcf9e9e5455093b0646836ff8f3af64b9a95d44",
+    "jurisdiction": "MX",
+    "review_status": "no_revisado",
+    "effective_date": "2027-01-01",
+    "effective_from": "2027-01-01",
+    "last_amendment": null,
+    "source_content_hash": "fbd9aeabe51bdcaaff24d8bf1f1b15064333b9a7cd09ee1b92d94f39a6f74571"
+  }
+]

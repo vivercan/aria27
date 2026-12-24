@@ -1,0 +1,33 @@
+name: Aurora legal content
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/legal-load/**'
+      - 'supabase/migrations/*aurora_legal*'
+      - '.github/workflows/aurora-legal-content.yml'
+permissions:
+  contents: read
+jobs:
+  legal-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: python -m pip install -r scripts/legal-load/requirements.txt
+      - run: python -m unittest discover -s scripts/legal-load -p 'test_*.py' -v
+      - run: python scripts/legal-load/load.py --dry-run --resume
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/legal-load/export-templates.mjs _local/legal-ci-exports
+      - run: python scripts/legal-load/check_exports.py _local/legal-ci-exports
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aurora-legal-export-check
+          path: _local/legal-ci-exports/body-verification.json

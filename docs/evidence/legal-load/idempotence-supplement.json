@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-12-23T01:48:38.566857+00:00",
+  "before_counts": {
+    "legal_documents": 141,
+    "legal_sources": 177,
+    "legal_articles": 12138,
+    "nom_catalog": 130
+  },
+  "after_counts": {
+    "legal_documents": 141,
+    "legal_sources": 177,
+    "legal_articles": 12138,
+    "nom_catalog": 130
+  },
+  "same_ids_by_table": {
+    "legal_documents": true,
+    "legal_sources": true,
+    "legal_articles": true,
+    "nom_catalog": true
+  },
+  "source_runs": [
+    {
+      "phase": 3,
+      "success": 14,
+      "failures": [],
+      "exit_code": 0
+    },
+    {
+      "phase": 1,
+      "success": 1,
+      "failures": [],
+      "exit_code": 0
+    }
+  ],
+  "nom_resume": {
+    "checked_at": "2026-12-23T01:41:56.382168+00:00",
+    "applied": true,
+    "changed": 0,
+    "errors": [],
+    "status_changed": []
+  }
+}

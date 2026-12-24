@@ -1,0 +1,45 @@
+[
+  {
+    "url": "https://www.poderjudicial-gto.gob.mx/pdfs/Ley%20del%20Trabajo%20de%20los%20Servidores%20Publicos%20al%20Servicio%20del%20Estado%20y%20de%20los%20Municipios.pdf",
+    "title": "Ley del Trabajo de los Servidores Públicos al Servicio del Estado y de los Municipios de Guanajuato",
+    "jurisdiction": "MX-GUA",
+    "type": "ley_estatal",
+    "pdf": true,
+    "required_text": [
+      "LEY DEL TRABAJO DE LOS SERVIDORES PÚBLICOS",
+      "Artículo 1"
+    ],
+    "notes": "Copia oficial del Poder Judicial de Guanajuato. Se conserva la versión histórica anterior."
+  },
+  {
+    "url": "https://so.secoem.michoacan.gob.mx/wp-content/uploads/2026/04/Ley-de-Trabajadores-al-servicio-del-Estado-de-Michoacan-de-Ocampo-y-sus-Municipios_2026.pdf",
+    "title": "Ley de los Trabajadores al Servicio del Estado de Michoacán de Ocampo y de sus Municipios",
+    "jurisdiction": "MX-MIC",
+    "type": "ley_estatal",
+    "pdf": true,
+    "required_text": [
+      "LEY DE LOS TRABAJADORES AL SERVICIO DEL ESTADO DE MICHOACÁN",
+      "ARTICULO 1o."
+    ],
+    "last_amendment": "2026-02-12",
+    "published_date": "1983-08-08",
+    "date_evidence": {
+      "last_amendment": "12 DE FEBRERO 2026",
+      "published_date": "8 de agosto de 1983"
+    },
+    "notes": "Copia de la Secretaría de Contraloría estatal. Corte de reforma declarado por el original. Se conserva la versión histórica anterior."
+  },
+  {
+    "url": "https://centrolaboral.gob.mx/documentos/lconciliacion_viaremota.pdf",
+    "title": "Lineamientos para el procedimiento de conciliación prejudicial individual vía remota del CFCRL",
+    "jurisdiction": "MX",
+    "type": "lineamientos",
+    "pdf": true,
+    "index_articles": false,
+    "required_text": [
+      "conciliación",
+      "solicitud"
+    ],
+    "notes": "Procedimiento oficial: solicitud electrónica y acuse. No es formulario en blanco ni prueba de presentación de un trámite."
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "states": [
+    {
+      "url": "https://congresodetlaxcala.gob.mx/legislacion/",
+      "error": "503 Server Error: Service Unavailable for url: https://congresodetlaxcala.gob.mx/legislacion/",
+      "checked_at": "2026-12-24T16:39:37.661499+00:00"
+    },
+    {
+      "url": "https://cjuridica.tlaxcala.gob.mx/images/leyes/Leyes%20Estatales/",
+      "error": "404 Client Error: Not Found for url: https://cjuridica.tlaxcala.gob.mx/images/leyes/Leyes%20Estatales/",
+      "checked_at": "2026-12-24T16:39:43.780128+00:00"
+    },
+    {
+      "url": "https://www.congreso-hidalgo.gob.mx/biblioteca_legislativa/leyes_cintillo/Ley%20de%20los%20Trabajadores%20al%20Serv%20de%20los%20Gobs%20Est%20y%20Mples%20asi%20como%20de%20los%20Org%20Des.pdf",
+      "error": "503 Server Error: Service Unavailable for url: https://www.congreso-hidalgo.gob.mx/biblioteca_legislativa/leyes_cintillo/Ley%20de%20los%20Trabajadores%20al%20Serv%20de%20los%20Gobs%20Est%20y%20Mples%20asi%20como%20de%20los%20Org%20Des.pdf",
+      "checked_at": "2026-12-24T16:39:54.517190+00:00"
+    }
+  ],
+  "alternatives": [
+    {
+      "url": "https://procuraduria.hidalgo.gob.mx/Normateca/DetalleNormateca/Leyes%20Estatales",
+      "metadata": {
+        "url": "https://procuraduria.hidalgo.gob.mx/Normateca/DetalleNormateca/Leyes%20Estatales",
+        "resolved_url": "https://procuraduria.hidalgo.gob.mx/Normateca/DetalleNormateca/Leyes%20Estatales",
+        "hash": "54ac00ed307079caa326c1a1c79a4de1be4c3cb0f117e71cd4b1549b36e6fc06",
+        "file": "54ac00ed307079caa326c1a1c79a4de1be4c3cb0f117e71cd4b1549b36e6fc06.html",
+        "fetched_at": "2026-12-24T16:41:12.778310+00:00",
+        "status_code": 200
+      },
+      "bytes": 2054,
+      "links": []
+    },
+    {
+      "url": "https://www.tsjtlaxcala.gob.mx/transparencia/Fracciones_a63/I/leyes/2t26-Tx-Ley_laboral_de_servPub-050626.pdf",
+      "metadata": {
+        "url": "https://www.tsjtlaxcala.gob.mx/transparencia/Fracciones_a63/I/leyes/2t26-Tx-Ley_laboral_de_servPub-050626.pdf",
+        "resolved_url": "https://www.tsjtlaxcala.gob.mx/transparencia/Fracciones_a63/I/leyes/2t26-Tx-Ley_laboral_de_servPub-050626.pdf",
+        "hash": "69ac053b0c5df511e1d7c8a0eb7f4540cb09d17d3df5ebd4db26c213289fc25f",
+        "file": "69ac053b0c5df511e1d7c8a0eb7f4540cb09d17d3df5ebd4db26c213289fc25f.pdf",
+        "fetched_at": "2026-12-24T16:41:16.582071+00:00",
+        "status_code": 200
+      },
+      "bytes": 242687,
+      "text_prefix": " LEY LABORAL DE LOS SERVIDORES PÚBLICOS DEL ESTADO DE TLAXCALA Y SUS MUNICIPIOS\nÚLTIMA REFORMA PUBLICADA EN EL PERIÓDICO OFICIAL: 05 DE JUNIO DE\n2026.\nLey  publicada  en el  Periódico  Oficial  del  Estado de  Tlaxcala,  el  lunes  31  de\ndiciembre de 2007.\nHECTOR ISRAEL ORTlZ ORTlZ, Gobernador del Estado a sus habitantes sabed:\nQue por conducto de la Secretaria Parlamentaria del Honorable Congreso del\nEstado, con esta fecha se me ha comunicado lo siguiente:\nEL CONGRESO DEL ESTADO LIBRE Y SOBERANO DE TLAXCALA, A\nNOMBRE DEL PUEBLO DECRETA.\nNUMERO 180\nLEY LABORAL DE LOS SERVIDORES PÚBLICOS DEL ESTADO DE TLAXCALA\nY SUS MUNICIPIOS\nTÍTULO PRIMERO\nPRINCIPIOS GENERALES\nARTÍCULO 1. Esta ley es de observancia general en el Estado de Tlaxcala y sus\nmunicipios y rige las relaciones de trabajo que se establecen, por una parte, entre\nlos poderes Ejecutivo, Legislativo y Judicial; y los municipios o ayuntamientos; y\npor la otra parte, los servidores públicos que a dichos poderes públicos, municipios\no ayuntamientos, presten un servicio, personal subordinado, físico o intelectual o\nde ambos géneros, en virtud de un nombramiento expedido a su favor o por\naparecer en la nómina de pago.\nQuedan exceptuados de la aplicación de esta ley, los servidores públicos que lo\nsean por elección popular, y los de confianza, así como los servidores públicos de\nlas  empresas  paraestatales,  fideicomisos  públicos,  organismos  públicos\ndescentralizados, empresas de participación estatal o municipal y el per",
+      "ocr": false
+    },
+    {
+      "url": "https://transparenciadocs.hidalgo.gob.mx/dependencias/salud/articulo69/fracc1/2do-t-22-fraccion01/15-LTSGEMOD.pdf",
+      "metadata": {
+        "url": "https://transparenciadocs.hidalgo.gob.mx/dependencias/salud/articulo69/fracc1/2do-t-22-fraccion01/15-LTSGEMOD.pdf",
+        "resolved_url": "https://transparenciadocs.hidalgo.gob.mx/dependencias/salud/articulo69/fracc1/2do-t-22-fraccion01/15-LTSGEMOD.pdf",
+        "hash": "2f2ba9e37df1eebac0dceda4f782342fb01a45df615baa29b556285e99a081b0",
+        "file": "2f2ba9e37df1eebac0dceda4f782342fb01a45df615baa29b556285e99a081b0.pdf",
+        "fetched_at": "2026-12-24T16:41:24.039146+00:00",
+        "status_code": 200
+      },
+      "bytes": 250639,
+      "text_prefix": " \nLey de los Trabajadores al Servicio de los Gobiernos Estatal y Municipales,  \nasí como de los Organismos Descentralizados del Estado de Hidalgo. \nInstituto de Estudios Legislativos \n \n 1 \nLEY DE LOS TRABAJADORES AL SERVICIO DE LOS GOBIERNOS ESTATAL Y MUNICIPALES, ASI \nCOMO DE LOS ORGANISMOS DESCENTRALIZADOS, DEL ESTADO DE HIDALGO. \n \nÚLTIMA REFORMA PUBLICADA EN EL ALCANCE UNO DEL PERIÓDICO OFICIAL: 12 DE ABRIL DE \n2022. \n \nLey publicada en el Periódico Oficial, el jueves 31 de diciembre de 1987. \n \n \nGOBIERNO DEL ESTADO DE HIDALGO \n \nPODER EJECUTIVO \n \n \nADOLFO LUGO VERDUZCO, Gobernador Constitucional del Estado de Hidalgo, a sus habitantes sabed: \n \nQue la Quincuagésima Tercera Legislatura del H. Congreso Constitucional del Estado Libre y Soberano \nde Hidalgo ha tenido a bien expedir el siguiente: \n \nDECRETO No. 45 \n \nQue contiene la Ley de los Trabajadores al Servicio de los Gobiernos Estatal y Municipales, así como de \nlos organismos descentralizados, del Estado de Hidalgo; y \n \n \nTÍTULO PRIMERO \n \n \nCAPITULO UNICO \n \nDISPOSICIONES GENERALES \n \nArtículo 1o.- La presente ley es reglamentaria de la fracción XXII del artículo 56 de la Constitución \nPolítica del Estado y sus disposiciones son de observancia general para los titulares y los trabajadores de \nbase de los Poderes Ejecutivo, Legislativo y Judicial y de los organismos descentralizados de la \nAdministración Pública, así como para los titulares y los trabajadores de los Ayuntamientos, en el Estad o  \nde Hidalgo. \n \n",
+      "ocr": false
+    }
+  ],
+  "cdmx": {
+    "source_url": "https://data.consejeria.cdmx.gob.mx/index.php/leyes/constitucion",
+    "error": "503 Server Error: Service Unavailable for url: https://data.consejeria.cdmx.gob.mx/index.php/leyes/constitucion"
+  }
+}

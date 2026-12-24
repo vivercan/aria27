@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-12-22",
+  "head_sha": "aa02bd47c7eddcf41087aca578d6b3295ed2c470",
+  "ci": {
+    "run_id": 51119792077,
+    "attempt": 2,
+    "url": "https://github.com/vivercan/aria27/actions/runs/51119792077",
+    "job_id": 157940695794,
+    "conclusion": "success",
+    "typecheck": "passed",
+    "lint": {
+      "errors": 0,
+      "warnings": 534
+    },
+    "vitest": {
+      "files": 62,
+      "tests": 684,
+      "aurora_files": 13,
+      "aurora_tests": 108
+    },
+    "faceid_maintenance_tests": 11,
+    "build": "passed",
+    "previous_attempt": "failed in Next.js Google font resolution; same source commit passed on retry"
+  },
+  "legal": {
+    "run_id": 51119792443,
+    "url": "https://github.com/vivercan/aria27/actions/runs/51119792443",
+    "job_id": 157862056859,
+    "conclusion": "success",
+    "unittests": 19,
+    "export_files": 128,
+    "export_bodies_verified": 128
+  },
+  "limitations": [
+    "CI uses test configuration; this is not end-to-end device verification.",
+    "Legal sources and legal interpretations remain no_revisado."
+  ]
+}

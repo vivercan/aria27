@@ -1,0 +1,456 @@
+{
+  "started_at": "2026-12-24T19:14:28.002982+00:00",
+  "phase": 4,
+  "success": [
+    {
+      "id": "88f74513-594c-59ae-ad35-28e0ddb8b0d6",
+      "template_key": "fonacot-descuentos",
+      "format": "docx",
+      "hash": "41010359b088fe5f70d45a74f48ca316cdee58cfca13bd54838e01d84a04fa2c",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "59921738-d40a-5a97-9869-b86ff7ca901a",
+      "template_key": "reversion-teletrabajo",
+      "format": "pdf",
+      "hash": "baf8a2e8902fece1ff31c70159b0304da7e232510f27efc18cef4b6a9700fdcc",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "55af2b6b-2e58-5750-9ac5-624034d7f0a3",
+      "template_key": "comision-seguridad",
+      "format": "docx",
+      "hash": "ea73d86d61dd3ca40d5fda447f4b5354f6c9180d711153f8363b3c963bae8b9f",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "e9635f15-b529-5f36-a2a7-717a23b19712",
+      "template_key": "solicitud-conciliacion",
+      "format": "docx",
+      "hash": "aa3df67a8d6215f4a1da91baeaa7f56e0ee6bc648a85aea430305c542d9d399f",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "9a6368b9-9851-52e2-b6d8-f8c116b318f9",
+      "template_key": "aguinaldo",
+      "format": "docx",
+      "hash": "efa4d9b3a536532d21335f3b8cacec10b3af82214883f233adf4144bf3b8cb8f",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "aa74cae2-ce56-5816-ae4b-39aeca5257d2",
+      "template_key": "prima-vacacional",
+      "format": "pdf",
+      "hash": "e5258b216182361a0bacf5e1d688f3e6878bb5cc82093499a502473456be162b",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "8e9e64fa-e739-5aa3-b0cd-1527c6da2029",
+      "template_key": "objeciones-ptu",
+      "format": "docx",
+      "hash": "634002ec1b850ff70c7d1944dd247a3181fb31301249258f005c4488d7b7e89c",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "45067bb9-0e52-5ae5-b048-2b698d8faaa9",
+      "template_key": "aviso-rescision-47",
+      "format": "docx",
+      "hash": "41f01dd7c393e1a2c82f2df44cfc6ab6fcda5029e9cdafcf72859bb3eb06b372",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "4e75409e-0f49-5c03-a8d6-c6e6a9a3e62d",
+      "template_key": "descanso-semanal",
+      "format": "pdf",
+      "hash": "719a049685983c6f7bcc7538b29bab7322ffe61b8178ce424ff8c9f1d12e1f25",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "3eeb38ee-bea2-5ba4-a6cf-d70ce6b277cf",
+      "template_key": "salarios-pendientes",
+      "format": "docx",
+      "hash": "734d505b1596fa49b6d3ccd629cb5ae54db5633738eb73934633b8e589b602aa",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "e4539b2a-2a79-5557-a84f-fe4001127823",
+      "template_key": "aviso-rescision-47",
+      "format": "pdf",
+      "hash": "68bb923052a7e9adeea91e251d5b70082654deaf16482ad345da5cc9cf280cda",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "df7741f7-f078-53b9-ba7c-e90f46df42f3",
+      "template_key": "contrato-plataformas",
+      "format": "pdf",
+      "hash": "2087b485452615524e6a8f1761fa1069ebbe6910a08a124a4412e1c0d7bad046",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "02b63d8e-462e-552e-8e96-4ebd4683a7e9",
+      "template_key": "aguinaldo",
+      "format": "pdf",
+      "hash": "0f76f2b80399b60544d60e29a520e14a087ddad7f797dede027f7a4f3af72e64",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "40f60ada-d5a2-54b3-ae3a-31284716a7a6",
+      "template_key": "designacion-beneficiarios",
+      "format": "pdf",
+      "hash": "94036163694882b1659c7c7c67da54cee2083801aa8f06cff6af97d3582414e5",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "b1a5f9d0-7310-5c08-bb94-8e73be448e74",
+      "template_key": "acta-administrativa",
+      "format": "docx",
+      "hash": "4ed4ec9c6ff7563f700195beb091db556397c15828fce0928baf7b1acb4df739",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "38b3c6d4-448e-5e4b-948f-5bf10a61c726",
+      "template_key": "reversion-teletrabajo",
+      "format": "docx",
+      "hash": "21e381541cdfde5e75496a3369f637ce9d7cb9d56670c452dedab0cb4a937c17",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "98a9d479-e026-59e5-b8a7-c7c7b299c6fa",
+      "template_key": "convenio-terminacion",
+      "format": "docx",
+      "hash": "abd10d1c2cd737e7942b41566fc21ea2463a23deb4db4d0c0131b6a7fadb5156",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "85c734df-143e-53d9-b3a7-b8b28642330f",
+      "template_key": "autorizacion-horas-extra",
+      "format": "pdf",
+      "hash": "c39df4b18b818977fbeb9a00b85391027554887074dd72a05f7018a5d687805d",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "2acdc9f3-dac1-5d53-93ac-b83d9003acba",
+      "template_key": "licencia-maternidad",
+      "format": "docx",
+      "hash": "cc1b1d1dade6804e49e02127b475e07209b9f08d0faa3fd0e56faf0922cb1614",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "d58d1532-3308-56ee-a52a-8d5f48ad35d3",
+      "template_key": "derecho-desconexion",
+      "format": "docx",
+      "hash": "3088290ac4161c222aad0ed709308154732f119a03a14f7f4bd3f1f02f7564d6",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "c1435712-677a-5f14-a484-a53234b3ec07",
+      "template_key": "anexo-periodo-prueba",
+      "format": "docx",
+      "hash": "44a5d932456b284c8546f75967eba4310a4658a340cfd93b7e6f567845088ac1",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "f42fb066-f768-5234-b573-2257046fe23f",
+      "template_key": "contrato-capacitacion-inicial",
+      "format": "pdf",
+      "hash": "f617e71dbeae9c204d830be59abbd8abfd2e0643cce08a1348acaea54330ce1e",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "d3d8a55f-03ab-5981-8e91-57319831bbe5",
+      "template_key": "ptu-reparto",
+      "format": "docx",
+      "hash": "f201bb442d0fdc2a66b80a6a16f194b904f66c8889d46e4e3b8db465f9c28871",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "be92fa4e-fc31-55a8-a026-a95d8dc35929",
+      "template_key": "comision-capacitacion",
+      "format": "docx",
+      "hash": "c0de7883232b5470bd64f413175f144de9d63f2c4579dd4672eb9e15219ce7b9",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "3d8ec94a-6780-52c9-80a7-d744e2ad01a7",
+      "template_key": "comision-capacitacion",
+      "format": "pdf",
+      "hash": "713339a981bd43d8abfc15570e066c4f2e784ee990dcfe53dfc93db001cebb00",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "2571c9f0-bc4d-5e18-acc6-325d95fba950",
+      "template_key": "contrato-capacitacion-inicial",
+      "format": "docx",
+      "hash": "e783adf895a385aa6e472a0cc3c12aeee3cf59d487a8f93aa785ebc5db892765",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "17cfccc1-60e1-531a-ba97-448fe5cb31b8",
+      "template_key": "objeciones-ptu",
+      "format": "pdf",
+      "hash": "a92860d54a35a38343e0668b15d8fcf20beebbe74d065b8f6365e98631d9c021",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "c38af995-2e54-5462-97dd-4746bd4ece43",
+      "template_key": "comision-seguridad",
+      "format": "pdf",
+      "hash": "97237898ace96238cef48352bf4c3b07604725e4c2d444ef1c928711df6c5611",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "86aaf1c1-23b6-516b-8d74-47c353b68928",
+      "template_key": "derecho-desconexion",
+      "format": "pdf",
+      "hash": "fbf29a9a0ca5bf349d6bcab3fad46cedd037395bed117b6b511f14829551ee52",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "d285c729-8bf4-591e-8557-2c18c3c590c9",
+      "template_key": "registro-jornada",
+      "format": "pdf",
+      "hash": "46bc2a23f47b0fe60d66cef640c95e34d9d70fc0d6c64b5da021a2e09a225a4e",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "8da2178f-4e37-587a-a0d7-2db6aa164231",
+      "template_key": "prima-vacacional",
+      "format": "docx",
+      "hash": "c50185f47ef8b6aedae27864bca104007f941de25b12fec0533949373246bdd0",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "672da85d-d953-5219-807e-21ceede3d76b",
+      "template_key": "ptu-reparto",
+      "format": "pdf",
+      "hash": "98b43fb1d66a777ed7498598cc1e8c21d93a1e8ce1681651e489b9dc44eb9af5",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "62c5f8a7-410b-5349-bdee-69d235ea30b1",
+      "template_key": "acta-administrativa",
+      "format": "pdf",
+      "hash": "ff825e7b465d3d1567d00c816945176206b69b469c495161621607304411b890",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "d2788803-d4fa-5ad8-9538-fa807da99175",
+      "template_key": "designacion-beneficiarios",
+      "format": "docx",
+      "hash": "50c9ae0c5804ff9d59c71d2808d7510f6453fcb5a1ddd597e9071c2668cece92",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "9edbff99-805b-5573-8d13-288eb0938eb0",
+      "template_key": "registro-jornada",
+      "format": "docx",
+      "hash": "cbb034a54d7a10659fb769c1f900f10cbc45d8a64441373371680023db963893",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "389e874a-6de2-539d-9d6f-fea709c317da",
+      "template_key": "convenio-terminacion",
+      "format": "pdf",
+      "hash": "d473024bd8f1da361bc2dc3e7896092d1f9454e9ae493a27f34f18c8594f55f2",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "b39700a5-d781-53ed-887c-b82841d57f68",
+      "template_key": "plan-capacitacion",
+      "format": "docx",
+      "hash": "174933d632e7b1ec3e7f975ce45c63f640f70a6cc6a4489892cd9946c313a7ba",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "f583c230-feee-5066-bc46-cf5419c72ad7",
+      "template_key": "fonacot-descuentos",
+      "format": "pdf",
+      "hash": "1ca84d8604784f249f8b3fa3660e863c007f589cf8d26316f9cbd6b9ae03cb6d",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "35909f83-efa7-54a5-bc44-b0eb5e00db19",
+      "template_key": "salarios-pendientes",
+      "format": "pdf",
+      "hash": "5c0ae5d0a0e3a02ab97b3cca0113afd1eb8be68bd2d7ce776ab2458076e29381",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "6b8ae282-fd8d-56e7-be30-0d1a821440d3",
+      "template_key": "anexo-periodo-prueba",
+      "format": "pdf",
+      "hash": "3151113ea21834e69432bb3956a4163488c9b90d20ce0c6bf4a24c5edf41eb10",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "21b802c3-2f6c-51f1-8467-f63da2b90c26",
+      "template_key": "solicitud-conciliacion",
+      "format": "pdf",
+      "hash": "ba1c6374525d405895c007153c6f8dfe08d6b3e610605c28fc4149eb941e42e7",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "9305191e-1238-5f1f-a029-5833b1775e87",
+      "template_key": "contrato-teletrabajo",
+      "format": "docx",
+      "hash": "c610a63d22099abc2898406ec5b712b0faf709da3d1e341992fef92cc16b67fe",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "749fb86f-b821-51e3-996d-0044280e1d23",
+      "template_key": "aviso-privacidad-laboral",
+      "format": "docx",
+      "hash": "40396462e32c071f70df7531e08c62582d9bd59a7a26c3206e4f709124ae203a",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "b429a814-fc66-5127-8603-f510558042b1",
+      "template_key": "plan-capacitacion",
+      "format": "pdf",
+      "hash": "afc92e3b1ed9bd0b44abdfe8d538e52407780d4c356f40288106cd0ead553c85",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "14954566-8a68-521c-8671-0e382b73b33a",
+      "template_key": "contrato-teletrabajo",
+      "format": "pdf",
+      "hash": "fa016385ab328864265df9d68688d4032207cee8ff80777d8a8d718317213ef3",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "b0bf8d99-7ea8-5d5c-b6b9-6f381981f283",
+      "template_key": "contrato-plataformas",
+      "format": "docx",
+      "hash": "5d86e6eb92ac6c78420ef853bff7fe394655b6d92093f5db20dd1d2d776349b0",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "1a208f33-5b8a-52c4-9613-b8b6e87aaae6",
+      "template_key": "descanso-bipedestacion",
+      "format": "docx",
+      "hash": "9a6e6f1b9f65dbcbb2cf59bbeef5ae7a64f8bc812c6c65dbc00b700ddee60add",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "44a810d5-b324-5e63-8cdb-a909dab64e52",
+      "template_key": "descanso-bipedestacion",
+      "format": "pdf",
+      "hash": "61bdacee3382d13d0bdec357d08cfee1b769926d57502d62426e7bafd959c99c",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "0ff27356-038b-5d01-8c20-15f4e0469a94",
+      "template_key": "aviso-privacidad-laboral",
+      "format": "pdf",
+      "hash": "76ffb436b98a61d16f653e305cb5ab9443ebbc373b1ad588b89de973910fa048",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "0de4dbaf-f1a4-5ae7-95e2-2a0fecf1cf2a",
+      "template_key": "autorizacion-horas-extra",
+      "format": "docx",
+      "hash": "7710764231dd3d8a2e913679298faf93993d9ea5ea8004ea0c56d15b8f2cbfcc",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "48f97108-e3f8-5df6-bfda-db3baf254bc1",
+      "template_key": "aviso-infonavit",
+      "format": "pdf",
+      "hash": "9c1d19c409da03651d4f3c0ac78cbbc69bcc7bc95c9536ad2d212d0129002ca3",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "58e09351-9585-5dad-baab-d976c0ad0918",
+      "template_key": "descanso-semanal",
+      "format": "docx",
+      "hash": "1e63737f5fb58f4d7fe8f86f2f897c49e4290b9b145acfe60ac094d9f7592f76",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "5ed66e29-aac6-5408-bf40-2f3cf8f03d9a",
+      "template_key": "permiso-paternidad",
+      "format": "docx",
+      "hash": "88f0a1eb77cf1c9bfdd8eb764b88fa2714f9660acbc65f4960abd1fc4f0c17c1",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "66e4ac82-9dba-5e41-ad8c-d58ee47cda91",
+      "template_key": "aviso-infonavit",
+      "format": "docx",
+      "hash": "f2e563efdc77bb2ee3254763b9da06a3dc252bd682950f3f83515a8392e74c06",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "0d55466b-aa36-5e59-8088-04d0db27b750",
+      "template_key": "permiso-paternidad",
+      "format": "pdf",
+      "hash": "7ab5699a8efd4e3dd314164feb338fd38eb3e34eed4db21e249fc646dc1a1464",
+      "resumed": true,
+      "body_verified": true
+    },
+    {
+      "id": "a840c189-4d6f-57ab-b4b6-d6443666ab73",
+      "template_key": "licencia-maternidad",
+      "format": "pdf",
+      "hash": "2ab9d67a04cf7f9c06190c70403e9542575126510e1b6f18930facd3828de22f",
+      "resumed": true,
+      "body_verified": true
+    }
+  ],
+  "failures": [],
+  "checked_at": "2026-12-24T19:15:23.858916+00:00"
+}
