@@ -498,5 +498,32 @@
     "mp4": "demos-catalogo/trama.mp4",
     "subtitulos": "demos-catalogo/trama.vtt",
     "titulo": "Corrige el alcance de un filtro por fecha · ejemplo ilustrado de Comunicación JJ"
+  },
+  "local-rag": {
+    "imagen": "fuentes/local-rag.webp",
+    "imagenFuente": "https://www.jillesvangurp.com/blog/2026-12-25-local-rag-my-own-personal-newspaper",
+    "credito": "Jilles van Gurp · captura del lector publicada en el blog del autor.",
+    "evidenciaUrl": "https://www.jillesvangurp.com/blog/2026-12-25-local-rag-my-own-personal-newspaper",
+    "mp4": "demos-catalogo/local-rag.mp4",
+    "subtitulos": "demos-catalogo/local-rag.vtt",
+    "titulo": "Reúne dos fuentes y contrasta un resumen · Ejemplo ilustrado de Comunicación JJ"
+  },
+  "spamml": {
+    "imagen": "fuentes/spamml.webp",
+    "imagenFuente": "https://spamml-demo.cowork.inc/",
+    "credito": "coworkinc · interfaz de su demo pública, capturada por Comunicación JJ.",
+    "evidenciaUrl": "https://github.com/coworkinc/spamml/releases/tag/v0.1.0",
+    "mp4": "demos-catalogo/spamml.mp4",
+    "subtitulos": "demos-catalogo/spamml.vtt",
+    "titulo": "Compara dos correos ficticios en la demo del editor · Explicación de Comunicación JJ"
+  },
+  "ravens": {
+    "imagen": "fuentes/ravens.webp",
+    "imagenFuente": "https://ravens.run/",
+    "credito": "Minotaur Capital · portada oficial de Ravens.",
+    "evidenciaUrl": "https://ravens.run/",
+    "mp4": "demos-catalogo/ravens.mp4",
+    "subtitulos": "demos-catalogo/ravens.vtt",
+    "titulo": "Transfiere una cotización ficticia entre asistentes · Ejemplo ilustrado de Comunicación JJ"
   }
 }

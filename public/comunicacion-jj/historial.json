@@ -4,6 +4,28 @@
     "hasta": "2026-12-27",
     "entradas": [
       {
+        "nombre": "Local RAG · Reúne tus fuentes y pregunta qué cambió esta semana",
+        "fecha": "2026-12-25",
+        "uso": "Reúne blogs y canales públicos en un lector propio con búsqueda y resúmenes opcionales. Fecha del anuncio en el blog del autor.",
+        "url": "https://www.jillesvangurp.com/blog/2026-12-25-local-rag-my-own-personal-newspaper",
+        "editor": "Jilles van Gurp"
+      },
+      {
+        "nombre": "Spamml · Distingue un correo de trabajo de una suplantación en el navegador",
+        "fecha": "2026-12-25",
+        "uso": "Clasifica correos sospechosos en el navegador o en Node y muestra las señales que influyeron. GitHub registra el lanzamiento el 25 de diciembre en UTC, 24 de diciembre a las 20:32 en Aguascalientes.",
+        "url": "https://github.com/coworkinc/spamml/releases/tag/v0.1.0",
+        "editor": "coworkinc",
+        "version": "v0.1.0"
+      },
+      {
+        "nombre": "Ravens · Pasa una cotización de prueba a otro asistente sin repetir el contexto",
+        "fecha": "2026-12-25",
+        "uso": "Pasa objetivos, decisiones y pendientes entre asistentes de IA mediante una nota recuperable. Fecha de presentación pública del autor.",
+        "url": "https://news.ycombinator.com/item?id=51047293",
+        "editor": "Minotaur Capital"
+      },
+      {
         "nombre": "FindChats · Busca en tres historiales locales",
         "fecha": "2026-12-23",
         "uso": "La tienda fecha esta actualización el 23. El índice local permite localizar un mensaje entre conversaciones exportadas.",
