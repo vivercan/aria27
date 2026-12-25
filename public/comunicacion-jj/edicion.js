@@ -49,6 +49,12 @@ function row(item,day){
       const play=el("span","▶","signal-mini-play");play.setAttribute("aria-hidden","true");
       preview.append(img,play,el("span","Video en español","signal-mini-tag"));r.append(preview);
     }else r.append(img);
+  }else{
+    const fig=el("figure",null,"entry-editorial");
+    const img=el("img",null,"thumb");img.alt="";img.width=680;img.height=380;img.loading="lazy";img.decoding="async";
+    const category=norm(item.categoria+" "+item.nombre+" "+item.titulo);
+    const key=/voz|audio|transcri/.test(category)?"voz":/video|audiovisual/.test(category)?"video":/diseno|imagen/.test(category)?"diseno":/modelo/.test(category)?"modelos":/desarrollo|codigo/.test(category)?"codigo":/automat|agente/.test(category)?"agentes":"productividad";
+    img.src="medios/editorial-"+key+".webp";fig.append(img,el("figcaption","Ilustración editorial con IA · Comunicación JJ"));r.append(fig);
   }
   const btn=el("button",item.titulo,"title");btn.onclick=()=>openItem(item,day);
   const meta=el("div",null,"entry-meta");
