@@ -1,5 +1,70 @@
 [
   {
+    "fecha": "2026-12-25",
+    "entradas": [
+      {
+        "id": "local-rag",
+        "nombre": "Local RAG",
+        "titulo": "Reúne tus fuentes y pregunta qué cambió esta semana",
+        "resuelve": "Reúne blogs y canales públicos en un lector propio con búsqueda y resúmenes opcionales.",
+        "breve": "El lector integra RSS, Atom y canales de YouTube. La búsqueda y el etiquetado se pueden ampliar con modelos locales vía Ollama.",
+        "prueba": "Sin probar",
+        "limite": "Necesitas instalarlo en tu equipo o servidor. Algunas páginas dinámicas o con inicio de sesión no se pueden importar.",
+        "nivel": "A",
+        "categoria": "Plataformas",
+        "idioma": "Documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://github.com/jillesvangurp/local-rag",
+        "fuente": "https://news.ycombinator.com/item?id=51048791"
+      },
+      {
+        "id": "spamml",
+        "nombre": "Spamml",
+        "titulo": "Distingue un correo de trabajo de una suplantación en el navegador",
+        "resuelve": "Clasifica correos sospechosos en el navegador o en Node y muestra las señales que influyeron.",
+        "breve": "El paquete analiza campos del mensaje localmente. La demo del editor permite comparar muestras sin configurar un servidor.",
+        "prueba": "En la demo del editor, «Work email» quedó sin marcar y «Account phishing» se marcó como suplantación. Correo en español sin probar.",
+        "limite": "Se entrenó principalmente en inglés. Usa el resultado para revisión humana. El puntaje por sí solo no justifica bloquear un correo.",
+        "nivel": "A",
+        "categoria": "Desarrollo",
+        "idioma": "Documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://spamml-demo.cowork.inc/",
+        "fuente": "https://news.ycombinator.com/item?id=51048143",
+        "lanzamiento": "2026-12-25"
+      },
+      {
+        "id": "ravens",
+        "nombre": "Ravens",
+        "titulo": "Pasa una cotización de prueba a otro asistente sin repetir el contexto",
+        "resuelve": "Pasa objetivos, decisiones y pendientes entre asistentes de IA mediante una nota recuperable.",
+        "breve": "El editor documenta una prueba sin cuenta y un enlace temporal que puede abrir un segundo asistente.",
+        "prueba": "Sin probar",
+        "limite": "El enlace de la prueba puede leerlo quien lo tenga durante una hora. Descarta esta modalidad si necesitas compartir información confidencial.",
+        "nivel": "B",
+        "categoria": "Agentes",
+        "idioma": "Documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://ravens.run/try",
+        "fuente": "https://news.ycombinator.com/item?id=51047293"
+      },
+      {
+        "id": "localrag-app-ios",
+        "nombre": "LocalRAG! para iOS",
+        "titulo": "Identifica el lector móvil LocalRAG! antes de instalarlo",
+        "resuelve": "Consulta documentos desde la aplicación móvil del editor.",
+        "breve": "Es un producto distinto del lector de fuentes Local RAG de Jilles van Gurp.",
+        "prueba": "Sin probar",
+        "limite": "Descártalo para esta tarea si necesitas seguir fuentes RSS y canales de video en un servidor propio.",
+        "nivel": "D",
+        "categoria": "Plataformas",
+        "idioma": "Documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://localrag.app/"
+      }
+    ]
+  },
+  {
     "fecha": "2026-12-24",
     "entradas": [
       {
