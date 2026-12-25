@@ -1,5 +1,44 @@
 [
   {
+    "id": "local-rag",
+    "nombre": "Local RAG",
+    "editor": "Jilles van Gurp",
+    "tipo": "Plataformas",
+    "funcion": "Reúne blogs y canales públicos en un lector propio con búsqueda y resúmenes opcionales.",
+    "prueba": "Instala el lector y agrega un RSS y un canal de YouTube. Con Ollama configurado, pide tres cambios de la semana con sus enlaces y abre cada noticia para comprobarla.",
+    "accion": "Ver el repositorio y la guía",
+    "url": "https://github.com/jillesvangurp/local-rag",
+    "incorporada": "2026-12-25"
+  },
+  {
+    "id": "spamml",
+    "nombre": "Spamml",
+    "editor": "coworkinc",
+    "tipo": "Desarrollo",
+    "funcion": "Clasifica correos sospechosos en el navegador o en Node y muestra las señales que influyeron.",
+    "prueba": "Abre la demo del editor y alterna «Work email» y «Account phishing». Luego prueba con avisos ficticios en español y compara las razones de cada resultado.",
+    "accion": "Probar en el navegador",
+    "url": "https://spamml-demo.cowork.inc/",
+    "incorporada": "2026-12-25",
+    "novedad": {
+      "fecha": "2026-12-25",
+      "version": "v0.1.0",
+      "cambio": "Publica el clasificador JavaScript de correo que devuelve una etiqueta y las señales de los casos marcados.",
+      "url": "https://github.com/coworkinc/spamml/releases/tag/v0.1.0"
+    }
+  },
+  {
+    "id": "ravens",
+    "nombre": "Ravens",
+    "editor": "Minotaur Capital",
+    "tipo": "Agentes",
+    "funcion": "Pasa objetivos, decisiones y pendientes entre asistentes de IA mediante una nota recuperable.",
+    "prueba": "Pide al primer asistente que prepare un encargo con una cotización ficticia y al segundo que identifique el dato que falta.",
+    "accion": "Abrir instrucciones de la prueba",
+    "url": "https://ravens.run/try",
+    "incorporada": "2026-12-25"
+  },
+  {
     "id": "findchats",
     "nombre": "FindChats",
     "editor": "Arunkumar Sri Sailapathi",
