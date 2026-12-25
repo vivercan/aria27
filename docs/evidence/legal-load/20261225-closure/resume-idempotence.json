@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-25T08:38:20.000206+00:00",
+  "before": {
+    "legal_sources": 195,
+    "legal_documents": 159,
+    "legal_articles": 13613,
+    "template_catalog": 191
+  },
+  "after": {
+    "legal_sources": 195,
+    "legal_documents": 159,
+    "legal_articles": 13613,
+    "template_catalog": 191
+  },
+  "unchanged": true,
+  "phase_reports": [
+    "resume-phase1.json",
+    "resume-phase2.json",
+    "resume-phase3.json"
+  ]
+}

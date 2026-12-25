@@ -1,0 +1,100 @@
+[
+  {
+    "url": "https://www.congresogto.gob.mx/leyes/ley-del-trabajo-de-los-servidores-publicos-al-servicio-del-estado-y-de-los-municipios",
+    "source_url": "https://www.congresogto.gob.mx/leyes/ley-del-trabajo-de-los-servidores-publicos-al-servicio-del-estado-y-de-los-municipios",
+    "status_code": 503,
+    "error": "503 Server Error: Service Unavailable for url: https://www.congresogto.gob.mx/leyes/ley-del-trabajo-de-los-servidores-publicos-al-servicio-del-estado-y-de-los-municipios",
+    "fetched_at": "2026-12-25T08:33:25.872514+00:00",
+    "phase": 3,
+    "event": "source_retry_20261225",
+    "details": {
+      "evidence": "discovery.json",
+      "time_semantics": "Hora de registro del intento de esta ejecución.",
+      "resolved_by": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3724/7b862a96-5d27-45bc-8c10-bde6a3b6efdd.pdf"
+    }
+  },
+  {
+    "url": "https://congresodetlaxcala.gob.mx/trabajo-legislativo65/",
+    "source_url": "https://congresodetlaxcala.gob.mx/trabajo-legislativo65/",
+    "status_code": 503,
+    "error": "503 Server Error: Service Unavailable for url: https://congresodetlaxcala.gob.mx/trabajo-legislativo65/",
+    "fetched_at": "2026-12-25T08:33:30.195260+00:00",
+    "phase": 3,
+    "event": "source_retry_20261225",
+    "details": {
+      "evidence": "discovery.json",
+      "time_semantics": "Hora de registro del intento de esta ejecución.",
+      "resolved_by": null
+    }
+  },
+  {
+    "url": "https://data.consejeria.cdmx.gob.mx/index.php/leyes/constitucion",
+    "source_url": "https://data.consejeria.cdmx.gob.mx/index.php/leyes/constitucion",
+    "status_code": 503,
+    "error": "503 Server Error: Service Unavailable for url: https://data.consejeria.cdmx.gob.mx/index.php/leyes/constitucion",
+    "fetched_at": "2026-12-25T08:33:30.257192+00:00",
+    "phase": 3,
+    "event": "source_retry_20261225",
+    "details": {
+      "evidence": "discovery.json",
+      "time_semantics": "Hora de registro del intento de esta ejecución.",
+      "resolved_by": "https://www.iecm.mx/www/marconormativo/docs/CPCDMX-08-10-2026.pdf"
+    }
+  },
+  {
+    "url": "https://www.tcadf.gob.mx/images/Normatividad/constitucion/GOCDMX_constitucion_8-10-2026_.pdf",
+    "source_url": "https://www.tcadf.gob.mx/images/Normatividad/constitucion/GOCDMX_constitucion_8-10-2026_.pdf",
+    "status_code": 503,
+    "error": "503 Server Error: Service Unavailable for url: https://www.tcadf.gob.mx/images/Normatividad/constitucion/GOCDMX_constitucion_8-10-2026_.pdf",
+    "fetched_at": "2026-12-25T08:33:31.250621+00:00",
+    "phase": 3,
+    "event": "source_retry_20261225",
+    "details": {
+      "evidence": "discovery.json",
+      "time_semantics": "Hora de registro del intento de esta ejecución.",
+      "resolved_by": "https://www.iecm.mx/www/marconormativo/docs/CPCDMX-08-10-2026.pdf"
+    }
+  },
+  {
+    "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/periodico_pdf/3724/c28bbe57-467b-4362-a9ed-0fea650d4fd6.pdf",
+    "source_url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/periodico_pdf/3724/c28bbe57-467b-4362-a9ed-0fea650d4fd6.pdf",
+    "status_code": 200,
+    "error": "(1, 'Error opening data file /usr/share/tesseract-ocr/5/tessdata/spa.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your \"tessdata\" directory. Failed loading language \\'spa\\' Tesseract couldn\\'t load any languages! Could not initialize tesseract.')",
+    "fetched_at": "2026-12-25T08:33:32.244894+00:00",
+    "phase": 3,
+    "event": "source_retry_20261225",
+    "details": {
+      "evidence": "discovery-next.json",
+      "time_semantics": "Hora de registro del intento de esta ejecución.",
+      "resolved_by": "OCR spa instalado; extracción íntegra recuperada"
+    }
+  },
+  {
+    "url": "https://congresodetlaxcala.gob.mx/wp-content/uploads/2026/12/ORDEN-DEL-D%C3%8DA-15122026.pdf",
+    "source_url": "https://congresodetlaxcala.gob.mx/wp-content/uploads/2026/12/ORDEN-DEL-D%C3%8DA-15122026.pdf",
+    "status_code": 503,
+    "error": "503 Server Error: Service Unavailable for url: https://congresodetlaxcala.gob.mx/wp-content/uploads/2026/12/ORDEN-DEL-D%C3%8DA-15122026.pdf",
+    "fetched_at": "2026-12-25T08:33:33.244170+00:00",
+    "phase": 3,
+    "event": "source_retry_20261225",
+    "details": {
+      "evidence": "discovery-next.json",
+      "time_semantics": "Hora de registro del intento de esta ejecución.",
+      "resolved_by": null
+    }
+  },
+  {
+    "url": "https://congresodetlaxcala.gob.mx/legislacion/",
+    "source_url": "https://congresodetlaxcala.gob.mx/legislacion/",
+    "status_code": 503,
+    "error": "503 Server Error: Service Unavailable for url: https://congresodetlaxcala.gob.mx/legislacion/",
+    "fetched_at": "2026-12-25T08:33:34.244505+00:00",
+    "phase": 3,
+    "event": "source_retry_20261225",
+    "details": {
+      "evidence": "discovery-next.json",
+      "time_semantics": "Hora de registro del intento de esta ejecución.",
+      "resolved_by": null
+    }
+  }
+]

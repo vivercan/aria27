@@ -1,0 +1,279 @@
+{
+  "base_url": "https://aurora.jjcrm27.com",
+  "checked_at": "2026-12-25T08:31:50.928047+00:00",
+  "scope": "Authenticated production API; no saved test records, no physical device",
+  "checks": [
+    {
+      "name": "unauthenticated_/api/aurora/legal",
+      "ok": true,
+      "status": 401
+    },
+    {
+      "name": "unauthenticated_/api/aurora/legal/download",
+      "ok": true,
+      "status": 401
+    },
+    {
+      "name": "template_catalog",
+      "ok": true,
+      "included": 64,
+      "official": 7,
+      "custom_count": 1,
+      "all_drafts": true
+    },
+    {
+      "name": "documents_pagination",
+      "ok": true,
+      "rows": 159,
+      "total": 159,
+      "private_cache": true
+    },
+    {
+      "name": "document_provenance",
+      "ok": true,
+      "count": 159
+    },
+    {
+      "name": "state_documents_AGU",
+      "ok": true,
+      "count": 2
+    },
+    {
+      "name": "state_documents_MIC",
+      "ok": true,
+      "count": 2
+    },
+    {
+      "name": "state_documents_HID",
+      "ok": true,
+      "count": 2
+    },
+    {
+      "name": "state_documents_MEX",
+      "ok": true,
+      "count": 1
+    },
+    {
+      "name": "authorities_pagination",
+      "ok": true,
+      "rows": 526,
+      "total": 526,
+      "private_cache": true
+    },
+    {
+      "name": "authority_coverage",
+      "ok": true,
+      "entities": 32,
+      "rows": 526
+    },
+    {
+      "name": "authority_estado_de_mexico",
+      "ok": true,
+      "count": 30
+    },
+    {
+      "name": "noms",
+      "ok": true,
+      "count": 44,
+      "codes": [
+        "NOM-001-STPS-2008",
+        "NOM-002-STPS-2010",
+        "NOM-003-STPS-2023",
+        "NOM-004-STPS-1999",
+        "NOM-005-STPS-1998",
+        "NOM-006-STPS-2023",
+        "NOM-008-STPS-2013",
+        "NOM-009-STPS-2011",
+        "NOM-010-STPS-2014",
+        "NOM-011-STPS-2001",
+        "NOM-012-STPS-2012",
+        "NOM-013-STPS-1993",
+        "NOM-014-STPS-2000",
+        "NOM-015-STPS-2001",
+        "NOM-016-STPS-2001",
+        "NOM-017-STPS-2024",
+        "NOM-018-STPS-2015",
+        "NOM-019-STPS-2011",
+        "NOM-020-STPS-2011",
+        "NOM-022-STPS-2015",
+        "NOM-023-STPS-2012",
+        "NOM-024-STPS-2001",
+        "NOM-025-STPS-2008",
+        "NOM-026-STPS-2008",
+        "NOM-027-STPS-2008",
+        "NOM-028-STPS-2012",
+        "NOM-029-STPS-2011",
+        "NOM-030-STPS-2009",
+        "NOM-031-STPS-2011",
+        "NOM-032-STPS-2008",
+        "NOM-033-STPS-2015",
+        "NOM-034-STPS-2016",
+        "NOM-035-STPS-2018",
+        "NOM-036-1-STPS-2018",
+        "NOM-037-STPS-2023",
+        "NOM-100-STPS-1994",
+        "NOM-101-STPS-1994",
+        "NOM-102-STPS-1994",
+        "NOM-103-STPS-1994",
+        "NOM-104-STPS-2001",
+        "NOM-106-STPS-1994",
+        "NOM-113-STPS-2009",
+        "NOM-115-STPS-2009",
+        "NOM-116-STPS-2009"
+      ]
+    },
+    {
+      "name": "rule_data",
+      "ok": true,
+      "salary": 2,
+      "overtime": 4,
+      "termination": 8
+    },
+    {
+      "name": "search_horas extra 2027",
+      "ok": true,
+      "hits": 5,
+      "expected": [
+        {
+          "title": "Horas extra 2027",
+          "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537"
+        }
+      ]
+    },
+    {
+      "name": "search_NOM-035",
+      "ok": true,
+      "hits": 7,
+      "expected": [
+        {
+          "title": "NOM-035-STPS-2018 · Factores de Riesgo Psicosocial",
+          "source_url": "https://asinom.stps.gob.mx/upload/nom/48.pdf"
+        },
+        {
+          "title": "NOM-035-STPS-2018 · Factores de Riesgo Psicosocial",
+          "source_url": "https://asinom.stps.gob.mx/upload/nom/48.pdf"
+        },
+        {
+          "title": "NOM-035-STPS-2018 · Factores de Riesgo Psicosocial",
+          "source_url": "https://asinom.stps.gob.mx/upload/nom/48.pdf"
+        }
+      ]
+    },
+    {
+      "name": "search_prima de antigüedad",
+      "ok": true,
+      "hits": 60,
+      "expected": [
+        {
+          "title": "Ley Federal del Trabajo · Artículo 162",
+          "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf"
+        }
+      ]
+    },
+    {
+      "name": "search_conciliación CDMX",
+      "ok": true,
+      "hits": 60,
+      "expected": [
+        {
+          "title": "Centros de Conciliación Federales · Sede Cuauhtémoc, Ciudad De México · Ciudad de México",
+          "source_url": "https://reformalaboral.stps.gob.mx/sedes"
+        },
+        {
+          "title": "Centros de Conciliación Federales · Sede Central · Ciudad de México",
+          "source_url": "https://reformalaboral.stps.gob.mx/sedes"
+        },
+        {
+          "title": "Centros de Conciliación Locales · Sede Cd. De México · Ciudad de México",
+          "source_url": "https://reformalaboral.stps.gob.mx/sedes"
+        }
+      ]
+    },
+    {
+      "name": "article_index_162",
+      "ok": true,
+      "count": 1
+    },
+    {
+      "name": "article_text_162",
+      "ok": true,
+      "chars": 2177,
+      "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf"
+    },
+    {
+      "name": "article_index_353-Ñ",
+      "ok": true,
+      "count": 1
+    },
+    {
+      "name": "article_text_353-Ñ",
+      "ok": true,
+      "chars": 437,
+      "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf"
+    },
+    {
+      "name": "original_4d2d7009-6b49-52ab-acb3-5767f717c1a1",
+      "ok": true,
+      "sha256": "12f09393a1951a91c3f57f579bf611b034edf1a5f78cdbfb828e23ff3a9acbf7",
+      "bytes": 4225835,
+      "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+      "mime": "application/pdf"
+    },
+    {
+      "name": "original_f7ab5883-ab8d-58cc-8094-48c8de60417a",
+      "ok": true,
+      "sha256": "df595db1ebcda33ffa30a688ce8ec0d921e18dbe1da03c2934f798e2c8f257b3",
+      "bytes": 291226,
+      "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5302582",
+      "mime": "application/octet-stream"
+    },
+    {
+      "name": "original_0769868c-d8f8-5e6f-b82b-98e4e5397dee",
+      "ok": true,
+      "sha256": "252d428def53fad714c7e1461aa7d781fccc6a7d661545297d71bf9d7786fc85",
+      "bytes": 1997004,
+      "source_url": "https://www.imss.gob.mx/sites/all/statics/pdf/formatos/AFIL-02.pdf",
+      "mime": "application/pdf"
+    },
+    {
+      "name": "export_contrato-teletrabajo_pdf",
+      "ok": true,
+      "bytes": 4838,
+      "sha256": "165ee03017b36f39c9bb1ecc4031c0a8e30d2ac75f97055093cf8b9096d03315",
+      "characters": 3449
+    },
+    {
+      "name": "export_contrato-teletrabajo_docx",
+      "ok": true,
+      "bytes": 13110,
+      "sha256": "dac0a9001391e3815bdb03853b64d54d111fb74965e1db261f3a36ee54ae114b",
+      "characters": 3313
+    },
+    {
+      "name": "export_aviso-privacidad-laboral_pdf",
+      "ok": true,
+      "bytes": 3705,
+      "sha256": "20b6f1237a3b3630044808890bece8296f79d50371e692f584a8827fda44c2eb",
+      "characters": 2185
+    },
+    {
+      "name": "export_aviso-privacidad-laboral_docx",
+      "ok": true,
+      "bytes": 12491,
+      "sha256": "fe37f767d1a3229c7403e94a35cee35bdc579728ba60bd97be83cef9c86b18bd",
+      "characters": 2066
+    },
+    {
+      "name": "stale_version_rejected",
+      "ok": true,
+      "status": 409
+    },
+    {
+      "name": "invalid_path_rejected",
+      "ok": true,
+      "status": 400
+    }
+  ],
+  "passed": true,
+  "finished_at": "2026-12-25T08:33:02.050141+00:00"
+}

@@ -1,0 +1,52 @@
+{
+  "date_local": "2026-12-25",
+  "timezone": "America/Mexico_City",
+  "executor": "Python 3.12.16 / Node 24.24.0",
+  "base_commit_tested": "04d32583de32a047176d998d161f78154a66b88c",
+  "working_tree_scope": "scripts/legal-load and legal data manifests",
+  "checks": [
+    {
+      "command": "npm run typecheck",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": "npm run lint",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 534
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "tests_passed": 696,
+      "files_passed": 64
+    },
+    {
+      "command": "python -m unittest discover -s scripts/legal-load -p 'test_*.py' -v",
+      "exit_code": 0,
+      "tests_passed": 50
+    },
+    {
+      "command": "python scripts/legal-load/load.py --dry-run --resume",
+      "exit_code": 0,
+      "database_mutations": 0,
+      "network_requests": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "not_tested": [
+    "physical device",
+    "legal review by lawyer",
+    "real legal case end to end"
+  ],
+  "log_excerpts": {
+    "typecheck25.log": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> aria27@0.1.0 typecheck\n> tsc --noEmit\n",
+    "lint25.log": "/workspace/scratch/49b15a420e18/aria27-source/tests/whatsapp.test.ts\n  1:36  warning  'beforeEach' is defined but never used  @typescript-eslint/no-unused-vars\n\n✖ 534 problems (0 errors, 534 warnings)\n  0 errors and 4 warnings potentially fixable with the `--fix` option.\n",
+    "tests25.log": "\n Test Files  64 passed (64)\n      Tests  696 passed (696)\n   Start at  08:26:39\n   Duration  4.53s (transform 3.09s, setup 367ms, collect 9.30s, tests 3.68s, environment 15ms, prepare 6.11s)\n",
+    "loader25-final.log": "test_reviewed_document_rejected (test_loader.ReindexTests.test_reviewed_document_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 50 tests in 0.109s\n\nOK"
+  }
+}

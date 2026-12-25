@@ -15,6 +15,7 @@ import xml.etree.ElementTree as ET
 
 from pypdf import PdfReader
 import requests
+from archive import manifest
 
 
 def main():
@@ -61,7 +62,8 @@ def main():
         record('unauthenticated_' + path.split('?')[0], r.status_code == 401, status=r.status_code)
     templates = get('/api/aurora/templates').json()
     included, official = templates.get('included', []), templates.get('official', [])
-    record('template_catalog', len(included) == 64 and len(official) == 6 and not templates.get('catalog_error') and all(t['review_status'] == 'borrador' for t in included),
+    expected_official = {t['name'] for t in manifest('template_catalog') if t['source_type'] == 'oficial'}
+    record('template_catalog', len(included) == 64 and {t['name'] for t in official} == expected_official and len(official) == len(expected_official) and not templates.get('catalog_error') and all(t['review_status'] == 'borrador' for t in included),
            included=len(included), official=len(official), custom_count=templates.get('total'),
            all_drafts=all(t['review_status'] == 'borrador' for t in included))
     docs = pages('documents')

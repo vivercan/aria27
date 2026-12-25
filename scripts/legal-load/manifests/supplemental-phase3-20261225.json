@@ -1,0 +1,72 @@
+[
+  {
+    "url": "https://celayasidec.gob.mx/normativa/oficiales/N030-ltspasem.html",
+    "title": "Ficha oficial y enlaces del Congreso · Ley burocrática de Guanajuato",
+    "jurisdiction": "MX-GUA",
+    "type": "ficha_oficial",
+    "pdf": false,
+    "expected_hash": "36bbe0e78afe05ff33a3619227820c92ff21b6b7cdcf4dcfd8c0ceca02450f99",
+    "required_text": [
+      "Ley del Trabajo de los Servidores Públicos",
+      "29/06/2026"
+    ],
+    "index_articles": false,
+    "notes": "Espejo institucional del Sistema de Cultura Física y Deporte de Celaya. Conserva los enlaces originales del bucket congreso-gto.s3.amazonaws.com: consolidación y Periódico Oficial. No se usa un agregador."
+  },
+  {
+    "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3724/7b862a96-5d27-45bc-8c10-bde6a3b6efdd.pdf",
+    "title": "Ley del Trabajo de los Servidores Públicos al Servicio del Estado y de los Municipios de Guanajuato",
+    "jurisdiction": "MX-GUA",
+    "type": "ley_estatal",
+    "pdf": true,
+    "expected_hash": "a13e2d28c25e3bf155e6d7403af108fc00d6ffba795da9d478a30b81685476ea",
+    "required_text": [
+      "LEY DEL TRABAJO DE LOS SERVIDORES PÚBLICOS",
+      "Artículo 1."
+    ],
+    "last_amendment": "2026-06-29",
+    "published_date": "1992-12-04",
+    "date_evidence": {
+      "last_amendment": "Reforma: P.O. Núm. 128, Tercera Parte, 29-06-2026",
+      "published_date": "Publicada: P.O. Núm. 97, Tercera Parte, 04-12-1992"
+    },
+    "notes": "Consolidación del Congreso enlazada desde su ficha replicada en https://celayasidec.gob.mx/normativa/oficiales/N030-ltspasem.html. Original alojado en el bucket oficial del Congreso. Se conserva la versión histórica anterior."
+  },
+  {
+    "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/periodico_pdf/3724/c28bbe57-467b-4362-a9ed-0fea650d4fd6.pdf",
+    "title": "Guanajuato · Decreto Legislativo 197 · Periódico Oficial 128, tercera parte, 29/06/2026",
+    "jurisdiction": "MX-GUA",
+    "type": "decreto_reforma",
+    "pdf": true,
+    "expected_hash": "dee0de0aba59c0393849e28a4a45dbc18447c05fb7be5366ff9a8d22d30c90e8",
+    "required_text": [
+      "DECRETO Legislativo Número 197",
+      "29 de junio de 2026"
+    ],
+    "index_articles": false,
+    "published_date": "2026-06-29",
+    "date_evidence": {
+      "published_date": "29 de junio de 2026"
+    },
+    "notes": "Ejemplar íntegro de nueve páginas enlazado desde https://celayasidec.gob.mx/normativa/oficiales/N030-ltspasem.html. Incluye reforma laboral y de responsabilidades y sus transitorios; no sustituye la consolidación. Seis páginas requieren OCR, pendiente cotejo humano; vigencia no inferida del OCR."
+  },
+  {
+    "url": "https://www.iecm.mx/www/marconormativo/docs/CPCDMX-08-10-2026.pdf",
+    "title": "Constitución Política de la Ciudad de México · derechos laborales y régimen transitorio",
+    "jurisdiction": "MX-CMX",
+    "type": "constitucion_estatal",
+    "pdf": true,
+    "expected_hash": "50673990a79c7fab20461796b5fca64361490a6034eb809b50feb58129b8bb94",
+    "required_text": [
+      "CONSTITUCIÓN POLÍTICA DE LA CIUDAD DE MÉXICO",
+      "En tanto el Congreso expide la legislación"
+    ],
+    "last_amendment": "2026-10-08",
+    "published_date": "2017-02-05",
+    "date_evidence": {
+      "last_amendment": "el 8 de octubre de 2026",
+      "published_date": "EL 05 DE FEBRERO DE 2017"
+    },
+    "notes": "Original de la Consejería Jurídica difundido por el Instituto Electoral de la Ciudad de México, enlazado en https://www.iecm.mx/normatividad-y-transparencia/marco-normativo/normatividad-vigente/constituciones/. Constitución, NO ley burocrática local. Incluye artículo 10 y régimen transitorio; no acredita que no exista legislación local posterior."
+  }
+]

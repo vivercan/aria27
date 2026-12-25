@@ -1,0 +1,31 @@
+{
+  "url": "https://aurora.jjcrm27.com/aurora-rh/biblioteca",
+  "source_url": "https://aurora.jjcrm27.com/aurora-rh/biblioteca",
+  "phase": 6,
+  "event": "closure25_full_verification",
+  "error": null,
+  "details": {
+    "counts": {
+      "legal_sources": 195,
+      "legal_documents": 159,
+      "legal_articles": 13613,
+      "nom_catalog": 136,
+      "authorities": 526,
+      "salary_tables": 2,
+      "overtime_rules": 4,
+      "template_catalog": 191,
+      "termination_rules": 8,
+      "fetch_log": 336,
+      "documents": 159,
+      "template_keys": 71
+    },
+    "missing_source_url": 0,
+    "invalid_hash": 0,
+    "reviewed_rows": 0,
+    "all_raw_objects_read_back": true,
+    "technical_checks_passed": true,
+    "all_acceptance_criteria_met": false
+  },
+  "fetched_at": "2026-12-25T08:45:30.368987+00:00",
+  "content_hash": null
+}

@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-25T08:45:30.343363+00:00",
+  "local_time": "2026-12-25T02:45:30.343363-06:00",
+  "counts": {
+    "legal_sources": 195,
+    "legal_documents": 159,
+    "legal_articles": 13613,
+    "nom_catalog": 136,
+    "authorities": 526,
+    "salary_tables": 2,
+    "overtime_rules": 4,
+    "template_catalog": 191,
+    "termination_rules": 8,
+    "fetch_log": 336,
+    "documents": 159,
+    "template_keys": 71
+  },
+  "content_rows": 14834,
+  "pdf": 136,
+  "html": 23,
+  "ocr_documents": 9,
+  "storage_checked": 343,
+  "bodies_checked": 184,
+  "citations_checked": 638,
+  "searches_passed": 4,
+  "historical_error_events": 67,
+  "historical_error_urls": 48,
+  "reviewed_rows": 0,
+  "missing_source_url": 0,
+  "technical_checks_passed": true,
+  "all_acceptance_criteria_met": false
+}

@@ -1,0 +1,80 @@
+{
+  "checks": [
+    {
+      "name": "Ley Federal de los Trabajadores al Servicio del Estado, Reglamentaria del Apartado B del Artículo 123 Constitucional",
+      "document_id": "f8e58d72-bdd3-597f-9046-057d7aeb1393",
+      "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFTSE.pdf",
+      "sha256": "2055ea67ac6fb6642ef90d1970e8ebf9870a0cb40c71930aa99d12dd446870fe",
+      "review_status": "no_revisado",
+      "bytes": 802859,
+      "ok": true
+    },
+    {
+      "name": "Datos generales para elaborar solicitud de conciliación · CCL Querétaro",
+      "document_id": "22ef7775-3244-5417-bfd8-cc44a0c735b7",
+      "source_url": "https://cclqueretaro.gob.mx/Transparenciaarchivos/Conciliaci%C3%B3n/FORMATO%20SOLICITUD%20CONCILIACION.pdf",
+      "sha256": "ddec08b25cda7afd7c245189854827018d70b1b1fe9f66d81cac967266c38616",
+      "review_status": "no_revisado",
+      "bytes": 133945,
+      "ok": true
+    },
+    {
+      "name": "Solicitud electrónica de trabajador · CFCRL · captura pública",
+      "document_id": "0c6c7133-ff6b-545e-9e93-d5d96374ac3d",
+      "source_url": "https://conciliacion.centrolaboral.gob.mx/solicitudes/create-public?solicitud=1",
+      "sha256": "34980c15c72904cae8645ab21294b229d9f3d12a5657d765b6ddf578baac05b3",
+      "review_status": "no_revisado",
+      "bytes": 1384950,
+      "ok": true
+    },
+    {
+      "name": "Ficha oficial y enlaces del Congreso · Ley burocrática de Guanajuato",
+      "document_id": "62434e59-0715-5e37-b943-1e00f27026ca",
+      "source_url": "https://celayasidec.gob.mx/normativa/oficiales/N030-ltspasem.html",
+      "sha256": "36bbe0e78afe05ff33a3619227820c92ff21b6b7cdcf4dcfd8c0ceca02450f99",
+      "review_status": "no_revisado",
+      "bytes": 75366,
+      "ok": true
+    },
+    {
+      "name": "Ley del Trabajo de los Servidores Públicos al Servicio del Estado y de los Municipios de Guanajuato",
+      "document_id": "c1fe8aec-5c7b-5f0a-a745-0364226e2f6b",
+      "source_url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3724/7b862a96-5d27-45bc-8c10-bde6a3b6efdd.pdf",
+      "sha256": "a13e2d28c25e3bf155e6d7403af108fc00d6ffba795da9d478a30b81685476ea",
+      "review_status": "no_revisado",
+      "bytes": 571199,
+      "ok": true
+    },
+    {
+      "name": "Guanajuato · Decreto Legislativo 197 · Periódico Oficial 128, tercera parte, 29/06/2026",
+      "document_id": "a974a713-dc3e-5d9c-accf-bd263a12e7de",
+      "source_url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/periodico_pdf/3724/c28bbe57-467b-4362-a9ed-0fea650d4fd6.pdf",
+      "sha256": "dee0de0aba59c0393849e28a4a45dbc18447c05fb7be5366ff9a8d22d30c90e8",
+      "review_status": "no_revisado",
+      "bytes": 1085766,
+      "ok": true
+    },
+    {
+      "name": "Constitución Política de la Ciudad de México · derechos laborales y régimen transitorio",
+      "document_id": "8f2b2872-56dc-504f-a474-497e1d034271",
+      "source_url": "https://www.iecm.mx/www/marconormativo/docs/CPCDMX-08-10-2026.pdf",
+      "sha256": "50673990a79c7fab20461796b5fca64361490a6034eb809b50feb58129b8bb94",
+      "review_status": "no_revisado",
+      "bytes": 1691007,
+      "ok": true
+    },
+    {
+      "name": "CDMX Vigésimo Quinto separado",
+      "id": "e4650169-c357-5c52-a4d6-c5c0d1aa6ad6",
+      "ok": true,
+      "section": "historial_o_transitorio"
+    },
+    {
+      "name": "Formato oficial CCL Querétaro desde catálogo",
+      "ok": true,
+      "id": "f5ce69a0-ad35-5f29-a625-6d4fbb49a7a4",
+      "sha256": "ddec08b25cda7afd7c245189854827018d70b1b1fe9f66d81cac967266c38616"
+    }
+  ],
+  "passed": true
+}
