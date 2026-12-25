@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFTSE.pdf",
+    "title": "Ley Federal de los Trabajadores al Servicio del Estado, Reglamentaria del Apartado B del Artículo 123 Constitucional",
+    "jurisdiction": "MX",
+    "type": "ley_federal",
+    "pdf": true,
+    "expected_hash": "2055ea67ac6fb6642ef90d1970e8ebf9870a0cb40c71930aa99d12dd446870fe",
+    "required_text": [
+      "LEY FEDERAL DE LOS TRABAJADORES AL SERVICIO DEL ESTADO",
+      "Artículo 1o."
+    ],
+    "last_amendment": "2026-01-15",
+    "published_date": "1963-12-28",
+    "date_evidence": {
+      "last_amendment": "Última Reforma DOF 15-01-2026",
+      "published_date": "28 de diciembre de 1963"
+    },
+    "notes": "Ámbito burocrático federal. Su aplicación a cada relación laboral requiere revisar el régimen correspondiente; no se presenta como ley local de CDMX."
+  }
+]

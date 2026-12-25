@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://cclqueretaro.gob.mx/Transparenciaarchivos/Conciliaci%C3%B3n/FORMATO%20SOLICITUD%20CONCILIACION.pdf",
+    "title": "Datos generales para elaborar solicitud de conciliación · CCL Querétaro",
+    "jurisdiction": "MX-QUE",
+    "type": "formato_oficial",
+    "pdf": true,
+    "expected_hash": "ddec08b25cda7afd7c245189854827018d70b1b1fe9f66d81cac967266c38616",
+    "required_text": [
+      "DATOS GENERALES PARA ELABORAR SOLICITUD",
+      "MOTIVO DE LA CONCILIACIÓN"
+    ],
+    "index_articles": false,
+    "notes": "PDF en blanco del Centro de Conciliación Laboral de Querétaro. Ámbito local: NO es formulario del CFCRL. Se conserva sin reconstruir ni convertir a Word. Fecha de publicación y revisión jurídica no confirmadas."
+  },
+  {
+    "url": "https://conciliacion.centrolaboral.gob.mx/solicitudes/create-public?solicitud=1",
+    "title": "Solicitud electrónica de trabajador · CFCRL · captura pública",
+    "jurisdiction": "MX",
+    "type": "servicio_oficial",
+    "pdf": false,
+    "expected_hash": "34980c15c72904cae8645ab21294b229d9f3d12a5657d765b6ddf578baac05b3",
+    "required_text": [
+      "Centro Federal de Conciliación y Registro Laboral",
+      "Solicitud de Trabajador"
+    ],
+    "index_articles": false,
+    "notes": "HTML público original archivado como evidencia del flujo y sus campos. No se aceptaron términos, no se capturaron personas y no se presentó una solicitud. No equivale a plantilla PDF/Word oficial."
+  }
+]

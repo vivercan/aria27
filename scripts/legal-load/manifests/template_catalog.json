@@ -8169,5 +8169,45 @@
     "effective_date": null,
     "last_amendment": null,
     "source_content_hash": "12f09393a1951a91c3f57f579bf611b034edf1a5f78cdbfb828e23ff3a9acbf7"
+  },
+  {
+    "source_url": "https://cclqueretaro.gob.mx/Transparenciaarchivos/Conciliaci%C3%B3n/FORMATO%20SOLICITUD%20CONCILIACION.pdf",
+    "fetched_at": "2026-12-25T08:26:54.767334+00:00",
+    "content_hash": "ddec08b25cda7afd7c245189854827018d70b1b1fe9f66d81cac967266c38616",
+    "source_content_hash": "ddec08b25cda7afd7c245189854827018d70b1b1fe9f66d81cac967266c38616",
+    "jurisdiction": "MX-QUE",
+    "effective_date": null,
+    "last_amendment": null,
+    "review_status": "no_revisado",
+    "notes": "PDF en blanco del Centro de Conciliación Laboral de Querétaro. Ámbito local: NO es formulario del CFCRL. Se conserva sin reconstruir ni convertir a Word. Fecha de publicación y revisión jurídica no confirmadas. Copia literal de fuente gubernamental; vigencia y aplicabilidad sujetas a revisión humana.",
+    "id": "f5ce69a0-ad35-5f29-a625-6d4fbb49a7a4",
+    "template_key": "solicitud-conciliacion-ccl-queretaro",
+    "name": "Solicitud de conciliación · CCL Querétaro · original oficial",
+    "category": "oficial",
+    "format": "pdf",
+    "source_type": "oficial",
+    "articles_cited": [
+      "LFT 684-C"
+    ],
+    "body": null,
+    "file_path": "legal-raw/originals/dd/ddec08b25cda7afd7c245189854827018d70b1b1fe9f66d81cac967266c38616.pdf",
+    "evidence": {
+      "document_id": "22ef7775-3244-5417-bfd8-cc44a0c735b7",
+      "unaltered_original": true,
+      "source_pages": [
+        1
+      ],
+      "citation_scope": "Fundamento contextual de los datos de una solicitud. No modifica el PDF ni acredita su vigencia para un trámite concreto.",
+      "article_evidence": [
+        {
+          "article": "684-C",
+          "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+          "source_content_hash": "12f09393a1951a91c3f57f579bf611b034edf1a5f78cdbfb828e23ff3a9acbf7",
+          "char_start": 918250,
+          "char_end": 920639,
+          "quote": "Artículo 684-C.- La solicitud de conciliación deberá contener los siguientes datos: \n \nI. Nombre, CURP, identificación oficial del solicitante y domicilio dentro del lugar de residencia del \nCentro de Conciliación al que acuda, para recibir notificaciones en el procedimiento de \nconciliación prejudicial; el Centro facilitará los elementos y el personal capacitado a fin de \nasignarle un buzón electrónico al solicitante. En caso de que el solicitante no cuente con \nidentificación oficial, podrá ser identificado por otros medios de que disponga el Centro; \n \nII. Nombre de la persona, sindicato o empresa a quien se citará para la conciliación prejudicial; \n \nIII. Domicilio para notificar a la persona, sindicato o empresa a quien se citará, y \n \nIV. Objeto de la cita a la contraparte. \n \nSi el solicitante es el trabajador e ignora el nombre de su patrón o empresa de la cual se solicita la \nconciliación, bastará con señalar el domicilio donde prestó sus servicios. \n \nLos elementos aportados por las partes no podrán constituir prueba o indicio en ningún procedimiento \nadministrativo o judicial. La información aportada por las partes en el procedimiento de conciliación, no \npodrá comunicarse a persona o autoridad alguna, a excepción de la constancia de no conciliación y, en \nsu caso, el convenio de conciliación que se celebre, en cuyo supuesto el Centro de Conciliación deberá \nremitir en forma electrónica al Tribunal que corresponda los documentos referidos, mismos que deberán \ncontener los nombres y domicilios aportados por las partes, acompañando las constancias relativas a la \nnotificación de la parte citada que haya realizado la Autoridad Conciliadora y los buzones electrónicos \nasignados. \n \nEl tratamiento de los datos proporcionados por los interesados estará sujeto a la Ley General de \nProtección de Datos Personales en Posesión de Sujetos Obligados y a la Ley General de Transparencia \ny Acceso a la Información Pública. \n \nEl solicitante será notificado de la fecha y hora para la celebración de la audiencia de conciliación o \ndel acuerdo de incompetencia, al momento de presentar su solicitud. Para agilizar el procedimiento de \nconciliación, el solicitante podrá auxiliar al Centro de Conciliación para llevar a cabo la notificación de la \naudiencia de conciliación a la persona, sindicato o empresa que se citará. \nArtículo adicionado DOF 01-05-2019 \n \n"
+        }
+      ]
+    }
   }
 ]

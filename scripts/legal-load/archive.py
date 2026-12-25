@@ -176,9 +176,12 @@ def extract(data,cache):
 # Case-sensitive headers avoid lowercase references inside paragraphs.
 LATIN=r'(?:Bis|BIS|bis|Ter|TER|ter|Quáter|QUÁTER|quáter|Quater|QUATER|quater|Quinquies|QUINQUIES|Sexies|SEXIES|Septies|SEPTIES|Octies|OCTIES|Nonies|NONIES|Decies|DECIES)'
 NUMERIC=re.compile(r'(?m)^[ \t]*(?:Artículo|Articulo|ARTÍCULO|ARTICULO)[ \t]+(?P<number>\d+)(?:[oº°])?(?P<suffix>(?:[ \t]*-[ \t]*(?:'+LATIN+r'|[A-ZÑ])(?:[ \t]*-[ \t]*\d+)?|[ \t]+'+LATIN+r'))?(?=[ \t]*(?:[.\-:–—]|(?:\d+[ \t]*)?\r?$))')
-ORDINAL=re.compile(r'(?m)^[ \t]*(?:Artículo[ \t]+)?(ÚNICO|Único|Primero|PRIMERO|Segundo|SEGUNDO|Tercero|TERCERO|Cuarto|CUARTO|Quinto|QUINTO|Sexto|SEXTO|Séptimo|SÉPTIMO|Octavo|OCTAVO|Noveno|NOVENO|Décimo|DÉCIMO)(?=[ \t]*[.\-:–—])')
+ORDINAL_UNITS=r'(?:Primero|Segundo|Tercero|Cuarto|Quinto|Sexto|Séptimo|Octavo|Noveno)'
+ORDINAL_TENS=r'(?:Décimo|Vigésimo|Trigésimo|Cuadragésimo|Quincuagésimo|Sexagésimo|Septuagésimo|Octogésimo|Nonagésimo)'
+ORDINAL=re.compile(r'(?m)^[ \t]*(?:Artículo[ \t]+)?((?i:Único|'+ORDINAL_TENS+r'(?:[ \t]+'+ORDINAL_UNITS+r')?|'+ORDINAL_UNITS+r'))(?=[ \t]*[.\-:–—])')
+TRANSITORY_HEADING=re.compile(r'(?mi)^[ \t]*(?:ART[ÍI]CULOS[ \t]+)?TRANSITORIOS(?:[ \t]+DEL[ \t]+DECRETO\b[^\n]*)?[ \t]*$')
 def split_articles(doc):
-    text=doc['full_text'];trans=re.search(r'(?m)^[ \t]*TRANSITORIOS[ \t]*$',text)
+    text=doc['full_text'];trans=TRANSITORY_HEADING.search(text)
     boundary=trans.start() if trans else len(text)
     headers=[]
     for m in NUMERIC.finditer(text):

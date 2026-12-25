@@ -82,7 +82,9 @@ El 24/12/2026 se reindexaron LFT (1,321 → 1,411 fragmentos, incluidos sufijos 
 
 PLATIICA (`platiica.economia.gob.mx`) fue autorizado expresamente como fuente adicional el 24/12/2026. Las fichas se conservan completas; los estados anteriores permanecen en el historial. El catálogo no equivale a revisión por abogado. Las nuevas copias estatales son de portales oficiales: Tlaxcala declara corte 05/06/2026; Hidalgo conserva explícitamente una copia **histórica de 2022**.
 
-## Evidencia y cobertura pendiente
+## Evidencia histórica del corte anterior a la publicación
+
+Este párrafo conserva el alcance anterior. La publicación del 24/12 descrita en la sección siguiente resolvió la conexión del catálogo y amplió las 28 fichas a modelos; los informes nuevos prevalecen para el estado actual.
 
 Ver [cierre técnico del 24/12](../../docs/AURORA_LEGAL_CONTINUATION_20261224.md), [continuación anterior](../../docs/AURORA_LEGAL_SUPPLEMENT_20261222.md), [corte anterior](../../docs/AURORA_LEGAL_LOAD_20261222.md) y [PR 172](https://github.com/vivercan/aria27/pull/172). La carga no sustituye los catálogos de la interfaz; esa conexión requiere trabajo posterior fuera de este alcance. Los 28 documentos nuevos son fichas de preparación con citas, no 28 contratos listos para firmar. Los 36 cuerpos previos se conservaron íntegros y sus citas son contextuales, no un dictamen de cada cláusula.
 # Continuación del 24 de diciembre: modelos y acceso al archivo
@@ -112,3 +114,36 @@ Los machotes archivados se personalizan como copia del espacio existente. No se
 modifican los registros globales desde el editor. Las fuentes originales de las
 pantallas se conservan como referencias adicionales y respaldo.
 
+
+## Continuación del 25 de diciembre
+
+Los manifiestos `supplemental-phase{1,2,3}-20261225.json` incorporan siete originales:
+LFTSE, consolidación y publicación oficial de Guanajuato, ficha institucional de
+procedencia, Constitución CDMX (corte 08/10/2026), solicitud electrónica pública
+CFCRL y formato original del CCL Querétaro. Este último es **local, no federal**.
+El PDF del Congreso de Guanajuato está en su bucket oficial de S3, enlazado desde
+la ficha institucional de Celaya; no se permite cualquier bucket de Amazon.
+La Constitución procede del IECM y no se presenta como ley burocrática local.
+
+La página inicial del servicio CFCRL ya estaba archivada con el mismo SHA-256.
+Se conserva su extracción original, cuyos separadores son saltos de línea.
+La comprobación de reanudación no la sustituye por una extracción con espacios.
+
+```powershell
+$conexion = 'C:/ruta-privada/connection.json'
+1..3 | ForEach-Object {
+    python scripts/legal-load/intake.py --sources "scripts/legal-load/manifests/supplemental-phase${_}-20261225.json" --only=$_ --directory ./_local/cierre-20261225 --dry-run
+    python scripts/legal-load/intake.py --sources "scripts/legal-load/manifests/supplemental-phase${_}-20261225.json" --only=$_ --directory ./_local/cierre-20261225 --apply --resume --connection-file $conexion
+}
+python scripts/legal-load/load.py --only=4 --resume --directory ./_local/cierre-20261225 --connection-file $conexion
+python scripts/legal-load/load.py --only=5 --resume --directory ./_local/cierre-20261225 --connection-file $conexion
+python scripts/legal-load/load.py --only=6 --resume --directory ./_local/cierre-20261225 --connection-file $conexion
+```
+
+Tesseract requiere el modelo español para seis páginas del Periódico Oficial de
+Guanajuato. Su OCR sigue pendiente de revisión humana. El índice reconoce ahora
+encabezados «TRANSITORIOS DEL DECRETO...» y ordinales compuestos; conserva cada
+fragmento como un intervalo exacto del texto extraído. El cambio no reindexa
+masivamente documentos existentes: la utilidad requiere IDs explícitos y protege
+los registros revisados por personas. Los originales y el texto completo nunca
+se reemplazan con una redacción generada.

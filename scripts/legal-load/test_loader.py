@@ -28,6 +28,20 @@ class ParsingTests(unittest.TestCase):
     def test_ordinal_transitorio(self):
         rows=split_articles(doc('Artículo 1.- ley\nTRANSITORIOS\nPrimero.- entrada\n'))
         self.assertEqual(rows[-1]['article_number'],'Primero')
+    def test_named_decree_transitory_heading_and_compound_number(self):
+        d=doc('ARTÍCULO 10\nDerechos.\nTRANSITORIOS DEL DECRETO POR EL QUE SE EXPIDE LA CONSTITUCIÓN\nPRIMERO. - Vigencia.\nVIGÉSIMO QUINTO. - Régimen laboral.\n')
+        rows=split_articles(d)
+        self.assertEqual([r['article_number'] for r in rows],['10','Primero','Vigésimo Quinto'])
+        self.assertEqual([r['section'] for r in rows],['principal','historial_o_transitorio','historial_o_transitorio'])
+        rebuilt=reconstruction(d,rows)
+        self.assertEqual(''.join(r['gap_before']+r['text']+r['tail_after'] for r in rebuilt),d['full_text'])
+    def test_prefixed_transitory_heading(self):
+        rows=split_articles(doc('Artículo 1.- contenido\nArtículos Transitorios\nÚNICO.- disposición.\n'))
+        self.assertEqual(rows[-1]['article_number'],'Único')
+        self.assertEqual(rows[-1]['section'],'historial_o_transitorio')
+    def test_compound_ordinal_before_transitory_heading_is_not_article(self):
+        rows=split_articles(doc('VIGÉSIMO QUINTO.- referencia introductoria\nArtículo 1.- contenido\n'))
+        self.assertEqual([r['article_number'] for r in rows],['1'])
     def test_reconstruction(self):
         d=doc('cabecera\nArtículo 1.- texto\nArtículo 2.- final\n')
         rows=reconstruction(d,split_articles(d))
