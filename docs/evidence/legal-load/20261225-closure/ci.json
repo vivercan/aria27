@@ -1,0 +1,26 @@
+{
+  "commit": "20a6473e81708451a081ca4f9e14840446500278",
+  "scope": "Código de la carga; el siguiente commit solo añade documentación y evidencia",
+  "workflow_runs": [
+    {
+      "id": 51756975434,
+      "name": "Aurora legal content",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 8,
+      "jobs_url": "https://api.github.com/repos/vivercan/aria27/actions/runs/51756975434/jobs",
+      "logs_url": "https://api.github.com/repos/vivercan/aria27/actions/runs/51756975434/logs",
+      "workflow_id": 464249089
+    },
+    {
+      "id": 51756975612,
+      "name": "CI",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1228,
+      "jobs_url": "https://api.github.com/repos/vivercan/aria27/actions/runs/51756975612/jobs",
+      "logs_url": "https://api.github.com/repos/vivercan/aria27/actions/runs/51756975612/logs",
+      "workflow_id": 256972271
+    }
+  ]
+}

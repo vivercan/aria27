@@ -1,0 +1,32 @@
+{
+  "started_at": "2026-12-25T08:29:32.903044+00:00",
+  "phase": 2,
+  "applied": true,
+  "success": [
+    {
+      "url": "https://cclqueretaro.gob.mx/Transparenciaarchivos/Conciliaci%C3%B3n/FORMATO%20SOLICITUD%20CONCILIACION.pdf",
+      "id": "22ef7775-3244-5417-bfd8-cc44a0c735b7",
+      "hash": "ddec08b25cda7afd7c245189854827018d70b1b1fe9f66d81cac967266c38616",
+      "jurisdiction": "MX-QUE",
+      "articles": 0,
+      "ocr": false,
+      "database_readback": true
+    },
+    {
+      "url": "https://conciliacion.centrolaboral.gob.mx/solicitudes/create-public?solicitud=1",
+      "id": "0c6c7133-ff6b-545e-9e93-d5d96374ac3d",
+      "hash": "34980c15c72904cae8645ab21294b229d9f3d12a5657d765b6ddf578baac05b3",
+      "jurisdiction": "MX",
+      "articles": 0,
+      "ocr": false,
+      "database_readback": true
+    }
+  ],
+  "failures": [
+    {
+      "url": "https://conciliacion.centrolaboral.gob.mx/",
+      "error": "Extraction differs from existing version; no overwrite permitted"
+    }
+  ],
+  "checked_at": "2026-12-25T08:29:55.110946+00:00"
+}

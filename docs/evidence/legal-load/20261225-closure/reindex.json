@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-12-25T08:33:50.070479+00:00",
+  "results": [
+    {
+      "document_id": "f8e58d72-bdd3-597f-9046-057d7aeb1393",
+      "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFTSE.pdf",
+      "document_hash": "2055ea67ac6fb6642ef90d1970e8ebf9870a0cb40c71930aa99d12dd446870fe",
+      "before": 244,
+      "after": 248,
+      "applied": true,
+      "unchanged": false,
+      "checked_at": "2026-12-25T08:33:29.166356+00:00",
+      "database_readback": true
+    },
+    {
+      "document_id": "c1fe8aec-5c7b-5f0a-a745-0364226e2f6b",
+      "source_url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3724/7b862a96-5d27-45bc-8c10-bde6a3b6efdd.pdf",
+      "document_hash": "a13e2d28c25e3bf155e6d7403af108fc00d6ffba795da9d478a30b81685476ea",
+      "before": 161,
+      "after": 197,
+      "applied": true,
+      "unchanged": false,
+      "checked_at": "2026-12-25T08:33:37.180382+00:00",
+      "database_readback": true
+    },
+    {
+      "document_id": "8f2b2872-56dc-504f-a474-497e1d034271",
+      "source_url": "https://www.iecm.mx/www/marconormativo/docs/CPCDMX-08-10-2026.pdf",
+      "document_hash": "50673990a79c7fab20461796b5fca64361490a6034eb809b50feb58129b8bb94",
+      "before": 71,
+      "after": 244,
+      "applied": true,
+      "unchanged": false,
+      "checked_at": "2026-12-25T08:33:44.285758+00:00",
+      "database_readback": true
+    }
+  ],
+  "errors": []
+}

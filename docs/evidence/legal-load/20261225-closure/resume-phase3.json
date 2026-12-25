@@ -1,0 +1,45 @@
+{
+  "started_at": "2026-12-25T08:35:04.186081+00:00",
+  "phase": 3,
+  "applied": true,
+  "success": [
+    {
+      "url": "https://celayasidec.gob.mx/normativa/oficiales/N030-ltspasem.html",
+      "id": "62434e59-0715-5e37-b943-1e00f27026ca",
+      "hash": "36bbe0e78afe05ff33a3619227820c92ff21b6b7cdcf4dcfd8c0ceca02450f99",
+      "jurisdiction": "MX-GUA",
+      "articles": 0,
+      "ocr": false,
+      "database_readback": true
+    },
+    {
+      "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3724/7b862a96-5d27-45bc-8c10-bde6a3b6efdd.pdf",
+      "id": "c1fe8aec-5c7b-5f0a-a745-0364226e2f6b",
+      "hash": "a13e2d28c25e3bf155e6d7403af108fc00d6ffba795da9d478a30b81685476ea",
+      "jurisdiction": "MX-GUA",
+      "articles": 197,
+      "ocr": false,
+      "database_readback": true
+    },
+    {
+      "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/periodico_pdf/3724/c28bbe57-467b-4362-a9ed-0fea650d4fd6.pdf",
+      "id": "a974a713-dc3e-5d9c-accf-bd263a12e7de",
+      "hash": "dee0de0aba59c0393849e28a4a45dbc18447c05fb7be5366ff9a8d22d30c90e8",
+      "jurisdiction": "MX-GUA",
+      "articles": 0,
+      "ocr": true,
+      "database_readback": true
+    },
+    {
+      "url": "https://www.iecm.mx/www/marconormativo/docs/CPCDMX-08-10-2026.pdf",
+      "id": "8f2b2872-56dc-504f-a474-497e1d034271",
+      "hash": "50673990a79c7fab20461796b5fca64361490a6034eb809b50feb58129b8bb94",
+      "jurisdiction": "MX-CMX",
+      "articles": 244,
+      "ocr": false,
+      "database_readback": true
+    }
+  ],
+  "failures": [],
+  "checked_at": "2026-12-25T08:35:42.622381+00:00"
+}

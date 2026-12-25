@@ -1,5 +1,24 @@
 # AURORA RH · checkpoints de carga legal
 
+## Continuación comprobada · 2026-12-25T02:45:30.343363-06:00
+
+| Fase | Checkpoint |
+|---|---|
+| 1 | LFTSE incorporada: 248 fragmentos; original y texto conservados. |
+| 2 | Captura pública CFCRL y PDF oficial local de Querétaro incorporados. Portada CFCRL existente conservada sin duplicación. |
+| 3 | Guanajuato (ficha, consolidación y decreto) más Constitución CDMX. Tres rutas de Tlaxcala fallan con 503 y quedan registradas. |
+| 4 | 64 machotes conservados, 7 originales oficiales; 135 archivos actuales y 191 versiones. |
+| 5 | Ocho reglas de terminación conservadas y sus citas cotejadas; no se cambió el motor de cálculo. |
+| 6 | 343 hashes, 184 cuerpos y 638 citas comprobados; 4 búsquedas correctas. 696 pruebas de app, 50 del cargador, typecheck y lint pasan. |
+
+- 159 documentos (136 PDF, 23 HTML), 13,613 fragmentos, 195 fuentes; 526 autoridades en 32 entidades y 44 códigos NOM con estado documentado.
+- Reanudar fases 1–3 conserva los conteos, sin duplicados. Cero URL vacías o hashes inválidos en 14,834 registros. Todo `no_revisado`; nueve documentos con OCR.
+- Producción: 31 comprobaciones API generales y nueve de contenido nuevo aprobadas. No prueba de dispositivo físico ni revisión profesional.
+- Pendientes: vigencia completa de consolidaciones estatales, texto burocrático local CDMX no identificado con certeza, blanco federal CFCRL y revisión humana.
+- `technical_checks_passed=true`; `all_acceptance_criteria_met=false`. Los checkpoints anteriores se conservan como historial.
+
+[Informe del 25/12](../../docs/AURORA_LEGAL_CLOSURE_20261225.md) · [Evidencia](../../docs/evidence/legal-load/20261225-closure/production-verification.json).
+
 ## Continuación de contenido · 2026-12-24T13:18:45-06:00
 
 - 152 documentos (131 PDF, 21 HTML), 12,924 fragmentos y 188 fuentes; Hidalgo y Michoacán recientes más lineamientos CFCRL incorporados.
