@@ -1,5 +1,39 @@
 [
   {
+    "id": "microsprite",
+    "nombre": "Microsprite",
+    "editor": "Mighil",
+    "tipo": "Audio y video",
+    "funcion": "Dibuja, anima y edita sprites por capas en el navegador; un agente compatible con MCP puede cambiar una capa sin modificar las demás.",
+    "prueba": "Abre el editor en español, crea un lienzo de 32 × 32 y dibuja la caja y las ruedas de un camión ficticio en capas separadas. Conecta tu asistente por MCP y autoriza la cuenta; pídele cambiar únicamente la caja a verde. Revisa que las ruedas sigan iguales y exporta a PNG o GIF.",
+    "accion": "Abrir el editor en español",
+    "url": "https://microsprite.com/es",
+    "incorporada": "2026-12-26",
+    "novedad": {
+      "fecha": "2026-12-26",
+      "version": "0.18.0",
+      "cambio": "Añade paletas nombradas y sincronizadas con la cuenta. La edición por capas con agentes llegó en 0.14.0 (23 dic) y el español en 0.16.0 (25 dic).",
+      "url": "https://microsprite.com/changelog"
+    }
+  },
+  {
+    "id": "chatporteur",
+    "nombre": "Chatporteur",
+    "editor": "blaneart",
+    "tipo": "Audio y video",
+    "funcion": "Consulta imágenes y dicta preguntas a modelos Mistral 5 locales en un Mac Apple Silicon, sin enviar el audio al proveedor de un modelo remoto.",
+    "prueba": "En un Mac compatible, instala la versión 0.3.0, descarga Nano y habilita el dictado. Arrastra una imagen de una cotización ficticia de 8,500 MXN, vigente al 30 de diciembre, y dicta una pregunta sobre importe, moneda y vigencia; contrasta cada respuesta con la imagen.",
+    "accion": "Ver versión, descarga y requisitos",
+    "url": "https://github.com/blaneart/chatporteur/releases/tag/v0.3.0",
+    "incorporada": "2026-12-26",
+    "novedad": {
+      "fecha": "2026-12-25",
+      "version": "0.3.0",
+      "cambio": "Añade imágenes, dictado local y adaptadores LoRA. También mejora el API local y la lectura de entradas largas.",
+      "url": "https://github.com/blaneart/chatporteur/releases/tag/v0.3.0"
+    }
+  },
+  {
     "id": "local-rag",
     "nombre": "Local RAG",
     "editor": "Jilles van Gurp",
