@@ -4,8 +4,8 @@ import { Check, CircleAlert, Download, FileText, Upload } from "lucide-react";
 import { dossierCoverage, mexicoDay, reviewStudy, type DossierData } from "@/lib/aurora/dossier";
 import type { ProtocolRecord } from "@/lib/aurora/protocol";
 
-export default function AuroraDossierReview({ data, onStudy, onUpload }: {
-  data: DossierData; onStudy: (study: ProtocolRecord) => void; onUpload: (study: ProtocolRecord) => void;
+export default function AuroraDossierReview({ data, onStudy, onUpload, onExport }: {
+  data: DossierData; onStudy: (study: ProtocolRecord) => void; onUpload: (study: ProtocolRecord) => void; onExport?: (format: "pdf" | "docx") => Promise<void>;
 }) {
   const [busy, setBusy] = useState<"pdf" | "docx" | null>(null), [error, setError] = useState("");
   const day = mexicoDay(new Date());
@@ -16,6 +16,7 @@ export default function AuroraDossierReview({ data, onStudy, onUpload }: {
   const download = async (format: "pdf" | "docx") => {
     setBusy(format); setError("");
     try {
+      if (onExport) { await onExport(format); return; }
       const response = await fetch("/api/aurora/protocol/export", { method: "POST", credentials: "same-origin", cache: "no-store",
         headers: { "Content-Type": "application/json" }, body: JSON.stringify({ candidate_id: data.candidate.id, format }) });
       if (!response.ok) {

@@ -2,14 +2,20 @@ import { Document, Packer, Paragraph, TextRun, Header, Footer, PageNumber } from
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 export type ExportDocument = { title: string; body: string; scope: string; review: string; source: string; draft: boolean };
 const paragraphs = (doc: ExportDocument) => [doc.draft ? "BORRADOR · Completar y revisar antes de utilizar." : "Plantilla revisada por el responsable indicado.", `Ámbito: ${doc.scope}`, doc.review, ...(doc.source ? [`Referencia: ${doc.source}`] : []), "", ...doc.body.replace(/\r\n/g, "\n").split("\n")];
-export async function exportWord(doc: ExportDocument): Promise<Buffer> {
+function wordDocument(doc: ExportDocument): Document {
   const file = new Document({ creator: "AURORA RH", title: doc.title, description: doc.review, styles: { default: { document: { run: { font: "Arial", size: 22 }, paragraph: { spacing: { after: 140, line: 290 } } } } }, sections: [{
     properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 1080, right: 1080, bottom: 1080, left: 1080 } } },
     headers: { default: new Header({ children: [new Paragraph({ children: [new TextRun({ text: "AURORA RH · INGENIO CON ALAS", size: 18, color: "2456A6" })] })] }) },
     footers: { default: new Footer({ children: [new Paragraph({ children: [new TextRun({ children: ["Página ", PageNumber.CURRENT, " de ", PageNumber.TOTAL_PAGES], size: 18, color: "657085" })] })] }) },
     children: [new Paragraph({ children: [new TextRun({ text: doc.title, bold: true, size: 32, color: "172B4D" })], spacing: { after: 280 } }), ...paragraphs(doc).map(text => new Paragraph({ children: [new TextRun({ text })] }))],
   }] });
-  return Packer.toBuffer(file);
+  return file;
+}
+export async function exportWord(doc: ExportDocument): Promise<Buffer> {
+  return Packer.toBuffer(wordDocument(doc));
+}
+export async function exportWordBlob(doc: ExportDocument): Promise<Blob> {
+  return Packer.toBlob(wordDocument(doc));
 }
 export async function exportPdf(doc: ExportDocument): Promise<Uint8Array> {
   const pdf = await PDFDocument.create(); pdf.setTitle(doc.title); pdf.setAuthor("AURORA RH"); pdf.setLanguage("es-MX");
