@@ -1,0 +1,247 @@
+{
+  "checked_at": "2026-12-26T02:44:28.500850+00:00",
+  "method": "URL y SHA del original archivado; cita comparada ignorando sólo espacios y saltos de línea. Se registran intervalos del texto original. No se alteró ninguna fila ni valor. No prueba interpretación legal ni motor de cálculo.",
+  "checks": [
+    {
+      "table": "salary_tables",
+      "id": "1eb301b1-443d-5730-a395-a756d5f61a3d",
+      "year": 2027,
+      "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5808309",
+      "source_content_hash": "fbd9aeabe51bdcaaff24d8bf1f1b15064333b9a7cd09ee1b92d94f39a6f74571",
+      "document_id": "053c9b92-c7f0-5e31-8fb2-3c04dca62b3d",
+      "quotes_checked": 2,
+      "quote_spans": [
+        {
+          "start": 20857,
+          "end": 20922,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "6a297c9472615d41f348658bd2a16193f7aefb72d6a27bfd79b3d0af505ed8ae"
+        },
+        {
+          "start": 182,
+          "end": 361,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "e1d50220c70825304955fb46af0e60bbae5c894c751513aae3917896fc2a46da"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "table": "salary_tables",
+      "id": "c64ba75a-9845-54ba-a3fd-61891d7486e5",
+      "year": 2027,
+      "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5808309",
+      "source_content_hash": "fbd9aeabe51bdcaaff24d8bf1f1b15064333b9a7cd09ee1b92d94f39a6f74571",
+      "document_id": "053c9b92-c7f0-5e31-8fb2-3c04dca62b3d",
+      "quotes_checked": 2,
+      "quote_spans": [
+        {
+          "start": 21050,
+          "end": 21115,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "792d462b1dbbb6ca701d864ba9b5adfef774409a984f30d8a819c677d3bcd71d"
+        },
+        {
+          "start": 182,
+          "end": 361,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "e1d50220c70825304955fb46af0e60bbae5c894c751513aae3917896fc2a46da"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "table": "overtime_rules",
+      "id": "233e7ad9-333d-59d3-b320-bed580cba77a",
+      "year": 2027,
+      "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+      "source_content_hash": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26",
+      "document_id": "6c29e717-3d02-5415-9825-ad33bf1e3c4c",
+      "quotes_checked": 5,
+      "quote_spans": [
+        {
+          "start": 4887,
+          "end": 4893,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "cbfd09dc9704386152fd6d3da5cbc9e08c3ea14d27dc83de2c96b30b518ac129"
+        },
+        {
+          "start": 1737,
+          "end": 2197,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "68b967592495e2d01d9055e0e264f77db98b7dbed3bc37115f7db53ce48bb5ea"
+        },
+        {
+          "start": 1775,
+          "end": 2235,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "199b6f5e280f67eddd18a2837ec7ffdca6f53f72af9881ba5aa87675567aa905"
+        },
+        {
+          "start": 2088,
+          "end": 2548,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "9a92f2198958c7afcb84cfcad065e4770ecb6ce195cc6bb4b1cd2b672ab1c778"
+        },
+        {
+          "start": 2333,
+          "end": 2793,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "d8ecee56a5e16c971f7542d6e78ab60c2b64ad6ca1ab26d3ee97325862a18fab"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "table": "overtime_rules",
+      "id": "44335fd1-20d1-5e20-aa44-5fbdd920743f",
+      "year": 2028,
+      "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+      "source_content_hash": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26",
+      "document_id": "6c29e717-3d02-5415-9825-ad33bf1e3c4c",
+      "quotes_checked": 5,
+      "quote_spans": [
+        {
+          "start": 4894,
+          "end": 4901,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "47f14bb87e5f575c41f52d6823fac3ebc49dbd4fd362179c33acd95e762ea9f3"
+        },
+        {
+          "start": 1737,
+          "end": 2197,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "68b967592495e2d01d9055e0e264f77db98b7dbed3bc37115f7db53ce48bb5ea"
+        },
+        {
+          "start": 1775,
+          "end": 2235,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "199b6f5e280f67eddd18a2837ec7ffdca6f53f72af9881ba5aa87675567aa905"
+        },
+        {
+          "start": 2088,
+          "end": 2548,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "9a92f2198958c7afcb84cfcad065e4770ecb6ce195cc6bb4b1cd2b672ab1c778"
+        },
+        {
+          "start": 2333,
+          "end": 2793,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "d8ecee56a5e16c971f7542d6e78ab60c2b64ad6ca1ab26d3ee97325862a18fab"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "table": "overtime_rules",
+      "id": "585bc2ce-41ba-5eb2-a31a-b0d70d944826",
+      "year": 2030,
+      "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+      "source_content_hash": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26",
+      "document_id": "6c29e717-3d02-5415-9825-ad33bf1e3c4c",
+      "quotes_checked": 5,
+      "quote_spans": [
+        {
+          "start": 4910,
+          "end": 4917,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "252e642230689940fd407c2198e82547b175ad42906c06e0e7feba644725e522"
+        },
+        {
+          "start": 1737,
+          "end": 2197,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "68b967592495e2d01d9055e0e264f77db98b7dbed3bc37115f7db53ce48bb5ea"
+        },
+        {
+          "start": 1775,
+          "end": 2235,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "199b6f5e280f67eddd18a2837ec7ffdca6f53f72af9881ba5aa87675567aa905"
+        },
+        {
+          "start": 2088,
+          "end": 2548,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "9a92f2198958c7afcb84cfcad065e4770ecb6ce195cc6bb4b1cd2b672ab1c778"
+        },
+        {
+          "start": 2333,
+          "end": 2793,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "d8ecee56a5e16c971f7542d6e78ab60c2b64ad6ca1ab26d3ee97325862a18fab"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "table": "overtime_rules",
+      "id": "e996a685-630b-5404-b458-90e76cdcf101",
+      "year": 2029,
+      "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537",
+      "source_content_hash": "74bc0f036e8c2d663c7d013512af3ebef2c0b150beb32f9c7c8032603f60ad26",
+      "document_id": "6c29e717-3d02-5415-9825-ad33bf1e3c4c",
+      "quotes_checked": 5,
+      "quote_spans": [
+        {
+          "start": 4902,
+          "end": 4909,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "dca7e0b67e9642b3fdca8dacfc56576961387d6a57625c17959dd9e9ed88d227"
+        },
+        {
+          "start": 1737,
+          "end": 2197,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "68b967592495e2d01d9055e0e264f77db98b7dbed3bc37115f7db53ce48bb5ea"
+        },
+        {
+          "start": 1775,
+          "end": 2235,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "199b6f5e280f67eddd18a2837ec7ffdca6f53f72af9881ba5aa87675567aa905"
+        },
+        {
+          "start": 2088,
+          "end": 2548,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "9a92f2198958c7afcb84cfcad065e4770ecb6ce195cc6bb4b1cd2b672ab1c778"
+        },
+        {
+          "start": 2333,
+          "end": 2793,
+          "exact_whitespace_match": false,
+          "matched_ignoring_whitespace_only": true,
+          "original_span_hash_sha256": "d8ecee56a5e16c971f7542d6e78ab60c2b64ad6ca1ab26d3ee97325862a18fab"
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,110 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> aria27@0.1.0 test
+> vitest run
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /workspace/scratch/49b15a420e18/aria27-source
+
+ ✓ tests/backup.test.ts (17 tests) 32ms
+ ✓ tests/validation.test.ts (45 tests) 28ms
+ ✓ tests/permissions.test.ts (23 tests) 12ms
+ ✓ tests/storage.test.ts (22 tests) 22ms
+ ✓ tests/logger.test.ts (14 tests) 66ms
+ ✓ tests/hooks.test.ts (14 tests) 23ms
+ ✓ tests/excel-helpers.test.ts (8 tests) 9ms
+ ✓ tests/aurora-mail-send.test.ts (6 tests) 31ms
+stderr | tests/auth-security.test.ts
+[supabase-server] SUPABASE_SERVICE_ROLE_KEY no definida; supabaseAdmin estara disponible como null.
+
+ ✓ tests/browser-state.test.ts (6 tests) 42ms
+ ✓ tests/auth-security.test.ts (17 tests) 34ms
+ ✓ tests/aurora-faceid.test.ts (23 tests) 476ms
+ ✓ tests/aurora-legal-api.test.ts (8 tests) 138ms
+ ✓ tests/aurora-reader.test.ts (12 tests) 133ms
+ ✓ tests/watermark.test.ts (10 tests) 1008ms
+ ✓ tests/aurora-passkeys.test.ts (7 tests) 198ms
+ ✓ tests/aurora.test.ts (12 tests) 42ms
+ ✓ tests/requi-seguimiento.test.ts (9 tests) 18ms
+stderr | tests/aurora-attendance.test.ts > Worker aria_sync > no reintenta permisos ni ignora un fallo permanente
+[aria_sync] { runId: 'run-1', code: '42501', attempt: 1, logSaved: true }
+
+stderr | tests/aurora-attendance.test.ts > Worker aria_sync > se detiene tras tres intentos y deja el código del error
+[aria_sync] { runId: 'run-1', code: '57014', attempt: 3, logSaved: true }
+
+ ✓ tests/aurora-attendance.test.ts (7 tests) 62ms
+ ✓ tests/aurora-protocol.test.ts (5 tests) 45ms
+ ✓ tests/requi-stepper.test.ts (8 tests) 12ms
+ ✓ tests/actividades.test.ts (6 tests) 24ms
+ ✓ tests/aurora-recovery.test.ts (7 tests) 32ms
+ ✓ tests/storage-utils.test.ts (12 tests) 14ms
+ ✓ tests/aurora-workspace.test.ts (7 tests) 58ms
+ ✓ tests/aurora-login.test.ts (6 tests) 41ms
+ ✓ tests/formas-pago.test.ts (19 tests) 19ms
+ ✓ tests/list-filter.test.ts (6 tests) 34ms
+ ✓ tests/obras-dom.test.ts (5 tests) 7ms
+ ✓ tests/plantillas.test.ts (9 tests) 29ms
+ ✓ tests/aurora-documents-news.test.ts (6 tests) 464ms
+ ✓ tests/rate-limit.test.ts (6 tests) 81ms
+stderr | tests/whatsapp.test.ts
+[supabase-server] SUPABASE_SERVICE_ROLE_KEY no definida; supabaseAdmin estara disponible como null.
+
+stderr | tests/whatsapp.test.ts > verifyWebhookSignature > rechaza firma incorrecta
+{"ts":"2026-12-26T02:28:27.482Z","level":"warn","route":"WHATSAPP","msg":"HMAC longitud inválida","data":{"receivedLen":15,"expectedLen":71}}
+
+stderr | tests/whatsapp.test.ts > verifyWebhookSignature > rechaza firma con prefijo incorrecto
+{"ts":"2026-12-26T02:28:27.487Z","level":"warn","route":"WHATSAPP","msg":"HMAC longitud inválida","data":{"receivedLen":64,"expectedLen":71}}
+
+ ✓ tests/whatsapp.test.ts (6 tests) 10ms
+ ✓ tests/permisos-guard.test.ts (4 tests) 21ms
+ ✓ tests/formatters.test.ts (13 tests) 13ms
+ ✓ tests/wa-entrega.test.ts (4 tests) 11ms
+ ✓ tests/client-logger.test.ts (6 tests) 12ms
+ ✓ tests/supabase-respaldo.test.ts (3 tests) 15ms
+stderr | tests/auth-api.test.ts
+[supabase-server] SUPABASE_SERVICE_ROLE_KEY no definida; supabaseAdmin estara disponible como null.
+
+ ✓ tests/aurora-legal-catalog.test.ts (4 tests) 40ms
+ ✓ tests/auth-api.test.ts (8 tests) 17ms
+ ✓ tests/respuesta-wa.test.ts (44 tests) 27ms
+ ✓ tests/comandos-voz.test.ts (4 tests) 50ms
+ ✓ tests/aurora-access.test.ts (6 tests) 2758ms
+   ✓ Acceso único de Aurora > acepta la contraseña configurada y rechaza una diferente 1568ms
+ ✓ tests/dependencias.test.ts (5 tests) 32ms
+ ✓ tests/asistente.test.ts (5 tests) 8ms
+ ✓ tests/traer-todo.test.ts (5 tests) 11ms
+ ✓ tests/acceso.test.ts (7 tests) 6ms
+ ✓ tests/automatizaciones.test.ts (4 tests) 55ms
+ ✓ tests/aurora-legal-navigation.test.ts (4 tests) 113ms
+ ✓ tests/uso.test.ts (4 tests) 9ms
+ ✓ tests/firmas.test.ts (3 tests) 10ms
+ ✓ tests/notif-policy.test.ts (5 tests) 10ms
+ ✓ tests/entrega-permiso.test.ts (4 tests) 5ms
+ ✓ tests/version-check.test.ts (4 tests) 22ms
+ ✓ tests/intenciones.test.ts (153 tests) 406ms
+stderr | tests/wa-actividades.test.ts
+[supabase-server] SUPABASE_SERVICE_ROLE_KEY no definida; supabaseAdmin estara disponible como null.
+
+ ✓ tests/riesgo.test.ts (4 tests) 6ms
+ ✓ tests/cron-auth.test.ts (4 tests) 14ms
+ ✓ tests/destajo.test.ts (2 tests) 8ms
+ ✓ tests/cotizacion-link.test.ts (3 tests) 9ms
+ ✓ tests/producto-nombre.test.ts (3 tests) 5ms
+stderr | tests/aprobacion.test.ts
+[supabase-server] SUPABASE_SERVICE_ROLE_KEY no definida; supabaseAdmin estara disponible como null.
+
+ ✓ tests/wa-actividades.test.ts (4 tests) 12ms
+ ✓ tests/aprobacion.test.ts (3 tests) 10ms
+ ✓ tests/voz.test.ts (2 tests) 10ms
+ ✓ tests/geo.test.ts (2 tests) 5ms
+stderr | tests/hora-actividad.test.ts
+[supabase-server] SUPABASE_SERVICE_ROLE_KEY no definida; supabaseAdmin estara disponible como null.
+
+ ✓ tests/hora-actividad.test.ts (2 tests) 20ms
+
+ Test Files  64 passed (64)
+      Tests  696 passed (696)
+   Start at  02:28:22
+   Duration  7.60s (transform 6.24s, setup 816ms, collect 15.46s, tests 7.00s, environment 34ms, prepare 9.47s)
+

@@ -1,0 +1,37 @@
+[
+  {
+    "source_url": "https://www.cbcs.gob.mx/index.php/cmply/1539-ley-trabajadores-servicios-bcs",
+    "status_code": 503,
+    "error": "503 Server Error: Service Unavailable for url: https://www.cbcs.gob.mx/index.php/cmply/1539-ley-trabajadores-servicios-bcs",
+    "recovered": false,
+    "attempts": 3
+  },
+  {
+    "source_url": "https://congresodetlaxcala.gob.mx/archivo/leyes2020/pdf/98_Ley_laboral_de_.pdf",
+    "status_code": 503,
+    "error": "503 Server Error: Service Unavailable for url: https://congresodetlaxcala.gob.mx/archivo/leyes2020/pdf/98_Ley_laboral_de_.pdf",
+    "recovered": false,
+    "attempts": 3
+  },
+  {
+    "source_url": "https://centrolaboral.gob.mx/documentos/lineamientos_conciliacion.pdf",
+    "status_code": 200,
+    "error": "(1, 'Error opening data file /usr/share/tesseract-ocr/5/tessdata/spa.traineddata Please make sure the TESSDATA_PREFIX environment variable is set to your \"tessdata\" directory. Failed loading language \\'spa\\' Tesseract couldn\\'t load any languages! Could not initialize tesseract.')",
+    "recovered": true,
+    "attempts": 1
+  },
+  {
+    "source_url": "https://www.cbcs.gob.mx/index.php/trabajos-legislativos/leyes?id=1539&layout=edit",
+    "status_code": 503,
+    "error": "503 Server Error: Service Unavailable for url: https://www.cbcs.gob.mx/index.php/trabajos-legislativos/leyes?id=1539&layout=edit",
+    "recovered": false,
+    "attempts": 3
+  },
+  {
+    "source_url": "https://finanzas.bcs.gob.mx/wp-content/themes/voice/assets/images/boletines/2026/19.pdf",
+    "status_code": 503,
+    "error": "503 Server Error: Service Unavailable for url: https://finanzas.bcs.gob.mx/wp-content/themes/voice/assets/images/boletines/2026/19.pdf",
+    "recovered": false,
+    "attempts": 3
+  }
+]

@@ -1,0 +1,431 @@
+{
+  "base_url": "https://aurora.jjcrm27.com",
+  "checked_at": "2026-12-26T02:39:02.634970+00:00",
+  "scope": "Authenticated production API; no saved test records, no physical device",
+  "checks": [
+    {
+      "name": "unauthenticated_/api/aurora/legal",
+      "ok": true,
+      "status": 401
+    },
+    {
+      "name": "unauthenticated_/api/aurora/legal/download",
+      "ok": true,
+      "status": 401
+    },
+    {
+      "name": "template_catalog",
+      "ok": true,
+      "included": 64,
+      "official": 7,
+      "custom_count": 1,
+      "all_drafts": true
+    },
+    {
+      "name": "documents_pagination",
+      "ok": true,
+      "rows": 165,
+      "total": 165,
+      "private_cache": true
+    },
+    {
+      "name": "document_provenance",
+      "ok": true,
+      "count": 165
+    },
+    {
+      "name": "supplement_catalog",
+      "ok": true,
+      "source_url": "https://centrolaboral.gob.mx/documentos/lineamientos_conciliacion.pdf",
+      "id": "90b7dd41-6cc5-5686-87cf-45d7252c66ce",
+      "matches": 1
+    },
+    {
+      "name": "supplement_index",
+      "ok": true,
+      "source_url": "https://centrolaboral.gob.mx/documentos/lineamientos_conciliacion.pdf",
+      "id": "90b7dd41-6cc5-5686-87cf-45d7252c66ce",
+      "articles": 0
+    },
+    {
+      "name": "supplement_original",
+      "ok": true,
+      "source_url": "https://centrolaboral.gob.mx/documentos/lineamientos_conciliacion.pdf",
+      "id": "90b7dd41-6cc5-5686-87cf-45d7252c66ce",
+      "sha256": "61c034e1b9f35cd0c5b4c515aed862c10ab9aea44c83b43cc48f5533ea659840",
+      "bytes": 3374845,
+      "status": 200
+    },
+    {
+      "name": "supplement_catalog",
+      "ok": true,
+      "source_url": "https://legislacion.congresocam.gob.mx/leyes-estatales/por-orden-alfabetico/",
+      "id": "79eece17-6372-5faa-acf3-d96128d5704a",
+      "matches": 1
+    },
+    {
+      "name": "supplement_index",
+      "ok": true,
+      "source_url": "https://legislacion.congresocam.gob.mx/leyes-estatales/por-orden-alfabetico/",
+      "id": "79eece17-6372-5faa-acf3-d96128d5704a",
+      "articles": 0
+    },
+    {
+      "name": "supplement_original",
+      "ok": true,
+      "source_url": "https://legislacion.congresocam.gob.mx/leyes-estatales/por-orden-alfabetico/",
+      "id": "79eece17-6372-5faa-acf3-d96128d5704a",
+      "sha256": "87354c2a27d6de02b77a19e92d7882835ce6f4aa000378a052692fdfc86bbfe4",
+      "bytes": 3083599,
+      "status": 200
+    },
+    {
+      "name": "supplement_catalog",
+      "ok": true,
+      "source_url": "https://legislacion.congresocam.gob.mx/~documents/leyes/ley-de-los-trabajadores-al-servicio-del-gobierno-del-estado-de-campeche-1/?layout=file",
+      "id": "168475f8-3a97-5ecc-816c-c981c0f7c2ac",
+      "matches": 1
+    },
+    {
+      "name": "supplement_index",
+      "ok": true,
+      "source_url": "https://legislacion.congresocam.gob.mx/~documents/leyes/ley-de-los-trabajadores-al-servicio-del-gobierno-del-estado-de-campeche-1/?layout=file",
+      "id": "168475f8-3a97-5ecc-816c-c981c0f7c2ac",
+      "articles": 162
+    },
+    {
+      "name": "supplement_original",
+      "ok": true,
+      "source_url": "https://legislacion.congresocam.gob.mx/~documents/leyes/ley-de-los-trabajadores-al-servicio-del-gobierno-del-estado-de-campeche-1/?layout=file",
+      "id": "168475f8-3a97-5ecc-816c-c981c0f7c2ac",
+      "sha256": "724696195977c8e23031a3bd4459e5855723a08438a289baac33d579540efc49",
+      "bytes": 216931,
+      "status": 200
+    },
+    {
+      "name": "supplement_catalog",
+      "ok": true,
+      "source_url": "https://legislacion.congresocam.gob.mx/~documents/leyes/ley-de-los-trabajadores-al-servicio-de-los-poderes-municipios-e-instituciones/?layout=file",
+      "id": "5500d0c4-9ea8-5912-90cc-0bde17abab47",
+      "matches": 1
+    },
+    {
+      "name": "supplement_index",
+      "ok": true,
+      "source_url": "https://legislacion.congresocam.gob.mx/~documents/leyes/ley-de-los-trabajadores-al-servicio-de-los-poderes-municipios-e-instituciones/?layout=file",
+      "id": "5500d0c4-9ea8-5912-90cc-0bde17abab47",
+      "articles": 181
+    },
+    {
+      "name": "supplement_original",
+      "ok": true,
+      "source_url": "https://legislacion.congresocam.gob.mx/~documents/leyes/ley-de-los-trabajadores-al-servicio-de-los-poderes-municipios-e-instituciones/?layout=file",
+      "id": "5500d0c4-9ea8-5912-90cc-0bde17abab47",
+      "sha256": "bd3ad5e33c680653fdaecb287faf9a9bc8748682644c058181b3796c0ef76941",
+      "bytes": 252966,
+      "status": 200
+    },
+    {
+      "name": "supplement_catalog",
+      "ok": true,
+      "source_url": "https://admiweb.col.gob.mx/archivos_prensa/banco_img/file_69dd1b2db8d43_trabajadores_serviciogobierno28febrero2026.pdf",
+      "id": "64a0d305-cc59-5286-b8e6-4e32073dcef4",
+      "matches": 1
+    },
+    {
+      "name": "supplement_index",
+      "ok": true,
+      "source_url": "https://admiweb.col.gob.mx/archivos_prensa/banco_img/file_69dd1b2db8d43_trabajadores_serviciogobierno28febrero2026.pdf",
+      "id": "64a0d305-cc59-5286-b8e6-4e32073dcef4",
+      "articles": 183
+    },
+    {
+      "name": "supplement_original",
+      "ok": true,
+      "source_url": "https://admiweb.col.gob.mx/archivos_prensa/banco_img/file_69dd1b2db8d43_trabajadores_serviciogobierno28febrero2026.pdf",
+      "id": "64a0d305-cc59-5286-b8e6-4e32073dcef4",
+      "sha256": "cc7982a3c5c0996fa1b92a2b82cf357bbed8cd2600057ef45b7844899d7930e4",
+      "bytes": 535830,
+      "status": 200
+    },
+    {
+      "name": "supplement_catalog",
+      "ok": true,
+      "source_url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/busquedasleyes/ListadoNvo.cfm",
+      "id": "cafcd6e4-0cf0-5cce-9ce4-55260c140ce9",
+      "matches": 1
+    },
+    {
+      "name": "supplement_index",
+      "ok": true,
+      "source_url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/busquedasleyes/ListadoNvo.cfm",
+      "id": "cafcd6e4-0cf0-5cce-9ce4-55260c140ce9",
+      "articles": 0
+    },
+    {
+      "name": "supplement_original",
+      "ok": true,
+      "source_url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/busquedasleyes/ListadoNvo.cfm",
+      "id": "cafcd6e4-0cf0-5cce-9ce4-55260c140ce9",
+      "sha256": "91417fee20b4fee6ca7174cf824a9b16ff3b3f93d9b4c8186ad57703abca0b76",
+      "bytes": 475325,
+      "status": 200
+    },
+    {
+      "name": "excluded_source_/api/aurora/legal",
+      "ok": true,
+      "source_url": "https://ciudadana.congresocdmx.gob.mx/files/Iniciativa/archivo_consulta/IN_637_10_27_10_2026.pdf",
+      "id": "e0713483-263b-5148-a246-b21425564cb9",
+      "status": 404
+    },
+    {
+      "name": "excluded_source_/api/aurora/legal/download",
+      "ok": true,
+      "source_url": "https://ciudadana.congresocdmx.gob.mx/files/Iniciativa/archivo_consulta/IN_637_10_27_10_2026.pdf",
+      "id": "e0713483-263b-5148-a246-b21425564cb9",
+      "status": 404
+    },
+    {
+      "name": "state_documents_AGU",
+      "ok": true,
+      "count": 2
+    },
+    {
+      "name": "state_documents_MIC",
+      "ok": true,
+      "count": 2
+    },
+    {
+      "name": "state_documents_HID",
+      "ok": true,
+      "count": 2
+    },
+    {
+      "name": "state_documents_MEX",
+      "ok": true,
+      "count": 1
+    },
+    {
+      "name": "authorities_pagination",
+      "ok": true,
+      "rows": 526,
+      "total": 526,
+      "private_cache": true
+    },
+    {
+      "name": "authority_coverage",
+      "ok": true,
+      "entities": 32,
+      "rows": 526
+    },
+    {
+      "name": "authority_estado_de_mexico",
+      "ok": true,
+      "count": 30
+    },
+    {
+      "name": "noms",
+      "ok": true,
+      "count": 44,
+      "codes": [
+        "NOM-001-STPS-2008",
+        "NOM-002-STPS-2010",
+        "NOM-003-STPS-2023",
+        "NOM-004-STPS-1999",
+        "NOM-005-STPS-1998",
+        "NOM-006-STPS-2023",
+        "NOM-008-STPS-2013",
+        "NOM-009-STPS-2011",
+        "NOM-010-STPS-2014",
+        "NOM-011-STPS-2001",
+        "NOM-012-STPS-2012",
+        "NOM-013-STPS-1993",
+        "NOM-014-STPS-2000",
+        "NOM-015-STPS-2001",
+        "NOM-016-STPS-2001",
+        "NOM-017-STPS-2024",
+        "NOM-018-STPS-2015",
+        "NOM-019-STPS-2011",
+        "NOM-020-STPS-2011",
+        "NOM-022-STPS-2015",
+        "NOM-023-STPS-2012",
+        "NOM-024-STPS-2001",
+        "NOM-025-STPS-2008",
+        "NOM-026-STPS-2008",
+        "NOM-027-STPS-2008",
+        "NOM-028-STPS-2012",
+        "NOM-029-STPS-2011",
+        "NOM-030-STPS-2009",
+        "NOM-031-STPS-2011",
+        "NOM-032-STPS-2008",
+        "NOM-033-STPS-2015",
+        "NOM-034-STPS-2016",
+        "NOM-035-STPS-2018",
+        "NOM-036-1-STPS-2018",
+        "NOM-037-STPS-2023",
+        "NOM-100-STPS-1994",
+        "NOM-101-STPS-1994",
+        "NOM-102-STPS-1994",
+        "NOM-103-STPS-1994",
+        "NOM-104-STPS-2001",
+        "NOM-106-STPS-1994",
+        "NOM-113-STPS-2009",
+        "NOM-115-STPS-2009",
+        "NOM-116-STPS-2009"
+      ]
+    },
+    {
+      "name": "rule_data",
+      "ok": true,
+      "salary": 2,
+      "overtime": 4,
+      "termination": 8
+    },
+    {
+      "name": "search_horas extra 2027",
+      "ok": true,
+      "hits": 5,
+      "expected": [
+        {
+          "title": "Horas extra 2027",
+          "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537"
+        }
+      ]
+    },
+    {
+      "name": "search_NOM-035",
+      "ok": true,
+      "hits": 7,
+      "expected": [
+        {
+          "title": "NOM-035-STPS-2018 · Factores de Riesgo Psicosocial",
+          "source_url": "https://asinom.stps.gob.mx/upload/nom/48.pdf"
+        },
+        {
+          "title": "NOM-035-STPS-2018 · Factores de Riesgo Psicosocial",
+          "source_url": "https://asinom.stps.gob.mx/upload/nom/48.pdf"
+        },
+        {
+          "title": "NOM-035-STPS-2018 · Factores de Riesgo Psicosocial",
+          "source_url": "https://asinom.stps.gob.mx/upload/nom/48.pdf"
+        }
+      ]
+    },
+    {
+      "name": "search_prima de antigüedad",
+      "ok": true,
+      "hits": 60,
+      "expected": [
+        {
+          "title": "Ley Federal del Trabajo · Artículo 162",
+          "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf"
+        }
+      ]
+    },
+    {
+      "name": "search_conciliación CDMX",
+      "ok": true,
+      "hits": 60,
+      "expected": [
+        {
+          "title": "Centros de Conciliación Federales · Sede Cuauhtémoc, Ciudad De México · Ciudad de México",
+          "source_url": "https://reformalaboral.stps.gob.mx/sedes"
+        },
+        {
+          "title": "Centros de Conciliación Federales · Sede Central · Ciudad de México",
+          "source_url": "https://reformalaboral.stps.gob.mx/sedes"
+        },
+        {
+          "title": "Centros de Conciliación Locales · Sede Cd. De México · Ciudad de México",
+          "source_url": "https://reformalaboral.stps.gob.mx/sedes"
+        }
+      ]
+    },
+    {
+      "name": "article_index_162",
+      "ok": true,
+      "count": 1
+    },
+    {
+      "name": "article_text_162",
+      "ok": true,
+      "chars": 2177,
+      "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf"
+    },
+    {
+      "name": "article_index_353-Ñ",
+      "ok": true,
+      "count": 1
+    },
+    {
+      "name": "article_text_353-Ñ",
+      "ok": true,
+      "chars": 437,
+      "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf"
+    },
+    {
+      "name": "original_4d2d7009-6b49-52ab-acb3-5767f717c1a1",
+      "ok": true,
+      "sha256": "12f09393a1951a91c3f57f579bf611b034edf1a5f78cdbfb828e23ff3a9acbf7",
+      "bytes": 4225835,
+      "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+      "mime": "application/pdf"
+    },
+    {
+      "name": "original_f7ab5883-ab8d-58cc-8094-48c8de60417a",
+      "ok": true,
+      "sha256": "df595db1ebcda33ffa30a688ce8ec0d921e18dbe1da03c2934f798e2c8f257b3",
+      "bytes": 291226,
+      "source_url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5302582",
+      "mime": "application/octet-stream"
+    },
+    {
+      "name": "original_0769868c-d8f8-5e6f-b82b-98e4e5397dee",
+      "ok": true,
+      "sha256": "252d428def53fad714c7e1461aa7d781fccc6a7d661545297d71bf9d7786fc85",
+      "bytes": 1997004,
+      "source_url": "https://www.imss.gob.mx/sites/all/statics/pdf/formatos/AFIL-02.pdf",
+      "mime": "application/pdf"
+    },
+    {
+      "name": "export_contrato-teletrabajo_pdf",
+      "ok": true,
+      "bytes": 4838,
+      "sha256": "a7e8f11c8a4fb8618a09a6d288cc205c34e98efdd93a7f3b1c1d7304baa53263",
+      "characters": 3449
+    },
+    {
+      "name": "export_contrato-teletrabajo_docx",
+      "ok": true,
+      "bytes": 13110,
+      "sha256": "66857c0b6fbb2ba5439f71273ecdcc6168b9ccb696944b15ab6e60aa597f2f8c",
+      "characters": 3313
+    },
+    {
+      "name": "export_aviso-privacidad-laboral_pdf",
+      "ok": true,
+      "bytes": 3705,
+      "sha256": "dac85bd490e053c049d077c4825cdb98096797bed71562a32d3f23479133f761",
+      "characters": 2185
+    },
+    {
+      "name": "export_aviso-privacidad-laboral_docx",
+      "ok": true,
+      "bytes": 12490,
+      "sha256": "9b88b030888aa660a141a4575ac100de67feb339880399c1afce45a31df14520",
+      "characters": 2066
+    },
+    {
+      "name": "stale_version_rejected",
+      "ok": true,
+      "status": 409
+    },
+    {
+      "name": "invalid_path_rejected",
+      "ok": true,
+      "status": 400
+    }
+  ],
+  "passed": true,
+  "finished_at": "2026-12-26T02:40:40.571401+00:00"
+}

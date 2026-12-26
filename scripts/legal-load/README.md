@@ -185,3 +185,19 @@ Se necesita Tesseract con el modelo español (`spa`). Si se instala en un direct
 privado, definir `$env:TESSDATA_PREFIX = 'C:/ruta/tessdata'`. Los errores de fuente
 y su HTTP conocido se registran; un 503 nunca cuenta como documento descargado.
 La comprobación de originales incluye también los antecedentes excluidos.
+
+La comprobación de la API publicada acepta `--supplement` repetido. Para una
+fuente incorporada compara el registro, su índice y el hash de la descarga. Para
+un antecedente excluido exige que no esté en el catálogo y que los endpoints de
+documento y descarga respondan 404 a su ID. Usa una sesión obtenida por el acceso
+normal; el archivo de cookies permanece fuera del repositorio y se elimina al
+cerrar la sesión. No se exportan secretos en el informe.
+
+```powershell
+python scripts/legal-load/smoke_published.py `
+    --cookie-file 'C:/ruta-privada/aurora-cookie.json' `
+    --output './_local/seguimiento/published-api.json' `
+    --supplement scripts/legal-load/manifests/supplemental-procedure-20261225.json `
+    --supplement scripts/legal-load/manifests/supplemental-state-followup-20261225.json `
+    --supplement scripts/legal-load/manifests/excluded-proposals-20261225.json
+```

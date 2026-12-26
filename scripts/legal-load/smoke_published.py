@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import time
 import zipfile
+import uuid
 import xml.etree.ElementTree as ET
 
 from pypdf import PdfReader
@@ -23,6 +24,8 @@ def main():
     parser.add_argument('--base-url', default='https://aurora.jjcrm27.com')
     parser.add_argument('--cookie-file', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--supplement', action='append', type=Path, default=[],
+                        help='Check catalogued or evidence-only sources from an intake manifest')
     args = parser.parse_args()
     base = args.base_url.rstrip('/')
     session = requests.Session()
@@ -68,6 +71,29 @@ def main():
            all_drafts=all(t['review_status'] == 'borrador' for t in included))
     docs = pages('documents')
     record('document_provenance', all(d.get('source_url') and len(d.get('content_hash', '')) == 64 and d.get('review_status') == 'no_revisado' for d in docs), count=len(docs))
+    for source_manifest in args.supplement:
+        for entry in json.loads(source_manifest.read_text(encoding='utf-8')):
+            ident=str(uuid.uuid5(uuid.NAMESPACE_URL,'legal_documents|'+entry['url']+'|'+entry['expected_hash']))
+            matches=[d for d in docs if d['source_url']==entry['url'] and d['content_hash']==entry['expected_hash']]
+            if entry.get('catalog_action')=='evidence_only':
+                for path,params in [('/api/aurora/legal',{'mode':'document','id':ident}),
+                                    ('/api/aurora/legal/download',{'kind':'document','id':ident})]:
+                    time.sleep(1)
+                    response=session.get(base+path,params=params,timeout=90)
+                    record('excluded_source_'+path,not matches and response.status_code==404,
+                           source_url=entry['url'],id=ident,status=response.status_code)
+                continue
+            record('supplement_catalog',len(matches)==1 and matches[0]['review_status']=='no_revisado',
+                   source_url=entry['url'],id=ident,matches=len(matches))
+            if len(matches)!=1:continue
+            detail=get('/api/aurora/legal',mode='document',id=ident).json()
+            expected_index=entry.get('index_articles',True)
+            record('supplement_index',(detail['total']>0 if expected_index else detail['total']==0),
+                   source_url=entry['url'],id=ident,articles=detail['total'])
+            raw=get('/api/aurora/legal/download',kind='document',id=ident)
+            digest=hashlib.sha256(raw.content).hexdigest()
+            record('supplement_original',digest==entry['expected_hash'],source_url=entry['url'],
+                   id=ident,sha256=digest,bytes=len(raw.content),status=raw.status_code)
     for code, expected_count in [('AGU', 2), ('MIC', 2), ('HID', 2), ('MEX', 1)]:
         filtered = get('/api/aurora/legal', mode='documents', jurisdiction='MX-' + code).json()
         record('state_documents_' + code, filtered['total'] == expected_count, count=filtered['total'])
