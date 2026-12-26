@@ -75,10 +75,10 @@ export default function AuroraPractice() {
       </div>
       <section className="aur-panel" ref={uploadRef} aria-label="Adjuntos de práctica"><h2>Reúne el respaldo.</h2><p>Descarga el archivo de ejemplo y selecciónalo aquí para probar la carga.</p>
         <button className="aur-secondary" onClick={() => download(new Blob([practiceFileText], { type: "text/plain" }), "SIMULACION_Informe_Aurora.txt")}><Download size={16}/>Descargar archivo de prueba</button>
-        <form onSubmit={attach}><fieldset disabled={busy}><div className="aur-form-grid">
+        <form key={fileKey} onSubmit={attach}><fieldset disabled={busy}><div className="aur-form-grid">
           <label className="aur-field">Vincular archivo a<select value={target} onChange={e => { setTarget(e.target.value as typeof target); setRecordId(""); }}><option value="candidate_id">Candidato</option><option value="evaluation_id">Evaluación</option><option value="person_id">Persona</option></select></label>
           <label className="aur-field">Registro de práctica<select required value={recordId} onChange={e => setRecordId(e.target.value)}><option value="">Seleccionar</option>{targetRows.map(row => <option key={row.id} value={row.id}>{titleOf(resource, row)}</option>)}</select></label>
-          <label className="aur-field">Archivo ficticio · hasta 4 MB<input key={fileKey} type="file" name="file" required accept=".pdf,.jpg,.jpeg,.png,.txt,.docx"/></label><label className="aur-field">Tipo de documento<input name="category" maxLength={100} placeholder="CV, autorización, informe…"/></label>
+          <label className="aur-field">Archivo ficticio · hasta 4 MB<input type="file" name="file" required accept=".pdf,.jpg,.jpeg,.png,.txt,.docx"/></label><label className="aur-field">Tipo de documento<input name="category" maxLength={100} placeholder="CV, autorización, informe…"/></label>
         </div><div className="aur-form-footer"><button className="aur-primary" disabled={busy}>{busy ? "Agregando…" : "Adjuntar a la práctica"}</button></div></fieldset></form>
         {state.documents.map(doc => <div className="aur-protocol-row" key={doc.id}><div><strong>{doc.name}</strong><small>{doc.category || "Documento"} · {doc.size_bytes} bytes</small></div><button className="aur-outline" onClick={() => download(doc.file, "SIMULACION_" + doc.name)}>Descargar archivo</button></div>)}
       </section>

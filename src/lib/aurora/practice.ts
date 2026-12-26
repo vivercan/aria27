@@ -24,7 +24,7 @@ export function practiceExample(resource: Resource, state: PracticeState, now = 
 }
 export function savePractice(state: PracticeState, resource: Resource, values: Record<string, unknown>, now = new Date(), editingId?: string): { state: PracticeState; row: PracticeRow } {
   const parsed = schemas[resource].safeParse(values);
-  if (!parsed.success) throw new Error(parsed.error.issues.map(issue => `${fields[resource].find(field => field.key === issue.path[0])?.label || issue.path[0]}: ${issue.message}`).join(" · "));
+  if (!parsed.success) throw new Error(parsed.error.issues.map(issue => `${fields[resource].find(field => field.key === issue.path[0])?.label || String(issue.path[0] ?? "Registro")}: ${issue.message}`).join(" · "));
   const data = parsed.data as Record<string, unknown>;
   for (const field of fields[resource].filter(field => field.relation)) {
     if (data[field.key] && !state.records[field.relation!].some(row => row.id === data[field.key])) throw new Error(`Selecciona un registro de esta práctica: ${field.label}`);
