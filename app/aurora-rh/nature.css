@@ -42,7 +42,7 @@
 .aur-album-caption,.aur-home-tip { color:#c4ceca; }
 .aur-home-tip small { color:#bdcecc; }
 .aur-overview-actions { border-color:#53606366; }
-.aur-flight-hero--nature { isolation:isolate; background:#29363d; border-color:#64706d; }
+.aur-flight-hero--nature { isolation:isolate; min-height:230px; height:clamp(230px,27vh,270px); background:#29363d; border-color:#64706d; }
 .aur-nature-video { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:center 52%; z-index:0; pointer-events:none; }
 .aur-nature-shade { position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,#0c1723d9 0%,#15232b96 49%,#17252c21 100%); pointer-events:none; }
 .aur-flight-hero--nature .aur-flight-copy { position:relative; width:90%; z-index:2; animation:none; }
@@ -79,6 +79,7 @@
   .aur-login-layout>.aur-auth { gap:clamp(24px,3vw,52px); grid-template-columns:minmax(0,1.35fr) minmax(340px,.85fr); }
 }
 @media(max-width:700px) {
+  .aur-flight-hero--nature { height:auto; }
   .aur-flight-hero--nature .aur-flight-copy { width:100%; }
   .aur-flight-hero--nature .aur-flight-copy p { max-width:100%; }
   .aur-nature-shade { background:linear-gradient(90deg,#0c1723dc,#15232ba6 70%,#17252c66); }
