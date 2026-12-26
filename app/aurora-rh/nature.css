@@ -36,7 +36,7 @@
 .aur-overview-stats span { color:#c1cdcb; }
 .aur-overview-stats strong { color:#f1f0e9; }
 .aur-overview-stats svg { color:#bdcdcb; }
-.aur-album-cover { background-image:url('/aurora-rh/nature-covers.webp'); }
+.aur-album-cover { background-image:url('/aurora-rh/nature-rh-covers.webp'); }
 .aur-album-open { background:#e0e6da; color:#30443c; }
 .aur-album-card:hover .aur-album-open { background:#f3f2e8; }
 .aur-album-caption,.aur-home-tip { color:#c4ceca; }
@@ -50,6 +50,9 @@
 .aur-flight-hero--nature .aur-flight-copy p { color:#e1e7e4; max-width:78%; }
 .aur-flight-hero--nature .aur-flight-topic { color:#e4ebe7; }
 .aur-flight-hero--nature .aur-flight-topic>span { background:#d6e3da; }
+/* Keep the bird's head in the right-hand side of the wide home panel. */
+.aur-flight-hero--hummingbird .aur-nature-video { width:150%; right:auto; object-position:center 20%; }
+.aur-flight-hero--hummingbird .aur-nature-shade { background:linear-gradient(90deg,#142027ed 0%,#18272cd6 38%,#1c2b3080 58%,#1c2b3000 76%); }
 .aurora.aur-login-layout { background:radial-gradient(ellipse at 15% 22%,#566c7330,transparent 65%),#171c1e; }
 .aur-entry-header-note { color:#b1c0c0; }
 .aur-entry-access { background:#242d30; border-color:#536165; }
@@ -88,5 +91,8 @@
   .aur-flight-hero--nature .aur-flight-copy { width:100%; }
   .aur-flight-hero--nature .aur-flight-copy p { max-width:100%; }
   .aur-nature-shade { background:linear-gradient(90deg,#0c1723dc,#15232ba6 70%,#17252c66); }
+  .aur-flight-hero--hummingbird { padding-top:170px; }
+  .aur-flight-hero--hummingbird .aur-nature-video { width:100%; object-position:48% top; }
+  .aur-flight-hero--hummingbird .aur-nature-shade { background:linear-gradient(180deg,#14202700 0%,#14202726 28%,#142027de 53%,#142027f5 100%); }
   .aur-stats-shelf { background:none; border:0; }
 }
