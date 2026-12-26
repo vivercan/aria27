@@ -525,5 +525,23 @@
     "mp4": "demos-catalogo/ravens.mp4",
     "subtitulos": "demos-catalogo/ravens.vtt",
     "titulo": "Transfiere una cotización ficticia entre asistentes · Ejemplo ilustrado de Comunicación JJ"
+  },
+  "microsprite": {
+    "imagen": "fuentes/dusk-microsprite-espanol-dos-cuadros.webp",
+    "imagenFuente": "https://microsprite.com/es",
+    "credito": "Mighil · captura documental del sitio del editor en español.",
+    "evidenciaUrl": "https://microsprite.com/changelog",
+    "mp4": "demos-catalogo/microsprite.mp4",
+    "subtitulos": "demos-catalogo/microsprite.vtt",
+    "titulo": "Cambia solo una capa con MCP · Ejemplo ilustrado en español de Comunicación JJ"
+  },
+  "chatporteur": {
+    "imagen": "fuentes/dusk-chatporteur-030-dictado-local.webp",
+    "imagenFuente": "https://github.com/blaneart/chatporteur/blob/HEAD/docs/assets/demo.webp",
+    "credito": "blaneart · fotograma de la demostración oficial de Chatporteur.",
+    "evidenciaUrl": "https://github.com/blaneart/chatporteur/releases/tag/v0.3.0",
+    "mp4": "demos-catalogo/chatporteur.mp4",
+    "subtitulos": "demos-catalogo/chatporteur.vtt",
+    "titulo": "Dicta sobre una cotización ficticia · Ejemplo ilustrado en español de Comunicación JJ"
   }
 }
