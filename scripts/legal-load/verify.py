@@ -35,6 +35,14 @@ def verify(client,directory):
     for t in tables['template_catalog']:
         if t['file_path'] in objects and objects[t['file_path']]!=t['content_hash']:raise ValueError('Object path/hash conflict')
         objects[t['file_path']]=t['content_hash']
+    # Excluded proposals are archived only as evidence, never in the searchable catalog.
+    for event in tables['fetch_log']:
+        if event.get('event')!='excluded_source':continue
+        detail=event.get('details') or {};path=detail.get('storage_path')
+        if not path or not path.startswith('legal-raw/') or detail.get('content_hash')!=event.get('content_hash'):
+            raise ValueError('Excluded source lacks traceable original')
+        if path in objects and objects[path]!=event['content_hash']:raise ValueError('Observation path/hash conflict')
+        objects[path]=event['content_hash']
     storage=[];cached={};objectdir=directory/'readback';objectdir.mkdir(parents=True,exist_ok=True)
     # Every invocation GETs every object; cached local files do not count as fresh production proof.
     for path,expected in objects.items():

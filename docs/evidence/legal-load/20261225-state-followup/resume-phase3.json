@@ -1,0 +1,55 @@
+{
+  "started_at": "2026-12-26T02:39:28.931252+00:00",
+  "phase": 3,
+  "applied": true,
+  "success": [
+    {
+      "url": "https://legislacion.congresocam.gob.mx/leyes-estatales/por-orden-alfabetico/",
+      "id": "79eece17-6372-5faa-acf3-d96128d5704a",
+      "hash": "87354c2a27d6de02b77a19e92d7882835ce6f4aa000378a052692fdfc86bbfe4",
+      "jurisdiction": "MX-CAM",
+      "articles": 0,
+      "ocr": false,
+      "database_readback": true
+    },
+    {
+      "url": "https://legislacion.congresocam.gob.mx/~documents/leyes/ley-de-los-trabajadores-al-servicio-del-gobierno-del-estado-de-campeche-1/?layout=file",
+      "id": "168475f8-3a97-5ecc-816c-c981c0f7c2ac",
+      "hash": "724696195977c8e23031a3bd4459e5855723a08438a289baac33d579540efc49",
+      "jurisdiction": "MX-CAM",
+      "articles": 162,
+      "ocr": false,
+      "database_readback": true
+    },
+    {
+      "url": "https://legislacion.congresocam.gob.mx/~documents/leyes/ley-de-los-trabajadores-al-servicio-de-los-poderes-municipios-e-instituciones/?layout=file",
+      "id": "5500d0c4-9ea8-5912-90cc-0bde17abab47",
+      "hash": "bd3ad5e33c680653fdaecb287faf9a9bc8748682644c058181b3796c0ef76941",
+      "jurisdiction": "MX-CAM",
+      "articles": 181,
+      "ocr": false,
+      "database_readback": true
+    },
+    {
+      "url": "https://admiweb.col.gob.mx/archivos_prensa/banco_img/file_69dd1b2db8d43_trabajadores_serviciogobierno28febrero2026.pdf",
+      "id": "64a0d305-cc59-5286-b8e6-4e32073dcef4",
+      "hash": "cc7982a3c5c0996fa1b92a2b82cf357bbed8cd2600057ef45b7844899d7930e4",
+      "jurisdiction": "MX-COL",
+      "articles": 183,
+      "ocr": false,
+      "database_readback": true
+    },
+    {
+      "url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/busquedasleyes/ListadoNvo.cfm",
+      "id": "cafcd6e4-0cf0-5cce-9ce4-55260c140ce9",
+      "hash": "91417fee20b4fee6ca7174cf824a9b16ff3b3f93d9b4c8186ad57703abca0b76",
+      "jurisdiction": "MX-JAL",
+      "articles": 0,
+      "ocr": false,
+      "database_readback": true
+    }
+  ],
+  "evidence_only": [],
+  "failures": [],
+  "checked_at": "2026-12-26T02:40:15.580581+00:00"
+}

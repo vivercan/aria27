@@ -1,0 +1,19 @@
+{
+  "started_at": "2026-12-26T02:32:37.505512+00:00",
+  "phase": 1,
+  "applied": true,
+  "success": [
+    {
+      "url": "https://centrolaboral.gob.mx/documentos/lineamientos_conciliacion.pdf",
+      "id": "90b7dd41-6cc5-5686-87cf-45d7252c66ce",
+      "hash": "61c034e1b9f35cd0c5b4c515aed862c10ab9aea44c83b43cc48f5533ea659840",
+      "jurisdiction": "MX",
+      "articles": 0,
+      "ocr": true,
+      "database_readback": true
+    }
+  ],
+  "evidence_only": [],
+  "failures": [],
+  "checked_at": "2026-12-26T02:32:50.929947+00:00"
+}

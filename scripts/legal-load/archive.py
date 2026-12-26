@@ -90,9 +90,9 @@ class Client:
             return
         self.call('POST','/storage/v1/object/'+path,data=data,headers={'Content-Type':mime,'x-upsert':'false'})
         if sha(self.object(path))!=sha(data):raise ValueError('Storage readback mismatch')
-    def log(self,url,phase,event,error=None,details=None,content_hash=None):
+    def log(self,url,phase,event,error=None,details=None,content_hash=None,status_code=None):
         row={'url':url,'source_url':url,'phase':phase,'event':event,'error':error,
-             'details':details or {},'fetched_at':now(),'content_hash':content_hash}
+             'details':details or {},'fetched_at':now(),'content_hash':content_hash,'status_code':status_code}
         self.call('POST','/rest/v1/fetch_log',json=row,headers={'Prefer':'return=minimal'})
         return row
 class OfficialFetcher:
@@ -178,8 +178,11 @@ LATIN=r'(?:Bis|BIS|bis|Ter|TER|ter|Quáter|QUÁTER|quáter|Quater|QUATER|quater|
 NUMERIC=re.compile(r'(?m)^[ \t]*(?:Artículo|Articulo|ARTÍCULO|ARTICULO)[ \t]+(?P<number>\d+)(?:[oº°])?(?P<suffix>(?:[ \t]*-[ \t]*(?:'+LATIN+r'|[A-ZÑ])(?:[ \t]*-[ \t]*\d+)?|[ \t]+'+LATIN+r'))?(?=[ \t]*(?:[.\-:–—]|(?:\d+[ \t]*)?\r?$))')
 ORDINAL_UNITS=r'(?:Primero|Segundo|Tercero|Cuarto|Quinto|Sexto|Séptimo|Octavo|Noveno)'
 ORDINAL_TENS=r'(?:Décimo|Vigésimo|Trigésimo|Cuadragésimo|Quincuagésimo|Sexagésimo|Septuagésimo|Octogésimo|Nonagésimo)'
-ORDINAL=re.compile(r'(?m)^[ \t]*(?:Artículo[ \t]+)?((?i:Único|'+ORDINAL_TENS+r'(?:[ \t]+'+ORDINAL_UNITS+r')?|'+ORDINAL_UNITS+r'))(?=[ \t]*[.\-:–—])')
+ORDINAL=re.compile(r'(?m)^[ \t]*(?:(?:Artículo|Articulo|ARTÍCULO|ARTICULO)[ \t]+)?((?i:Único|'+ORDINAL_TENS+r'(?:[ \t]+'+ORDINAL_UNITS+r')?|'+ORDINAL_UNITS+r'))(?=[ \t]*[.\-:–—])')
 TRANSITORY_HEADING=re.compile(r'(?mi)^[ \t]*(?:ART[ÍI]CULOS[ \t]+)?TRANSITORIOS(?:[ \t]+DEL[ \t]+DECRETO\b[^\n]*)?[ \t]*$')
+# Only explicitly inspected sources may use words for operative article numbers.
+# Keep the printed number (including Bis/Quater), without generating numeric law text.
+WORD_HEADER=re.compile(r'(?m)^[ \t]*(?:Artículo|Articulo|ARTÍCULO|ARTICULO)[ \t]+(?P<number>[A-ZÁÉÍÓÚÜÑa-záéíóúüñ]+(?:[ \t]+[A-ZÁÉÍÓÚÜÑa-záéíóúüñ]+){0,5}(?:[ \t]*-[ \t]*'+LATIN+r')?)(?=[ \t]*[.\-:–—])')
 def split_articles(doc):
     text=doc['full_text'];trans=TRANSITORY_HEADING.search(text)
     boundary=trans.start() if trans else len(text)
@@ -194,6 +197,9 @@ def split_articles(doc):
         # Single-letter suffixes retain legal capitals (including Ñ).
         suffix=re.sub(r'^-([a-zñ])$',lambda x:'-'+x[1].upper(),suffix)
         headers.append((m.start(),m.group('number')+suffix))
+    if doc['source_url'] in manifest('word-numbered-sources'):
+        headers.extend((m.start(),re.sub(r'\s+',' ',m.group('number')).title())
+                       for m in WORD_HEADER.finditer(text) if m.start()<boundary)
     headers.extend((m.start(),m.group(1).title()) for m in ORDINAL.finditer(text) if m.start()>=boundary)
     headers.sort();out=[];seen={}
     for index,(start,number) in enumerate(headers):

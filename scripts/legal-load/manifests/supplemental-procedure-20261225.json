@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://centrolaboral.gob.mx/documentos/lineamientos_conciliacion.pdf",
+    "title": "CFCRL · Lineamientos para el Procedimiento de Conciliación Prejudicial Individual · publicación 17/02/2021",
+    "jurisdiction": "MX",
+    "type": "lineamientos",
+    "pdf": true,
+    "required_text": [
+      "Lineamientos para el Procedimiento de Conciliación",
+      "Numeral 53"
+    ],
+    "expected_hash": "61c034e1b9f35cd0c5b4c515aed862c10ab9aea44c83b43cc48f5533ea659840",
+    "notes": "Original íntegro de 23 páginas. Incluye reglas y transitorio; varias páginas requieren OCR. No es un formulario en blanco. Vigencia integral y lectura OCR pendientes de revisión humana.",
+    "index_articles": false,
+    "published_date": "2021-02-17",
+    "date_evidence": {
+      "published_date": "Miércoles 17 de febrero de 2021"
+    }
+  }
+]

@@ -1,0 +1,867 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> aria27@0.1.0 lint
+> eslint
+
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/alertas/route.ts
+  113:11  warning  'en7' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/aurora/communications/route.ts
+  23:149  warning  '_path' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/aurora/templates/export/route.ts
+  35:17  warning  '_id' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  35:34  warning  '_ca' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  35:51  warning  '_ua' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  35:68  warning  '_cb' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  35:85  warning  '_ub' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/health/route.ts
+  20:27  warning  '_req' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/mail/auth/route.ts
+  2:10  warning  'cookies' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/mail/delete/route.ts
+  36:43  warning  'box' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/mail/unread-count/route.ts
+  38:43  warning  'box' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/mail/validate/route.ts
+  60:17  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+  94:12  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/portales-credenciales/route.ts
+  15:23  warning  'validateApiUser' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/proveedores/buscar-inteligente/route.ts
+   46:24  warning  'requisicion_id' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  159:14  warning  'e' is defined but never used                        @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/pulso/route.ts
+  116:61  warning  '_' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/requisicion/approve-purchase/route.ts
+   99:16  warning  'getUserByEmail' is defined but never used        @typescript-eslint/no-unused-vars
+  122:10  warning  'buildComparativaHTML' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/requisicion/autorizar-picking/route.ts
+  30:42  warning  'urgency' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/requisicion/enviar-comparativa/route.ts
+   97:36  warning  'dirError' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  109:11  warning  'solicitante' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  184:11  warning  'mejorProv' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  201:57  warning  'idx' is defined but never used                   @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/requisicion/route.ts
+  416:11  warning  'tipoIcon' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/requisicion/solicitar-cotizacion/route.ts
+  9:7  warning  'BASE_URL' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/tareas/respuesta/route.ts
+  26:10   warning  'sendEmailLogged' is defined but never used   @typescript-eslint/no-unused-vars
+  27:10   warning  'ariaEmailHeader' is defined but never used   @typescript-eslint/no-unused-vars
+  27:27   warning  'ariaEmailFooter' is defined but never used   @typescript-eslint/no-unused-vars
+  27:44   warning  'ariaEmailWrapper' is defined but never used  @typescript-eslint/no-unused-vars
+  28:130  warning  'notifyOps' is defined but never used         @typescript-eslint/no-unused-vars
+  56:10   warning  'normalize' is defined but never used         @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/api/webhook/attendance/route.ts
+   18:7   warning  'PHONE_ID' is assigned a value but never used     @typescript-eslint/no-unused-vars
+   24:7   warning  'ADMIN_PHONE' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  111:12  warning  'error' is defined but never used                 @typescript-eslint/no-unused-vars
+  135:12  warning  'error' is defined but never used                 @typescript-eslint/no-unused-vars
+  147:12  warning  'error' is defined but never used                 @typescript-eslint/no-unused-vars
+  485:46  warning  'from' is defined but never used                  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/autorizar/[token]/page.tsx
+  79:8   warning  Unused eslint-disable directive (no problems were reported from '@next/next/no-page-custom-font')
+  79:70  warning  Custom fonts not added in `pages/_document.js` will only load for a single page. This is discouraged. See: https://nextjs.org/docs/messages/no-page-custom-font  @next/next/no-page-custom-font
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/actividades/page.tsx
+  807:115  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/activos/asignacion/page.tsx
+    5:10  warning  'UserCheck' is defined but never used                                                                    @typescript-eslint/no-unused-vars
+    5:29  warning  'Package' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+    6:8   warning  'Link' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+  107:32  warning  React Hook useEffect has a missing dependency: 'load'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/activos/catalogo/page.tsx
+    8:8    warning  'Link' is defined but never used                                                                                @typescript-eslint/no-unused-vars
+   10:80   warning  'Calendar' is defined but never used                                                                            @typescript-eslint/no-unused-vars
+   10:105  warning  'Check' is defined but never used                                                                               @typescript-eslint/no-unused-vars
+  102:10   warning  'erroresActivo' is assigned a value but never used                                                              @typescript-eslint/no-unused-vars
+  103:10   warning  'erroresAsignacion' is assigned a value but never used                                                          @typescript-eslint/no-unused-vars
+  104:10   warning  'erroresMantenimiento' is assigned a value but never used                                                       @typescript-eslint/no-unused-vars
+  149:39   warning  React Hook useEffect has a missing dependency: 'cargarDatos'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/activos/estado/page.tsx
+   6:10  warning  'Activity' is defined but never used                                                                     @typescript-eslint/no-unused-vars
+   6:66  warning  'Save' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+   7:8   warning  'Link' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+  18:23  warning  'clear' is assigned a value but never used                                                               @typescript-eslint/no-unused-vars
+  30:32  warning  React Hook useEffect has a missing dependency: 'load'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/activos/mantenimiento/page.tsx
+   7:34  warning  'Package' is defined but never used                 @typescript-eslint/no-unused-vars
+  40:7   warning  'ESTATUS_ORDEN' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/activos/vehiculos/page.tsx
+   7:8   warning  'Link' is defined but never used                                                                           @typescript-eslint/no-unused-vars
+  11:8   warning  'Key' is defined but never used                                                                            @typescript-eslint/no-unused-vars
+  11:13  warning  'Fuel' is defined but never used                                                                           @typescript-eslint/no-unused-vars
+  11:27  warning  'MapPin' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+  92:34  warning  React Hook useEffect has a missing dependency: 'cargar'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/admin/comb-templates/page.tsx
+  14:13  warning  'email' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/admin/equipo-combustible/page.tsx
+  203:82  warning  'o' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/admin/eventos/page.tsx
+  3:10  warning  'Activity' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/admin/monitoring/page.tsx
+  46:38  warning  React Hook useEffect has a missing dependency: 'loadRemote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/admin/roles/page.tsx
+  49:9  warning  'authEmail' is assigned a value but never used                                                                   @typescript-eslint/no-unused-vars
+  85:6  warning  React Hook useEffect has a missing dependency: 'cargarRemote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/administracion/carpetas/[modulo]/page.tsx
+  3:8  warning  'Link' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/administracion/documentacion/page.tsx
+  3:8  warning  'Link' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/administracion/formatos/page.tsx
+  50:6  warning  React Hook useEffect has a missing dependency: 'cargarRemote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/administracion/opiniones/page.tsx
+   8:57  warning  'X' is defined but never used                                                                                @typescript-eslint/no-unused-vars
+  39:23  warning  'clear' is assigned a value but never used                                                                   @typescript-eslint/no-unused-vars
+  48:36  warning  React Hook useEffect has a missing dependency: 'loadDocs'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/administracion/polizas/page.tsx
+   4:10  warning  'backupAndDelete' is defined but never used  @typescript-eslint/no-unused-vars
+   7:8   warning  'Link' is defined but never used             @typescript-eslint/no-unused-vars
+  11:19  warning  'AlertTriangle' is defined but never used    @typescript-eslint/no-unused-vars
+  11:34  warning  'Calendar' is defined but never used         @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/administracion/sua/page.tsx
+   4:10  warning  'backupAndDelete' is defined but never used  @typescript-eslint/no-unused-vars
+   7:8   warning  'Link' is defined but never used             @typescript-eslint/no-unused-vars
+  11:11  warning  'DollarSign' is defined but never used       @typescript-eslint/no-unused-vars
+  11:30  warning  'FileText' is defined but never used         @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/campo/page.tsx
+  18:10  warning  'Vacio' is defined but never used                @typescript-eslint/no-unused-vars
+  37:10  warning  'pushOculto' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  89:9   warning  'atrasadas' is assigned a value but never used   @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/carpetas/[scope]/page.tsx
+  3:8  warning  'Link' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/clientes/cotizaciones/page.tsx
+  63:23  warning  'clear' is assigned a value but never used                                                                 @typescript-eslint/no-unused-vars
+  77:34  warning  React Hook useEffect has a missing dependency: 'cargar'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/clientes/page.tsx
+   3:8   warning  'Link' is defined but never used                                                                                 @typescript-eslint/no-unused-vars
+  11:8   warning  'AriaBackButton' is defined but never used                                                                       @typescript-eslint/no-unused-vars
+  89:40  warning  React Hook useEffect has a missing dependency: 'cargarRemote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/combustibles-2/consolidados/page.tsx
+  52:13  warning  'email' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/comunicacion/email-log/page.tsx
+  65:38  warning  React Hook useEffect has a missing dependency: 'loadRemote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/configuracion/alertas/page.tsx
+   8:16  warning  'Plus' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+   8:22  warning  'Trash2' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+   8:39  warning  'X' is defined but never used                                                                           @typescript-eslint/no-unused-vars
+   8:42  warning  'Save' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+   9:8   warning  'Link' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+  27:23  warning  'clear' is assigned a value but never used                                                              @typescript-eslint/no-unused-vars
+  29:22  warning  'canDelete' is assigned a value but never used                                                          @typescript-eslint/no-unused-vars
+  40:6   warning  React Hook useEffect has a missing dependency: 'log'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/configuracion/general/page.tsx
+   5:71  warning  'Shield' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+   6:8   warning  'Link' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+  45:6   warning  React Hook useEffect has a missing dependency: 'log'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/configuracion/maestros/catalogos/page.tsx
+  26:29  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/exhaustive-deps')
+  26:91  warning  React Hook useEffect has a missing dependency: 'load'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/configuracion/maestros/centros/page.tsx
+   5:31  warning  'Trash2' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+   6:8   warning  'Link' is defined but never used                                                                           @typescript-eslint/no-unused-vars
+  25:23  warning  'clear' is assigned a value but never used                                                                 @typescript-eslint/no-unused-vars
+  44:34  warning  React Hook useEffect has a missing dependency: 'cargar'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/configuracion/maestros/nomina/page.tsx
+  20:23  warning  'clear' is assigned a value but never used                                                                       @typescript-eslint/no-unused-vars
+  42:6   warning  React Hook useEffect has a missing dependency: 'fetchConfigs'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/configuracion/recordatorios/page.tsx
+   8:71  warning  'Trash2' is defined but never used              @typescript-eslint/no-unused-vars
+   9:8   warning  'Link' is defined but never used                @typescript-eslint/no-unused-vars
+  29:23  warning  'clear' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  31:22  warning  'canDelete' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/domenica/carga/page.tsx
+  8:10  warning  'Loader2' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/domenica/obras/[id]/bitacora/page.tsx
+   94:209  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  107:133  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/domenica/obras/[id]/fotos/page.tsx
+   76:58   warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+   76:144  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+   92:21   warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  104:72   warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  140:7    warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/domenica/obras/[id]/page.tsx
+  122:106  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/domenica/obras/page.tsx
+  8:10  warning  'Loader2' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/domenica/planos/[id]/page.tsx
+  53:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  75:26  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  95:16  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/domenica/planos/page.tsx
+  31:194  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/domenica/revisiones/page.tsx
+   62:196  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+   64:9    warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  126:31   warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/finanzas/bancos/movimientos/page.tsx
+    3:8    warning  'Link' is defined but never used                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+    5:16   warning  'Link2' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+    5:35   warning  'CheckCircle2' is defined but never used                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+    5:49   warning  'AlertCircle' is defined but never used                                                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+    9:8    warning  'AriaBackButton' is defined but never used                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+   51:23   warning  'clear' is assigned a value but never used                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+  107:18   warning  'abrirMatch' is defined but never used                                                                                                                                                                                                                                                   @typescript-eslint/no-unused-vars
+  150:18   warning  'desconciliar' is defined but never used                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+  287:142  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  288:133  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  289:142  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  380:11   warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/finanzas/bancos/page.tsx
+  36:23  warning  'clear' is assigned a value but never used                                                                         @typescript-eslint/no-unused-vars
+  62:42  warning  React Hook useEffect has a missing dependency: 'loadDataRemote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/finanzas/caja/page.tsx
+   6:43  warning  'RefreshCw' is defined but never used       @typescript-eslint/no-unused-vars
+   8:31  warning  'Calendar' is defined but never used        @typescript-eslint/no-unused-vars
+   8:41  warning  'Tag' is defined but never used             @typescript-eslint/no-unused-vars
+  10:8   warning  'AriaBackButton' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/finanzas/cobranza/manual/page.tsx
+  61:23  warning  'clear' is assigned a value but never used                                                                 @typescript-eslint/no-unused-vars
+  64:34  warning  React Hook useEffect has a missing dependency: 'cargar'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/finanzas/cobranza/page.tsx
+   7:8   warning  'AriaBackButton' is defined but never used                                                                   @typescript-eslint/no-unused-vars
+  40:23  warning  'clear' is assigned a value but never used                                                                   @typescript-eslint/no-unused-vars
+  42:36  warning  React Hook useEffect has a missing dependency: 'loadData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/finanzas/costeo/page.tsx
+   6:8   warning  'AriaBackButton' is defined but never used                                                                   @typescript-eslint/no-unused-vars
+  66:36  warning  React Hook useEffect has a missing dependency: 'loadData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/finanzas/facturacion/page.tsx
+    5:99  warning  'Download' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+    6:8   warning  'AriaBackButton' is defined but never used                                                                   @typescript-eslint/no-unused-vars
+    7:8   warning  'FlashBanner' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+   57:11  warning  'msg' is assigned a value but never used                                                                     @typescript-eslint/no-unused-vars
+   57:23  warning  'clear' is assigned a value but never used                                                                   @typescript-eslint/no-unused-vars
+   66:36  warning  React Hook useEffect has a missing dependency: 'loadData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  139:13  warning  'rfcEmisor' is assigned a value but never used                                                               @typescript-eslint/no-unused-vars
+  146:13  warning  'concepto' is assigned a value but never used                                                                @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/finanzas/gastos-obra/page.tsx
+    5:10   warning  'uploadAndInsert' is defined but never used                                                                                                                                                                                                                                              @typescript-eslint/no-unused-vars
+    5:27   warning  'deleteRowAndBlob' is defined but never used                                                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+    6:30   warning  'Download' is defined but never used                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+    6:116  warning  'ChevronRight' is defined but never used                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+    6:156  warning  'Eye' is defined but never used                                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+    6:161  warning  'MoreVertical' is defined but never used                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+    7:8    warning  'Link' is defined but never used                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+   81:40   warning  'clearFlash' is assigned a value but never used                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+  250:25   warning  'uploadedData' is assigned a value but never used                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  271:25   warning  'uploadedData' is assigned a value but never used                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  658:25   warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/finanzas/ingreso-egresos/page.tsx
+   3:8   warning  'Link' is defined but never used                                                                                 @typescript-eslint/no-unused-vars
+   6:38  warning  'ArrowLeftRight' is defined but never used                                                                       @typescript-eslint/no-unused-vars
+   7:15  warning  'Filter' is defined but never used                                                                               @typescript-eslint/no-unused-vars
+   9:8   warning  'AriaBackButton' is defined but never used                                                                       @typescript-eslint/no-unused-vars
+  67:40  warning  React Hook useEffect has a missing dependency: 'cargarRemote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/finanzas/panel/page.tsx
+  3:8  warning  'Link' is defined but never used            @typescript-eslint/no-unused-vars
+  6:8  warning  'AriaBackButton' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/finanzas/por-pagar/page.tsx
+   7:66  warning  'Calendar' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+   8:8   warning  'AriaBackButton' is defined but never used                                                                   @typescript-eslint/no-unused-vars
+  37:19  warning  'setPagando' is assigned a value but never used                                                              @typescript-eslint/no-unused-vars
+  44:23  warning  'clear' is assigned a value but never used                                                                   @typescript-eslint/no-unused-vars
+  55:36  warning  React Hook useEffect has a missing dependency: 'loadData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/finanzas/sua/page.tsx
+  7:3   warning  'FileText' is defined but never used   @typescript-eslint/no-unused-vars
+  7:46  warning  'Building2' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/import/page.tsx
+  4:8  warning  'Link' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/inbox/page.tsx
+    11:34   warning  'Hash' is defined but never used                                                                                 @typescript-eslint/no-unused-vars
+   194:10   warning  'showInlineReply' is assigned a value but never used                                                             @typescript-eslint/no-unused-vars
+   273:40   warning  Unused eslint-disable directive (no problems were reported)
+   273:73   warning  React Hook useEffect has a missing dependency: 'cargarEmails'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   388:9    warning  'enviarInlineReply' is assigned a value but never used                                                           @typescript-eslint/no-unused-vars
+   402:13   warning  'texto' is assigned a value but never used                                                                       @typescript-eslint/no-unused-vars
+   519:116  warning  Expected an assignment or function call and instead saw an expression                                            @typescript-eslint/no-unused-expressions
+   520:116  warning  Expected an assignment or function call and instead saw an expression                                            @typescript-eslint/no-unused-expressions
+   521:80   warning  Expected an assignment or function call and instead saw an expression                                            @typescript-eslint/no-unused-expressions
+  1351:21   warning  Image elements must have an alt prop, either with meaningful text, or an empty string for decorative images      jsx-a11y/alt-text
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/layout.tsx
+   15:47  warning  'FileText' is defined but never used                                                                    @typescript-eslint/no-unused-vars
+   16:17  warning  'LogOut' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+   16:84  warning  'ListChecks' is defined but never used                                                                  @typescript-eslint/no-unused-vars
+   27:49  warning  'guardarTema' is defined but never used                                                                 @typescript-eslint/no-unused-vars
+   27:62  warning  'useTemaDom' is defined but never used                                                                  @typescript-eslint/no-unused-vars
+  194:18  warning  'season' is assigned a value but never used                                                             @typescript-eslint/no-unused-vars
+  417:6   warning  React Hook useEffect has a missing dependency: 'log'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  419:9   warning  'loadUser' is assigned a value but never used                                                           @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/arquitectos/page.tsx
+  67:34  warning  React Hook useEffect has a missing dependency: 'cargar'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/avance/page.tsx
+   3:8   warning  'Link' is defined but never used            @typescript-eslint/no-unused-vars
+   9:8   warning  'AriaBackButton' is defined but never used  @typescript-eslint/no-unused-vars
+  42:23  warning  'clear' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/avances/inbox/page.tsx
+  21:40  warning  'Save' is defined but never used                                                                           @typescript-eslint/no-unused-vars
+  62:34  warning  React Hook useEffect has a missing dependency: 'cargar'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/bitacora/page.tsx
+   4:8   warning  'Link' is defined but never used                                                                                       @typescript-eslint/no-unused-vars
+  10:8   warning  'AriaBackButton' is defined but never used                                                                             @typescript-eslint/no-unused-vars
+  52:23  warning  'clear' is assigned a value but never used                                                                             @typescript-eslint/no-unused-vars
+  77:46  warning  React Hook useEffect has a missing dependency: 'loadEntradasRemote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/catalogo/page.tsx
+  10:8  warning  'AriaBackButton' is defined but never used   @typescript-eslint/no-unused-vars
+  67:9  warning  'router' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/combustible/page.tsx
+   63:6   warning  React Hook useEffect has a missing dependency: 'cargarRemote'. Either include it or remove the dependency array                                                                                                                                                                          react-hooks/exhaustive-deps
+  233:11  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/concreto/remisiones/page.tsx
+   87:23  warning  'clear' is assigned a value but never used                                                                       @typescript-eslint/no-unused-vars
+  143:6   warning  React Hook useEffect has a missing dependency: 'cargarRemote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/contratos/page.tsx
+   5:46  warning  'Calendar' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+   5:77  warning  'Building2' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+  42:23  warning  'clear' is assigned a value but never used                                                                   @typescript-eslint/no-unused-vars
+  44:36  warning  React Hook useEffect has a missing dependency: 'loadData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/control/page.tsx
+  4:8  warning  'Link' is defined but never used            @typescript-eslint/no-unused-vars
+  7:8  warning  'AriaBackButton' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/estimaciones/page.tsx
+    6:78  warning  'AlertTriangle' is defined but never used                                                                    @typescript-eslint/no-unused-vars
+   70:10  warning  'editingId' is assigned a value but never used                                                               @typescript-eslint/no-unused-vars
+   70:21  warning  'setEditingId' is assigned a value but never used                                                            @typescript-eslint/no-unused-vars
+   87:23  warning  'clear' is assigned a value but never used                                                                   @typescript-eslint/no-unused-vars
+   91:6   warning  React Hook useEffect has a missing dependency: 'loadData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  182:7   warning  'totalCantidadContrato' is assigned a value but never used                                                   @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/expedientes/page.tsx
+     9:8   warning  'Link' is defined but never used                                                                                                         @typescript-eslint/no-unused-vars
+    24:3   warning  'Package' is defined but never used                                                                                                      @typescript-eslint/no-unused-vars
+    27:3   warning  'AlertCircle' is defined but never used                                                                                                  @typescript-eslint/no-unused-vars
+    72:9   warning  'log' is assigned a value but never used                                                                                                 @typescript-eslint/no-unused-vars
+   134:23  warning  'clear' is assigned a value but never used                                                                                               @typescript-eslint/no-unused-vars
+   153:6   warning  React Hook useEffect has a missing dependency: 'loadObras'. Either include it or remove the dependency array                             react-hooks/exhaustive-deps
+   160:6   warning  React Hook useEffect has missing dependencies: 'loadCarpetas' and 'loadTareas'. Either include them or remove the dependency array       react-hooks/exhaustive-deps
+   168:6   warning  React Hook useEffect has a missing dependency: 'loadCarpetasAnio'. Either include it or remove the dependency array                      react-hooks/exhaustive-deps
+   180:6   warning  React Hook useEffect has missing dependencies: 'loadArchivos' and 'loadSubcarpetas'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+   191:6   warning  React Hook useEffect has a missing dependency: 'loadArchivos'. Either include it or remove the dependency array                          react-hooks/exhaustive-deps
+   201:6   warning  React Hook useEffect has a missing dependency: 'loadCarpetasAnio'. Either include it or remove the dependency array                      react-hooks/exhaustive-deps
+   310:11  warning  'id' is assigned a value but never used                                                                                                  @typescript-eslint/no-unused-vars
+   390:42  warning  'nombre' is defined but never used                                                                                                       @typescript-eslint/no-unused-vars
+   409:13  warning  'email' is assigned a value but never used                                                                                               @typescript-eslint/no-unused-vars
+   567:9   warning  'eliminarCarpetaAnio' is assigned a value but never used                                                                                 @typescript-eslint/no-unused-vars
+   575:6   warning  React Hook useEffect has a missing dependency: 'loadArchivos'. Either include it or remove the dependency array                          react-hooks/exhaustive-deps
+  1290:25  warning  Expected an assignment or function call and instead saw an expression                                                                    @typescript-eslint/no-unused-expressions
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/fotos/page.tsx
+  223:29  warning  'photoUrl' is defined but never used                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+  435:17  warning  Image elements must have an alt prop, either with meaningful text, or an empty string for decorative images                                                                                                                                                                              jsx-a11y/alt-text
+  461:23  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  523:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/inventario/kardex/page.tsx
+    4:8   warning  'Link' is defined but never used                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+   50:6   warning  React Hook useEffect has a missing dependency: 'log'. Either include it or remove the dependency array                                                                                                                                                                                   react-hooks/exhaustive-deps
+  110:23  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  153:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/inventario/page.tsx
+     9:3   warning  'ArrowLeft' is defined but never used                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+    90:23  warning  'clear' is assigned a value but never used                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+    94:10  warning  'entregas' is assigned a value but never used                                                                                                                                                                                                                                            @typescript-eslint/no-unused-vars
+   159:37  warning  React Hook useEffect has a missing dependency: 'loadObras'. Either include it or remove the dependency array                                                                                                                                                                             react-hooks/exhaustive-deps
+   166:6   warning  React Hook useEffect has missing dependencies: 'loadEntregas' and 'loadInventario'. Either include them or remove the dependency array                                                                                                                                                   react-hooks/exhaustive-deps
+   345:13  warning  'email' is assigned a value but never used                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+   673:9   warning  'importarDeEntrega' is assigned a value but never used                                                                                                                                                                                                                                   @typescript-eslint/no-unused-vars
+   794:9   warning  'actualizarFotoProducto' is assigned a value but never used                                                                                                                                                                                                                              @typescript-eslint/no-unused-vars
+   807:13  warning  'email' is assigned a value but never used                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+   827:13  warning  'email' is assigned a value but never used                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+  1080:29  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  1267:19  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  1319:42  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  1352:19  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  1441:19  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  1587:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/licitaciones/page.tsx
+  10:34  warning  'Calendar' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+  10:44  warning  'DollarSign' is defined but never used                                                                       @typescript-eslint/no-unused-vars
+  10:56  warning  'Building2' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+  11:8   warning  'Link' is defined but never used                                                                             @typescript-eslint/no-unused-vars
+  49:23  warning  'clear' is assigned a value but never used                                                                   @typescript-eslint/no-unused-vars
+  51:22  warning  'canDelete' is assigned a value but never used                                                               @typescript-eslint/no-unused-vars
+  93:36  warning  React Hook useEffect has a missing dependency: 'loadData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/pipeline/page.tsx
+  9:16  warning  'Upload' is defined but never used       @typescript-eslint/no-unused-vars
+  9:81  warning  'AlertCircle' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/planos/page.tsx
+   4:10  warning  'backupAndDelete' is defined but never used  @typescript-eslint/no-unused-vars
+   7:8   warning  'Link' is defined but never used             @typescript-eslint/no-unused-vars
+  11:21  warning  'Upload' is defined but never used           @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/presupuestos/page.tsx
+   8:59  warning  'AlertTriangle' is defined but never used                                                                    @typescript-eslint/no-unused-vars
+  27:23  warning  'clear' is assigned a value but never used                                                                   @typescript-eslint/no-unused-vars
+  37:36  warning  React Hook useEffect has a missing dependency: 'loadData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/reporte/page.tsx
+  149:6  warning  React Hook useEffect has a missing dependency: 'cargarRemote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/siroc/bimestrales/page.tsx
+    7:8   warning  'Link' is defined but never used                                                                                 @typescript-eslint/no-unused-vars
+   65:23  warning  'clear' is assigned a value but never used                                                                       @typescript-eslint/no-unused-vars
+  106:40  warning  React Hook useEffect has a missing dependency: 'cargarRemote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/obras/siroc/registros/page.tsx
+   66:23  warning  'clear' is assigned a value but never used                                                                       @typescript-eslint/no-unused-vars
+  112:40  warning  React Hook useEffect has a missing dependency: 'cargarRemote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/page.tsx
+   16:3   warning  'Calendar' is defined but never used  @typescript-eslint/no-unused-vars
+  107:16  warning  'error' is defined but never used     @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/plantillas/biblioteca/page.tsx
+   3:8   warning  'Link' is defined but never used                                                                           @typescript-eslint/no-unused-vars
+   7:42  warning  'Upload' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+  73:34  warning  React Hook useEffect has a missing dependency: 'cargar'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/plantillas/ordenes/page.tsx
+  8:44  warning  'Printer' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/plantillas/propuestas/page.tsx
+  8:43  warning  'Copy' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/reportes/cobranza-mensual/page.tsx
+   6:8   warning  'Link' is defined but never used                                                                                 @typescript-eslint/no-unused-vars
+  65:40  warning  React Hook useEffect has a missing dependency: 'cargarRemote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/reportes/estado-cuenta-proveedor/page.tsx
+   7:8   warning  'AriaBackButton' is defined but never used                                                                       @typescript-eslint/no-unused-vars
+  79:55  warning  React Hook useEffect has a missing dependency: 'cargarRemote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/reportes/nomina-semanal/page.tsx
+   6:8   warning  'Link' is defined but never used                                                                                 @typescript-eslint/no-unused-vars
+  72:40  warning  React Hook useEffect has a missing dependency: 'cargarRemote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/combustible/nueva/page.tsx
+  6:30  warning  'Camera' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/comparativas/historial/page.tsx
+  3:8   warning  'Link' is defined but never used        @typescript-eslint/no-unused-vars
+  6:41  warning  'Building2' is defined but never used   @typescript-eslint/no-unused-vars
+  6:52  warning  'Calendar' is defined but never used    @typescript-eslint/no-unused-vars
+  6:62  warning  'DollarSign' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/compras/page.tsx
+    6:21  warning  'Clock' is defined but never used              @typescript-eslint/no-unused-vars
+    8:17  warning  'Star' is defined but never used               @typescript-eslint/no-unused-vars
+   14:8   warning  'AriaBackButton' is defined but never used     @typescript-eslint/no-unused-vars
+   35:23  warning  'clear' is assigned a value but never used     @typescript-eslint/no-unused-vars
+   44:10  warning  'showCart' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  104:27  warning  '_' is assigned a value but never used         @typescript-eslint/no-unused-vars
+  192:16  warning  'e' is defined but never used                  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/cotizaciones/page.tsx
+   4:107  warning  'Save' is defined but never used            @typescript-eslint/no-unused-vars
+   4:122  warning  'DollarSign' is defined but never used      @typescript-eslint/no-unused-vars
+  55:23   warning  'clear' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/entregas/page.tsx
+   44:23  warning  'clear' is assigned a value but never used                                                                   @typescript-eslint/no-unused-vars
+   63:10  warning  'formErrors' is assigned a value but never used                                                              @typescript-eslint/no-unused-vars
+  221:25  warning  Image elements must have an alt prop, either with meaningful text, or an empty string for decorative images  jsx-a11y/alt-text
+  341:84  warning  Image elements must have an alt prop, either with meaningful text, or an empty string for decorative images  jsx-a11y/alt-text
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/pagos/page.tsx
+   7:43  warning  'AlertCircle' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+   7:64  warning  'Filter' is defined but never used                                                                           @typescript-eslint/no-unused-vars
+   7:84  warning  'Building2' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+   7:95  warning  'Calendar' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+  41:23  warning  'clear' is assigned a value but never used                                                                   @typescript-eslint/no-unused-vars
+  72:6   warning  React Hook useEffect has a missing dependency: 'loadData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/productos/page.tsx
+  10:11  warning  'Sparkles' is defined but never used             @typescript-eslint/no-unused-vars
+  13:8   warning  'Link' is defined but never used                 @typescript-eslint/no-unused-vars
+  31:23  warning  'clear' is assigned a value but never used       @typescript-eslint/no-unused-vars
+  70:10  warning  'formErrors' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/prospeccion/page.tsx
+   6:27  warning  'Phone' is defined but never used           @typescript-eslint/no-unused-vars
+   6:34  warning  'Mail' is defined but never used            @typescript-eslint/no-unused-vars
+   7:3   warning  'MapPin' is defined but never used          @typescript-eslint/no-unused-vars
+   7:42  warning  'X' is defined but never used               @typescript-eslint/no-unused-vars
+  26:23  warning  'clear' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/proveedores/page.tsx
+   11:31  warning  'Mail' is defined but never used                                                                          @typescript-eslint/no-unused-vars
+   12:3   warning  'MapPin' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+   12:20  warning  'Copy' is defined but never used                                                                          @typescript-eslint/no-unused-vars
+   12:26  warning  'Check' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+   12:41  warning  'Globe' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+   13:3   warning  'MessageCircle' is defined but never used                                                                 @typescript-eslint/no-unused-vars
+   13:18  warning  'CreditCard' is defined but never used                                                                    @typescript-eslint/no-unused-vars
+   13:30  warning  'Filter' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+   13:38  warning  'ChevronRight' is defined but never used                                                                  @typescript-eslint/no-unused-vars
+   13:83  warning  'ClipboardCopy' is defined but never used                                                                 @typescript-eslint/no-unused-vars
+   13:98  warning  'ClipboardCheck' is defined but never used                                                                @typescript-eslint/no-unused-vars
+   19:8   warning  'Link' is defined but never used                                                                          @typescript-eslint/no-unused-vars
+   46:23  warning  'clear' is assigned a value but never used                                                                @typescript-eslint/no-unused-vars
+   70:10  warning  'expanded' is assigned a value but never used                                                             @typescript-eslint/no-unused-vars
+   70:19  warning  'setExpanded' is assigned a value but never used                                                          @typescript-eslint/no-unused-vars
+   72:10  warning  'formErrors' is assigned a value but never used                                                           @typescript-eslint/no-unused-vars
+   86:5   warning  React Hook useCallback has a missing dependency: 'log'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  230:40  warning  'name' is defined but never used                                                                          @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/requisiciones/autorizar/page.tsx
+    3:8   warning  'Link' is defined but never used                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+    9:8   warning  'AriaBackButton' is defined but never used                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+   37:23  warning  'clear' is assigned a value but never used                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+  186:21  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/requisiciones/entrega/[id]/page.tsx
+  151:37  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/requisiciones/estatus/page.tsx
+   84:23  warning  'clear' is assigned a value but never used                                                                   @typescript-eslint/no-unused-vars
+  118:10  warning  'itemsCache' is assigned a value but never used                                                              @typescript-eslint/no-unused-vars
+  118:22  warning  'setItemsCache' is assigned a value but never used                                                           @typescript-eslint/no-unused-vars
+  138:9   warning  'isAdmin' is assigned a value but never used                                                                 @typescript-eslint/no-unused-vars
+  139:9   warning  'isCompras' is assigned a value but never used                                                               @typescript-eslint/no-unused-vars
+  214:6   warning  React Hook useEffect has a missing dependency: 'loadData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/requisiciones/nuevo/page.tsx
+     2:29  warning  'IcoTarea' is defined but never used               @typescript-eslint/no-unused-vars
+     3:8   warning  'Link' is defined but never used                   @typescript-eslint/no-unused-vars
+    49:10  warning  'solicitantes' is assigned a value but never used  @typescript-eslint/no-unused-vars
+    59:10  warning  'addedIds' is assigned a value but never used      @typescript-eslint/no-unused-vars
+   420:11  warning  'userEmail' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  1048:35  warning  'i' is defined but never used                      @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/requisiciones/ordenes/page.tsx
+   4:8   warning  'Link' is defined but never used            @typescript-eslint/no-unused-vars
+  13:8   warning  'AriaBackButton' is defined but never used  @typescript-eslint/no-unused-vars
+  55:23  warning  'clear' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/requisiciones/page.tsx
+  66:45  warning  React Hook useEffect has a missing dependency: 'cargarDatosRemote'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/requisiciones/tramite/capturar/page.tsx
+    3:8   warning  'DeleteModal' is defined but never used                                                                     @typescript-eslint/no-unused-vars
+    5:10  warning  'backupAndDelete' is defined but never used                                                                 @typescript-eslint/no-unused-vars
+   13:12  warning  'Clock' is defined but never used                                                                           @typescript-eslint/no-unused-vars
+   69:23  warning  'clear' is assigned a value but never used                                                                  @typescript-eslint/no-unused-vars
+   71:11  warning  'userEmail' is assigned a value but never used                                                              @typescript-eslint/no-unused-vars
+   72:10  warning  'deleteModal' is assigned a value but never used                                                            @typescript-eslint/no-unused-vars
+   72:23  warning  'setDeleteModal' is assigned a value but never used                                                         @typescript-eslint/no-unused-vars
+   81:10  warning  'formErrors' is assigned a value but never used                                                             @typescript-eslint/no-unused-vars
+   97:40  warning  React Hook useEffect has a missing dependency: 'loadAll'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  172:13  warning  'advance_amount' is assigned a value but never used                                                         @typescript-eslint/no-unused-vars
+  178:21  warning  'quote' is assigned a value but never used                                                                  @typescript-eslint/no-unused-vars
+  288:14  warning  'e' is defined but never used                                                                               @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/requisiciones/requisiciones/tramite/page.tsx
+    9:56  warning  'Phone' is defined but never used                    @typescript-eslint/no-unused-vars
+    9:73  warning  'ExternalLink' is defined but never used             @typescript-eslint/no-unused-vars
+   13:8   warning  'AriaBackButton' is defined but never used           @typescript-eslint/no-unused-vars
+   55:23  warning  'clear' is assigned a value but never used           @typescript-eslint/no-unused-vars
+   56:9   warning  'router' is assigned a value but never used          @typescript-eslint/no-unused-vars
+  314:14  warning  'e' is defined but never used                        @typescript-eslint/no-unused-vars
+  321:9   warning  'selectSupplier' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  325:9   warning  'updatePrice' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  332:9   warning  'saveAndSend' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  368:14  warning  'e' is defined but never used                        @typescript-eslint/no-unused-vars
+  763:23  warning  'comparativa' is assigned a value but never used     @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/checadas/incompletas/page.tsx
+    5:66  warning  'Users' is defined but never used                                                                               @typescript-eslint/no-unused-vars
+   56:6   warning  React Hook useEffect has a missing dependency: 'cargarDatos'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   78:14  warning  'error' is defined but never used                                                                               @typescript-eslint/no-unused-vars
+  107:14  warning  'error' is defined but never used                                                                               @typescript-eslint/no-unused-vars
+  137:16  warning  'e' is defined but never used                                                                                   @typescript-eslint/no-unused-vars
+  168:16  warning  'e' is defined but never used                                                                                   @typescript-eslint/no-unused-vars
+  250:41  warning  'i' is defined but never used                                                                                   @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/checadas/page.tsx
+    6:48   warning  'XCircle' is defined but never used                                                                                   @typescript-eslint/no-unused-vars
+    6:57   warning  'Filter' is defined but never used                                                                                    @typescript-eslint/no-unused-vars
+   65:23   warning  'clear' is assigned a value but never used                                                                            @typescript-eslint/no-unused-vars
+   68:176  warning  React Hook useEffect has a missing dependency: 'cargarAsistencias'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  565:15   warning  'center' is assigned a value but never used                                                                           @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/documentos/page.tsx
+  314:6  warning  React Hook useCallback has a missing dependency: 'handleUpload'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/finiquitos/page.tsx
+   4:8   warning  'Link' is defined but never used            @typescript-eslint/no-unused-vars
+   7:20  warning  'Edit' is defined but never used            @typescript-eslint/no-unused-vars
+   7:51  warning  'Trash2' is defined but never used          @typescript-eslint/no-unused-vars
+  10:8   warning  'AriaBackButton' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/incidencias/page.tsx
+  40:36  warning  React Hook useEffect has a missing dependency: 'loadData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/legales/page.tsx
+   5:10  warning  'supabase' is defined but never used                                                                    @typescript-eslint/no-unused-vars
+   6:10  warning  'FileText' is defined but never used                                                                    @typescript-eslint/no-unused-vars
+   6:28  warning  'Download' is defined but never used                                                                    @typescript-eslint/no-unused-vars
+   6:38  warning  'User' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+   6:51  warning  'Save' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+   7:8   warning  'Link' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+  46:6   warning  React Hook useEffect has a missing dependency: 'log'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/matriz/page.tsx
+   3:24  warning  'guardarEmpleado' is defined but never used                                                             @typescript-eslint/no-unused-vars
+   5:10  warning  'supabase' is defined but never used                                                                    @typescript-eslint/no-unused-vars
+   7:8   warning  'Link' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+   8:8   warning  'AriaBackButton' is defined but never used                                                              @typescript-eslint/no-unused-vars
+  39:6   warning  React Hook useEffect has a missing dependency: 'log'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/nomina/historico/page.tsx
+  3:8   warning  'Link' is defined but never used         @typescript-eslint/no-unused-vars
+  5:27  warning  'Filter' is defined but never used       @typescript-eslint/no-unused-vars
+  5:45  warning  'Users' is defined but never used        @typescript-eslint/no-unused-vars
+  5:52  warning  'DollarSign' is defined but never used   @typescript-eslint/no-unused-vars
+  5:64  warning  'Calendar' is defined but never used     @typescript-eslint/no-unused-vars
+  5:74  warning  'ChevronDown' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/nomina/manual/page.tsx
+    3:24  warning  'guardarEmpleado' is defined but never used                                                                                                      @typescript-eslint/no-unused-vars
+    8:8   warning  'Link' is defined but never used                                                                                                                 @typescript-eslint/no-unused-vars
+   10:67  warning  'Clock' is defined but never used                                                                                                                @typescript-eslint/no-unused-vars
+   10:93  warning  'Check' is defined but never used                                                                                                                @typescript-eslint/no-unused-vars
+   38:9   warning  'log' is assigned a value but never used                                                                                                         @typescript-eslint/no-unused-vars
+  101:6   warning  React Hook useEffect has missing dependencies: 'cargarAsistencias' and 'checarNominaStatus'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  117:6   warning  React Hook useEffect has a missing dependency: 'calcularNomina'. Either include it or remove the dependency array                                react-hooks/exhaustive-deps
+  158:9   warning  'tieneAsistencia' is assigned a value but never used                                                                                             @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/nomina/page.tsx
+  3:22  warning  'FileText' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/nomina/pre-nomina/page.tsx
+    2:8    warning  'Link' is defined but never used                                                                                    @typescript-eslint/no-unused-vars
+    3:24   warning  'guardarEmpleado' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+    6:110  warning  'Info' is defined but never used                                                                                    @typescript-eslint/no-unused-vars
+  115:43   warning  React Hook useEffect has a missing dependency: 'checarExistente'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  206:13   warning  'userEmail' is assigned a value but never used                                                                      @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/nomina/recibos/page.tsx
+    3:24  warning  'guardarEmpleado' is defined but never used                                                                       @typescript-eslint/no-unused-vars
+  103:41  warning  React Hook useEffect has a missing dependency: 'cargarNominas'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  235:13  warning  'userEmail' is assigned a value but never used                                                                    @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/personal/page.tsx
+   6:8   warning  'Link' is defined but never used            @typescript-eslint/no-unused-vars
+   9:11  warning  'Plus' is defined but never used            @typescript-eslint/no-unused-vars
+   9:39  warning  'Building2' is defined but never used       @typescript-eslint/no-unused-vars
+  10:3   warning  'Phone' is defined but never used           @typescript-eslint/no-unused-vars
+  10:10  warning  'Mail' is defined but never used            @typescript-eslint/no-unused-vars
+  13:8   warning  'AriaBackButton' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/prestaciones/aguinaldo/page.tsx
+   3:24  warning  'guardarEmpleado' is defined but never used                                                             @typescript-eslint/no-unused-vars
+   5:10  warning  'supabase' is defined but never used                                                                    @typescript-eslint/no-unused-vars
+   6:10  warning  'Gift' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+   6:16  warning  'Calculator' is defined but never used                                                                  @typescript-eslint/no-unused-vars
+   6:28  warning  'DollarSign' is defined but never used                                                                  @typescript-eslint/no-unused-vars
+   7:8   warning  'Link' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+  25:6   warning  React Hook useEffect has a missing dependency: 'log'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/prestaciones/incapacidades/page.tsx
+   4:10  warning  'HeartPulse' is defined but never used    @typescript-eslint/no-unused-vars
+   4:22  warning  'Search' is defined but never used        @typescript-eslint/no-unused-vars
+   5:8   warning  'Link' is defined but never used          @typescript-eslint/no-unused-vars
+  45:11  warning  'fin' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/prestaciones/prestamos/page.tsx
+  2:8   warning  'Link' is defined but never used      @typescript-eslint/no-unused-vars
+  5:28  warning  'Calendar' is defined but never used  @typescript-eslint/no-unused-vars
+  5:38  warning  'User' is defined but never used      @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/prestaciones/vacaciones/page.tsx
+  3:8  warning  'Link' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/talento/usuarios/page.tsx
+   4:8   warning  'DeleteModal' is defined but never used              @typescript-eslint/no-unused-vars
+   7:8   warning  'Link' is defined but never used                     @typescript-eslint/no-unused-vars
+  11:8   warning  'FlashBanner' is defined but never used              @typescript-eslint/no-unused-vars
+  63:10  warning  'deleteModal' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  63:23  warning  'setDeleteModal' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  74:11  warning  'msg' is assigned a value but never used             @typescript-eslint/no-unused-vars
+  74:23  warning  'clear' is assigned a value but never used           @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/dashboard/whatsapp/log/page.tsx
+   3:8   warning  'Link' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+   6:8   warning  'AriaBackButton' is defined but never used                                                               @typescript-eslint/no-unused-vars
+  57:32  warning  React Hook useEffect has a missing dependency: 'load'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  63:13  warning  'email' is assigned a value but never used                                                               @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/app/evidencia/[token]/page.tsx
+  58:48  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/public/comunicacion-jj/curso-medios/lecciones.js
+  1:7  warning  'lecciones' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/public/sw.js
+  44:51  warning  '_' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/scripts/check-new-cats.js
+  17:17  warning  'view' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/src/components/AccessGuard.tsx
+  3:10  warning  'useRouter' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/src/components/AlertasGlobales.tsx
+  23:10  warning  'userRole' is assigned a value but never used                                                                         @typescript-eslint/no-unused-vars
+  31:6   warning  React Hook useEffect has a missing dependency: 'obtenerRolUsuario'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/src/components/BankLogo.tsx
+  69:11  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/src/components/EntityFolder.tsx
+  11:33  warning  'T' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/src/components/EntregasDeRequi.tsx
+  36:113  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  37:101  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/src/components/PortalesBlikonCard.tsx
+  55:15  warning  'email' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  71:11  warning  'email' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  97:13  warning  'email' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/src/components/aurora/AuroraEntryLink.tsx
+  5:5  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/src/components/aurora/AuroraHome.tsx
+  64:43   warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  64:129  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/src/components/aurora/AuroraProtocol.tsx
+  14:37  warning  React Hook useEffect has a missing dependency: 'load'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/workspace/scratch/49b15a420e18/aria27-source/src/components/domenica/Comparar.tsx
+  23:9   warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  26:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  31:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/src/components/domenica/ui.tsx
+  6:29  warning  'LucideIcon' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/src/components/movil/base.tsx
+  3:8  warning  'Link' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/src/components/pulso/PulsoMessenger.tsx
+    4:70  warning  'Coffee' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+    4:78  warning  'Moon' is defined but never used                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+   77:6   warning  React Hook useEffect has missing dependencies: 'cargarConversaciones' and 'cargarUsuarios'. Either include them or remove the dependency array                                                                                                                                           react-hooks/exhaustive-deps
+   88:6   warning  React Hook useEffect has missing dependencies: 'cargarMensajes', 'convActiva', and 'verificarEscribiendo'. Either include them or remove the dependency array                                                                                                                            react-hooks/exhaustive-deps
+  517:29  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/workspace/scratch/49b15a420e18/aria27-source/src/components/ui/ResponsiveTable.tsx
+  36:40  warning  'T' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/src/lib/aprobacion.ts
+  34:65  warning  'porEmail' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/src/lib/excel-helpers.ts
+  85:3  warning  'supabase' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/src/lib/notif-policy.ts
+  48:33  warning  '_ctx' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/src/lib/supabase-server.ts
+  23:3  warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+
+/workspace/scratch/49b15a420e18/aria27-source/tests/excel-helpers.test.ts
+  84:11  warning  'margen' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/tests/hooks.test.ts
+  195:9  warning  'editId' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/tests/permissions.test.ts
+  1:44  warning  'vi' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/tests/storage.test.ts
+  1:32  warning  'beforeEach' is defined but never used  @typescript-eslint/no-unused-vars
+
+/workspace/scratch/49b15a420e18/aria27-source/tests/whatsapp.test.ts
+  1:36  warning  'beforeEach' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 534 problems (0 errors, 534 warnings)
+  0 errors and 4 warnings potentially fixable with the `--fix` option.
+

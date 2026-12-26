@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-12-26T02:40:25.518489+00:00",
+  "before": {
+    "legal_sources": 201,
+    "legal_documents": 165,
+    "legal_articles": 14533,
+    "template_catalog": 191,
+    "excluded_events": 1
+  },
+  "after": {
+    "legal_sources": 201,
+    "legal_documents": 165,
+    "legal_articles": 14533,
+    "template_catalog": 191,
+    "excluded_events": 1
+  },
+  "unchanged": true
+}

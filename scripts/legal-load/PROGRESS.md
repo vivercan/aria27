@@ -1,5 +1,25 @@
 # AURORA RH · checkpoints de carga legal
 
+## Seguimiento estatal e índices · 2026-12-25T20:48:05.425236-06:00
+
+| Fase | Checkpoint comprobado |
+|---|---|
+| 1 | Lineamientos CFCRL de 17/02/2021 archivados íntegros; OCR no revisado. |
+| 2 | NOM, salarios y horas extra conservados; seis registros de reglas cotejados contra fuente por URL/hash y citas. |
+| 3 | Dos compilaciones de Campeche, ley de Colima 2026 e índices de Campeche/Jalisco cargados. Iniciativa CDMX archivada sólo como antecedente. Cuatro URLs 503 registradas. |
+| 4 | 64 machotes y siete originales oficiales conservados: 135 archivos actuales, 191 versiones. |
+| 5 | Ocho casos de terminación conservados; sin cambio de motor. |
+| 6 | 350 hashes, 184 cuerpos, 638 citas, cuatro búsquedas y 51 pruebas API aprobadas; reanudación sin duplicados. |
+
+- 165 documentos (140 PDF, 25 HTML), 14,533 fragmentos, 201 fuentes; 526 autoridades en 32 entidades, 44 códigos NOM.
+- Reindexados 30 documentos con originales y textos completos conservados. Cero discrepancias literales.
+- Cero fuentes vacías o hashes inválidos en 15,766 registros. Cero revisados por abogado; diez documentos con OCR pendiente de revisión humana.
+- 696 pruebas de aplicación y 59 del cargador aprobadas; typecheck/lint pasan, 534 advertencias. CI y 128 exportaciones aprobados.
+- Abierto: original reciente BCS, verificación de vigencia estatal, texto burocrático local CDMX, blanco federal CFCRL y revisión jurídica/OCR.
+- `technical_checks_passed=true`; `all_acceptance_criteria_met=false`.
+
+[Informe y fuentes](../../docs/AURORA_LEGAL_STATE_FOLLOWUP_20261225.md) · [Evidencia](../../docs/evidence/legal-load/20261225-state-followup/production-verification.json) · [PR 174](https://github.com/vivercan/aria27/pull/174).
+
 ## Continuación comprobada · 2026-12-25T02:45:30.343363-06:00
 
 | Fase | Checkpoint |
