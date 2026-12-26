@@ -115,7 +115,7 @@ function ficha(h) {
     '<article id="herr-'+esc(h.id)+'">'+audiovisual(h)+'<div class="dusk-tool-body"><div class="datos"><small>' +
     esc(h.tipo) +
     "</small><span>" +
-    esc(h.editor) +
+    esc(h.editor) + " · Incorporada: "+esc(fecha(h.incorporada)) +
     "</span></div><h3>" +
     esc(h.nombre) +
     "</h3><p>" +

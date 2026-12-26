@@ -41,9 +41,9 @@
    if(!append)stories.replaceChildren();
    const start=append?stories.children.length:0;for(const [i,a] of rows.slice(start,shown).entries())stories.append(story(a,!append&&i<4));
    if(!rows.length)stories.append(make("p","desk-empty","No hay publicaciones en los intereses seleccionados. Puedes cambiarlos en Novedades."));
-   more.hidden=rows.length<=shown;more.textContent="Cargar más ("+Math.min(8,Math.max(0,rows.length-shown))+")";
+   more.hidden=rows.length<=shown;more.textContent="Ver las "+rows.length+" publicaciones aquí";
  }
- more.addEventListener("click",()=>{shown+=8;renderStories(true)});
+ more.addEventListener("click",()=>{shown=filterStories().length;renderStories(true)});
  // La copia indexable también reproduce sus cápsulas cuando la red tarda.
  for(const a of stories.querySelectorAll("[data-video]"))if(validAsset(a.dataset.video))a.addEventListener("click",e=>playCover(e,{mp4:a.dataset.video,pic:a.querySelector("img")?.getAttribute("src"),title:a.closest("article").querySelector("h3")?.textContent}));
  async function loadNews(){
@@ -75,7 +75,7 @@
    li.dataset.tool=h.id;li.dataset.kind=h.tipo;li.dataset.search=[h.nombre,h.editor,h.tipo,h.funcion,h.prueba].join(" ");
    const cover=link("",target,"desk-tool-cover");cover.setAttribute("aria-label","Ver ficha"+(m?.mp4?" y video":"")+" de "+h.nombre);
    if(realAsset(m?.imagen))cover.append(image(m.imagen));else textCover(cover,h.url);if(validAsset(m?.mp4))cover.append(make("span","desk-tool-play","▶"));
-   const copy=make("div","desk-tool-copy");copy.append(link(h.nombre,target,"desk-tool-name"),make("p",null,h.funcion),make("small",null,h.tipo+" · "+h.editor));
+   const copy=make("div","desk-tool-copy");copy.append(link(h.nombre,target,"desk-tool-name"),make("p",null,h.funcion),make("small",null,h.tipo+" · "+h.editor+" · "+(h.incorporada||"")));
    const source=sourceLink("↗",h.url,"desk-open");source.setAttribute("aria-label","Fuente oficial de "+h.nombre);source.title="Fuente oficial";
    li.append(cover,copy,source);return li;
  }
