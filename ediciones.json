@@ -1,5 +1,116 @@
 [
   {
+    "fecha": "2026-12-26",
+    "entradas": [
+      {
+        "id": "microsprite",
+        "nombre": "Microsprite",
+        "titulo": "Cambia el color de una parte de un dibujo sin rehacerlo",
+        "resuelve": "Dibuja, anima y edita sprites por capas en el navegador; un agente compatible con MCP puede cambiar una capa sin modificar las demás.",
+        "breve": "Ya está en español. Puedes dibujar y exportar gratis; la conexión MCP requiere cuenta. La versión 0.18.0 permite guardar paletas propias.",
+        "prueba": "Sin probar la conexión MCP. Se verificaron el sitio español y el historial oficial; la cápsula muestra un caso ficticio.",
+        "limite": "Descártala para diseño fotográfico o si necesitas guardar lienzos de 128 px sin adquirir el paquete. No conectes información privada.",
+        "nivel": "A",
+        "categoria": "Audio y video",
+        "idioma": "Español",
+        "region": "Región sin verificar",
+        "url": "https://microsprite.com/es",
+        "fuente": "https://microsprite.com/changelog",
+        "lanzamiento": "2026-12-26"
+      },
+      {
+        "id": "chatporteur",
+        "nombre": "Chatporteur",
+        "titulo": "Dicta preguntas sobre una cotización en un Mac sin enviar el audio a un servidor",
+        "resuelve": "Consulta imágenes y dicta preguntas a modelos Mistral 5 locales en un Mac Apple Silicon, sin enviar el audio al proveedor de un modelo remoto.",
+        "breve": "La nueva versión incorpora dictado e imágenes locales. Requiere un Mac Apple Silicon, macOS 15+ y suficiente memoria y espacio.",
+        "prueba": "Sin probar en hardware Mac. Se verificó la versión pública y sus requisitos; la cápsula ilustra un resultado esperado.",
+        "limite": "No sirve para Windows. El autor probó con 48 GB de RAM y señala unos 40 GiB de disco para Nano o 110 GiB para Flash; la app no está notarizada.",
+        "nivel": "A",
+        "categoria": "Audio y video",
+        "idioma": "Documentación en inglés; dictado en español sin verificar",
+        "region": "Región sin verificar",
+        "url": "https://github.com/blaneart/chatporteur/releases/tag/v0.3.0",
+        "lanzamiento": "2026-12-25"
+      },
+      {
+        "id": "lobehub",
+        "nombre": "LobeHub",
+        "titulo": "Conserva cada versión de tu proceso de revisión comercial",
+        "resuelve": "Guarda flujos repetidos como skills de agente y conserva un historial de cambios.",
+        "breve": "La versión 2.3.12 mantiene las 100 versiones más recientes de cada skill y habilita guardar flujos sin el interruptor Labs. Publicada el 26 dic en UTC, 25 dic a las 22:31 en Aguascalientes.",
+        "prueba": "Sin probar",
+        "limite": "Guardar hasta confirmar que la versión está disponible en tu despliegue; no se verificó su llegada a todas las cuentas cloud.",
+        "nivel": "B",
+        "categoria": "Agentes",
+        "idioma": "Documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.12",
+        "lanzamiento": "2026-12-26"
+      },
+      {
+        "id": "things-mcp",
+        "nombre": "Things 3.26",
+        "titulo": "Convierte pendientes de una llamada en tareas con fechas",
+        "resuelve": "Permite crear proyectos y listas de tareas mediante asistentes conectados por MCP.",
+        "breve": "Hallazgo anterior: beta pública del 22 dic. La modalidad local Mac lee y escribe; la de la nube solo escribe y modifica lo creado en la misma conversación.",
+        "prueba": "Sin probar",
+        "limite": "No usar si necesitas Android o lectura de pendientes existentes desde la nube. Requiere Things y una conexión autorizada; no probar con información personal.",
+        "nivel": "B",
+        "categoria": "Plataformas",
+        "idioma": "Documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://culturedcode.com/things/blog/2026/12/hi-there-mcp/",
+        "lanzamiento": "2026-12-22"
+      },
+      {
+        "id": "ideogram-canvas",
+        "nombre": "Ideogram Canvas",
+        "titulo": "Reutiliza una plantilla para generar varias imágenes de producto",
+        "resuelve": "Organiza pasos creativos y repite solo las partes del flujo que cambian.",
+        "breve": "Permite duplicar flujos y estimar créditos antes de ejecutar. La página oficial describe las funciones, pero no confirma la fecha del primer anuncio.",
+        "prueba": "Sin probar",
+        "limite": "Guardar hasta verificar coste, acceso y permisos de colaboración; no usar para producción si altera el producto real.",
+        "nivel": "B",
+        "categoria": "Audio y video",
+        "idioma": "Documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://ideogram.ai/tools/canvas/"
+      },
+      {
+        "id": "pixelart-studio",
+        "nombre": "Pixelart.studio Engine",
+        "titulo": "Prototipa una dinámica de capacitación con un minijuego",
+        "resuelve": "Permite que un agente MCP escriba un juego pixel art que su motor puede ejecutar y empaquetar.",
+        "breve": "El repositorio es público y el creador presentó el proyecto en Hacker News. No hay fecha de lanzamiento oficial confirmada.",
+        "prueba": "Sin probar",
+        "limite": "Solo como referencia si el objetivo es hacer prototipos interactivos; descártalo si necesitas una capacitación lista sin depurar.",
+        "nivel": "C",
+        "categoria": "Desarrollo",
+        "idioma": "Documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://github.com/LegoFighter/pixelart-studio-engine",
+        "fuente": "https://news.ycombinator.com/item?id=51048456"
+      },
+      {
+        "id": "airgap",
+        "nombre": "Airgap",
+        "titulo": "Revisa un servidor MCP antes de incorporarlo al flujo",
+        "resuelve": "Servidor MCP de código abierto para analizar instrucciones sospechosas, permisos y secretos.",
+        "breve": "Hallazgo anterior: el changelog sitúa 0.4.0 el 20 dic; la publicación reciente en Hacker News no equivale a nueva versión.",
+        "prueba": "Sin probar",
+        "limite": "Descartar como garantía de seguridad: requiere validación en un entorno aislado y no reemplaza una revisión de permisos y código.",
+        "nivel": "D",
+        "categoria": "Desarrollo",
+        "idioma": "Documentación en inglés",
+        "region": "Región sin verificar",
+        "url": "https://github.com/dhruvil-codes/airgap",
+        "fuente": "https://github.com/dhruvil-codes/airgap/blob/main/CHANGELOG.md",
+        "lanzamiento": "2026-12-20"
+      }
+    ]
+  },
+  {
     "fecha": "2026-12-25",
     "entradas": [
       {
