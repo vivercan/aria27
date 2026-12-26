@@ -1,8 +1,10 @@
 import json
 import unittest
+import tempfile
+from unittest.mock import Mock, patch
 from pathlib import Path
 from archive import manifest, split_articles, reconstruction, sha, ROOT, OfficialFetcher
-from intake import records, indexed_articles
+from intake import records, indexed_articles, evidence_only, main as intake_main
 from nom_fields import scope_span
 from nom_status import enrich as enrich_status, status_evidence
 from reindex import prepare, signature
@@ -39,6 +41,33 @@ class ParsingTests(unittest.TestCase):
         rows=split_articles(doc('Artículo 1.- contenido\nArtículos Transitorios\nÚNICO.- disposición.\n'))
         self.assertEqual(rows[-1]['article_number'],'Único')
         self.assertEqual(rows[-1]['section'],'historial_o_transitorio')
+    def test_uppercase_prefixed_ordinal_transitorios(self):
+        d=doc('ARTÍCULO 1.- texto\nTRANSITORIOS\nARTÍCULO PRIMERO.- Vigencia.\nARTICULO VIGÉSIMO QUINTO.- Régimen.\nArtículo Segundo.- Continuación.\nArticulo Tercero.- Final.\n')
+        rows=split_articles(d)
+        self.assertEqual([r['article_number'] for r in rows],['1','Primero','Vigésimo Quinto','Segundo','Tercero'])
+        self.assertTrue(all(r['section']=='historial_o_transitorio' for r in rows[1:]))
+        rebuilt=reconstruction(d,rows)
+        self.assertEqual(''.join(r['gap_before']+r['text']+r['tail_after'] for r in rebuilt),d['full_text'])
+    def test_lowercase_prefixed_ordinal_reference_not_header(self):
+        rows=split_articles(doc('Artículo 1.- texto\nTRANSITORIOS\nPRIMERO.- entrada\nartículo segundo.- referencia en párrafo\n'))
+        self.assertEqual([r['article_number'] for r in rows],['1','Primero'])
+    def test_uppercase_ordinal_before_transitorios_not_operative_article(self):
+        rows=split_articles(doc('ARTÍCULO PRIMERO.- encabezado de decreto\nArtículo 1.- contenido\n'))
+        self.assertEqual([r['article_number'] for r in rows],['1'])
+    def test_explicit_word_numbered_state_source_preserves_printed_numbers(self):
+        d=doc('Cabecera\nARTÍCULO PRIMERO.- ámbito\nARTÍCULO TRIGÉSIMO quater.- permiso\nARTÍCULO CIENTO SESENTA Y TRES.- multa\nTRANSITORIOS\nPRIMERO.- vigencia\n')
+        d['source_url']=manifest('word-numbered-sources')[0]
+        rows=split_articles(d)
+        self.assertEqual([r['article_number'] for r in rows],['Primero','Trigésimo Quater','Ciento Sesenta Y Tres','Primero'])
+        self.assertEqual([r['section'] for r in rows],['principal']*3+['historial_o_transitorio'])
+        self.assertEqual(rows[-1]['occurrence'],2)
+        rebuilt=reconstruction(d,rows)
+        self.assertEqual(''.join(r['gap_before']+r['text']+r['tail_after'] for r in rebuilt),d['full_text'])
+    def test_word_numbered_state_latin_suffix_and_roman_reference(self):
+        d=doc('ARTÍCULO VIGÉSIMO SEXTO - BIS.- contenido\nARTÍCULO VI;\nARTÍCULO TRIGÉSIMO ter.- otro\n')
+        d['source_url']=manifest('word-numbered-sources')[0]
+        rows=split_articles(d)
+        self.assertEqual([r['article_number'] for r in rows],['Vigésimo Sexto - Bis','Trigésimo Ter'])
     def test_compound_ordinal_before_transitory_heading_is_not_article(self):
         rows=split_articles(doc('VIGÉSIMO QUINTO.- referencia introductoria\nArtículo 1.- contenido\n'))
         self.assertEqual([r['article_number'] for r in rows],['1'])
@@ -66,7 +95,7 @@ class IntakeTests(unittest.TestCase):
     def setUp(self):
         self.entry={'url':'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf',
                     'title':'Ley de prueba','jurisdiction':'MX','required_text':['Ley de prueba']}
-        self.data=b'%PDF-original';self.meta={'hash':sha(self.data),'fetched_at':'2026-12-22T00:00:00Z'}
+        self.data=b'%PDF-original';self.meta={'hash':sha(self.data),'fetched_at':'2026-12-22T00:00:00Z','status_code':200}
         self.text='Ley de prueba\nArtículo 1.- contenido\n'
     def test_wrong_document_rejected(self):
         with self.assertRaises(ValueError):records(self.entry,self.data,self.meta,'Documento ajeno',False)
@@ -90,6 +119,34 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(articles,[])
         self.assertEqual(indexed_articles(entry,document),[])
         self.assertTrue(document['ocr'])
+    def test_evidence_only_requires_no_index_and_reason(self):
+        entry={**self.entry,'catalog_action':'evidence_only'}
+        with self.assertRaises(ValueError):evidence_only(entry)
+        self.assertTrue(evidence_only({**entry,'index_articles':False,'notes':'Iniciativa, no ley promulgada.'}))
+    def test_unknown_catalog_action_rejected(self):
+        with self.assertRaises(ValueError):evidence_only({'catalog_action':'silently_publish'})
+    def test_default_intake_is_catalogued(self):
+        self.assertFalse(evidence_only(self.entry))
+    def test_excluded_original_never_writes_catalog_and_resume_avoids_duplicate_event(self):
+        entry={**self.entry,'catalog_action':'evidence_only','index_articles':False,
+               'notes':'Iniciativa, no ley promulgada.'}
+        client=Mock();client.rows.return_value=[]
+        fetcher=Mock();fetcher.fetch.return_value=(self.data,self.meta)
+        with tempfile.TemporaryDirectory() as tmp:
+            src=Path(tmp)/'sources.json';src.write_text(json.dumps([entry]))
+            argv=['intake.py','--sources',str(src),'--directory',str(Path(tmp)/'out'),'--apply','--resume']
+            with patch('sys.argv',argv),patch('intake.Client',return_value=client),patch('intake.OfficialFetcher',return_value=fetcher),patch('intake.extract',return_value=(self.text,False)),patch('builtins.print'):
+                self.assertEqual(intake_main(),0)
+                report=json.loads((Path(tmp)/'out/intake-report.json').read_text())
+                self.assertEqual(report['success'],[])
+                self.assertFalse(report['evidence_only'][0]['catalogued'])
+                self.assertEqual(json.loads((Path(tmp)/'out/legal_documents.json').read_text()),[])
+                client.upsert.assert_not_called()
+                self.assertEqual(sum(c.args[2]=='excluded_source' for c in client.log.call_args_list),1)
+                client.log.reset_mock();client.rows.return_value=[{'event':'excluded_source'}]
+                self.assertEqual(intake_main(),0)
+                self.assertEqual(sum(c.args[2]=='excluded_source' for c in client.log.call_args_list),0)
+                client.upsert.assert_not_called()
 
 class NomFieldTests(unittest.TestCase):
     def test_contents_index_excluded(self):

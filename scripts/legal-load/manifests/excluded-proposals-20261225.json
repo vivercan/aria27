@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://ciudadana.congresocdmx.gob.mx/files/Iniciativa/archivo_consulta/IN_637_10_27_10_2026.pdf",
+    "title": "CDMX · iniciativa de Ley Burocrática local presentada para el 27/10/2026",
+    "jurisdiction": "MX-CMX",
+    "type": "iniciativa",
+    "pdf": true,
+    "required_text": [
+      "INICIATIVA DE LEY POR LA QUE SE EXPIDE",
+      "Ley Burocrática local"
+    ],
+    "expected_hash": "fc8f4fa003257cf6f6c6734d38ccd7bbd2224479355cadfb333b395447c7ed77",
+    "notes": "Antecedente legislativo: iniciativa, no promulgación acreditada. Excluido de legal_sources, legal_documents y legal_articles. El original sólo se conserva en archivo privado y fetch_log; no demuestra inexistencia de una ley posterior.",
+    "index_articles": false,
+    "catalog_action": "evidence_only"
+  }
+]

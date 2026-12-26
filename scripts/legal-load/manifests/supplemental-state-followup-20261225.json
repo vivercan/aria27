@@ -1,0 +1,83 @@
+[
+  {
+    "url": "https://legislacion.congresocam.gob.mx/leyes-estatales/por-orden-alfabetico/",
+    "title": "Campeche · índice legislativo oficial consultado el 25/12/2026",
+    "jurisdiction": "MX-CAM",
+    "type": "ficha_oficial",
+    "pdf": false,
+    "required_text": [
+      "Ley de los Trabajadores al Servicio del Gobierno",
+      "Ley de los Trabajadores al Servicio de los Poderes"
+    ],
+    "expected_hash": "87354c2a27d6de02b77a19e92d7882835ce6f4aa000378a052692fdfc86bbfe4",
+    "notes": "Índice de procedencia de las dos compilaciones laborales. La consulta del índice no constituye certificación de vigencia.",
+    "index_articles": false
+  },
+  {
+    "url": "https://legislacion.congresocam.gob.mx/~documents/leyes/ley-de-los-trabajadores-al-servicio-del-gobierno-del-estado-de-campeche-1/?layout=file",
+    "title": "Ley de los Trabajadores al Servicio del Gobierno del Estado de Campeche · compilación de consulta",
+    "jurisdiction": "MX-CAM",
+    "type": "ley_estatal",
+    "pdf": true,
+    "required_text": [
+      "LEY DE LOS TRABAJADORES AL SERVICIO DEL GOBIERNO",
+      "DOCUMENTO PARA CONSULTA, SIN VALIDEZ LEGAL"
+    ],
+    "expected_hash": "724696195977c8e23031a3bd4459e5855723a08438a289baac33d579540efc49",
+    "notes": "El Congreso identifica este original como DOCUMENTO PARA CONSULTA, SIN VALIDEZ LEGAL. Conservar esa advertencia. Reforma declarada 08/08/2025; no sustituye el Periódico Oficial ni equivale a revisión de abogado.",
+    "last_amendment": "2025-08-08",
+    "date_evidence": {
+      "last_amendment": "ÚLTIMA REFORMA: DECRETO 107, P.O. 8/AGO/2025"
+    }
+  },
+  {
+    "url": "https://legislacion.congresocam.gob.mx/~documents/leyes/ley-de-los-trabajadores-al-servicio-de-los-poderes-municipios-e-instituciones/?layout=file",
+    "title": "Ley de los Trabajadores al Servicio de los Poderes, Municipios e Instituciones Descentralizadas del Estado de Campeche · alcance municipal indicado por el Congreso",
+    "jurisdiction": "MX-CAM",
+    "type": "ley_estatal",
+    "pdf": true,
+    "required_text": [
+      "Ley vigente sólo en lo concerniente a los trabajadores al servicio de los Gobiernos Municipales",
+      "ARTÍCULO CIENTO SESENTA Y TRES"
+    ],
+    "expected_hash": "bd3ad5e33c680653fdaecb287faf9a9bc8748682644c058181b3796c0ef76941",
+    "notes": "La nota original limita su vigencia a los trabajadores de gobiernos municipales y organismos descentralizados conforme al segundo transitorio de la ley de 24/04/1996. El original dice DOCUMENTO PARA CONSULTA, SIN VALIDEZ LEGAL. Numeración escrita en palabras preservada literalmente; no convertida a cifras.",
+    "last_amendment": "2025-08-08",
+    "date_evidence": {
+      "last_amendment": "ÚLTIMA REFORMA: DECRETO 107, P.O. 8/AGO/2025"
+    }
+  },
+  {
+    "url": "https://admiweb.col.gob.mx/archivos_prensa/banco_img/file_69dd1b2db8d43_trabajadores_serviciogobierno28febrero2026.pdf",
+    "title": "Ley de los Trabajadores al Servicio del Gobierno, Ayuntamientos y Organismos Descentralizados del Estado de Colima · reforma 28/02/2026",
+    "jurisdiction": "MX-COL",
+    "type": "ley_estatal",
+    "pdf": true,
+    "required_text": [
+      "LEY DE LOS TRABAJADORES AL SERVICIO DEL GOBIERNO",
+      "ÚLTIMA REFORMA DECRETO No. 250"
+    ],
+    "expected_hash": "cc7982a3c5c0996fa1b92a2b82cf357bbed8cd2600057ef45b7844899d7930e4",
+    "notes": "Compilación de la Dirección de Proceso Legislativo del Congreso publicada por el Gobierno de Colima. Se conserva la copia de 2022 como versión histórica; esta copia no se marca revisada.",
+    "last_amendment": "2026-02-28",
+    "published_date": "1992-01-04",
+    "date_evidence": {
+      "last_amendment": "ÚLTIMA REFORMA DECRETO No. 250, P.O. NÚM. 17, SUPL. 2, 28 DE FEBRERO DE 2026.",
+      "published_date": "Ley publicada en el Periódico Oficial \"EL ESTADO DE COLIMA\" el sábado 4 de enero de 1992."
+    }
+  },
+  {
+    "url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/busquedasleyes/ListadoNvo.cfm",
+    "title": "Jalisco · índice legislativo oficial y referencia a la ley de servidores públicos",
+    "jurisdiction": "MX-JAL",
+    "type": "ficha_oficial",
+    "pdf": false,
+    "required_text": [
+      "Ley para los Servidores Públicos del Estado de Jalisco y sus Municipios",
+      "01/06/2023"
+    ],
+    "expected_hash": "91417fee20b4fee6ca7174cf824a9b16ff3b3f93d9b4c8186ad57703abca0b76",
+    "notes": "La fila de la ley de servidores públicos identifica modificación 01/06/2023, decreto 29199, y enlaza el PDF terminado en -130623.pdf ya archivado. Es evidencia del índice consultado, no afirmación de inexistencia de reformas posteriores.",
+    "index_articles": false
+  }
+]

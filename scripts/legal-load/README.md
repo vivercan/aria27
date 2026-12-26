@@ -147,3 +147,41 @@ fragmento como un intervalo exacto del texto extraído. El cambio no reindexa
 masivamente documentos existentes: la utilidad requiere IDs explícitos y protege
 los registros revisados por personas. Los originales y el texto completo nunca
 se reemplazan con una redacción generada.
+
+## Seguimiento estatal y antecedentes excluidos · 25 de diciembre
+
+`supplemental-procedure-20261225.json` añade los lineamientos CFCRL publicados
+el 17/02/2021, íntegros y con OCR donde corresponde. El manual CFCRL ya archivado,
+página 77, describe el acuse CGCI-01 como documento generado por SINACOL; no es
+un PDF en blanco. Esta observación no certifica que no exista otro formulario.
+
+`supplemental-state-followup-20261225.json` añade dos compilaciones del Congreso
+de Campeche, la de Colima con reforma declarada 28/02/2026 y los índices oficiales
+de Campeche y Jalisco. Se conservan las advertencias de consulta y el alcance
+municipal indicado en la segunda ley de Campeche. El índice de Jalisco enlaza
+la copia de 2023 ya archivada: su antigüedad no permite inventar otra reforma.
+
+`excluded-proposals-20261225.json` usa `catalog_action: evidence_only`: almacena
+el PDF original de una iniciativa CDMX en el bucket privado, con hash y metadatos
+en `fetch_log`, sin crear fuentes, documentos ni artículos del catálogo legal.
+`--resume` no repite el evento de exclusión por URL/hash. No es ley promulgada.
+
+El índice acepta el prefijo `ARTÍCULO` en mayúsculas antes de transitorios
+ordinales. `word-numbered-sources.json` habilita, sólo para la fuente inspeccionada
+de Campeche, números escritos como «Ciento Sesenta Y Tres». No se convierten en
+números arábigos ni se modifica el texto. El reindexador requiere IDs explícitos,
+hash coincidente, reconstrucción literal y ausencia de revisión humana.
+
+```powershell
+$conexion = 'C:/ruta-privada/connection.json'
+python scripts/legal-load/intake.py --sources scripts/legal-load/manifests/supplemental-procedure-20261225.json --only=1 --dry-run
+python scripts/legal-load/intake.py --sources scripts/legal-load/manifests/supplemental-procedure-20261225.json --only=1 --apply --resume --connection-file $conexion --directory ./_local/seguimiento/fase1
+python scripts/legal-load/intake.py --sources scripts/legal-load/manifests/supplemental-state-followup-20261225.json --only=3 --apply --resume --connection-file $conexion --directory ./_local/seguimiento/fase3
+python scripts/legal-load/intake.py --sources scripts/legal-load/manifests/excluded-proposals-20261225.json --only=3 --apply --resume --connection-file $conexion --directory ./_local/seguimiento/antecedentes
+python scripts/legal-load/load.py --only=6 --resume --connection-file $conexion --directory ./_local/seguimiento/verificacion
+```
+
+Se necesita Tesseract con el modelo español (`spa`). Si se instala en un directorio
+privado, definir `$env:TESSDATA_PREFIX = 'C:/ruta/tessdata'`. Los errores de fuente
+y su HTTP conocido se registran; un 503 nunca cuenta como documento descargado.
+La comprobación de originales incluye también los antecedentes excluidos.
