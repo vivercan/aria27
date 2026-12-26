@@ -4,6 +4,38 @@
     "hasta": "2026-12-27",
     "entradas": [
       {
+        "nombre": "Microsprite · Crea y reutiliza paletas propias",
+        "fecha": "2026-12-26",
+        "uso": "Guarda paletas con nombre y reutiliza colores entre dispositivos; la edición por capas con MCP llegó el 23 y el español el 25. Fecha del historial del editor, sin hora.",
+        "url": "https://microsprite.com/changelog",
+        "editor": "Mighil",
+        "version": "0.18.0"
+      },
+      {
+        "nombre": "Chatporteur · Dicta preguntas sobre una cotización ficticia",
+        "fecha": "2026-12-25",
+        "uso": "La versión añade entrada de imagen y dictado local en un Mac Apple Silicon. GitHub: 25 dic 22:28 UTC, 16:28 en Aguascalientes.",
+        "url": "https://github.com/blaneart/chatporteur/releases/tag/v0.3.0",
+        "editor": "blaneart",
+        "version": "0.3.0"
+      },
+      {
+        "nombre": "LobeHub · Guarda una tarea repetida como skill versionada",
+        "fecha": "2026-12-26",
+        "uso": "Conserva hasta 100 versiones por skill; comprueba el comportamiento en un entorno actualizado. GitHub: 26 dic 04:31 UTC, 25 dic 22:31 en Aguascalientes.",
+        "url": "https://github.com/lobehub/lobehub/releases/tag/v2.3.12",
+        "editor": "LobeHub",
+        "version": "2.3.12"
+      },
+      {
+        "nombre": "Things · Recibe pendientes de un agente MCP",
+        "fecha": "2026-12-22",
+        "uso": "Beta pública: crea proyectos y pendientes desde un asistente; la conexión cloud no lee los registros existentes. Fecha oficial sin hora.",
+        "url": "https://culturedcode.com/things/blog/2026/12/hi-there-mcp/",
+        "editor": "Cultured Code",
+        "version": "3.26"
+      },
+      {
         "nombre": "Local RAG · Reúne tus fuentes y pregunta qué cambió esta semana",
         "fecha": "2026-12-25",
         "uso": "Reúne blogs y canales públicos en un lector propio con búsqueda y resúmenes opcionales. Fecha del anuncio en el blog del autor.",

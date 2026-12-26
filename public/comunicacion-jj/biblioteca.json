@@ -100,8 +100,8 @@
       ]
     },
     "licencia": "Apache-2.0",
-    "fechaRevisionOrigen": "2026-12-25",
-    "resultadoRevisionOrigen": "El directorio de origen coincide con la versión conservada en Git."
+    "fechaRevisionOrigen": "2026-12-26",
+    "resultadoRevisionOrigen": "El SKILL.md de origen coincide con el de la versión conservada; no se modificó el ZIP."
   },
   {
     "id": "frontend-slides",
@@ -126,7 +126,7 @@
       ]
     ],
     "scope": "Importación desde PowerPoint. Probamos un título, un plazo en el cuerpo y una tarifa en una tabla.",
-    "votes": 35107,
+    "votes": 35141,
     "date": "2026-12-18",
     "categoria": "Presentaciones y cursos",
     "estudio": {
@@ -150,9 +150,9 @@
       ]
     },
     "licencia": "MIT",
-    "fechaRevisionOrigen": "2026-12-25",
-    "resultadoRevisionOrigen": "El directorio de origen coincide con la versión conservada en Git.",
-    "fechaVotos": "2026-12-25"
+    "fechaRevisionOrigen": "2026-12-26",
+    "resultadoRevisionOrigen": "El SKILL.md de origen coincide con el de la versión conservada; no se modificó el ZIP.",
+    "fechaVotos": "2026-12-26"
   },
   {
     "id": "humanizer",
@@ -177,7 +177,7 @@
       ]
     ],
     "scope": "Una edición siguiendo las instrucciones del skill. Original: “We are thrilled to announce that the unit is expected to arrive at 5 p.m. Please confirm dock 3.” Resultado: “We expect the unit at 5 p.m. Please confirm dock 3.”",
-    "votes": 84344,
+    "votes": 84568,
     "date": "2026-12-18",
     "categoria": "Comunicación y ventas",
     "estudio": {
@@ -197,9 +197,9 @@
       "alcance": "Edición de un aviso en inglés: quitó la introducción de relleno, conservó la llegada estimada a las cinco y la petición de confirmar el andén 3."
     },
     "licencia": "MIT",
-    "fechaRevisionOrigen": "2026-12-25",
-    "resultadoRevisionOrigen": "El origen cambió. La descarga conserva la versión revisada hasta probar las diferencias.",
-    "fechaVotos": "2026-12-25"
+    "fechaRevisionOrigen": "2026-12-26",
+    "resultadoRevisionOrigen": "El SKILL.md de origen difiere de la revisión conservada. Se mantiene el ZIP histórico y su licencia hasta revisar el paquete y probar las diferencias.",
+    "fechaVotos": "2026-12-26"
   },
   {
     "id": "account-plan",
@@ -225,8 +225,8 @@
     "criterioSeleccion": "Selección editorial por su aplicación a ventas y cuentas, resultado utilizable, fuente identificable y permiso de redistribución.",
     "sha256": "c53ea62d614dc08e56afde364963cf46ac5e7d79407af9b58ff87cfd634bf58e",
     "bytes": 13543,
-    "fechaRevisionOrigen": "2026-12-25",
-    "resultadoRevisionOrigen": "El directorio de origen coincide con la versión conservada en Git."
+    "fechaRevisionOrigen": "2026-12-26",
+    "resultadoRevisionOrigen": "El SKILL.md de origen coincide con el de la versión conservada; no se modificó el ZIP."
   },
   {
     "id": "capacity-plan",
@@ -252,8 +252,8 @@
     "criterioSeleccion": "Selección editorial por su aplicación a operaciones y logística, resultado utilizable, fuente identificable y permiso de redistribución.",
     "sha256": "41ee17f78d6c813debc386b32ead76a9db80048a468732595da82baf13e64abb",
     "bytes": 6804,
-    "fechaRevisionOrigen": "2026-12-25",
-    "resultadoRevisionOrigen": "El directorio de origen coincide con la versión conservada en Git."
+    "fechaRevisionOrigen": "2026-12-26",
+    "resultadoRevisionOrigen": "El SKILL.md de origen coincide con el de la versión conservada; no se modificó el ZIP."
   },
   {
     "id": "audit-xls",
@@ -333,8 +333,8 @@
     "criterioSeleccion": "Selección editorial por su aplicación a cursos, video y diseño, resultado utilizable, fuente identificable y permiso de redistribución.",
     "sha256": "e556821d3bce2efa96d18affe9e2fb9a2f72ec1110d2c5cfe23eb25fd7db5ea0",
     "bytes": 30410,
-    "fechaRevisionOrigen": "2026-12-25",
-    "resultadoRevisionOrigen": "El directorio de origen coincide con la versión conservada en Git."
+    "fechaRevisionOrigen": "2026-12-26",
+    "resultadoRevisionOrigen": "El SKILL.md de origen coincide con el de la versión conservada; no se modificó el ZIP."
   },
   {
     "id": "analyze",
@@ -387,8 +387,8 @@
     "criterioSeleccion": "Selección editorial por su aplicación a automatización y agentes, resultado utilizable, fuente identificable y permiso de redistribución.",
     "sha256": "a695c7e156c4565b79aaba97514f8c59faa29988b3637c59bec15a81f4e92b00",
     "bytes": 67105,
-    "fechaRevisionOrigen": "2026-12-25",
-    "resultadoRevisionOrigen": "El directorio de origen coincide con la versión conservada en Git."
+    "fechaRevisionOrigen": "2026-12-26",
+    "resultadoRevisionOrigen": "El SKILL.md de origen coincide con el de la versión conservada; no se modificó el ZIP."
   },
   {
     "id": "architecture",
@@ -414,8 +414,8 @@
     "criterioSeleccion": "Selección editorial por su aplicación a desarrollo de plataformas, resultado utilizable, fuente identificable y permiso de redistribución.",
     "sha256": "44f91e8c6f29bd1a40591ebfd2b2a015de6ed6d398b21c90f7b2e33a1611a090",
     "bytes": 6387,
-    "fechaRevisionOrigen": "2026-12-25",
-    "resultadoRevisionOrigen": "El directorio de origen coincide con la versión conservada en Git."
+    "fechaRevisionOrigen": "2026-12-26",
+    "resultadoRevisionOrigen": "El SKILL.md de origen coincide con el de la versión conservada; no se modificó el ZIP."
   },
   {
     "id": "decision-logger",
@@ -7707,8 +7707,8 @@
     "criterioSeleccion": "Selección editorial por su aplicación a automatización y agentes, resultado utilizable, fuente identificable y permiso de redistribución.",
     "sha256": "dbf008f5e9309ddec0e050d39e3b7555e5335f421baf6cb7158788946b7c466e",
     "bytes": 15795,
-    "fechaRevisionOrigen": "2026-12-24",
-    "resultadoRevisionOrigen": "El directorio de origen coincide con la versión conservada en Git."
+    "fechaRevisionOrigen": "2026-12-26",
+    "resultadoRevisionOrigen": "El SKILL.md de origen coincide con el de la versión conservada; no se modificó el ZIP."
   },
   {
     "id": "code-tour",
