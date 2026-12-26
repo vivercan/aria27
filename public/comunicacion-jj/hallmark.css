@@ -281,3 +281,11 @@ body[data-signal-page="curso"] .player{max-width:760px}
  body:has(#signal-desk) #entries .row:not(:has(>.entry-media,>.thumb,>.signal-mini))>.copy{grid-row:1!important}
  body:has(#signal-desk) #entries .row:not(:has(>.entry-media,>.thumb,>.signal-mini))>.row-actions{grid-row:2!important}
 }
+
+/* El texto y sus acciones permanecen juntos, nunca separados por el tamaño de la miniatura. */
+body:has(#signal-desk) #entries .row .sub{display:block!important;max-height:none!important;overflow:visible!important;-webkit-line-clamp:unset!important}
+@media(min-width:761px){
+ body:has(#signal-desk) #entries .row{grid-template-columns:minmax(180px,min(26%,260px)) minmax(0,1fr);grid-template-rows:min-content 1fr;align-items:start}
+ body:has(#signal-desk) #entries .row>.copy{align-self:start}
+ body:has(#signal-desk) #entries .row>.row-actions{align-self:start}
+}
