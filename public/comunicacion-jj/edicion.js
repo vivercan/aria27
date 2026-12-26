@@ -45,15 +45,15 @@ function row(item,day){
  img.alt="";img.width=680;img.height=380;img.loading="lazy";img.decoding="async";
  const hasImage=asset(m.imagen),hasVideo=asset(m.mp4);
  if(hasImage){img.src=m.imagen;img.alt=m.credito||("Imagen de "+item.nombre);}
- else{
-  const category=norm(item.categoria+" "+item.nombre+" "+item.titulo);
-  const key=/voz|audio|transcri/.test(category)?"voz":/video|audiovisual/.test(category)?"video":/diseno|imagen/.test(category)?"diseno":/modelo/.test(category)?"modelos":/desarrollo|codigo/.test(category)?"codigo":/automat|agente/.test(category)?"agentes":"productividad";
-  img.src="medios/editorial-"+key+".webp";
- }
+
+ const tile=el(hasVideo?"span":"a",null,"source-tile");
+ if(!hasVideo&&safeUrl(item.url)){tile.href=item.url;tile.target="_blank";tile.rel="noopener noreferrer";}
+ let site=item.nombre;try{site=new URL(item.url).hostname.replace(/^www\./,"")}catch{}
+ tile.append(el("span","FUENTE ORIGINAL"),el("strong",site),el("small",hasVideo?"Ver cápsula":"Consultar publicación ↗"));
  if(hasVideo){
   const preview=el("button",null,"signal-mini");preview.type="button";preview.setAttribute("aria-label","Reproducir video de "+item.nombre);
   const play=el("span","▶","signal-mini-play");play.setAttribute("aria-hidden","true");
-  preview.append(img,play,el("span","Video en español","signal-mini-tag"));fig.append(preview);
+  preview.append(hasImage?img:tile,play,el("span","Video en español","signal-mini-tag"));fig.append(preview);
   preview.addEventListener("click",()=>{
     const player=el("video");player.controls=true;player.playsInline=true;player.preload="none";player.src=m.mp4;
     if(hasImage)player.poster=m.imagen;
@@ -61,10 +61,10 @@ function row(item,day){
     if(asset(m.subtitulos)){const t=el("track");t.kind="captions";t.srclang="es";t.label="Español";t.src=m.subtitulos;player.append(t);}
     preview.replaceWith(player);player.focus();player.play().catch(()=>{});
   },{once:true});
- }else fig.append(img);
+ }else fig.append(hasImage?img:tile);
  const caption=el("figcaption");
  if(hasImage&&safeUrl(m.imagenFuente))caption.append(link(m.credito||"Imagen del editor",m.imagenFuente));
- else caption.textContent=hasImage?(m.credito||"Imagen de referencia"):"Ilustración editorial con IA · Comunicación JJ";
+ else caption.textContent=hasImage?(m.credito||"Imagen de referencia"):"Sin captura documental verificada.";
  fig.append(caption);r.append(fig);
  const btn=el("button",item.titulo,"title");btn.onclick=()=>openItem(item,day);
  const meta=el("div",null,"entry-meta");meta.append(el("span",item.nombre,"entry-name"));

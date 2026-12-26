@@ -79,7 +79,7 @@ function validar(rows) {
 let recursos = {};
 function audiovisual(h) {
   const m = recursos[h.id] || h.multimedia;
-  if (!m) return '';
+  if (!m || !m.imagen) return '<figure class="medio"><a class="source-tile" href="'+esc(h.url)+'" target="_blank" rel="noopener noreferrer"><span>FUENTE ORIGINAL</span><strong>'+esc(h.editor)+'</strong><small>Consultar publicación ↗</small></a><figcaption>Sin captura documental verificada.</figcaption></figure>';
   const img = esc(m.imagen), nombre = esc(h.nombre);
   const miniatura = '<img src="'+img+'" width="640" height="360" loading="lazy" decoding="async" alt="'+esc(m.credito)+'">';
   const portada = m.mp4
@@ -112,7 +112,7 @@ function ficha(h) {
   const n = h.novedad,
     guardada = favoritos.has(h.id);
   return (
-    '<article id="herr-'+esc(h.id)+'">'+audiovisual(h)+'<div class="datos"><small>' +
+    '<article id="herr-'+esc(h.id)+'">'+audiovisual(h)+'<div class="dusk-tool-body"><div class="datos"><small>' +
     esc(h.tipo) +
     "</small><span>" +
     esc(h.editor) +
@@ -142,7 +142,7 @@ function ficha(h) {
     guardada +
     '">' +
     (guardada ? "✓ Me sirve" : "Me sirve") +
-    "</button></div></article>"
+    "</button></div></div></article>"
   );
 }
 function render() {

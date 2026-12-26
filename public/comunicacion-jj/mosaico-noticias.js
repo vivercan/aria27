@@ -19,8 +19,10 @@
    if(media.matches("video,iframe"))fig.classList.add("news-video");
    fig.append(media,make("figcaption",null,media.matches("video,iframe")?"Video de la noticia":"Imagen de la noticia"));
   }else{
-   const picture=make("img");picture.alt="";picture.loading="lazy";picture.decoding="async";picture.width=680;picture.height=380;picture.src="medios/editorial-"+fallback(article,topics[0])+".webp";
-   fig.append(picture,make("figcaption",null,"Ilustración editorial con IA · Comunicación JJ"));
+   const tile=make("a","source-tile");tile.href=href?.href||"#"+article.id;tile.target="_blank";tile.rel="noopener noreferrer";
+   let site="Publicación original";try{site=new URL(tile.href).hostname.replace(/^www\./,"")}catch{}
+   tile.append(make("span",null,"FUENTE ORIGINAL"),make("strong",null,site),make("small",null,"Consultar publicación ↗"));
+   fig.classList.add("news-source-tile");fig.append(tile,make("figcaption",null,"Sin captura documental verificada."));
   }
   meta.append(make("span",null,topics.slice(0,2).map(t=>labels[t]||t).join(" · ")));if(date)meta.append(date);
   const intro=make("div","news-intro");if(first)intro.append(first);
@@ -50,4 +52,17 @@ for(const article of document.querySelectorAll("#titulares article.news-card")){
  play.addEventListener("click",()=>video.play().catch(()=>{}));
  video.addEventListener("play",()=>{play.hidden=true;});
  video.addEventListener("ended",()=>{play.hidden=false;});
+}
+
+// Las nuevas altas sin imagen documental no muestran ilustraciones genéricas.
+for(const article of document.querySelectorAll("#titulares article.news-card")){
+ const fig=article.querySelector(".news-visual"),img=fig?.querySelector("img[src^='medios/editorial-']");
+ if(!img||fig.querySelector("video,iframe"))continue;
+ const source=article.querySelector(".news-source,a[href^='https://']");if(!source)continue;
+ const tile=document.createElement("a");tile.className="source-tile";tile.href=source.href;tile.target="_blank";tile.rel="noopener noreferrer";
+ const label=document.createElement("span");label.textContent="FUENTE ORIGINAL";
+ const name=document.createElement("strong");name.textContent=new URL(source.href).hostname.replace(/^www\./,"");
+ const action=document.createElement("small");action.textContent="Consultar publicación ↗";
+ const credit=document.createElement("figcaption");credit.textContent="Sin captura documental verificada.";
+ tile.append(label,name,action);fig.classList.add("news-source-tile");fig.replaceChildren(tile,credit);
 }
