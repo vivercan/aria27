@@ -40,58 +40,42 @@ function openItem(item,day){
   byId("detail").showModal();
 }
 function row(item,day){
-  const r=el("article",null,"row"),m=media[item.id],copy=el("div",null,"copy");
-  let preview;
-  if(asset(m?.imagen)){
-    const img=el("img",null,"thumb");img.alt="";img.width=240;img.height=135;img.loading="lazy";img.decoding="async";img.src=m.imagen;
-    if(asset(m.mp4)){
-      preview=el("button",null,"signal-mini");preview.type="button";preview.setAttribute("aria-label","Reproducir video de "+item.nombre);preview.setAttribute("aria-expanded","false");
-      const play=el("span","▶","signal-mini-play");play.setAttribute("aria-hidden","true");
-      preview.append(img,play,el("span","Video en español","signal-mini-tag"));r.append(preview);
-    }else r.append(img);
-  }else{
-    const fig=el("figure",null,"entry-editorial");
-    const img=el("img",null,"thumb");img.alt="";img.width=680;img.height=380;img.loading="lazy";img.decoding="async";
-    const category=norm(item.categoria+" "+item.nombre+" "+item.titulo);
-    const key=/voz|audio|transcri/.test(category)?"voz":/video|audiovisual/.test(category)?"video":/diseno|imagen/.test(category)?"diseno":/modelo/.test(category)?"modelos":/desarrollo|codigo/.test(category)?"codigo":/automat|agente/.test(category)?"agentes":"productividad";
-    img.src="medios/editorial-"+key+".webp";fig.append(img,el("figcaption","Ilustración editorial con IA · Comunicación JJ"));r.append(fig);
-  }
-  const btn=el("button",item.titulo,"title");btn.onclick=()=>openItem(item,day);
-  const meta=el("div",null,"entry-meta");
-  meta.append(el("span",item.nombre,"entry-name"));
-  if(archive){
-    const badge=el("span",item.nivel+" · "+(niveles[item.nivel]||"Sin nivel"),"entry-level");
-    badge.dataset.level=item.nivel;meta.append(badge);
-  }
-  copy.append(btn,meta,el("p",item.breve||item.resuelve,"sub"));r.append(copy);
-  if (asset(m?.mp4)) {
-    const panel = el("details"), toggle = el("summary", "Ver video en español");
-    const player = el("video");
-    player.controls = true;
-    player.playsInline = true;
-    player.preload = "none";
-    player.src = m.mp4;
-    if (asset(m.imagen)) player.poster = m.imagen;
-    if (asset(m.subtitulos)) {
-      const captions = el("track");
-      captions.kind = "captions";
-      captions.srclang = "es";
-      captions.label = "Español";
-      captions.src = m.subtitulos;
-      player.append(captions);
-    }
-    panel.append(toggle, player, el("p", m.titulo, "sub"));
-    if (safeUrl(m.imagenFuente)) panel.append(link(m.credito || "Fuente de la imagen", m.imagenFuente));
+ const r=el("article",null,"row"),m=media[item.id]||{},copy=el("div",null,"copy");
+ const fig=el("figure",null,"entry-media"),img=el("img",null,"thumb");
+ img.alt="";img.width=680;img.height=380;img.loading="lazy";img.decoding="async";
+ const hasImage=asset(m.imagen),hasVideo=asset(m.mp4);
+ if(hasImage){img.src=m.imagen;img.alt=m.credito||("Imagen de "+item.nombre);}
+ else{
+  const category=norm(item.categoria+" "+item.nombre+" "+item.titulo);
+  const key=/voz|audio|transcri/.test(category)?"voz":/video|audiovisual/.test(category)?"video":/diseno|imagen/.test(category)?"diseno":/modelo/.test(category)?"modelos":/desarrollo|codigo/.test(category)?"codigo":/automat|agente/.test(category)?"agentes":"productividad";
+  img.src="medios/editorial-"+key+".webp";
+ }
+ if(hasVideo){
+  const preview=el("button",null,"signal-mini");preview.type="button";preview.setAttribute("aria-label","Reproducir video de "+item.nombre);
+  const play=el("span","▶","signal-mini-play");play.setAttribute("aria-hidden","true");
+  preview.append(img,play,el("span","Video en español","signal-mini-tag"));fig.append(preview);
+  preview.addEventListener("click",()=>{
+    const player=el("video");player.controls=true;player.playsInline=true;player.preload="none";player.src=m.mp4;
+    if(hasImage)player.poster=m.imagen;
     player.setAttribute("aria-label",m.titulo||("Video de "+item.nombre));
-    panel.addEventListener("toggle", () => {if(preview)preview.setAttribute("aria-expanded",String(panel.open));if(!panel.open)player.pause();});
-    if(preview)preview.addEventListener("click",()=>{panel.open=true;player.play().catch(()=>{});});
-    copy.append(panel);
-  }
-  const actions=el("div",null,"row-actions");
-  if(asset(item.zip)){const a=link("Descargar ZIP ↓",item.zip);a.className="actions";a.download="";actions.append(a);}
-  const b=el("button","Ver ficha","tiny");b.setAttribute("aria-label","Ver ficha: "+item.nombre);b.onclick=btn.onclick;actions.append(b);
-  if(safeUrl(item.url)){const source=link("Fuente oficial",item.url);source.className="source-link";actions.append(source);}
-  r.append(actions);return r;
+    if(asset(m.subtitulos)){const t=el("track");t.kind="captions";t.srclang="es";t.label="Español";t.src=m.subtitulos;player.append(t);}
+    preview.replaceWith(player);player.focus();player.play().catch(()=>{});
+  },{once:true});
+ }else fig.append(img);
+ const caption=el("figcaption");
+ if(hasImage&&safeUrl(m.imagenFuente))caption.append(link(m.credito||"Imagen del editor",m.imagenFuente));
+ else caption.textContent=hasImage?(m.credito||"Imagen de referencia"):"Ilustración editorial con IA · Comunicación JJ";
+ fig.append(caption);r.append(fig);
+ const btn=el("button",item.titulo,"title");btn.onclick=()=>openItem(item,day);
+ const meta=el("div",null,"entry-meta");meta.append(el("span",item.nombre,"entry-name"));
+ if(archive){const badge=el("span",item.nivel+" · "+(niveles[item.nivel]||"Sin nivel"),"entry-level");badge.dataset.level=item.nivel;meta.append(badge);}
+ copy.append(btn,meta,el("p",item.breve||item.resuelve,"sub"));r.append(copy);
+ if(hasVideo&&m.titulo)copy.append(el("p",m.titulo,"video-caption"));
+ const actions=el("div",null,"row-actions");
+ if(asset(item.zip)){const a=link("Descargar ZIP ↓",item.zip);a.className="actions";a.download="";actions.append(a);}
+ const b=el("button","Ver ficha","tiny");b.setAttribute("aria-label","Ver ficha: "+item.nombre);b.onclick=btn.onclick;actions.append(b);
+ if(safeUrl(item.url)){const source=link("Fuente oficial",item.url);source.className="source-link";actions.append(source);}
+ r.append(actions);return r;
 }
 function render(){
  const allDays=date==="all", day=editions.find(d=>d.fecha===date);
