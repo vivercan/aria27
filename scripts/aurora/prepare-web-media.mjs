@@ -6,15 +6,20 @@ import { brotliDecompressSync } from "node:zlib";
 
 // Store the repeated video compactly in Git; deploy a normal, seekable MP4.
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const target = join(root, "public/aurora-rh/nature-loop-5min.mp4");
-const expected = "62b43a529eb8306ceff07a0a3f6265ac3b1d4470b4a493edfe2f02ee061a795b";
+const videos = [
+  ["nature-loop-5min.mp4", "62b43a529eb8306ceff07a0a3f6265ac3b1d4470b4a493edfe2f02ee061a795b"],
+  ["hummingbird-loop-5min.mp4", "6692fad5964b3907940abf52faf709907b2ba95a7c7499a716f694b1a1350a4e"],
+];
 const digest = value => createHash("sha256").update(value).digest("hex");
 
-if (!existsSync(target) || digest(readFileSync(target)) !== expected) {
-  const content = brotliDecompressSync(readFileSync(join(root, "assets/aurora/nature-loop-5min.mp4.br")));
-  if (digest(content) !== expected) throw new Error("Aurora: la integridad del video no coincide.");
-  mkdirSync(dirname(target), { recursive: true });
-  writeFileSync(target + ".tmp", content);
-  renameSync(target + ".tmp", target);
+for (const [filename, expected] of videos) {
+  const target = join(root, "public/aurora-rh", filename);
+  if (!existsSync(target) || digest(readFileSync(target)) !== expected) {
+    const content = brotliDecompressSync(readFileSync(join(root, "assets/aurora", filename + ".br")));
+    if (digest(content) !== expected) throw new Error("Aurora: la integridad del video no coincide: " + filename);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target + ".tmp", content);
+    renameSync(target + ".tmp", target);
+  }
 }
-console.log("Aurora: video de cinco minutos preparado y verificado.");
+console.log("Aurora: videos de cinco minutos preparados y verificados.");

@@ -2,8 +2,10 @@
 
 import { useEffect, useRef } from "react";
 
-/** Decorative, silent nature footage, confined to the home hero. */
-export default function AuroraNatureVideo() {
+/** Silent decorative footage, confined to the selected nature panel. */
+export default function AuroraNatureVideo({kind="landscape"}:{kind?:"landscape"|"hummingbird"}) {
+  const src=kind==="hummingbird"?"/aurora-rh/hummingbird-loop-5min.mp4":"/aurora-rh/nature-loop-5min.mp4";
+  const poster=kind==="hummingbird"?"/aurora-rh/hummingbird-poster.jpg":"/aurora-rh/nature-poster.jpg";
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const element = video.current;
@@ -14,7 +16,7 @@ export default function AuroraNatureVideo() {
     const synchronize = () => {
       enabled = !reducedMotion.matches && !connection?.saveData && document.visibilityState === "visible";
       if (!enabled) { element.pause(); return; }
-      if (!element.getAttribute("src")) element.src = "/aurora-rh/nature-loop-5min.mp4";
+      if (element.getAttribute("src") !== src) element.src = src;
       void element.play().then(() => { if (!enabled) element.pause(); }).catch(() => {});
     };
     synchronize();
@@ -26,8 +28,8 @@ export default function AuroraNatureVideo() {
       reducedMotion.removeEventListener("change", synchronize);
       document.removeEventListener("visibilitychange", synchronize);
     };
-  }, []);
-  return <video ref={video} className="aur-nature-video" poster="/aurora-rh/nature-poster.jpg"
+  }, [src]);
+  return <video ref={video} className={"aur-nature-video"+(kind==="hummingbird"?" aur-entry-video":"")} poster={poster}
     muted autoPlay loop playsInline preload="none" disablePictureInPicture
     aria-hidden="true" tabIndex={-1} />;
 }

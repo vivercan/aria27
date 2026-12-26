@@ -8,6 +8,7 @@ import {RESOURCES,schemas,csvCell,overtime,type Resource} from "@/lib/aurora/sch
 import {SOURCES} from "@/lib/aurora/sources";
 import AuroraLogin from "./AuroraLogin";
 import AuroraHome from "./AuroraHome";
+import AuroraNatureVideo from "./AuroraNatureVideo";
 import AuroraSettings, {type WorkspaceResponse} from "./AuroraSettings";
 import AuroraTemplates from "./AuroraTemplates";
 import AuroraProtocol from "./AuroraProtocol";
@@ -117,7 +118,9 @@ export default function AuroraApp({initialPage="home"}:{initialPage?:"home"|"bio
   <header className="aur-top"><Brand/><span className="aur-entry-header-note">Tu espacio de Recursos Humanos</span><AuroraInstallButton pwa={pwa}/></header>
   <main className="aur-auth">
    <section className="aur-entry-story" aria-labelledby="aur-entry-title">
-    <div className="aur-entry-bird" aria-hidden="true"><Image unoptimized src="/aurora-rh/colibri.png" alt="" width={240} height={207} priority/></div>
+    <AuroraNatureVideo kind="hummingbird"/>
+    <div className="aur-entry-shade" aria-hidden="true"/>
+    <div className="aur-entry-copy">
     <div className="aur-eyebrow">PERSONAS · TIEMPO · RESPALDO</div>
     <h1 id="aur-entry-title">El talento<br/><span>toma vuelo.</span></h1>
     <p className="aur-entry-description">La decisión toma forma.<br/> Del primer contacto al último acuerdo.</p>
@@ -125,6 +128,7 @@ export default function AuroraApp({initialPage="home"}:{initialPage?:"home"|"bio
      <div><Search size={22}/><span>Talento<small>Hay puestos por cubrir.<br/>Y talento por descubrir.</small></span></div>
      <div><Clock size={22}/><span>Tiempo<small>Que el tiempo cuente.<br/>Sin perder la cuenta.</small></span></div>
      <div><FolderOpen size={22}/><span>Respaldo<small>Menos papeles sueltos.<br/>Más asuntos en regla.</small></span></div>
+    </div>
     </div>
    </section>
    <section className="aur-entry-access" aria-labelledby="aur-access-title">

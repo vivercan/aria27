@@ -54,7 +54,7 @@
 .aur-entry-header-note { color:#b1c0c0; }
 .aur-entry-access { background:#242d30; border-color:#536165; }
 .aur-entry-story h1 span { color:#d5e4df; }
-.aur-entry-story>.aur-eyebrow { color:#becfce; }
+.aur-entry-copy>.aur-eyebrow { color:#becfce; }
 .aur-auth .aur-entry-description { color:#c2cecb; }
 .aur-entry-topics { border-color:#63757166; }
 .aur-entry-topics svg { color:#c0d3ce; }
@@ -68,10 +68,15 @@
 .aur-install-guide { background:#242d30; border-color:#687c7b; }
 .aur-install-guide .aur-dialog-head { background:#303e42; border-color:#687c7b; }
 .aur-install-update,.aur-update-status { background:#344749; border-color:#708783; }
+/* A single wildlife recording fills the panel; no floating logo over the footage. */
+.aur-entry-story { align-self:stretch; display:flex; flex-direction:column; justify-content:flex-end; min-height:300px; padding:24px; border-radius:20px; overflow:hidden; background:#414a42; }
+.aur-entry-video { object-position:42% center; }
+.aur-entry-shade { position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,#151a1b00 8%,#151a1b12 30%,#151a1bbb 65%,#151a1bf5 100%); }
+.aur-entry-copy { position:relative; z-index:2; }
+.aur-entry-copy>.aur-eyebrow { padding-right:0; }
 @media(min-width:901px) {
-  .aur-entry-story { align-self:stretch; display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(28px,3vw,48px); min-height:490px; border-radius:20px; overflow:hidden; background-image:linear-gradient(180deg,#0c1b2210 0%,#11202666 30%,#0e1a21f0 82%),url('/aurora-rh/nature-covers.webp'); background-size:100% 100%,200% 200%; background-position:center,left top; }
-  .aur-entry-bird { top:24px; right:26px; width:120px; z-index:0; }
-  .aur-entry-story>.aur-eyebrow { position:relative; color:#e0e9de; }
+  .aur-entry-story { padding:clamp(28px,3vw,48px); min-height:490px; }
+  .aur-entry-copy>.aur-eyebrow { position:relative; color:#e0e9de; }
   .aur-entry-story h1 { font-size:clamp(48px,5.2vw,78px); text-shadow:0 3px 20px #0e1c2266; }
   .aur-auth .aur-entry-description { color:#e0e7df; margin:20px 0 26px; }
   .aur-entry-topics { position:relative; }
