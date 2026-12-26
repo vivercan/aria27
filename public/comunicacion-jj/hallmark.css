@@ -267,3 +267,17 @@ body[data-signal-page="curso"] .player{max-width:760px}
  body:has(#signal-desk) #desk-tools .desk-tool-cover{width:90px}
  .archive-preview{width:min(100%,460px)}
 }
+
+/* Filas explícitas: evita que el visual abarque el texto en pantallas estrechas. */
+@media(min-width:761px){
+ body:has(#signal-desk) #entries .row>.copy{align-self:end}
+ body:has(#signal-desk) #entries .row>.row-actions{align-self:start}
+}
+@media(max-width:760px){
+ body:has(#signal-desk) #entries .row{display:grid;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;gap:0!important;min-height:0;height:auto}
+ body:has(#signal-desk) #entries .row>.entry-media,body:has(#signal-desk) #entries .row>.thumb,body:has(#signal-desk) #entries .row>.signal-mini{grid-column:1!important;grid-row:1!important;position:relative;align-self:start;margin:10px!important;width:calc(100% - 20px)!important;max-width:none}
+ body:has(#signal-desk) #entries .row>.copy{grid-column:1!important;grid-row:2!important;position:relative;align-self:start;padding:10px 12px 5px!important;min-width:0}
+ body:has(#signal-desk) #entries .row>.row-actions{grid-column:1!important;grid-row:3!important;position:relative;align-self:start;margin:0;padding:7px 12px 12px;flex-wrap:wrap}
+ body:has(#signal-desk) #entries .row:not(:has(>.entry-media,>.thumb,>.signal-mini))>.copy{grid-row:1!important}
+ body:has(#signal-desk) #entries .row:not(:has(>.entry-media,>.thumb,>.signal-mini))>.row-actions{grid-row:2!important}
+}
