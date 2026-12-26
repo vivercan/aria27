@@ -26,7 +26,7 @@ export default function AuroraLogin({ onSuccess }: { onSuccess: () => Promise<vo
     } catch (err) { setError(err instanceof Error ? err.message : "No se pudo conectar. Intenta nuevamente."); }
     finally { setBusy(false); }
   };
-  return <form className="aur-access-form" onSubmit={submit}>
+  return <form className="aur-access-form" onSubmit={submit} aria-busy={busy}>
     <label className="aur-field">Usuario<input autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required maxLength={60} value={username} onChange={e => setUsername(e.target.value)} disabled={busy} placeholder="Tu usuario" /></label>
     <label className="aur-field">Contraseña<span className="aur-password-field"><input type={visible ? "text" : "password"} autoComplete="current-password" required maxLength={256} value={password} onChange={e => setPassword(e.target.value)} disabled={busy} placeholder="Tu contraseña" /><button type="button" className="aur-password-toggle" aria-label={visible ? "Ocultar contraseña" : "Mostrar contraseña"} onClick={() => setVisible(v => !v)}>{visible ? <EyeOff size={20} /> : <Eye size={20} />}</button></span></label>
     {error && <div className="aur-banner error" role="alert">{error}</div>}

@@ -1,0 +1,92 @@
+/* Calm stone, warm paper and soft blue-gray. Nature supplies the color. */
+.aurora { --a-bg:#131718; --a-panel:#1c2123; --a-raised:#272e30; --a-border:#41494b; --a-muted:#b7bfbe; --a-blue:#cedad8; background:#131718; color:#f1f0e9; }
+.aur-top { background:#131718; border-color:#30383a; }
+.aur-side { background:#1a1f20; }
+.aur-main { background:linear-gradient(180deg,#303b3f 0,#222a2d 200px,#1a2022 510px); scrollbar-color:#626d70 transparent; }
+.aur-pinned-home,.aur-pinned-home.active { background:#364246; color:#f1f0e9; }
+.aur-nav button.active { background:#344044; color:#fff; }
+.aur-nav button:hover { background:#2b3437; }
+.aur-side-label,.aur-side-footer .aur-outline { color:#adb6b5; }
+.aur-nav-art { background:#3b4b4b; color:#e0e7e2; box-shadow:none; }
+.nav-candidates,.nav-evaluations { background:#465b56; }
+.nav-people,.nav-templates { background:#726252; }
+.nav-time_entries,.nav-documents { background:#506367; }
+.nav-cases,.nav-updates { background:#7c735f; }
+.nav-library,.nav-settings { background:#52615a; }
+.nav-biometrics { background:#666477; }
+.aur-global-search,.aur-header-home { background:#282f31; border-color:#41494b; }
+.aur-avatar { background:#d1dcda; color:#243439; }
+.aur-top .aur-quick-case { background:#3c4035; color:#e2e4ce; border-color:#626655; }
+.aur-primary,.aur-primary.blue { background:#dee5dd; color:#24342d; }
+.aur-primary:hover { background:#f0f1e8; }
+.aur-secondary { background:#354145; border-color:#526064; }
+.aur-eyebrow { color:#c4d1cf; }
+.aur-select,.aur-field input,.aur-field textarea,.aur-field select,.aur-search { background:#242d30; border-color:#515d60; }
+.aur-panel,.aur-template-card,.aur-doc-row,.aur-table-wrap { background:#222b2e; border-color:#475356; }
+.aur-dialog,.aur-dialog-head { background:#242d30; border-color:#57666a; }
+.aur-dialog-head { background:#303b3f; }
+.aur-callout,.aur-form-note { background:#303e40; border-color:#536264; }
+.aur-mobile-nav { background:#1a2124f7; border-color:#485558; }
+.aur-mobile-nav button.active { color:#d8e4df; }
+.aur-mobile-select { background:#303d41; border-color:#526266; }
+.aur-overview-heading,.aur-overview-heading time { color:#c1cbc9; }
+.aur-overview-dot { background:#c3d8cb; box-shadow:none; }
+.aur-stats-shelf { background:#242d30; border-color:#4b595d; }
+.aur-overview-stats button { border-color:#58676a66; }
+.aur-overview-stats span { color:#c1cdcb; }
+.aur-overview-stats strong { color:#f1f0e9; }
+.aur-overview-stats svg { color:#bdcdcb; }
+.aur-album-cover { background-image:url('/aurora-rh/nature-covers.webp'); }
+.aur-album-open { background:#e0e6da; color:#30443c; }
+.aur-album-card:hover .aur-album-open { background:#f3f2e8; }
+.aur-album-caption,.aur-home-tip { color:#c4ceca; }
+.aur-home-tip small { color:#bdcecc; }
+.aur-overview-actions { border-color:#53606366; }
+.aur-flight-hero--nature { isolation:isolate; min-height:230px; height:clamp(230px,27vh,270px); background:#29363d; border-color:#64706d; }
+.aur-nature-video { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:center 52%; z-index:0; pointer-events:none; }
+.aur-nature-shade { position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,#0c1723d9 0%,#15232b96 49%,#17252c21 100%); pointer-events:none; }
+.aur-flight-hero--nature .aur-flight-copy { position:relative; width:90%; z-index:2; animation:none; }
+.aur-flight-hero--nature .aur-flight-copy h1 { color:#f8f7f0; text-shadow:0 2px 14px #06101455; }
+.aur-flight-hero--nature .aur-flight-copy p { color:#e1e7e4; max-width:78%; }
+.aur-flight-hero--nature .aur-flight-topic { color:#e4ebe7; }
+.aur-flight-hero--nature .aur-flight-topic>span { background:#d6e3da; }
+.aurora.aur-login-layout { background:radial-gradient(ellipse at 15% 22%,#566c7330,transparent 65%),#171c1e; }
+.aur-entry-header-note { color:#b1c0c0; }
+.aur-entry-access { background:#242d30; border-color:#536165; }
+.aur-entry-story h1 span { color:#d5e4df; }
+.aur-entry-copy>.aur-eyebrow { color:#becfce; }
+.aur-auth .aur-entry-description { color:#c2cecb; }
+.aur-entry-topics { border-color:#63757166; }
+.aur-entry-topics svg { color:#c0d3ce; }
+.aur-entry-topics small { color:#b4c4be; }
+.aur-entry-access>.aur-eyebrow { color:#c0cfcb; }
+.aur-auth .aur-entry-access-intro { color:#bbc7c5; }
+.aur-auth .aur-entry-device-note { color:#d3ddd7; }
+.aur-entry-device-note span { color:#a4b5b1; }
+.aurora .aur-install-button { border-color:#687c7b; color:#e0e9e3; }
+.aur-installed { color:#cfddd6; }
+.aur-install-guide { background:#242d30; border-color:#687c7b; }
+.aur-install-guide .aur-dialog-head { background:#303e42; border-color:#687c7b; }
+.aur-install-update,.aur-update-status { background:#344749; border-color:#708783; }
+/* A single wildlife recording fills the panel; no floating logo over the footage. */
+.aur-entry-story { align-self:stretch; display:flex; flex-direction:column; justify-content:flex-end; min-height:300px; padding:24px; border-radius:20px; overflow:hidden; background:#414a42; }
+.aur-entry-video { object-position:42% center; }
+.aur-entry-shade { position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,#151a1b00 8%,#151a1b12 30%,#151a1bbb 65%,#151a1bf5 100%); }
+.aur-entry-copy { position:relative; z-index:2; }
+.aur-entry-copy>.aur-eyebrow { padding-right:0; }
+@media(min-width:901px) {
+  .aur-entry-story { padding:clamp(28px,3vw,48px); min-height:490px; }
+  .aur-entry-copy>.aur-eyebrow { position:relative; color:#e0e9de; }
+  .aur-entry-story h1 { font-size:clamp(48px,5.2vw,78px); text-shadow:0 3px 20px #0e1c2266; }
+  .aur-auth .aur-entry-description { color:#e0e7df; margin:20px 0 26px; }
+  .aur-entry-topics { position:relative; }
+  .aur-entry-topics small { color:#cbd6ce; }
+  .aur-login-layout>.aur-auth { gap:clamp(24px,3vw,52px); grid-template-columns:minmax(0,1.35fr) minmax(340px,.85fr); }
+}
+@media(max-width:700px) {
+  .aur-flight-hero--nature { height:auto; }
+  .aur-flight-hero--nature .aur-flight-copy { width:100%; }
+  .aur-flight-hero--nature .aur-flight-copy p { max-width:100%; }
+  .aur-nature-shade { background:linear-gradient(90deg,#0c1723dc,#15232ba6 70%,#17252c66); }
+  .aur-stats-shelf { background:none; border:0; }
+}

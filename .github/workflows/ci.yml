@@ -48,4 +48,4 @@ jobs:
 
       - name: Build dry-run (parser + bundler check)
         # Espejo lo mas cercano posible al build de Vercel. Si esto pasa, Vercel pasa.
-        run: npx next build || (echo "::error::Vercel build fallaria. Revisar errores arriba." && exit 1)
+        run: npm run build || (echo "::error::Vercel build fallaria. Revisar errores arriba." && exit 1)

@@ -69,3 +69,10 @@ ARIA27_EXTRACCION_TOTAL.txt
 
 # Supabase CLI local state
 supabase/.temp/
+
+# Prepared from the compact, checksum-verified source during install/build.
+/public/aurora-rh/nature-loop-5min.mp4
+/public/aurora-rh/nature-loop-5min.mp4.tmp
+
+/public/aurora-rh/hummingbird-loop-5min.mp4
+/public/aurora-rh/hummingbird-loop-5min.mp4.tmp
