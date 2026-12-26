@@ -66,3 +66,19 @@ for(const article of document.querySelectorAll("#titulares article.news-card")){
  const credit=document.createElement("figcaption");credit.textContent="Sin captura documental verificada.";
  tile.append(label,name,action);fig.classList.add("news-source-tile");fig.replaceChildren(tile,credit);
 }
+
+/* Lectura primero: una portada o titular debe abrir el resumen local en español.
+   El enlace del editor conserva su propósito como evidencia al final de la noticia. */
+(()=> {
+ const openStory=(s,scroll=false)=>{const detail=s.querySelector("details.news-details");if(detail){detail.open=true;if(scroll)s.scrollIntoView({block:"start"});}};
+ for(const s of document.querySelectorAll("#titulares article[id]")){
+  const detail=s.querySelector("details.news-details"),head=s.querySelector("h2"),full=detail?.querySelector(".news-full"),actions=s.querySelector(".news-actions");
+  if(!detail||!head)continue;
+  const summary=detail.querySelector("summary");if(summary)summary.textContent="Leer resumen completo en español";
+  if(full&&actions){actions.querySelectorAll("a").forEach(a=>{a.textContent="Fuente original ↗";a.target="_blank";a.rel="noopener noreferrer";});full.append(actions);}
+  const headingLink=document.createElement("a");headingLink.href="#"+s.id;headingLink.textContent=head.textContent;headingLink.style.color="inherit";headingLink.addEventListener("click",e=>{e.preventDefault();openStory(s);});head.replaceChildren(headingLink);
+  for(const a of s.querySelectorAll("figure.news-visual > a")){if(a.querySelector("video,iframe"))continue;a.href="#"+s.id;a.removeAttribute("target");a.removeAttribute("rel");a.setAttribute("aria-label","Leer en español: "+head.textContent);const label=a.querySelector("small");if(label)label.textContent="Leer resumen en español";a.addEventListener("click",e=>{e.preventDefault();openStory(s);});}
+ }
+ function openHash(){let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return}const s=document.getElementById(id);if(s?.matches("#titulares article"))openStory(s,true);}
+ window.addEventListener("hashchange",openHash);openHash();
+})();
