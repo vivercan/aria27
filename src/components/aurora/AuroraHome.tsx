@@ -21,10 +21,10 @@ const messages = [
   { topic: "DOCUMENTACIÓN", lines: ["Las palabras cuentan.", "Los documentos también."], detail: "Conserva el contexto y la evidencia de cada etapa de la relación laboral." },
 ];
 const shortcuts = [
-  { page: "candidates", label: "CONTRATACIÓN", lines: ["Buscar", "candidato"], detail: "Que el puesto le quede.", icon: Search, tone: "cobalt" },
-  { page: "people", label: "MI EQUIPO", lines: ["Abrir", "expediente"], detail: "Cada historia, en su lugar.", icon: Users, tone: "ice" },
-  { page: "time_entries", label: "TIEMPO", lines: ["Registrar", "jornada"], detail: "Que no se te vaya el tiempo.", icon: Clock, tone: "mint" },
-  { page: "cases", label: "SEGUIMIENTO", lines: ["Atender", "un caso"], detail: "Del pendiente al punto final.", icon: CircleAlert, tone: "sand" },
+  { page: "candidates", label: "CONTRATACIÓN", lines: ["Buscar", "candidato"], detail: "Talento para echar raíces.", icon: Search, tone: "cobalt" },
+  { page: "people", label: "MI EQUIPO", lines: ["Abrir", "expediente"], detail: "Cada trayectoria deja huella.", icon: Users, tone: "ice" },
+  { page: "time_entries", label: "TIEMPO", lines: ["Registrar", "jornada"], detail: "Que cada hora cuente.", icon: Clock, tone: "mint" },
+  { page: "cases", label: "SEGUIMIENTO", lines: ["Atender", "un caso"], detail: "Cada paso, con seguimiento.", icon: CircleAlert, tone: "sand" },
 ] as const;
 type Destination = Resource | "documents" | "chat" | "updates";
 type Props = { name: string; date: string; loading: boolean; totals: Record<"candidates" | "vacancies" | "people" | "cases", number>; onNavigate: (page: Destination) => void; onNewVacancy: () => void; onNewPerson: () => void; onNewTime: () => void; onNewCase: () => void; onReload: () => void };
@@ -51,8 +51,8 @@ export default function AuroraHome({ name, date, loading, totals, onNavigate, on
   const message = messages[index];
   return <section className="aur-overview" aria-label="Resumen de Aurora">
     <div className="aur-overview-heading"><div><span className="aur-overview-dot" />Tu día, a primera vista.<span className="aur-overview-name"> Hola, {name}.</span></div><time>{date}</time></div>
-    <div className="aur-overview-lead"><section className="aur-flight-hero aur-flight-hero--nature" aria-label="Ingenio con alas">
-      <AuroraNatureVideo/>
+    <div className="aur-overview-lead"><section className="aur-flight-hero aur-flight-hero--nature aur-flight-hero--hummingbird" aria-label="Ingenio con alas">
+      <AuroraNatureVideo kind="hummingbird"/>
       <div className="aur-nature-shade" aria-hidden="true"/>
       <div className="aur-flight-copy">
         <div className="aur-flight-topic">{message.topic}<span />INGENIO CON ALAS</div>
