@@ -3,13 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/aurora/prepare-web-media.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/aurora/prepare-web-media.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "prepare": "git config core.hooksPath .githooks",
+    "prepare": "git config core.hooksPath .githooks && node scripts/aurora/prepare-web-media.mjs",
     "precheck": "npm run typecheck && npm test"
   },
   "dependencies": {

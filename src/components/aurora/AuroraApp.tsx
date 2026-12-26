@@ -13,6 +13,7 @@ import AuroraTemplates from "./AuroraTemplates";
 import AuroraProtocol from "./AuroraProtocol";
 import AuroraKnowledge from "./AuroraKnowledge";
 import AuroraBiometrics from "./AuroraBiometrics";
+import {AuroraInstallButton,AuroraInstallGuide,useAuroraPwa} from "./AuroraPwa";
 import {emptyWorkspace,type WorkspaceSettings} from "@/lib/aurora/workspace";
 const DEFAULT_WORKSPACE=emptyWorkspace();
 
@@ -21,7 +22,6 @@ type Page=Resource|"home"|"library"|"calculator"|"chat"|"documents"|"templates"|
 type User={name:string;email:string;role:string};
 type Bundle={items:Row[];total:number;next:number|null};
 type Chat={id:string;question:string;answer:string;sources:{id:string;title:string;url:string}[];created_at:string};
-type InstallEvent=Event&{prompt:()=>Promise<void>;userChoice:Promise<{outcome:string}>};
 const navigation:{id:Page;label:string;icon:LucideIcon}[]=[{id:"home",label:"Inicio",icon:Home},{id:"candidates",label:"Candidatos",icon:Search},{id:"vacancies",label:"Vacantes",icon:BriefcaseBusiness},{id:"evaluations",label:"Evaluaciones",icon:ClipboardCheck},{id:"people",label:"Personas",icon:Users},{id:"time_entries",label:"Jornadas",icon:Clock},{id:"cases",label:"Casos",icon:FolderOpen},{id:"biometrics",label:"Biométricos",icon:ScanFace},{id:"documents",label:"Documentos",icon:FileText},{id:"templates",label:"Machotes y formatos",icon:FilePenLine},{id:"library",label:"Biblioteca legal",icon:BookOpen},{id:"updates",label:"Consejo y novedades",icon:Newspaper},{id:"calculator",label:"Calculadora",icon:Calculator},{id:"chat",label:"Aurora",icon:MessageCircle},{id:"settings",label:"Configuración",icon:Settings}];
 const emptyData=()=>Object.fromEntries([...RESOURCES,"documents"].map(r=>[r,{items:[],total:0,next:null}])) as unknown as Record<Resource|"documents",Bundle>;
 const str=(v:unknown)=>String(v??"");
@@ -51,7 +51,7 @@ export default function AuroraApp({initialPage="home"}:{initialPage?:"home"|"bio
  const [editor,setEditor]=useState<{resource:Resource;row?:Row;initial?:Record<string,unknown>}|null>(null),[upload,setUpload]=useState(false);
  const [chat,setChat]=useState<Chat[]>([]),[question,setQuestion]=useState(""),[answering,setAnswering]=useState(false);
  const [protocolCandidate,setProtocolCandidate]=useState<Row|null>(null),[protocolRevision,setProtocolRevision]=useState(0);
- const [install,setInstall]=useState<InstallEvent|null>(null);
+ const pwa=useAuroraPwa();
  const [workspace,setWorkspace]=useState<WorkspaceResponse|null>(null);
  const loadWorkspace=useCallback(async()=>{try{setWorkspace(await request<WorkspaceResponse>("/api/aurora/settings"));}catch(e){setError((e as Error).message);}},[]);
  const lastQuery=useRef({q:"",stage:""});
@@ -82,11 +82,6 @@ export default function AuroraApp({initialPage="home"}:{initialPage?:"home"|"bio
   setUser(body.user);setAi(body.ai);setAuthState("ready");
  }).catch(()=>{if(alive){setAuthState("blocked");setError("No se pudo conectar con Aurora. Recarga e intenta nuevamente.");}});return()=>{alive=false;};},[]);
  useEffect(()=>{if(authState==="ready"){void reload();void loadWorkspace();}},[authState,reload,loadWorkspace]);
- useEffect(()=>{
-  const handler=(e:Event)=>{e.preventDefault();setInstall(e as InstallEvent);};window.addEventListener("beforeinstallprompt",handler);
-  if("serviceWorker"in navigator)void navigator.serviceWorker.register("/aurora-rh/sw.js",{scope:"/aurora-rh"}).catch(()=>{});
-  return()=>window.removeEventListener("beforeinstallprompt",handler);
- },[]);
  useEffect(()=>{if(page==="chat"&&user)request<{items:Chat[]}>("/api/aurora/chat").then(r=>setChat(r.items)).catch(e=>setError(e.message));},[page,user]);
  useEffect(()=>{studyCandidate.current=candidateFilter;if(page==="evaluations"&&user)void loadResource("evaluations").catch(e=>setError(e.message));},[candidateFilter,page,user,loadResource]);
 
@@ -114,15 +109,36 @@ export default function AuroraApp({initialPage="home"}:{initialPage?:"home"|"bio
  };
  const sendQuestion=async(e?:FormEvent,text?:string)=>{e?.preventDefault();const ask=(text??question).trim();if(ask.length<3||answering)return;setAnswering(true);setError("");try{const r=await request<{item:Chat}>("/api/aurora/chat",{method:"POST",body:JSON.stringify({question:ask})});setChat(old=>[...old,r.item]);setQuestion("");}catch(e){setError((e as Error).message);}finally{setAnswering(false);}};
  const openDocument=async(id:string)=>{try{const r=await request<{url:string}>("/api/aurora/documents?id="+id);const a=document.createElement("a");a.href=r.url;a.rel="noopener noreferrer";a.click();}catch(e){setError((e as Error).message);}};
- const installApp=async()=>{if(install){await install.prompt();await install.userChoice;setInstall(null);}else showMessage("En Chrome o Edge usa «Instalar aplicación» en el menú. En iPhone: Compartir → Agregar a inicio.");};
+ const installApp=pwa.install;
  const logout=async()=>{try{await request("/api/aurora/auth",{method:"DELETE"});setUser(null);setData(emptyData());setWorkspace(null);setChat([]);setPage("home");setEditor(null);setUpload(false);setProtocolCandidate(null);setError("");setNotice("");setAuthState("login");}catch(e){setError((e as Error).message);}};
 
  const enterAurora=async()=>{const body=await request<{user:User;ai:boolean}>("/api/aurora/session");setUser(body.user);setAi(body.ai);setError("");setAuthState("ready");};
- if(authState!=="ready")return <div className="aurora aur-login-layout"><header className="aur-top"><Brand/></header><main className="aur-auth"><Image unoptimized className="aur-auth-logo" src="/aurora-rh/logo-oscuro.png" alt="AURORA RH · Ingenio con alas" width={300} height={114}/><div className="aur-eyebrow">PERSONAS · TIEMPO · RESPALDO</div><h1>El talento<br/>toma vuelo.</h1><p>Candidatos, estudios y expedientes.<br/>Entra a tu espacio de Recursos Humanos.</p>{authState==="loading"?<p role="status">Validando tu sesión…</p>:<>{error&&<div className="aur-banner error" role="alert">{error}</div>}<AuroraLogin onSuccess={enterAurora}/><p className="aur-footnote">Acceso al espacio de Aurora.</p>{authState==="blocked"&&<button className="aur-outline" onClick={()=>location.reload()}><RefreshCw size={16}/>Reintentar conexión</button>}</>}</main></div>;
+ if(authState!=="ready")return <div className="aurora aur-login-layout">
+  <header className="aur-top"><Brand/><span className="aur-entry-header-note">Tu espacio de Recursos Humanos</span><AuroraInstallButton pwa={pwa}/></header>
+  <main className="aur-auth">
+   <section className="aur-entry-story" aria-labelledby="aur-entry-title">
+    <div className="aur-entry-bird" aria-hidden="true"><Image unoptimized src="/aurora-rh/colibri.png" alt="" width={240} height={207} priority/></div>
+    <div className="aur-eyebrow">PERSONAS · TIEMPO · RESPALDO</div>
+    <h1 id="aur-entry-title">El talento<br/><span>toma vuelo.</span></h1>
+    <p className="aur-entry-description">La decisión toma forma.<br/> Del primer contacto al último acuerdo.</p>
+    <div className="aur-entry-topics" aria-label="Tu espacio de Recursos Humanos">
+     <div><Search size={22}/><span>Talento<small>Hay puestos por cubrir.<br/>Y talento por descubrir.</small></span></div>
+     <div><Clock size={22}/><span>Tiempo<small>Que el tiempo cuente.<br/>Sin perder la cuenta.</small></span></div>
+     <div><FolderOpen size={22}/><span>Respaldo<small>Menos papeles sueltos.<br/>Más asuntos en regla.</small></span></div>
+    </div>
+   </section>
+   <section className="aur-entry-access" aria-labelledby="aur-access-title">
+    <div className="aur-eyebrow">BIENVENIDO A AURORA</div><h2 id="aur-access-title">Dale entrada<br/> a un mejor día.</h2>
+    <p className="aur-entry-access-intro">Ingresa a tu espacio de Recursos Humanos.</p>
+    {authState==="loading"?<p role="status">Validando tu sesión…</p>:<>{error&&<div className="aur-banner error" role="alert">{error}</div>}<AuroraLogin onSuccess={enterAurora}/>{authState==="blocked"&&<button className="aur-outline" onClick={()=>location.reload()}><RefreshCw size={16}/>Reintentar conexión</button>}</>}
+    <p className="aur-entry-device-note">Tu oficina cambia de pantalla. Tú sigues al mando.<br/><span>Instala Aurora una vez; las mejoras llegan al abrirla con conexión.</span></p>
+   </section>
+  </main><AuroraInstallGuide pwa={pwa}/>
+ </div>;
 
  const current=RESOURCES.includes(page as Resource)?page as Resource:null;
  const rows=current?data[current].items.filter(r=>current!=="evaluations"||!candidateFilter||r.candidate_id===candidateFilter):[];
- return <div className="aurora"><header className="aur-top"><Brand/><button className="aur-header-home" aria-label="Ir a Inicio" onClick={()=>navigate("home")}><Home size={23}/></button><form className="aur-global-search" onSubmit={searchCandidates}><Search size={21}/><input aria-label="Buscar candidatos desde cualquier sección" placeholder="¿A quién estás buscando?" value={globalQuery} onChange={e=>setGlobalQuery(e.target.value)} maxLength={200}/><button aria-label="Buscar candidatos" disabled={loading}><ArrowUpRight size={18}/></button></form><div className="aur-top-spacer"/><button className="aur-outline aur-quick-case" onClick={newCase}><CircleAlert size={16}/>Nuevo caso</button><a className="aur-outline" href="https://aria.jjcrm27.com/dashboard/domenica">ARIA27 · Doménica<ArrowUpRight size={14}/></a><button className="aur-outline" onClick={installApp}><Download size={15}/>Instalar</button><div className="aur-account"><span className="aur-user-name">{user?.name}</span><span className="aur-avatar">{user?.name.slice(0,2).toUpperCase()}</span></div><select aria-label="Secciones" className="aur-mobile-select" value={page} onChange={e=>navigate(e.target.value as Page)}>{navigation.map(n=><option key={n.id} value={n.id}>{n.label}</option>)}</select></header>
+ return <div className="aurora" data-no-actualizar={loading||answering||editor||upload||protocolCandidate||question||calcRate||calcHours||["settings","biometrics","templates"].includes(page)?"":undefined}><header className="aur-top"><Brand/><button className="aur-header-home" aria-label="Ir a Inicio" onClick={()=>navigate("home")}><Home size={23}/></button><form className="aur-global-search" onSubmit={searchCandidates}><Search size={21}/><input aria-label="Buscar candidatos desde cualquier sección" placeholder="¿A quién estás buscando?" value={globalQuery} onChange={e=>setGlobalQuery(e.target.value)} maxLength={200}/><button aria-label="Buscar candidatos" disabled={loading}><ArrowUpRight size={18}/></button></form><div className="aur-top-spacer"/><button className="aur-outline aur-quick-case" onClick={newCase}><CircleAlert size={16}/>Nuevo caso</button><a className="aur-outline" href="https://aria.jjcrm27.com/dashboard/domenica">ARIA27 · Doménica<ArrowUpRight size={14}/></a><AuroraInstallButton pwa={pwa}/><div className="aur-account"><span className="aur-user-name">{user?.name}</span><span className="aur-avatar">{user?.name.slice(0,2).toUpperCase()}</span></div><select aria-label="Secciones" className="aur-mobile-select" value={page} onChange={e=>navigate(e.target.value as Page)}>{navigation.map(n=><option key={n.id} value={n.id}>{n.label}</option>)}</select></header>
  <div className="aur-layout"><aside className="aur-side"><button className={"aur-pinned-home "+(page==="home"?"active":"")} onClick={()=>navigate("home")} aria-current={page==="home"?"page":undefined}><Home size={21}/>Inicio</button><div className="aur-side-label">TU BIBLIOTECA DE RH</div><nav className="aur-nav" aria-label="Navegación principal">{navigation.filter(n=>n.id!=="home").map(n=><button key={n.id} className={page===n.id?"active":""} onClick={()=>navigate(n.id)} aria-current={page===n.id?"page":undefined}><span className={"aur-nav-art nav-"+n.id}><n.icon size={19}/></span><span>{n.label}</span></button>)}</nav><div className="aur-side-footer"><button className="aur-outline" onClick={logout}><LogOut size={16}/>Cerrar sesión</button></div></aside>
  <main className={"aur-main"+(page==="home"?" aur-home-main":"")}><div className="aur-content">{error&&<div className="aur-banner error" role="alert">{error}<button aria-label="Cerrar aviso" onClick={()=>setError("")}><X size={18}/></button></div>}{notice&&<div className="aur-banner success" role="status">{notice}<button aria-label="Cerrar mensaje" onClick={()=>setNotice("")}><X size={18}/></button></div>}
  {page==="home"&&<AuroraHome name={user?.name.split(" ")[0]||"Aurora"} date={dateLabel(new Date().toISOString())} loading={loading} totals={{candidates:data.candidates.total,vacancies:data.vacancies.total,people:data.people.total,cases:data.cases.total}} onNavigate={navigate} onNewVacancy={()=>setEditor({resource:"vacancies"})} onNewPerson={()=>setEditor({resource:"people"})} onNewCase={newCase} onNewTime={newTime} onReload={reload}/>}
@@ -144,6 +160,7 @@ export default function AuroraApp({initialPage="home"}:{initialPage?:"home"|"bio
  <nav className="aur-mobile-nav" aria-label="Navegación móvil">{navigation.filter(n=>["home","candidates"].includes(n.id)).map(n=><button key={n.id} className={page===n.id?"active":""} onClick={()=>navigate(n.id)}><n.icon size={22}/>{n.label}</button>)}<button className="aur-mobile-case" onClick={newCase}><CircleAlert size={22}/>Nuevo caso</button><button className={page==="chat"?"active":""} onClick={()=>navigate("chat")}><MessageCircle size={22}/>Aurora</button></nav>
  {editor&&<RecordEditor key={editor.resource+":"+(editor.row?.id||"new")} resource={editor.resource} row={editor.row} initial={editor.initial} data={data} workspace={workspace?.settings||DEFAULT_WORKSPACE} titleOf={rowTitle} onClose={()=>{pendingTimeEntry.current=false;setEditor(null);}} onSave={save} onStudies={id=>{setEditor(null);setProtocolCandidate(null);setPage("evaluations");setCandidateFilter(id);}} onProtocol={r=>{setEditor(null);setProtocolCandidate(r);setPage("candidates");}} onPerson={r=>setEditor({resource:"people",initial:{full_name:r.full_name,email:r.email,phone:r.phone,position:r.desired_role}})}/>}
  {upload&&<DocumentUpload data={data} candidateId={protocolCandidate?.id} onClose={()=>setUpload(false)} onDone={async()=>{setUpload(false);setProtocolRevision(v=>v+1);await loadResource("documents");showMessage("Documento guardado en el expediente");}}/>}
+ <AuroraInstallGuide pwa={pwa}/>
  </div>;
 }
 
