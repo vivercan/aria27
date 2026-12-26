@@ -7,13 +7,13 @@ const dateLabel = value => new Intl.DateTimeFormat("es-MX",{dateStyle:"medium",t
 let library = [], order = "utilidad", limit = 16, showAll = false;
 const claves = s => s.replace(/\bcotiz\w*/g,"cotiz").replace(/\b(?:ventas?|vender)\b/g,"venta").replace(/\b(curso|agente|tarifa|folio|factura|reunion|presentacion)(?:es|s)?\b/g,"$1");
 const norm = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-function card(h) {
+function card(h, index) {
   const id=e(h.id), m=h.estudio || {}, checks=h.checks || [];
   const passes=checks.filter(c=>c[1]).length;
   const stars=h.votes==null?"Sin cifra individual":h.votes.toLocaleString("es-MX");
   const tests=checks.length?passes+" de "+checks.length:"Pendiente";
   const title=e(h.name), author=e(h.author);
-  const poster=m.imagen ? '<img loading="lazy" decoding="async" src="medios/'+e(m.imagen)+'" alt="" width="120" height="68">' : '<span class="file-mark" aria-hidden="true">ZIP</span>';
+  const poster=m.imagen ? '<img loading="'+(index<6?'eager':'lazy')+'" decoding="async" src="medios/'+e(m.imagen)+'" alt="" width="120" height="68">' : '<span class="file-mark" aria-hidden="true">ZIP</span>';
   const localVideos=(m.clips||[]).map(([slug,label])=>'<button data-clip="'+e(slug)+'" aria-pressed="false">'+e(label)+'</button>').join("");
   const extras=(m.tutoriales||[]).filter(v=>/^[\w-]{11}$/.test(v[0])).map(([key,label])=>'<button data-canal="'+e(key)+'" aria-pressed="false">'+e(label)+'</button>').join("");
   const img=localVideos||extras?'<button type="button" class="signal-mini skill-mini" data-preview aria-label="Reproducir video de '+title+'" aria-expanded="false">'+poster+'<span class="signal-mini-play" aria-hidden="true">▶</span></button>':poster;

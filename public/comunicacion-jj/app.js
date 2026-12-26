@@ -81,7 +81,7 @@ function audiovisual(h) {
   const m = recursos[h.id] || h.multimedia;
   if (!m || !m.imagen) return '<figure class="medio"><a class="source-tile" href="'+esc(h.url)+'" target="_blank" rel="noopener noreferrer"><span>FUENTE ORIGINAL</span><strong>'+esc(h.editor)+'</strong><small>Consultar publicación ↗</small></a><figcaption>Sin captura documental verificada.</figcaption></figure>';
   const img = esc(m.imagen), nombre = esc(h.nombre);
-  const miniatura = '<img src="'+img+'" width="640" height="360" loading="lazy" decoding="async" alt="'+esc(m.credito)+'">';
+  const miniatura = '<img src="'+img+'" width="640" height="360" loading="'+(items.indexOf(h)<6?'eager':'lazy')+'" decoding="async" alt="'+esc(m.credito)+'">';
   const portada = m.mp4
     ? '<button type="button" class="reproducir" data-demo="'+esc(h.id)+'" aria-label="Ver video de '+nombre+'">'+miniatura+'<span class="sello-play"><i aria-hidden="true">▶</i> Ver demo JJ</span></button>'
     : https(m.imagenFuente) ? '<a href="'+esc(m.imagenFuente)+'" target="_blank" rel="noopener">'+miniatura+'</a>' : miniatura;

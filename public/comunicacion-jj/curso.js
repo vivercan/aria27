@@ -29,7 +29,7 @@ function updateProgress() {
   document.getElementById("contador").textContent=n+" de "+lecciones.length+" completados";
   const notes=lecciones.filter(row=>String(progressFor(row.id).note || "").trim()).length;
   document.getElementById("estado-proyecto").textContent=notes+" de "+lecciones.length+" entregables redactados · "+n+" módulos completados";
-  menu.innerHTML=lecciones.map((row,i)=>'<a class="modulo" href="#'+row.id+'"'+(i===current?' aria-current="step"':'')+'><span aria-hidden="true">'+(isComplete(row.id)?"✓":String(i+1).padStart(2,"0"))+'</span><span class="course-mini"><img loading="lazy" decoding="async" src="curso-medios/'+escapeText(row.id)+'.webp" alt="" width="144" height="81"><span class="signal-mini-play" aria-hidden="true">▶</span></span><span>'+escapeText(row.short)+(isComplete(row.id)?'<span class="lector"> · Completado</span>':'')+'</span></a>').join("");
+  menu.innerHTML=lecciones.map((row,i)=>'<a class="modulo" href="#'+row.id+'"'+(i===current?' aria-current="step"':'')+'><span aria-hidden="true">'+(isComplete(row.id)?"✓":String(i+1).padStart(2,"0"))+'</span><span class="course-mini"><img loading="eager" decoding="async" src="curso-medios/'+escapeText(row.id)+'.webp" alt="" width="144" height="81"><span class="signal-mini-play" aria-hidden="true">▶</span></span><span>'+escapeText(row.short)+(isComplete(row.id)?'<span class="lector"> · Completado</span>':'')+'</span></a>').join("");
 }
 function updateNoteStatus(text=""){
   const target=document.getElementById("nota-estado");
