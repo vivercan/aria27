@@ -31,3 +31,23 @@
   article.classList.add("news-card");article.append(fig,body);
  }
 })();
+
+/* Un único reproductor en la imagen cuando su carátula coincide. */
+for(const article of document.querySelectorAll("#titulares article.news-card")){
+ const fig=article.querySelector(".news-visual"),video=article.querySelector("video");
+ if(!fig||!video)continue;
+ const image=fig.querySelector("img");
+ if(!fig.contains(video)&&image&&video.poster&&image.src===video.poster){
+   image.replaceWith(video);fig.classList.add("news-video");
+   video.removeAttribute("style");
+ }
+ if(!fig.contains(video)||video.closest(".news-screen"))continue;
+ const screen=document.createElement("div");screen.className="news-screen";
+ video.before(screen);screen.append(video);
+ const play=document.createElement("button");play.type="button";play.className="signal-mini-play";
+ play.textContent="▶";play.setAttribute("aria-label","Reproducir cápsula: "+(article.querySelector("h2")?.textContent||"noticia"));
+ screen.append(play);
+ play.addEventListener("click",()=>video.play().catch(()=>{}));
+ video.addEventListener("play",()=>{play.hidden=true;});
+ video.addEventListener("ended",()=>{play.hidden=false;});
+}
