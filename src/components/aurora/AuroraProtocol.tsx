@@ -5,9 +5,10 @@ import { auroraRequest } from "@/lib/aurora/client";
 import { communicationKinds, initialMail, mailStatuses, type Communication, type CommunicationInput, type ProtocolRecord, type SelectedDocument } from "@/lib/aurora/protocol";
 import { labels } from "@/lib/aurora/fields";
 import type { WorkspaceSettings } from "@/lib/aurora/workspace";
+import AuroraDossierReview from "./AuroraDossierReview";
 type ProtocolData = { candidate: ProtocolRecord; evaluations: ProtocolRecord[]; documents: SelectedDocument[]; communications: Communication[]; counts: { evaluations: number; documents: number; communications: number }; connection: { configured: boolean; paused: boolean; from: string } };
 const label = (s: unknown) => labels[String(s)] || String(s || "");
-export default function AuroraProtocol({ candidateId, settings, onBack, onEdit, onStudy, onUpload, onDocument, onSettings }: { candidateId: string; settings: WorkspaceSettings; onBack: () => void; onEdit: () => void; onStudy: (record?: ProtocolRecord) => void; onUpload: () => void; onDocument: (id: string) => void; onSettings: () => void }) {
+export default function AuroraProtocol({ candidateId, settings, onBack, onEdit, onStudy, onUpload, onDocument, onSettings }: { candidateId: string; settings: WorkspaceSettings; onBack: () => void; onEdit: () => void; onStudy: (record?: ProtocolRecord) => void; onUpload: (study?: ProtocolRecord) => void; onDocument: (id: string) => void; onSettings: () => void }) {
   const [data, setData] = useState<ProtocolData | null>(null), [error, setError] = useState(""), [busy, setBusy] = useState(false);
   const [values, setValues] = useState<CommunicationInput | null>(null), [review, setReview] = useState<Communication | null>(null), [confirmed, setConfirmed] = useState(false);
   const load = async () => { try { setData(await auroraRequest<ProtocolData>("/api/aurora/protocol?candidate_id=" + candidateId)); } catch (e) { setError((e as Error).message); } };
@@ -36,9 +37,10 @@ export default function AuroraProtocol({ candidateId, settings, onBack, onEdit, 
       <div className="aur-protocol-steps">
         <button onClick={() => choose("request_info")}><Mail /><strong>1. Pedir información</strong><small>CV, disponibilidad y requisitos</small></button>
         <button onClick={() => onStudy()}><ClipboardCheck /><strong>2. Registrar estudio</strong><small>Autorización, proveedor y resultado</small></button>
-        <button onClick={onUpload}><Upload /><strong>3. Reunir documentos</strong><small>{data.counts.documents} archivos en el expediente</small></button>
+        <button onClick={() => onUpload()}><Upload /><strong>3. Reunir documentos</strong><small>{data.counts.documents} archivos en el expediente</small></button>
         <button onClick={() => choose("dossier")}><Send /><strong>4. Revisar y enviar</strong><small>Selecciona el contenido y el destinatario</small></button>
       </div>
+      <AuroraDossierReview data={data} onStudy={onStudy} onUpload={onUpload}/>
       {(!data.connection.configured || data.connection.paused || !settings.contact_email) && <div className="aur-banner">{!data.connection.configured ? "El servicio de correo requiere configuración. Puedes guardar borradores." : data.connection.paused ? "Envíos pausados por el modo de pruebas. Puedes guardar borradores." : "Agrega tu correo de RH para recibir respuestas antes de enviar."}<button onClick={onSettings}>Ir a Configuración</button></div>}
       {review ? <section className="aur-panel aur-protocol-compose" aria-label="Revisión del correo">
         <div className="aur-page-head"><h2>Revisa antes de enviar</h2><span className="aur-status">{mailStatuses[review.status]}</span></div>
@@ -66,7 +68,7 @@ export default function AuroraProtocol({ candidateId, settings, onBack, onEdit, 
       </form>}
       <div className="aur-settings-grid aur-protocol-detail">
         <section className="aur-panel"><h2><ClipboardCheck size={21} />Estudios ({data.counts.evaluations})</h2><p>Registra el resultado real del responsable y adjunta el informe.</p>{data.evaluations.map(e => <div className="aur-protocol-row" key={e.id}><div><strong>{label(e.type)}</strong><small>{label(e.status)} · {String(e.provider || "Proveedor pendiente")}</small></div><button className="aur-outline" onClick={() => onStudy(e)}>Abrir</button></div>)}<div className="aur-actions"><button className="aur-secondary" onClick={() => onStudy()}><Plus size={15} />Registrar estudio</button><button className="aur-outline" onClick={() => choose("request_study")}><Mail size={15} />Solicitar por correo</button></div></section>
-        <section className="aur-panel"><h2><FileText size={21} />Documentos ({data.counts.documents})</h2>{data.documents.map(d => <div className="aur-protocol-row" key={d.id}><div><strong>{d.name}</strong><small>{Math.ceil(d.size_bytes / 1024)} KB</small></div><button className="aur-outline" onClick={() => onDocument(d.id)}>Ver</button></div>)}<button className="aur-secondary" onClick={onUpload}><Upload size={15} />Agregar documento</button></section>
+        <section className="aur-panel"><h2><FileText size={21} />Documentos ({data.counts.documents})</h2>{data.documents.map(d => <div className="aur-protocol-row" key={d.id}><div><strong>{d.name}</strong><small>{Math.ceil(d.size_bytes / 1024)} KB</small></div><button className="aur-outline" onClick={() => onDocument(d.id)}>Ver</button></div>)}<button className="aur-secondary" onClick={() => onUpload()}><Upload size={15} />Agregar documento</button></section>
       </div>
       <section className="aur-panel aur-protocol-history"><h2>Correos y solicitudes</h2><p>Solicitar un estudio no lo marca como aplicado ni completado.</p>{data.communications.length ? data.communications.map(item => <div className="aur-protocol-row" key={item.id}><div><strong>{item.subject}</strong><small>{item.recipient} · {mailStatuses[item.status]} · {new Date(item.created_at).toLocaleDateString("es-MX", { timeZone: "America/Mexico_City" })}</small></div><button className="aur-outline" onClick={() => { setReview(item); setValues(null); setConfirmed(false); setError(""); }}>Ver correo</button></div>) : <p>Aún no hay solicitudes ni envíos.</p>}{data.counts.communications > data.communications.length && <small>Se muestran los últimos 50 correos.</small>}{(data.counts.documents > data.documents.length || data.counts.evaluations > data.evaluations.length) && <p>Se muestran hasta 200 documentos y estudios. Consulta el resto en las secciones correspondientes.</p>}</section>
     </>}
