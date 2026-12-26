@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Download, Eraser, Home, Plus } from "lucide-react";
 import AuroraCaptureFields, { initialCaptureValues, type CaptureRow } from "./AuroraCaptureFields";
 import AuroraDossierReview from "./AuroraDossierReview";
-import { labels, singular, titles } from "@/lib/aurora/fields";
+import { fields, labels, singular, titles } from "@/lib/aurora/fields";
 import { RESOURCES, type Resource } from "@/lib/aurora/schema";
 import { attachPractice, emptyPractice, practiceDossier, practiceExample, practiceExport, practiceFileText, savePractice, type PracticeRow } from "@/lib/aurora/practice";
 
@@ -67,10 +67,10 @@ export default function AuroraPractice() {
       <div className="aur-practice-grid">
         <form ref={formRef} className="aur-panel" onSubmit={save}>
           <div className="aur-page-head"><h2>{editingId ? "Editar " : "Capturar "}{singular[resource]}</h2><button type="button" className="aur-outline" disabled={busy} onClick={() => { setValues(initialCaptureValues(resource, practiceExample(resource, state))); setEditingId(undefined); setError(""); }}>Rellenar ejemplo ficticio</button></div>
-          <fieldset disabled={busy}><AuroraCaptureFields resource={resource} values={values} onChange={(key, value) => setValues(old => ({ ...old, [key]: value }))} data={bundle} titleOf={titleOf} editing={!!editingId} autoFocus={false}/></fieldset>
+          <fieldset disabled={busy}><AuroraCaptureFields resource={resource} values={values} onChange={(key, value) => setValues(old => ({ ...old, [key]: value }))} data={bundle} titleOf={titleOf} editing={!!editingId} autoFocus={false} selectedFields={fields[resource].map(field => field.key === "correction_reason" ? { ...field, hint: "Obligatorio al modificar una jornada de práctica. Este ejercicio no conserva un historial de versiones." } : field)}/></fieldset>
           <div className="aur-form-footer"><button type="button" className="aur-outline" disabled={busy} onClick={() => choose(resource)}><Plus size={16}/>Nuevo registro</button><button className="aur-primary" disabled={busy}>Guardar en práctica</button></div>
         </form>
-        <section className="aur-panel" aria-label="Registros de práctica"><h2>{titles[resource]} capturados</h2>{state.records[resource].length ? state.records[resource].map(row => <div className="aur-protocol-row" key={row.id}><div><strong>{titleOf(resource, row)}</strong><small>{String(labels[String(row.status || row.stage)] || "Registro ficticio")}</small></div><button className="aur-outline" disabled={busy} onClick={() => choose(resource, row)}>Editar</button></div>) : <p>Aún no hay registros. Rellena un ejemplo o captura datos ficticios.</p>}
+        <section className="aur-panel" aria-label="Registros de práctica"><h2>Registros de {titles[resource].toLowerCase()}</h2>{state.records[resource].length ? state.records[resource].map(row => <div className="aur-protocol-row" key={row.id}><div><strong>{titleOf(resource, row)}</strong><small>{String(labels[String(row.status || row.stage)] || "Registro ficticio")}</small></div><button className="aur-outline" disabled={busy} onClick={() => choose(resource, row)}>Editar</button></div>) : <p>Aún no hay registros. Rellena un ejemplo o captura datos ficticios.</p>}
         <p className="aur-footnote">Vacante → candidato → estudio → documento → expediente. También puedes practicar persona → jornada → caso. La práctica no valida asistencia, identidad ni resultados de proveedores.</p></section>
       </div>
       <section className="aur-panel" ref={uploadRef} aria-label="Adjuntos de práctica"><h2>Reúne el respaldo.</h2><p>Descarga el archivo de ejemplo y selecciónalo aquí para probar la carga.</p>
