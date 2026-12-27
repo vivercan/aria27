@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useState } from "react";
 import { auroraRequest } from "@/lib/aurora/client";
 export default function AuroraRecoveryPage() {
@@ -14,5 +15,13 @@ export default function AuroraRecoveryPage() {
     } catch (e) { setMessage((e as Error).message); }
     finally { setBusy(false); }
   }
-  return <main style={{ minHeight: "100dvh", background: "#101512", color: "#f4fff7", padding: "10vh 24px", fontFamily: "system-ui" }}><div style={{ maxWidth: 460, margin: "auto" }}><h1>Aurora RH</h1><h2>Recupera tu espacio.</h2><p>Continúa para verificar el enlace. Caduca en diez minutos y se utiliza una sola vez.</p>{message && <p role="status">{message}</p>}{!done && <button disabled={busy} onClick={() => void redeem()} style={{ padding: "14px 30px", background: "#1ed760", color: "#06180c", border: 0, borderRadius: 30, fontWeight: 700 }}>{busy ? "Verificando…" : "Continuar"}</button>}<p><a style={{ color: "#96f7b9" }} href="/aurora-rh">Volver a Aurora</a></p></div></main>;
+  return <div className="aurora aur-recovery-layout">
+    <header className="aur-top"><a className="aur-brand" href="/aurora-rh" aria-label="AURORA RH · Ingenio con alas"><Image unoptimized src="/aurora-rh/colibri.png" width={49} height={43} alt=""/><span className="aur-brand-copy">AURORA <small>RH</small><em>INGENIO CON ALAS</em></span></a></header>
+    <main className="aur-recovery-main"><section className="aur-panel">
+      <div><div className="aur-eyebrow">ACCESO A TU ESPACIO</div><h1>Recupera tu espacio.</h1></div>
+      <p>Continúa para verificar el enlace. Caduca en diez minutos y se utiliza una sola vez.</p>
+      {message && <p className="aur-form-note" role="status">{message}</p>}
+      <div className="aur-actions">{!done && <button className="aur-primary" disabled={busy} onClick={() => void redeem()}>{busy ? "Verificando…" : "Continuar"}</button>}<a className="aur-outline" href="/aurora-rh">Volver a Aurora</a></div>
+    </section></main>
+  </div>;
 }

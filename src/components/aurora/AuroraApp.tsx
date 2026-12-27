@@ -174,7 +174,7 @@ export default function AuroraApp({initialPage="home"}:{initialPage?:"home"|"bio
 }
 
 function Brand(){return <a className="aur-brand" href="/aurora-rh" aria-label="AURORA RH · Ingenio con alas"><Image unoptimized src="/aurora-rh/colibri.png" width={49} height={43} alt=""/><span className="aur-brand-copy">AURORA <small>RH</small><em>INGENIO CON ALAS</em></span></a>;}
-function Empty({title,text,action,button}:{title:string;text:string;action:()=>void;button:string}){return <div className="aur-empty"><FolderOpen size={35} style={{margin:"auto",color:"#8dabed"}}/><h3>{title}</h3><p>{text}</p><button className="aur-primary" onClick={action}>{button}</button></div>;}
+function Empty({title,text,action,button}:{title:string;text:string;action:()=>void;button:string}){return <div className="aur-empty"><FolderOpen size={35} style={{margin:"auto"}}/><h3>{title}</h3><p>{text}</p><button className="aur-primary" onClick={action}>{button}</button></div>;}
 
 function RecordEditor({resource,row,initial,data,workspace,titleOf,onClose,onSave,onStudies,onPerson,onProtocol}:{resource:Resource;row?:Row;initial?:Record<string,unknown>;data:Record<Resource|"documents",Bundle>;workspace:WorkspaceSettings;titleOf:(r:Resource,row:CaptureRow)=>string;onClose:()=>void;onSave:(r:Resource,v:Record<string,unknown>,row?:Row)=>Promise<void>;onStudies:(id:string)=>void;onPerson:(r:Row)=>void;onProtocol:(r:Row)=>void}){
  const [values,setValues]=useState<Record<string,unknown>>(()=>initialCaptureValues(resource,{...initial,...row},workspace));
