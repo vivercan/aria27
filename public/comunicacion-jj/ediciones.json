@@ -1,5 +1,101 @@
 [
   {
+    "fecha": "2026-12-27",
+    "entradas": [
+      {
+        "id": "browsewright",
+        "nombre": "Browsewright",
+        "titulo": "Recoge existencias bajas de una página y repite la consulta automáticamente",
+        "resuelve": "Convierte consultas repetidas de páginas autorizadas en flujos Playwright reutilizables, con una API o programación periódica. Permite supervisar el navegador y tomar el control manual.",
+        "breve": "La versión 0.12.0 ofrece sesiones aisladas y control manual en vivo; requiere instalar el servidor local y configurar el flujo. Descubrimiento del 27 dic; versión del 26 dic.",
+        "prueba": "Sin probar Browsewright. Un ejemplo propio con tres SKU ficticios filtró correctamente B-07 (4 unidades) mediante una prueba local de filtrado; no mide la automatización real.",
+        "limite": "Descártalo si no tienes autorización de acceso o si el sitio cambia de forma que el flujo no puede mantenerse. No expongas el MCP sin controles de acceso.",
+        "nivel": "A",
+        "categoria": "Agentes",
+        "idioma": "Inglés y chino simplificado; español sin verificar",
+        "region": "Región sin verificar",
+        "url": "https://github.com/Yuikij/browsewright",
+        "fuente": "https://github.com/Yuikij/browsewright/releases/tag/v0.12.0",
+        "lanzamiento": "2026-12-26"
+      },
+      {
+        "id": "orso",
+        "nombre": "Orso",
+        "titulo": "Edita una guía web por borrador sin cambiar lo que ya está publicado",
+        "resuelve": "Edita contenido Markdown y sitios compatibles alojados en GitHub con un CMS visual y, opcionalmente, un agente de código. Los cambios pasan por borrador, vista previa y revisión de diferencias antes de publicar.",
+        "breve": "En Mac, el CMS visual propone cambios como PR en GitHub; la versión 0.1.43 mejora la ayuda y el manejo de borradores. Publicada el 26 dic UTC (25 dic en México).",
+        "prueba": "Sin probar Orso. Prueba propia en Git local: el borrador cambió una línea (8500 a 8900); main conservó 8500. El vídeo explica el flujo, no demuestra la app.",
+        "limite": "Descártalo si usas Windows o no tienes un repositorio compatible; verifica permisos y revisa cada cambio antes de fusionar.",
+        "nivel": "A",
+        "categoria": "Desarrollo",
+        "idioma": "Inglés; español sin verificar",
+        "region": "Región sin verificar",
+        "url": "https://github.com/Blaise1030/orso",
+        "fuente": "https://github.com/Blaise1030/orso/releases/tag/v0.1.43",
+        "lanzamiento": "2026-12-26"
+      },
+      {
+        "id": "fitcheck",
+        "nombre": "FitCheck",
+        "titulo": "Calcula si un modelo de IA local cabe en la GPU antes de descargarlo",
+        "resuelve": "Estima memoria de pesos, caché de contexto y otros consumos para combinaciones de modelos y GPU.",
+        "breve": "El editor declara 20 modelos y 30 GPU; la versión web básica es gratuita. Descubierto en Show HN el 27 dic; fecha y versión oficial exactas sin confirmar.",
+        "prueba": "Sin probar; se verificó la ficha pública del editor.",
+        "limite": "No uses la estimación como medición de RAM ni garantía de velocidad; compara con una ejecución real antes de comprar hardware.",
+        "nivel": "B",
+        "categoria": "Desarrollo",
+        "idioma": "Inglés",
+        "region": "Región sin verificar",
+        "url": "https://redlinecortex.itch.io/fitcheck",
+        "fuente": "https://news.ycombinator.com/item?id=51073077"
+      },
+      {
+        "id": "miser-dlp",
+        "nombre": "Miser",
+        "titulo": "Bloquea una credencial ficticia antes de pasar una consulta al modelo",
+        "resuelve": "Añade controles DLP de entrada y salida a un gateway compatible con OpenAI.",
+        "breve": "El autor explica en diciembre inspección previa al caché y al proveedor, con políticas de bloqueo y ocultación de datos; no se confirmó día exacto ni versión.",
+        "prueba": "Sin probar. Se leyó el caso sintético del autor; no constituye una prueba independiente.",
+        "limite": "No lo uses como única barrera contra fuga de datos; activa y valida políticas en un entorno aislado antes de enviar tráfico real.",
+        "nivel": "B",
+        "categoria": "Desarrollo",
+        "idioma": "Inglés",
+        "region": "Región sin verificar",
+        "url": "https://github.com/rShetty/miser",
+        "fuente": "https://rajeev.me/writing/miser-dlp-ai-gateway"
+      },
+      {
+        "id": "skybench",
+        "nombre": "SkyBench",
+        "titulo": "Consulta un benchmark de agentes que rellenan formularios",
+        "resuelve": "Resume resultados de pruebas de navegación y rellenado de solicitudes con CV.",
+        "breve": "El autor documenta 81 ejecuciones y 21 configuraciones entre 22 y 27 dic. Se conserva como referencia, no como herramienta nueva para el catálogo.",
+        "prueba": "Sin probar; se revisó la página pública con datos y alcance de sus pruebas.",
+        "limite": "No extrapoles a procesos comerciales ni a todos los agentes: es una evaluación acotada del autor.",
+        "nivel": "C",
+        "categoria": "Agentes",
+        "idioma": "Inglés",
+        "region": "Región sin verificar",
+        "url": "https://0xtigerclaw.github.io/skybench/",
+        "fuente": "https://0xtigerclaw.github.io/skybench/readme.html"
+      },
+      {
+        "id": "mimamsa-sft-v1",
+        "nombre": "Mimamsa-SFT-v1",
+        "titulo": "Identifica un conjunto de datos de entrenamiento, no una aplicación",
+        "resuelve": "Publica datos sintéticos y traducidos para ajuste de modelos en idiomas de India.",
+        "breve": "La ficha ofrece conjuntos de datos Parquet; no es una aplicación de productividad lista para usar ni acredita español.",
+        "prueba": "Sin probar; se verificó la ficha pública del dataset.",
+        "limite": "Descartado para esta selección de herramientas; solo reconsiderar para un proyecto específico de entrenamiento y previa revisión de calidad y licencia.",
+        "nivel": "D",
+        "categoria": "Desarrollo",
+        "idioma": "Inglés e idiomas de India",
+        "region": "India (enfoque lingüístico)",
+        "url": "https://huggingface.co/datasets/compactintelligence-ai/Mimamsa-SFT-v1"
+      }
+    ]
+  },
+  {
     "fecha": "2026-12-26",
     "entradas": [
       {
