@@ -2,11 +2,13 @@
 import { fields, labels, type Field } from "@/lib/aurora/fields";
 import type { Resource } from "@/lib/aurora/schema";
 import type { WorkspaceSettings } from "@/lib/aurora/workspace";
+import type { SocioeconomicIntake } from "@/lib/aurora/socioeconomic";
+import AuroraSocioeconomicFields from "./AuroraSocioeconomicFields";
 export type CaptureRow = { id: string; [key: string]: unknown };
 export type CaptureBundle = { items: CaptureRow[]; total: number };
 const str = (value: unknown) => String(value ?? "");
 export function initialCaptureValues(resource: Resource, initial: Record<string, unknown> = {}, workspace?: WorkspaceSettings) {
-  return Object.fromEntries(fields[resource].map(field => [field.key, initial[field.key] ?? (field.key === "company" ? (workspace?.legal_name || workspace?.company_name || "") : field.type === "select" && !field.relation ? field.options?.[0] : field.type === "number" ? 0 : "")]));
+  return Object.fromEntries(fields[resource].map(field => [field.key, initial[field.key] ?? (field.type === "socioeconomic" ? null : field.key === "company" ? (workspace?.legal_name || workspace?.company_name || "") : field.type === "select" && !field.relation ? field.options?.[0] : field.type === "number" ? 0 : "")]));
 }
 /** Used by both live record capture and the isolated practice workflow. */
 export default function AuroraCaptureFields({ resource, values, onChange, data, workspace, titleOf, selectedFields = fields[resource], editing = false, autoFocus = true }: {
@@ -14,7 +16,9 @@ export default function AuroraCaptureFields({ resource, values, onChange, data, 
   data: Record<Resource, CaptureBundle>; workspace?: WorkspaceSettings; titleOf: (resource: Resource, row: CaptureRow) => string;
   selectedFields?: Field[]; editing?: boolean; autoFocus?: boolean;
 }) {
-  return <div className="aur-form-grid">{selectedFields.map((field, index) => <label className={"aur-field " + (field.type === "textarea" ? "wide" : "")} key={field.key}>
+  return <div className="aur-form-grid">{selectedFields.map((field, index) => field.type === "socioeconomic"
+    ? <AuroraSocioeconomicFields key={field.key} value={(values[field.key] as SocioeconomicIntake | null) || null} onChange={value => onChange(field.key, value)} studyType={values.type}/>
+    : <label className={"aur-field " + (field.type === "textarea" ? "wide" : "")} key={field.key}>
     {field.label}{field.required ? " *" : ""}
     {field.type === "select" ? <select required={field.required} value={str(values[field.key])} onChange={e => onChange(field.key, e.target.value)} autoFocus={autoFocus && index === 0}>
       {field.relation ? <><option value="">Seleccionar</option>{data[field.relation].items.map(row => <option key={row.id} value={row.id}>{titleOf(field.relation!, row)}</option>)}</> : field.options?.map(option => <option key={option} value={option}>{labels[option] || option}</option>)}

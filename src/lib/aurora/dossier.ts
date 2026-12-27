@@ -2,6 +2,7 @@ import { z } from "zod";
 import { labels } from "./fields";
 import type { ExportDocument } from "./export-document";
 import type { ProtocolRecord, SelectedDocument } from "./protocol";
+import { socioeconomicLines, socioeconomicPending, socioeconomicSchema } from "./socioeconomic";
 
 export type DossierData = {
   candidate: ProtocolRecord;
@@ -31,6 +32,10 @@ export function reviewStudy(study: ProtocolRecord, documents: SelectedDocument[]
     { key: "attachment", label: "Archivo vinculado directamente al estudio", present: linked.length > 0 },
   ];
   const cancelled = study.status === "cancelado";
+  if (study.socioeconomic != null) {
+    const intake = socioeconomicSchema.safeParse(study.socioeconomic);
+    checks.push({ key: "socioeconomic", label: "Apartados socioeconómicos registrados con fuente o motivo de exclusión", present: intake.success && socioeconomicPending(intake.data).length === 0 });
+  }
   return { id: study.id, title: label(study.type), status: label(study.status), cancelled, checks, linked,
     missing: cancelled ? [] : checks.filter(check => !check.present),
     readyForReview: !cancelled && study.status === "completado" && checks.every(check => check.present) };
@@ -80,6 +85,7 @@ export function buildDossier(data: DossierData, capturedAt: Date, folio: string)
       continue;
     }
     body.push("Contenido aportado por el responsable · NO VERIFICADO de manera independiente:", text(study.findings),
+      ...socioeconomicLines(study.socioeconomic),
       "Comprobación de presencia documental:", ...review.checks.map(check => `${check.present ? "REGISTRADO" : "PENDIENTE"}: ${check.label}`),
       review.readyForReview ? "Campos y archivo presentes. Pendiente de revisión humana del contenido." : "Conserva pendientes; no se declara concluida la revisión.");
   }
