@@ -5,7 +5,7 @@
     "editor": "Yuikij",
     "tipo": "Agentes",
     "funcion": "Convierte consultas repetidas de páginas autorizadas en flujos Playwright reutilizables, con una API o programación periódica. Permite supervisar el navegador y tomar el control manual.",
-    "prueba": "Instala el proyecto siguiendo su documentación en un equipo local de pruebas (no el paquete PyPI homónimo). Usa una página de inventario ficticia o propia con tres referencias. Pide al agente extraer SKU y existencias, filtrar las de menos de cinco unidades y devolver JSON. Revisa el resultado y la sesión antes de programar el flujo. Entrega esperada: lista de referencias con bajo inventario.",
+    "prueba": "Instala el proyecto siguiendo su documentación en un equipo local de pruebas (no el paquete PyPI homónimo). Usa una página de inventario ficticia o propia con tres referencias. Pide al agente localizar el SKU B-07, extraer existencias y devolver JSON. Revisa el resultado y la sesión antes de programar el flujo. Entrega esperada: SKU B-07 con 4 unidades.",
     "accion": "Abrir repositorio e instrucciones de instalación",
     "url": "https://github.com/Yuikij/browsewright",
     "incorporada": "2026-12-27",

@@ -5,10 +5,10 @@
       {
         "id": "browsewright",
         "nombre": "Browsewright",
-        "titulo": "Recoge existencias bajas de una página y repite la consulta automáticamente",
+        "titulo": "Consulta las existencias de una referencia y repite la consulta automáticamente",
         "resuelve": "Convierte consultas repetidas de páginas autorizadas en flujos Playwright reutilizables, con una API o programación periódica. Permite supervisar el navegador y tomar el control manual.",
         "breve": "La versión 0.12.0 ofrece sesiones aisladas y control manual en vivo; requiere instalar el servidor local y configurar el flujo. Descubrimiento del 27 dic; versión del 26 dic.",
-        "prueba": "Sin probar Browsewright. Un ejemplo propio con tres SKU ficticios filtró correctamente B-07 (4 unidades) mediante una prueba local de filtrado; no mide la automatización real.",
+        "prueba": "Sin probar Browsewright. Una prueba local con tres SKU ficticios seleccionó por código B-07 y devolvió 4 unidades; no mide la automatización real.",
         "limite": "Descártalo si no tienes autorización de acceso o si el sitio cambia de forma que el flujo no puede mantenerse. No expongas el MCP sin controles de acceso.",
         "nivel": "A",
         "categoria": "Agentes",
