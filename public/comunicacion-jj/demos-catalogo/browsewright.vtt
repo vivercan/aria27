@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Ejemplo ficticio: reunir datos de existencias desde una página.
+
+00:00:05.000 --> 00:00:11.000
+El flujo propuesto recoge tres referencias de producto.
+
+00:00:11.000 --> 00:00:17.000
+Filtra las referencias con existencias inferiores a cinco.
+
+00:00:17.000 --> 00:00:22.000
+La referencia B-07 tiene cuatro unidades. Ejemplo propio con datos ficticios; no ejecutamos Browsewright.

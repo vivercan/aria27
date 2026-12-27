@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Ejemplo ficticio: la tarifa de una guía es $8,500 MXN.
+
+00:00:05.000 --> 00:00:10.000
+Pide que el asistente cambie solo la tarifa a $8,900 en un borrador.
+
+00:00:10.000 --> 00:00:16.000
+En el Git local comprobamos que cambió una sola línea.
+
+00:00:16.000 --> 00:00:22.000
+La rama principal conservó $8,500. No ejecutamos Orso.
