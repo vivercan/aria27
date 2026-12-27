@@ -49,7 +49,7 @@
    const doc=new DOMParser().parseFromString(await r.text(),"text/html");
    const topics={modelos:"Modelos",agentes:"Agentes",desarrollo:"Desarrollo",productividad:"Productividad",audiovisual:"Audio y video"};
    all=[...doc.querySelectorAll("#titulares article[id]")].map(a=>{
-     const fig=a.querySelector("figure.news-visual"), video=fig?.querySelector("video"), title=a.querySelector("h2")?.textContent?.trim();
+     const fig=a.querySelector("figure.news-visual"), video=fig?.querySelector("video")||a.querySelector("video"), title=a.querySelector("h2")?.textContent?.trim();
      const temas=(a.dataset.temas||"").split(/\s+/).filter(Boolean);
      const mp4=video?.querySelector("source")?.getAttribute("src")||video?.getAttribute("src");
      const pic=video?.getAttribute("poster")||fig?.querySelector("img")?.getAttribute("src")||a.querySelector("img")?.getAttribute("src");
