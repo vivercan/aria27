@@ -77,3 +77,7 @@ body:has(#signal-desk) #desk-news{display:block!important}
 @media(min-width:1101px){
  body:has(#signal-desk) #entries .row,#desk-stories .desk-story,body:has(#signal-desk) #desk-tools .desk-tool{grid-template-columns:minmax(180px,220px) minmax(0,1fr) minmax(240px,31%)!important}
 }
+/* Las alturas estimadas del archivo anterior provocaban saltos de cientos de
+   píxeles al navegar al siguiente bloque. Son listados finitos, no virtuales. */
+body:has(#signal-desk) #entries .edition-group,body:has(#signal-desk) #entries .row,#desk-stories .desk-story,body:has(#signal-desk) #desk-tools .desk-tool{content-visibility:visible!important;contain-intrinsic-size:none!important}
+body[data-signal-page="noticias"] #titulares .news-card{content-visibility:visible!important;contain-intrinsic-size:none!important}
