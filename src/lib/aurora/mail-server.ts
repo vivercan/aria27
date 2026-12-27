@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 import { RESEND_FROM } from "@/lib/email-config";
-import { getSupabaseAdmin } from "@/lib/supabase-server";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { validateSelection, type SelectedDocument, type ProtocolRecord } from "./protocol";
 
 export function mailConnection() {
@@ -9,8 +9,7 @@ export function mailConnection() {
 }
 // Aurora never redirects private dossiers to the shared ARIA test recipient.
 export function auroraMailer() { return new Resend(process.env.RESEND_API_KEY); }
-export async function loadMailSelection(candidateId: string, documentIds: string[], evaluationIds: string[]) {
-  const db = getSupabaseAdmin();
+export async function loadMailSelection(candidateId: string, documentIds: string[], evaluationIds: string[], db: SupabaseClient) {
   const [docResult, evaluationResult] = await Promise.all([
     documentIds.length ? db.from("aurora_documents").select("id,name,size_bytes,mime_type,updated_at,candidate_id,evaluation_id,storage_path").in("id", documentIds) : Promise.resolve({ data: [], error: null }),
     evaluationIds.length ? db.from("aurora_evaluations").select("*").in("id", evaluationIds) : Promise.resolve({ data: [], error: null }),

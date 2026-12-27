@@ -8,7 +8,7 @@ const digest = (value: string) => createHash("sha256").update(value).digest("hex
 let verifier: string;
 let saved: Record<string, unknown>;
 let revoked = false;
-const insert = vi.fn(async (value: Record<string, unknown>) => { saved = value; return { error: null }; });
+const insert = vi.fn(async (value: Record<string, unknown>) => { saved = { workspace_id: "90000000-0000-4000-8000-000000000001", account_id: null, ...value }; return { error: null }; });
 const eq = vi.fn(() => ({ maybeSingle: async () => ({ data: { ...saved, revoked_at: revoked ? new Date().toISOString() : null }, error: null }) }));
 const update = vi.fn(() => ({ eq: async () => { revoked = true; return { error: null }; } }));
 const rpc = vi.fn(async () => ({ data: true, error: null }));
@@ -21,8 +21,8 @@ beforeAll(() => {
 beforeEach(() => {
   vi.clearAllMocks(); revoked = false;
   process.env.AURORA_ACCESS_PASSWORD_HASH = verifier;
-  saved = { expires_at: new Date(Date.now() + 60000).toISOString(), credential_version: digest(verifier) };
-  vi.mocked(getSupabaseAdmin).mockReturnValue({ from: () => ({ insert, select: () => ({ eq }), update }), rpc } as never);
+  saved = { workspace_id: "90000000-0000-4000-8000-000000000001", account_id: null, expires_at: new Date(Date.now() + 60000).toISOString(), credential_version: digest(verifier) };
+  vi.mocked(getSupabaseAdmin).mockReturnValue({ from: (table: string) => table === "aurora_workspaces" ? { select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { active: true, legacy: true }, error: null }) }) }) } : ({ insert, select: () => ({ eq }), update }), rpc } as never);
   rpc.mockResolvedValue({ data: true, error: null });
 });
 
@@ -48,7 +48,7 @@ describe("Acceso único de Aurora", () => {
   });
   it("valida una sesión y deja de aceptarla al cerrar sesión", async () => {
     const token = await createAuroraSession();
-    expect(await verifyAuroraSession(token)).toEqual({ email: "Aurora", name: "Aurora", role: "aurora" });
+    expect(await verifyAuroraSession(token)).toEqual({ email: "Aurora",workspace_id:"90000000-0000-4000-8000-000000000001",account_id:null, name: "Aurora", role: "aurora" });
     await revokeAuroraSession(token);
     expect(await verifyAuroraSession(token)).toBeNull();
   });

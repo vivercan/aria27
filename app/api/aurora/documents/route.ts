@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
-import { getSupabaseAdmin } from "@/lib/supabase-server";
+import { auroraDb } from "@/lib/aurora/scope";
 import { requireAurora, json, dbError } from "@/lib/aurora/server";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
@@ -9,7 +9,7 @@ const BUCKET="aurora-rh";
 const TYPES:Record<string,string>={"application/pdf":"pdf","image/jpeg":"jpg","image/png":"png","text/plain":"txt","application/vnd.openxmlformats-officedocument.wordprocessingml.document":"docx"};
 export async function GET(req:NextRequest) {
  const auth=await requireAurora(req);if(!auth.ok)return auth.res;
- const db=getSupabaseAdmin(),id=req.nextUrl.searchParams.get("id");
+ const db=auroraDb(auth),id=req.nextUrl.searchParams.get("id");
  if(id){
   if(!z.uuid().safeParse(id).success)return json({error:"Archivo inválido"},400);
   const {data,error}=await db.from("aurora_documents").select("id,name,storage_path").eq("id",id).maybeSingle();
@@ -32,11 +32,22 @@ export async function POST(req:NextRequest){
  const bytes=Buffer.from(await file.arrayBuffer());
  const valid=file.type==="text/plain"?!bytes.includes(0):file.type==="application/pdf"?bytes.subarray(0,5).toString()==="%PDF-":file.type==="image/png"?bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])):file.type==="image/jpeg"?bytes[0]===255&&bytes[1]===216:bytes[0]===80&&bytes[1]===75;
  if(!valid)return json({error:"El contenido no coincide con el tipo de archivo"},400);
- const id=randomUUID(),path=`documents/${id}.${TYPES[file.type]}`,db=getSupabaseAdmin();
+ const requestId=req.headers.get("X-Aurora-Request-Id");
+ if(requestId&&!z.uuid().safeParse(requestId).success)return json({error:"Referencia de carga inválida"},400);
+ const id=requestId||randomUUID(),path=`documents/${auth.workspace_id}/${id}.${TYPES[file.type]}`,db=auroraDb(auth),sha256=createHash("sha256").update(bytes).digest("hex");
+ if(requestId){
+  const previous=await db.from("aurora_documents").select("id,name,created_at,created_by,content_sha256,candidate_id,person_id,evaluation_id").eq("id",id).maybeSingle();
+  if(previous.error)return dbError(previous.error);
+  if(previous.data){
+   const p=previous.data;
+   if(p.created_by!==auth.email||p.content_sha256!==sha256||p.candidate_id!==(b.candidate_id||null)||p.person_id!==(b.person_id||null)||p.evaluation_id!==(b.evaluation_id||null))return json({error:"La referencia de carga ya corresponde a otro archivo"},409);
+   return json({item:{id:p.id,name:p.name,created_at:p.created_at}},200);
+  }
+ }
  const name=file.name.replace(/[\x00-\x1f\\/]/g,"_").slice(0,180)||`documento.${TYPES[file.type]}`;
  const uploaded=await db.storage.from(BUCKET).upload(path,bytes,{contentType:file.type,upsert:false});
  if(uploaded.error)return json({error:"No se pudo guardar el archivo"},502);
- const {data,error}=await db.from("aurora_documents").insert({id,name,storage_path:path,mime_type:file.type,size_bytes:file.size,category:b.category||"documento",candidate_id:b.candidate_id||null,person_id:b.person_id||null,evaluation_id:b.evaluation_id||null,created_by:auth.email,updated_by:auth.email}).select("id,name,created_at").single();
+ const {data,error}=await db.from("aurora_documents").insert({id,name,storage_path:path,content_sha256:sha256,mime_type:file.type,size_bytes:file.size,category:b.category||"documento",candidate_id:b.candidate_id||null,person_id:b.person_id||null,evaluation_id:b.evaluation_id||null,created_by:auth.email,updated_by:auth.email}).select("id,name,created_at").single();
  if(error){await db.storage.from(BUCKET).remove([path]);return dbError(error);}
  return json({item:data},201);
 }

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 const mocks = vi.hoisted(() => ({ authorized: true, from: vi.fn(), insert: vi.fn(), update: vi.fn(), filters: [] as unknown[], conflict: false }));
-vi.mock("@/lib/aurora/access", () => ({ AURORA_SESSION_COOKIE: "aurora-test", verifyAuroraSession: async () => mocks.authorized ? { email: "Aurora", name: "Aurora", role: "aurora" } : null }));
+vi.mock("@/lib/aurora/access", () => ({ AURORA_SESSION_COOKIE: "aurora-test", verifyAuroraSession: async () => mocks.authorized ? { email: "Aurora",workspace_id:"90000000-0000-4000-8000-000000000001",account_id:null, name: "Aurora", role: "aurora" } : null }));
 vi.mock("@/lib/rate-limit", () => ({ checkRateLimit: () => ({ allowed: true }) }));
 vi.mock("@/lib/supabase-server", () => ({ getSupabaseAdmin: () => ({ from: mocks.from }) }));
 import { POST } from "../app/api/aurora/[resource]/route";

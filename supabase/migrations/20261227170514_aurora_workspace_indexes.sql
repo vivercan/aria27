@@ -1,0 +1,13 @@
+create index aurora_invites_account on public.aurora_account_invites(account_id);
+create index aurora_sessions_workspace_account on public.aurora_sessions(workspace_id,account_id);
+create index aurora_sessions_account on public.aurora_sessions(account_id);
+create index aurora_candidates_workspace_vacancy on public.aurora_candidates(workspace_id,vacancy_id);
+create index aurora_cases_workspace_person on public.aurora_cases(workspace_id,person_id);
+create index aurora_communications_workspace_candidate on public.aurora_communications(workspace_id,candidate_id);
+create index aurora_documents_workspace_candidate on public.aurora_documents(workspace_id,candidate_id);
+create index aurora_documents_workspace_evaluation on public.aurora_documents(workspace_id,evaluation_id);
+create index aurora_documents_workspace_person on public.aurora_documents(workspace_id,person_id);
+create index aurora_evaluations_workspace_candidate on public.aurora_evaluations(workspace_id,candidate_id);
+create index aurora_sourcing_workspace_candidate on public.aurora_sourcing_leads(workspace_id,candidate_id);
+create index aurora_sourcing_expiration on public.aurora_sourcing_leads(expires_at);
+create index aurora_time_workspace_person on public.aurora_time_entries(workspace_id,person_id);

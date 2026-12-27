@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
-import { getSupabaseAdmin } from "@/lib/supabase-server";
+import { auroraDb } from "@/lib/aurora/scope";
 import { isResource, schemas, tables } from "@/lib/aurora/schema";
 import { requireAurora, json, dbError } from "@/lib/aurora/server";
 
@@ -15,7 +15,7 @@ export async function PATCH(req: NextRequest, ctx:{params:Promise<{resource:stri
   const parsed=schemas[resource].safeParse(envelope.data.values);
   if (!parsed.success) return json({error:parsed.error.issues.map(x=>`${x.path.join(".")}: ${x.message}`).join(" · ")},400);
   if (resource==="time_entries" && !(parsed.data as {correction_reason?:string}).correction_reason?.trim()) return json({error:"Explica el motivo de la corrección; el registro original se conserva en el historial"},400);
-  const {data,error}=await getSupabaseAdmin().from(tables[resource]).update({...parsed.data,updated_by:auth.email}).eq("id",id).eq("updated_at",envelope.data.updated_at).select().maybeSingle();
+  const {data,error}=await auroraDb(auth).from(tables[resource]).update({...parsed.data,updated_by:auth.email}).eq("id",id).eq("updated_at",envelope.data.updated_at).select().maybeSingle();
   if (error) return dbError(error);
   if (!data) return json({error:"Otra persona actualizó este registro. Cierra y vuelve a abrirlo."},409);
   return json({item:data});

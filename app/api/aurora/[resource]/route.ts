@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
-import { getSupabaseAdmin } from "@/lib/supabase-server";
+import { auroraDb } from "@/lib/aurora/scope";
 import { isResource, schemas, tables } from "@/lib/aurora/schema";
 import { requireAurora, json, dbError } from "@/lib/aurora/server";
 
@@ -12,7 +12,7 @@ export async function GET(req: NextRequest, ctx: Context) {
   const {resource} = await ctx.params; if (!isResource(resource)) return json({error:"Recurso desconocido"},404);
   const offset = Number(req.nextUrl.searchParams.get("offset") || 0);
   if (!Number.isInteger(offset) || offset < 0) return json({error:"Página inválida"},400);
-  let query=getSupabaseAdmin().from(tables[resource]).select("*",{count:"exact"}).order("created_at",{ascending:false}).order("id").range(offset,offset+199);
+  let query=auroraDb(auth).from(tables[resource]).select("*",{count:"exact"}).order("created_at",{ascending:false}).order("id").range(offset,offset+199);
   const q=(req.nextUrl.searchParams.get("q")||"").trim().slice(0,200);
   if(q && resource==="candidates")query=query.textSearch("search_text",q,{config:"spanish",type:"websearch"});
   else if(q && ["people","vacancies","cases"].includes(resource))query=query.ilike(resource==="people"?"full_name":"title","%"+q.replace(/[\\%_]/g,"\\$&")+"%");
@@ -33,7 +33,15 @@ export async function POST(req: NextRequest, ctx: Context) {
   const {resource} = await ctx.params; if (!isResource(resource)) return json({error:"Recurso desconocido"},404);
   const parsed = schemas[resource].safeParse(await req.json().catch(()=>null));
   if (!parsed.success) return json({error:parsed.error.issues.map(x=>`${x.path.join(".")}: ${x.message}`).join(" · ")},400);
-  const {data,error} = await getSupabaseAdmin().from(tables[resource]).insert({...parsed.data,created_by:auth.email,updated_by:auth.email}).select().single();
+  const requestId = req.headers.get("X-Aurora-Request-Id");
+  if (requestId && (resource !== "candidates" || !z.uuid().safeParse(requestId).success)) return json({error:"Referencia de captura inválida"},400);
+  const db = auroraDb(auth);
+  const {data,error} = await db.from(tables[resource]).insert({...parsed.data,...(requestId?{id:requestId}:{}),created_by:auth.email,updated_by:auth.email}).select().single();
+  if (error?.code === "23505" && requestId) {
+    const existing = await db.from(tables[resource]).select("*").eq("id",requestId).maybeSingle();
+    if (existing.data?.created_by === auth.email && Object.entries(parsed.data).every(([key,value])=>JSON.stringify(existing.data[key])===JSON.stringify(value))) return json({item:existing.data},200);
+    return json({error:"La captura ya existe con otros datos. Recarga el listado antes de continuar."},409);
+  }
   if (error) return dbError(error);
   return json({item:data},201);
 }

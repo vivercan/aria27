@@ -4,7 +4,7 @@ import { NextRequest } from "next/server";
 import records from "../scripts/legal-load/manifests/template_catalog.json";
 const mocks = vi.hoisted(() => ({ authorized: true, row: null as unknown, error: null as unknown,
   from: vi.fn(), download: vi.fn(), rpc: vi.fn(), exportPdf: vi.fn(), exportWord: vi.fn(), filters: [] as unknown[] }));
-vi.mock("@/lib/aurora/server", () => ({ requireAurora: async () => mocks.authorized ? { ok: true, email: "Aurora" } : { ok: false, res: Response.json({ error: "Login" }, { status: 401 }) }, json: (b: unknown, status = 200) => Response.json(b, { status }), dbError: () => Response.json({ error: "db" }, { status: 500 }) }));
+vi.mock("@/lib/aurora/server", () => ({ requireAurora: async () => mocks.authorized ? { ok: true, email: "Aurora", workspace_id:"90000000-0000-4000-8000-000000000001", account_id:null } : { ok: false, res: Response.json({ error: "Login" }, { status: 401 }) }, json: (b: unknown, status = 200) => Response.json(b, { status }), dbError: () => Response.json({ error: "db" }, { status: 500 }) }));
 vi.mock("@/lib/supabase-server", () => ({ getSupabaseAdmin: () => ({ from: mocks.from, rpc: mocks.rpc, storage: { from: () => ({ download: mocks.download }) } }) }));
 vi.mock("@/lib/aurora/export-document", () => ({ exportPdf: mocks.exportPdf, exportWord: mocks.exportWord }));
 import { GET as legal } from "../app/api/aurora/legal/route";
