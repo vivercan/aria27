@@ -551,7 +551,7 @@
     "evidenciaUrl": "https://github.com/Yuikij/browsewright/releases/tag/v0.12.0",
     "mp4": "medios/browsewright-20261227.mp4",
     "subtitulos": "demos-catalogo/browsewright.vtt",
-    "titulo": "Detectar existencias bajas · ejemplo propio en español de Comunicación JJ (sin ejecutar Browsewright)"
+    "titulo": "Consultar las existencias de un SKU y devolver JSON · ejemplo propio en español de Comunicación JJ (sin ejecutar Browsewright)"
   },
   "orso": {
     "imagen": "fuentes/orso.webp",
