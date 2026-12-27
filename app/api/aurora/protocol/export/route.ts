@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextRequest } from "next/server";
 import { z } from "zod";
-import { getSupabaseAdmin } from "@/lib/supabase-server";
+import { auroraDb } from "@/lib/aurora/scope";
 import { requireAurora, json, dbError } from "@/lib/aurora/server";
 import { buildDossier, dossierCoverage } from "@/lib/aurora/dossier";
 import { loadDossier } from "@/lib/aurora/dossier-server";
@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
   const auth = await requireAurora(req); if (!auth.ok) return auth.res;
   const input = inputSchema.safeParse(await req.json().catch(() => null));
   if (!input.success) return json({ error: "Selecciona un candidato y un formato válido" }, 400);
-  const result = await loadDossier(getSupabaseAdmin(), input.data.candidate_id);
+  const result = await loadDossier(auroraDb(auth), input.data.candidate_id);
   if (result.error) return dbError(result.error);
   if (!result.data) return json({ error: "No se encontró al candidato" }, 404);
   if (!dossierCoverage(result.data)) return json({ error: "Este expediente supera los 200 estudios o documentos por consulta. No se exportó un informe parcial." }, 409);

@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
-import { getSupabaseAdmin } from "@/lib/supabase-server";
+import { auroraDb } from "@/lib/aurora/scope";
 import { requireAurora, json, dbError } from "@/lib/aurora/server";
 import { auroraMailer, loadMailSelection, mailConnection } from "@/lib/aurora/mail-server";
 import { MAX_MAIL_BYTES, providerStatus, type Communication } from "@/lib/aurora/protocol";
@@ -15,7 +15,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
   const id = z.uuid().safeParse((await ctx.params).id);
   const parsed = actionSchema.safeParse(await req.json().catch(() => null));
   if (!id.success || !parsed.success) return json({ error: "Revisa el destinatario y confirma el contenido" }, 400);
-  const db = getSupabaseAdmin();
+  const db = auroraDb(auth);
   const found = await db.from("aurora_communications").select("*").eq("id", id.data).maybeSingle();
   if (found.error) return dbError(found.error);
   if (!found.data) return json({ error: "No se encontró el correo" }, 404);
@@ -39,7 +39,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
   if (record.from_address !== connection.from) return json({ error: "Cambió el remitente. Prepara un nuevo borrador para revisarlo." }, 409);
   const attachments: { filename: string; content: Buffer; contentType: string }[] = [];
   try {
-    const { docs } = await loadMailSelection(record.candidate_id, record.document_ids, []);
+    const { docs } = await loadMailSelection(record.candidate_id, record.document_ids, [], db);
     let bytes = 0;
     for (const doc of docs) {
       const snapshot = record.attachments.find(d => d.id === doc.id);

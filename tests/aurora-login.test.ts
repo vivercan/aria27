@@ -9,6 +9,7 @@ vi.mock("@/lib/aurora/access", () => ({
   takeAuroraLoginAttempt: vi.fn(async () => true),
   verifyAuroraPassword: vi.fn(async () => true),
   verifyAuroraSession: vi.fn(async () => null),
+  verifyAuroraAccount: vi.fn(async () => null),
 }));
 import { createAuroraSession, revokeAuroraSession, takeAuroraLoginAttempt, verifyAuroraPassword } from "@/lib/aurora/access";
 import { POST, DELETE } from "../app/api/aurora/auth/route";

@@ -17,7 +17,7 @@ describe("AURORA: validación de expedientes",()=>{
  it("exporta CSV sin activar fórmulas de hojas de cálculo",()=>{expect(csvCell('=1+1')).toBe('"\'=1+1"');expect(csvCell('A,"B"')).toBe('"A,""B"""');});
 });
 describe("AURORA: acceso exclusivo de Aurora",()=>{
- beforeEach(()=>{vi.clearAllMocks();auth.mockResolvedValue({email:"Aurora",role:"aurora",name:"Aurora"});});
+ beforeEach(()=>{vi.clearAllMocks();auth.mockResolvedValue({email:"Aurora",workspace_id:"90000000-0000-4000-8000-000000000001",account_id:null,role:"aurora",name:"Aurora"});});
  it("requiere sesión, no acepta un correo enviado por el cliente",async()=>{auth.mockResolvedValue(null);const r=await requireAurora(new NextRequest("https://aria.jjcrm27.com/api/aurora/candidates",{headers:{"x-user-email":"qa@example.invalid"}}));expect(r.ok).toBe(false);if(!r.ok)expect(r.res.status).toBe(401);});
  it("no acepta cookies de ARIA como sesión de Aurora",async()=>{auth.mockResolvedValue(null);const r=await requireAurora(new NextRequest("https://aria.jjcrm27.com/api/aurora/documents",{headers:{cookie:"__Host-aria_session=sesion_de_aria"}}));expect(r.ok).toBe(false);expect(auth).toHaveBeenCalledWith(undefined);});
  it("permite el dominio dedicado y bloquea otros orígenes",async()=>{expect(auroraOriginAllowed("https://aurora.jjcrm27.com")).toBe(true);expect(auroraOriginAllowed("https://aurora.jjcrm27.com.evil.example")).toBe(false);const r=await requireAurora(new NextRequest("https://aurora.jjcrm27.com/api/aurora/candidates",{method:"POST",headers:{origin:"https://untrusted.example"}}));expect(r.ok).toBe(false);});

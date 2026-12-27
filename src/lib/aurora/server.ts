@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
 import { AURORA_SESSION_COOKIE, verifyAuroraSession } from "./access";
+import { permittedAuroraRequest } from "./scope";
 
 export const AURORA_ORIGINS = new Set(["https://aria.jjcrm27.com", "https://aurora.jjcrm27.com", "https://aria-jjcrm27.vercel.app"]);
 export function auroraOriginAllowed(origin: string) {
@@ -17,6 +18,7 @@ export async function requireAurora(req: NextRequest) {
   try { identity = await verifyAuroraSession(req.cookies.get(AURORA_SESSION_COOKIE)?.value); }
   catch { return {ok:false as const,res:json({error:"No se pudo validar la sesión"},503)}; }
   if (!identity) return {ok:false as const,res:json({error:"Inicia sesión en Aurora"},401)};
+  if (!permittedAuroraRequest(identity.role, req.method, req.nextUrl.pathname, !!identity.account_id)) return {ok:false as const,res:json({error:"Tu cuenta no tiene permiso para esta operación"},403)};
   const auth = {ok:true as const,...identity};
   const rl = checkRateLimit(auth.email,{key:"aurora:" + req.method,max:req.method==="GET"?120:45,windowMs:60_000});
   if (!rl.allowed) return {ok:false as const,res:rateLimitResponse(rl)};

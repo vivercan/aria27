@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 const mocks = vi.hoisted(() => ({ authorized: true, from: vi.fn(), exportPdf: vi.fn(), exportWord: vi.fn(),
   rows: {} as Record<string, unknown>, counts: {} as Record<string, number>, error: false, filters: [] as unknown[] }));
-vi.mock("@/lib/aurora/access", () => ({ AURORA_SESSION_COOKIE: "aurora-session", verifyAuroraSession: async () => mocks.authorized ? { email: "test@example.invalid", name: "Prueba", role: "rh" } : null }));
+vi.mock("@/lib/aurora/access", () => ({ AURORA_SESSION_COOKIE: "aurora-session", verifyAuroraSession: async () => mocks.authorized ? { email: "test@example.invalid",workspace_id:"90000000-0000-4000-8000-000000000001",account_id:null, name: "Prueba", role: "editor" } : null }));
 vi.mock("@/lib/rate-limit", () => ({ checkRateLimit: () => ({ allowed: true }) }));
 vi.mock("@/lib/supabase-server", () => ({ getSupabaseAdmin: () => ({ from: mocks.from }) }));
 vi.mock("@/lib/aurora/mail-server", () => ({ mailConnection: () => ({ configured: false, paused: true, from: "" }) }));

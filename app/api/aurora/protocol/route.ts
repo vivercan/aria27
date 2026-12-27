@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
-import { getSupabaseAdmin } from "@/lib/supabase-server";
+import { auroraDb } from "@/lib/aurora/scope";
 import { requireAurora, json, dbError } from "@/lib/aurora/server";
 import { mailConnection } from "@/lib/aurora/mail-server";
 import { loadDossier } from "@/lib/aurora/dossier-server";
@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
   const auth = await requireAurora(req); if (!auth.ok) return auth.res;
   const id = z.uuid().safeParse(req.nextUrl.searchParams.get("candidate_id"));
   if (!id.success) return json({ error: "Selecciona un candidato" }, 400);
-  const db = getSupabaseAdmin();
+  const db = auroraDb(auth);
   const [dossier, communications] = await Promise.all([
     loadDossier(db, id.data),
     db.from("aurora_communications").select("*", { count: "exact" }).eq("candidate_id", id.data).order("created_at", { ascending: false }).limit(50),

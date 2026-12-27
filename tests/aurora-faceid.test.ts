@@ -35,7 +35,7 @@ function rpcResult(name: string) {
 beforeAll(async () => { photo = await sharp({ create: { width: 200, height: 200, channels: 3, background: "#28a480" } }).jpeg().toBuffer(); });
 beforeEach(() => {
   vi.clearAllMocks(); mocks.enabled = true;
-  mocks.session.mockResolvedValue({ email: "synthetic@test.example", name: "QA", role: "aurora" });
+  mocks.session.mockResolvedValue({ email: "synthetic@test.example",workspace_id:"90000000-0000-4000-8000-000000000001",account_id:null, name: "QA", role: "aurora" });
   mocks.password.mockResolvedValue(true); mocks.attempts.mockResolvedValue(true);
   mocks.rpc.mockImplementation(async (name: string) => rpcResult(name));
   mocks.from.mockImplementation((table: string) => {

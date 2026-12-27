@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
-import { getSupabaseAdmin } from "@/lib/supabase-server";
+import { auroraDb } from "@/lib/aurora/scope";
 import { requireAurora, json, dbError } from "@/lib/aurora/server";
 import { TEMPLATE_BASES } from "@/lib/aurora/template-bases";
 import { missingTemplateFields, renderTemplate, templateSchema, type TemplateValues } from "@/lib/aurora/workspace";
@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
   const archivedId = archiveTemplateId(input.data.id);
   if (archivedId) {
     if (!archivedId.success) return json({ error: "No se encontró el formato" }, 404);
-    const r = await getSupabaseAdmin().from("template_catalog").select(TEMPLATE_COLUMNS).eq("id", archivedId.data).eq("source_type", "borrador").eq("format", "docx").maybeSingle();
+    const r = await auroraDb(auth).from("template_catalog").select(TEMPLATE_COLUMNS).eq("id", archivedId.data).eq("source_type", "borrador").eq("format", "docx").maybeSingle();
     if (r.error) return dbError(r.error);
     if (!r.data) return json({ error: "No se encontró el formato" }, 404);
     if (r.data.content_hash !== input.data.updated_at) return json({ error: "La versión no coincide. Vuelve a abrir el machote." }, 409);
@@ -28,11 +28,11 @@ export async function POST(req: NextRequest) {
   }
   if (!template) {
     if (!z.uuid().safeParse(input.data.id).success) return json({ error: "No se encontró el formato" }, 404);
-    const result = await getSupabaseAdmin().from("aurora_templates").select("*").eq("id", input.data.id).maybeSingle();
+    const result = await auroraDb(auth).from("aurora_templates").select("*").eq("id", input.data.id).maybeSingle();
     if (result.error) return dbError(result.error);
     if (!result.data) return json({ error: "No se encontró el formato" }, 404);
     if (result.data.updated_at !== input.data.updated_at) return json({ error: "La plantilla cambió. Vuelve al catálogo y revisa su versión actual antes de descargar." }, 409);
-    const { id: _id, created_at: _ca, updated_at: _ua, created_by: _cb, updated_by: _ub, ...values } = result.data;
+    const values = Object.fromEntries(Object.keys(templateSchema.shape).map(key => [key, result.data[key]]));
     template = templateSchema.parse(values);
   }
   if (!template.active) return json({ error: "Este formato está archivado" }, 409);

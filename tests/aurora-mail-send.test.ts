@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 const mocks = vi.hoisted(() => ({ record: {} as Record<string, unknown>, send: vi.fn(), get: vi.fn(), paused: false, version: 0 }));
-vi.mock("@/lib/aurora/server", () => ({ requireAurora: vi.fn(async () => ({ ok: true, email: "Aurora" })), json: (body: unknown, status = 200) => Response.json(body, { status }), dbError: () => Response.json({ error: "db" }, { status: 500 }) }));
+vi.mock("@/lib/aurora/server", () => ({ requireAurora: vi.fn(async () => ({ ok: true, email: "Aurora", workspace_id:"90000000-0000-4000-8000-000000000001", account_id:null })), json: (body: unknown, status = 200) => Response.json(body, { status }), dbError: () => Response.json({ error: "db" }, { status: 500 }) }));
 vi.mock("@/lib/aurora/mail-server", () => ({
   mailConnection: () => ({ configured: true, paused: mocks.paused, from: "Aurora RH <sender@example.invalid>" }),
   auroraMailer: () => ({ emails: { send: mocks.send, get: mocks.get } }),
@@ -22,7 +22,7 @@ const request = (body: unknown = payload) => new NextRequest(`https://aurora.jjc
 const context = { params: Promise.resolve({ id }) };
 beforeEach(() => {
   vi.clearAllMocks(); mocks.paused = false; mocks.version = 0;
-  mocks.record = { id, candidate_id: id, status: "draft", updated_at: version, recipient: "candidate@example.invalid", reply_to: "rh@example.invalid", from_address: "Aurora RH <sender@example.invalid>", document_ids: [], attachments: [], subject: "Expediente autorizado", final_text: "Contenido revisado" };
+  mocks.record = { workspace_id:"90000000-0000-4000-8000-000000000001", id, candidate_id: id, status: "draft", updated_at: version, recipient: "candidate@example.invalid", reply_to: "rh@example.invalid", from_address: "Aurora RH <sender@example.invalid>", document_ids: [], attachments: [], subject: "Expediente autorizado", final_text: "Contenido revisado" };
   mocks.send.mockResolvedValue({ data: { id: "provider-id" }, error: null });
   mocks.get.mockResolvedValue({ data: { last_event: "delivered" }, error: null });
 });

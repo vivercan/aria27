@@ -11,6 +11,7 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    "public/aurora-rh/document-tools/**",
     "next-env.d.ts",
   ]),
 ]);
