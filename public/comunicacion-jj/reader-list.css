@@ -53,3 +53,13 @@ body[data-signal-page="noticias"] .news-body h2>a,body[data-signal-page="herrami
 body[data-signal-page="noticias"] #titulares .news-actions>.news-source,body[data-signal-page="herramientas"] #lista .origen{display:none!important}
 body[data-signal-page="noticias"] #titulares .news-details{margin-top:5px}
 body[data-signal-page="noticias"] #titulares .news-card:not(:has(.reader-visual))>.news-visual,body[data-signal-page="herramientas"] #lista .grid article:not(:has(.reader-visual))>.medio{display:block!important}
+/* La vista de todas las fechas ya no oculta el resto de la portada. */
+body:has(#signal-desk) #desk-news{display:block!important}
+#desk-stories .desk-story h3 a,#entries .row a.title{color:inherit;text-decoration:none}
+#desk-stories .desk-story h3 a:hover,#entries .row a.title:hover{text-decoration:underline}
+.reader-visual.has-frame{padding:8px;gap:6px}
+.reader-frame{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#101416;border:1px solid #5a758e;border-radius:4px;pointer-events:none}
+.reader-visual.has-frame .reader-visual-kicker{display:none}
+.reader-visual.has-frame .reader-glyph{display:none}
+.reader-visual.has-frame .reader-visual-body{padding:0 3px}
+.reader-visual.has-frame .reader-visual-video{padding-inline:3px}

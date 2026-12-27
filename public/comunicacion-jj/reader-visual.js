@@ -61,6 +61,15 @@
    const clean=String(title||category||"Consulta la explicación").trim();
    return [matched?.[1]||category||"Novedad",clean,kind];
  }
+ const validVideo=p=>typeof p==="string"&&/^(?:fuentes|medios|demos-catalogo)\/[\w.-]+\.mp4$/i.test(p);
+ const observer=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){observer.unobserve(e.target);if(e.target.isConnected)previewFrame(e.target)}},{rootMargin:"100px"}):null;
+ function previewFrame(a){
+   const path=a.dataset.video;if(!validVideo(path))return;
+   const v=el("video","reader-frame");v.muted=true;v.playsInline=true;v.preload="metadata";v.setAttribute("aria-hidden","true");
+   v.addEventListener("loadedmetadata",()=>{if(Number.isFinite(v.duration)&&v.duration>1)v.currentTime=Math.min(v.duration-.25,Math.max(.4,v.duration*.43));},{once:true});
+   v.addEventListener("seeked",()=>{if(!a.isConnected||!v.videoWidth)return;a.insertBefore(v,a.querySelector(".reader-visual-body"));a.classList.add("has-frame");},{once:true});
+   v.src=path;v.load();
+ }
  function visual(id,title,category,hasVideo,href){
    const [input,out,kind]=info(id,title,category);
    const a=el("a","reader-visual reader-"+kind);a.href=href;a.setAttribute("aria-label",(hasVideo?"Ver explicación y vídeo: ":"Ver explicación: ")+title);
@@ -69,6 +78,7 @@
    for(let j=0;j<5;j++)glyph.append(el("i"));
    const labels=el("div","reader-visual-labels");labels.append(el("span",null,input),el("strong",null,out));body.append(glyph,labels);a.append(body);
    if(hasVideo)a.append(el("span","reader-visual-video","▶ Vídeo disponible"));
+   if(validVideo(hasVideo)){a.dataset.video=hasVideo;observer?.observe(a);}
    return a;
  }
  function href(type,id,date){return "ficha.html?tipo="+encodeURIComponent(type)+"&id="+encodeURIComponent(id)+(date?"&fecha="+encodeURIComponent(date):"");}

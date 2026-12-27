@@ -26,7 +26,7 @@
  function story(a){
    const art=make("article","desk-story");art.dataset.story=a.id;
    const target=SignalReader.href("noticia",a.id);
-   const cover=SignalReader.visual(a.id,a.title,a.meta,Boolean(a.mp4),target);
+   const cover=SignalReader.visual(a.id,a.title,a.meta,a.mp4,target);
    const copy=make("div","desk-story-copy"),meta=make("div","desk-meta");meta.append(make("span",null,a.meta),make("span",null,a.date));
    const title=make("h3");title.append(link(a.title,target));
    const actions=make("div","desk-story-links");actions.append(link("Ver más",target,"reader-more"));if(a.mp4)actions.append(link("▶ Ver vídeo",target));
@@ -71,7 +71,7 @@
  function tool(h,m){
    const target=SignalReader.href("herramienta",h.id),li=make("li","desk-tool");
    li.dataset.tool=h.id;li.dataset.kind=h.tipo;li.dataset.search=[h.nombre,h.editor,h.tipo,h.funcion,h.prueba].join(" ");
-   const cover=SignalReader.visual(h.id,m?.titulo||h.nombre,h.tipo,validAsset(m?.mp4),target);
+   const cover=SignalReader.visual(h.id,m?.titulo||h.nombre,h.tipo,validAsset(m?.mp4)?m.mp4:false,target);
    const copy=make("div","desk-tool-copy");copy.append(link(h.nombre,target,"desk-tool-name"),make("p",null,h.funcion),make("small",null,h.tipo+" · "+h.editor+" · "+(h.incorporada||"")),link("Ver más",target,"reader-more"));
    const side=make("div","reader-side");side.append(make("strong",null,"Cómo probar"),make("p",null,h.prueba));
    li.append(cover,copy,side);return li;
