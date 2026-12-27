@@ -4,6 +4,22 @@
     "hasta": "2026-12-27",
     "entradas": [
       {
+        "nombre": "Browsewright · Automatiza consultas repetidas de inventario",
+        "fecha": "2026-12-26",
+        "uso": "Panel renovado, perfiles de navegador aislados, MCP con vista en vivo y control humano. GitHub: 26 dic 17:15 UTC (11:15 en Aguascalientes); incorporada el 27 dic.",
+        "url": "https://github.com/Yuikij/browsewright/releases/tag/v0.12.0",
+        "editor": "Yuikij",
+        "version": "0.12.0"
+      },
+      {
+        "nombre": "Orso · Revisa cambios web como borrador",
+        "fecha": "2026-12-26",
+        "uso": "Mejora el acceso a ayuda y lectura de artículos Markdown por agentes. GitHub: 26 dic 03:50 UTC (25 dic 21:50 en Aguascalientes); incorporada el 27 dic.",
+        "url": "https://github.com/Blaise1030/orso/releases/tag/v0.1.43",
+        "editor": "Blaise1030",
+        "version": "0.1.43"
+      },
+      {
         "nombre": "Microsprite · Crea y reutiliza paletas propias",
         "fecha": "2026-12-26",
         "uso": "Guarda paletas con nombre y reutiliza colores entre dispositivos; la edición por capas con MCP llegó el 23 y el español el 25. Fecha del historial del editor, sin hora.",

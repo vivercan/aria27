@@ -543,5 +543,23 @@
     "mp4": "demos-catalogo/chatporteur.mp4",
     "subtitulos": "demos-catalogo/chatporteur.vtt",
     "titulo": "Dicta sobre una cotización ficticia · Ejemplo ilustrado en español de Comunicación JJ"
+  },
+  "browsewright": {
+    "imagen": "fuentes/browsewright.webp",
+    "imagenFuente": "https://github.com/Yuikij/browsewright/blob/v0.12.0/docs/assets/screenshot-dashboard-en.png",
+    "credito": "Yuikij · captura real del panel documentado de Browsewright (MIT).",
+    "evidenciaUrl": "https://github.com/Yuikij/browsewright/releases/tag/v0.12.0",
+    "mp4": "medios/browsewright-20261227.mp4",
+    "subtitulos": "demos-catalogo/browsewright.vtt",
+    "titulo": "Detectar existencias bajas · ejemplo propio en español de Comunicación JJ (sin ejecutar Browsewright)"
+  },
+  "orso": {
+    "imagen": "fuentes/orso.webp",
+    "imagenFuente": "https://github.com/Blaise1030/orso/blob/v0.1.43/site/src/assets/app/task-new-light.png",
+    "credito": "Blaise1030 · captura real de la interfaz de borradores de Orso (MIT).",
+    "evidenciaUrl": "https://github.com/Blaise1030/orso/releases/tag/v0.1.43",
+    "mp4": "demos-catalogo/orso.mp4",
+    "subtitulos": "demos-catalogo/orso.vtt",
+    "titulo": "Revisar un cambio de tarifa antes de publicar · ejemplo propio con Git de Comunicación JJ (sin ejecutar Orso)"
   }
 }
