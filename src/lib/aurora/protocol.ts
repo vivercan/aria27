@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { labels } from "./fields";
 import type { WorkspaceSettings } from "./workspace";
+import { socioeconomicLines } from "./socioeconomic";
 
 export const communicationKinds = { request_info: "Pedir información", request_study: "Solicitar estudio", dossier: "Enviar expediente" } as const;
 export const mailStatuses: Record<string, string> = { draft: "Borrador", sending: "En proceso · verificar", accepted: "Aceptado por el correo", delivered: "Entregado", bounced: "Rebotado", complained: "Marcado como no deseado", failed: "No aceptado", uncertain: "Resultado por verificar" };
@@ -36,7 +37,7 @@ export function buildMailText(input: CommunicationInput, candidate: ProtocolReco
       parts.push(`ESTUDIO SOLICITADO: ${title}`, `Candidato: ${String(candidate.full_name)}`, `Instrumento: ${String(e.instrument || "Por acordar")}`, `Responsable: ${String(e.responsible || input.responsible)}`, `Fecha prevista: ${String(e.scheduled_on || "Por acordar")}`);
     } else {
       if (e.status !== "completado" || !e.findings || !e.completed_on || !e.source_reference) throw new Error("Solo puedes incluir resultados de estudios completados y documentados");
-      parts.push(`RESULTADO REGISTRADO: ${title}`, `Instrumento: ${String(e.instrument || "No aplica")}`, `Proveedor: ${String(e.provider || "Sin registrar")}`, `Responsable: ${String(e.responsible)}`, `Aplicación: ${String(e.completed_on)}`, `Fuente: ${String(e.source_reference)}`, String(e.findings));
+      parts.push(`RESULTADO REGISTRADO: ${title}`, `Instrumento: ${String(e.instrument || "No aplica")}`, `Proveedor: ${String(e.provider || "Sin registrar")}`, `Responsable: ${String(e.responsible)}`, `Aplicación: ${String(e.completed_on)}`, `Fuente: ${String(e.source_reference)}`, String(e.findings), ...socioeconomicLines(e.socioeconomic));
     }
   }
   if (input.evaluation_ids.length && input.kind !== "request_study") parts.push("Resultados aportados por su responsable. No representan una evaluación automática ni una recomendación de contratación.");

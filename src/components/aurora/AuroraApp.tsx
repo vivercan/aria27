@@ -13,6 +13,7 @@ import AuroraSettings, {type WorkspaceResponse} from "./AuroraSettings";
 import AuroraTemplates from "./AuroraTemplates";
 import AuroraProtocol from "./AuroraProtocol";
 import AuroraCaptureFields, { initialCaptureValues, type CaptureRow } from "./AuroraCaptureFields";
+import { socioeconomicLines } from "@/lib/aurora/socioeconomic";
 import AuroraKnowledge from "./AuroraKnowledge";
 import AuroraBiometrics from "./AuroraBiometrics";
 import {AuroraInstallButton,AuroraInstallGuide,useAuroraPwa} from "./AuroraPwa";
@@ -106,9 +107,11 @@ export default function AuroraApp({initialPage="home"}:{initialPage?:"home"|"bio
  const newCase=()=>setEditor({resource:"cases",initial:{category:"incidencia"}});
  const newTime=()=>{if(!data.people.items.length){pendingTimeEntry.current=true;showMessage("Primero agrega a la persona. Después registramos su jornada.");setEditor({resource:"people"});}else setEditor({resource:"time_entries"});};
  const exportRows=(resource:Resource)=>{
+  try {
   const rows=resource==="evaluations"&&candidateFilter?data[resource].items.filter(r=>r.candidate_id===candidateFilter):data[resource].items;
-  const cols=fields[resource];const csv="\ufeff"+[cols.map(f=>csvCell(f.label)).join(","),...rows.map(r=>cols.map(f=>csvCell(f.relation?nameOf(f.relation,r[f.key]):r[f.key])).join(","))].join("\r\n");
+  const cols=fields[resource];const csv="\ufeff"+[cols.map(f=>csvCell(f.label)).join(","),...rows.map(r=>cols.map(f=>csvCell(f.type==="socioeconomic"?socioeconomicLines(r[f.key]).join("\n"):f.relation?nameOf(f.relation,r[f.key]):r[f.key])).join(","))].join("\r\n");
   const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=`AURORA_${resource}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);showMessage(`Se exportaron ${rows.length} registros cargados`);
+  } catch (error) { setError((error as Error).message); }
  };
  const sendQuestion=async(e?:FormEvent,text?:string)=>{e?.preventDefault();const ask=(text??question).trim();if(ask.length<3||answering)return;setAnswering(true);setError("");try{const r=await request<{item:Chat}>("/api/aurora/chat",{method:"POST",body:JSON.stringify({question:ask})});setChat(old=>[...old,r.item]);setQuestion("");}catch(e){setError((e as Error).message);}finally{setAnswering(false);}};
  const openDocument=async(id:string)=>{try{const r=await request<{url:string}>("/api/aurora/documents?id="+id);const a=document.createElement("a");a.href=r.url;a.rel="noopener noreferrer";a.click();}catch(e){setError((e as Error).message);}};

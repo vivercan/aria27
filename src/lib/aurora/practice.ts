@@ -2,6 +2,7 @@ import { fields } from "./fields";
 import { schemas, type Resource } from "./schema";
 import { buildDossier, mexicoDay, type DossierData } from "./dossier";
 import type { SelectedDocument } from "./protocol";
+import { emptySocioeconomic, socioeconomicSections } from "./socioeconomic";
 export type PracticeRow = { id: string; created_at: string; updated_at: string; [key: string]: unknown };
 export type PracticeDocument = SelectedDocument & { person_id: string | null; category: string; file: Blob };
 export type PracticeState = { records: Record<Resource, PracticeRow[]>; documents: PracticeDocument[] };
@@ -12,10 +13,16 @@ export function emptyPractice(): PracticeState {
 }
 export function practiceExample(resource: Resource, state: PracticeState, now = new Date()): Record<string, unknown> {
   const day = mexicoDay(now);
+  const intake = emptySocioeconomic();
+  intake.purpose = "SIMULACIÓN · Ensayar captura y revisión documental. Sin investigación de una persona real.";
+  intake.captured_on = day;
+  for (const { key } of socioeconomicSections) intake.sections[key] = { status: "declarado", statement: "SIMULACIÓN · Información ficticia aportada para practicar este apartado.", source: "SIM-ENT-01 · Entrevista ficticia", checked_on: null };
+  intake.discrepancies = "SIMULACIÓN · Todos los datos requieren revisión; no se cotejaron originales reales.";
+  intake.follow_up = "Adjuntar el informe ficticio y practicar la descarga del expediente.";
   const examples: Record<Resource, Record<string, unknown>> = {
     vacancies: { title: "SIMULACIÓN · Auxiliar de logística", department: "Operaciones", location: "Ciudad de prueba", description: "Ejercicio de captura. Sin oferta de empleo real.", requirements: "Organización documental y seguimiento de actividades." },
     candidates: { full_name: "SIMULACIÓN · Candidato Alfa", email: "candidato.alfa@example.invalid", desired_role: "Auxiliar de logística", location: "Ciudad de prueba", vacancy_id: state.records.vacancies[0]?.id || "", source: "Formulario web · ejercicio ficticio", skills: "Organización documental", experience: "Trayectoria ficticia para practicar la captura.", notes: "Datos ficticios, no contactar." },
-    evaluations: { candidate_id: state.records.candidates[0]?.id || "", type: "socioeconomico", status: "en_proceso", responsible: "Responsable de prueba", provider: "Proveedor ficticio", consent_reference: "SIM-AUT-01 · Referencia ficticia; no acredita consentimiento", consent_date: day, findings: "Ejercicio sin conclusiones reales. Falta adjuntar el informe de prueba." },
+    evaluations: { candidate_id: state.records.candidates[0]?.id || "", type: "socioeconomico", status: "en_proceso", responsible: "Responsable de prueba", provider: "Proveedor ficticio", consent_reference: "SIM-AUT-01 · Referencia ficticia; no acredita consentimiento", consent_date: day, findings: "Ejercicio sin conclusiones reales. Falta adjuntar el informe de prueba.", socioeconomic: intake },
     people: { full_name: "SIMULACIÓN · Persona Alfa", position: "Auxiliar de logística", company: "Empresa ficticia", start_date: day, email: "persona.alfa@example.invalid", notes: "Solo práctica; no crea una relación laboral." },
     time_entries: { person_id: state.records.people[0]?.id || "", work_date: day, start_time: "08:00", end_time: "17:00", break_minutes: 60, notes: "Registro manual ficticio; no acredita asistencia física." },
     cases: { title: "SIMULACIÓN · Aclaración de jornada", person_id: state.records.people[0]?.id || "", category: "incidencia", responsible: "Responsable de prueba", due_date: day, facts: "Ejercicio: la persona solicita aclarar una hora de salida.", resolution: "Pendiente de revisión; ningún hecho corresponde a una persona real." },
