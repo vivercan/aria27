@@ -1,5 +1,39 @@
 [
   {
+    "id": "browsewright",
+    "nombre": "Browsewright",
+    "editor": "Yuikij",
+    "tipo": "Agentes",
+    "funcion": "Convierte consultas repetidas de páginas autorizadas en flujos Playwright reutilizables, con una API o programación periódica. Permite supervisar el navegador y tomar el control manual.",
+    "prueba": "Instala el proyecto siguiendo su documentación en un equipo local de pruebas (no el paquete PyPI homónimo). Usa una página de inventario ficticia o propia con tres referencias. Pide al agente extraer SKU y existencias, filtrar las de menos de cinco unidades y devolver JSON. Revisa el resultado y la sesión antes de programar el flujo. Entrega esperada: lista de referencias con bajo inventario.",
+    "accion": "Abrir repositorio e instrucciones de instalación",
+    "url": "https://github.com/Yuikij/browsewright",
+    "incorporada": "2026-12-27",
+    "novedad": {
+      "fecha": "2026-12-26",
+      "version": "0.12.0",
+      "cambio": "Nuevo panel bilingüe, MCP de navegador con vista en vivo y control humano, perfiles aislados y enlaces para ejecutar tareas. El 27 dic UTC salió 0.12.1 sin otra novedad sustantiva documentada.",
+      "url": "https://github.com/Yuikij/browsewright/releases/tag/v0.12.0"
+    }
+  },
+  {
+    "id": "orso",
+    "nombre": "Orso",
+    "editor": "Blaise1030",
+    "tipo": "Desarrollo",
+    "funcion": "Edita contenido Markdown y sitios compatibles alojados en GitHub con un CMS visual y, opcionalmente, un agente de código. Los cambios pasan por borrador, vista previa y revisión de diferencias antes de publicar.",
+    "prueba": "En Mac con macOS 13 o posterior, abre Orso y conecta un repositorio de prueba compatible (por ejemplo Astro con Markdown). Crea un borrador y pide al asistente cambiar únicamente una tarifa ficticia de 8500 a 8900 MXN. Revisa la diferencia y la vista previa; no fusiones hasta aprobar. Entrega esperada: un cambio revisable mediante PR, manteniendo intacta la rama publicada.",
+    "accion": "Abrir el proyecto y guía de instalación",
+    "url": "https://github.com/Blaise1030/orso",
+    "incorporada": "2026-12-27",
+    "novedad": {
+      "fecha": "2026-12-26",
+      "version": "0.1.43",
+      "cambio": "La interfaz denomina borradores a las tareas, facilita que los agentes consulten ayuda y lean artículos como Markdown, y envía una guía inicial de asistencia más corta.",
+      "url": "https://github.com/Blaise1030/orso/releases/tag/v0.1.43"
+    }
+  },
+  {
     "id": "microsprite",
     "nombre": "Microsprite",
     "editor": "Mighil",
