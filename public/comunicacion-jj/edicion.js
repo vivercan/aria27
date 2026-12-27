@@ -13,8 +13,8 @@ let archive=false,limit=20,library=[],weekly=[],news=[],searchLoaded=false,parti
 editions.sort((a,b)=>b.fecha.localeCompare(a.fecha));
 const params=new URLSearchParams(location.search), requested=params.get("edicion");
 let lastDay=editions.some(d=>d.fecha===requested)?requested:editions[0].fecha;
-let date=requested==="todas"?"all":lastDay;
-archive=date==="all"||params.get("vista")==="revisadas";
+let date=!requested||requested==="todas"?"all":lastDay;
+archive=params.get("vista")!=="recomendadas";
 const initialLevel=params.get("nivel");
 if(archive&&Object.hasOwn(niveles,initialLevel||""))byId("level").value=initialLevel;
 function syncView(){
@@ -40,58 +40,31 @@ function openItem(item,day){
   byId("detail").showModal();
 }
 function row(item,day){
- const r=el("article",null,"row"),m=media[item.id]||{},copy=el("div",null,"copy");
- const fig=el("figure",null,"entry-media"),img=el("img",null,"thumb");
- img.alt="";img.width=680;img.height=380;img.loading="lazy";img.decoding="async";
- const hasImage=asset(m.imagen),hasVideo=asset(m.mp4);
- if(hasImage){img.src=m.imagen;img.alt=m.credito||("Imagen de "+item.nombre);}
-
- const tile=el(hasVideo?"span":"a",null,"source-tile");
- if(!hasVideo&&safeUrl(item.url)){tile.href=item.url;tile.target="_blank";tile.rel="noopener noreferrer";}
- let site=item.nombre;try{site=new URL(item.url).hostname.replace(/^www\./,"")}catch{}
- tile.append(el("span","FUENTE ORIGINAL"),el("strong",site),el("small",hasVideo?"Ver cápsula":"Consultar publicación ↗"));
- if(hasVideo){
-  const preview=el("button",null,"signal-mini");preview.type="button";preview.setAttribute("aria-label","Reproducir video de "+item.nombre);
-  const play=el("span","▶","signal-mini-play");play.setAttribute("aria-hidden","true");
-  preview.append(hasImage?img:tile,play,el("span","Video en español","signal-mini-tag"));fig.append(preview);
-  preview.addEventListener("click",()=>{
-    const player=el("video");player.controls=true;player.playsInline=true;player.preload="none";player.src=m.mp4;
-    if(hasImage)player.poster=m.imagen;
-    player.setAttribute("aria-label",m.titulo||("Video de "+item.nombre));
-    if(asset(m.subtitulos)){const t=el("track");t.kind="captions";t.srclang="es";t.label="Español";t.src=m.subtitulos;player.append(t);}
-    preview.replaceWith(player);player.focus();player.play().catch(()=>{});
-  },{once:true});
- }else fig.append(hasImage?img:tile);
- const caption=el("figcaption");
- if(hasImage&&safeUrl(m.imagenFuente))caption.append(link(m.credito||"Imagen del editor",m.imagenFuente));
- else caption.textContent=hasImage?(m.credito||"Imagen de referencia"):"Sin captura documental verificada.";
- fig.append(caption);r.append(fig);
- const btn=el("button",item.titulo,"title");btn.onclick=()=>openItem(item,day);
- const meta=el("div",null,"entry-meta");meta.append(el("span",item.nombre,"entry-name"));
- if(archive){const badge=el("span",item.nivel+" · "+(niveles[item.nivel]||"Sin nivel"),"entry-level");badge.dataset.level=item.nivel;meta.append(badge);}
- copy.append(btn,meta,el("p",item.breve||item.resuelve,"sub"));r.append(copy);
- if(hasVideo&&m.titulo)copy.append(el("p",m.titulo,"video-caption"));
- const actions=el("div",null,"row-actions");
- if(asset(item.zip)){const a=link("Descargar ZIP ↓",item.zip);a.className="actions";a.download="";actions.append(a);}
- const b=el("button","Ver ficha","tiny");b.setAttribute("aria-label","Ver ficha: "+item.nombre);b.onclick=btn.onclick;actions.append(b);
- if(safeUrl(item.url)){const source=link("Fuente oficial",item.url);source.className="source-link";actions.append(source);}
- r.append(actions);return r;
+ const r=el("article",null,"row"),m=media[item.id]||{},copy=el("div",null,"copy"),target=SignalReader.href("revision",item.id,day);
+ r.append(SignalReader.visual(item.id,item.titulo,item.categoria,asset(m.mp4),target));
+ const title=link(item.titulo,target);title.className="title";
+ const meta=el("div",null,"entry-meta");meta.append(el("span",item.nombre+" · "+item.categoria,"entry-name"),el("span",item.nivel+" · "+(niveles[item.nivel]||""),"entry-level"));
+ copy.append(title,meta,el("p",item.breve||item.resuelve,"sub"));
+ const actions=el("div",null,"row-actions"),more=link("Ver más",target);more.className="reader-more";actions.append(more);
+ if(asset(item.zip)){const a=link("Descargar ZIP",item.zip);a.download="";actions.append(a);}
+ copy.append(actions);r.append(copy);
+ const side=el("div",null,"reader-side");side.append(el("strong","Prueba / límite"),el("p",item.prueba||"Sin probar"),el("p",item.limite||""));r.append(side);return r;
 }
 function render(){
  const allDays=date==="all", day=editions.find(d=>d.fecha===date);
  const groups=allDays?editions:(day?[day]:[editions[0]]);
  const all=groups.flatMap(d=>d.entradas), featured=groups.flatMap(d=>picked(d.entradas));
  const level=byId("level").value, showArchive=allDays||archive;
- document.querySelector("h1").textContent=allDays?"Todas las ediciones":archive?"Archivo de la edición":date===editions[0].fecha?"Qué probar hoy":"Qué probar ese día";
+ document.querySelector("h1").textContent=allDays?"Todas las herramientas revisadas":date===editions[0].fecha?"Qué probar hoy":"Qué probar ese día";
  byId("reviewed").textContent=all.length;byId("chosen").textContent=featured.length;
  byId("edition-count").textContent=allDays?groups.length+" ediciones":"";
  byId("edition-count").hidden=!allDays;
  const archiveButton=byId("archive");
- archiveButton.textContent=archive?"Volver a la portada":"Ver las "+all.length+" revisadas →";
+ archiveButton.textContent=archive?"Solo recomendadas":"Ver las "+all.length+" revisadas →";
  archiveButton.hidden=allDays;archiveButton.setAttribute("aria-pressed",String(!allDays&&archive));
  const allButton=byId("all-days");
  allButton.setAttribute("aria-pressed",String(allDays));
- allButton.textContent=allDays?"Volver a la edición":"Ver todo el listado";
+ allButton.textContent=allDays?"Solo la última edición":"Ver todas las fechas";
  byId("filter").hidden=!showArchive;
  const root=byId("entries"), fragment=document.createDocumentFragment();
  root.classList.toggle("all-editions",allDays);
@@ -118,11 +91,11 @@ function render(){
 async function json(path){const r=await fetch(path,{cache:"no-cache",signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();return r.json();}
 function search(){
  const q=norm(byId("q").value.trim()), words=q.split(/\s+/);byId("results").hidden=!q;byId("daily").hidden=Boolean(q);if(!q)return;
- const entries=editions.flatMap(d=>d.entradas.map(i=>({title:i.nombre,body:[i.titulo,i.resuelve,i.categoria,i.nivel,i.limite,i.prueba,d.fecha].join(" "),label:"Edición · "+d.fecha,open:()=>openItem(i,d.fecha)})));
+ const entries=editions.flatMap(d=>d.entradas.map(i=>({title:i.nombre,body:[i.titulo,i.resuelve,i.categoria,i.nivel,i.limite,i.prueba,d.fecha].join(" "),label:"Edición · "+d.fecha,url:SignalReader.href("revision",i.id,d.fecha)})));
  const all=[...entries,...news,...library,...weekly,{title:"Crear un curso con IA",body:"Formación capacitación guion video evaluación",label:"Curso guiado",url:"curso.html"}];
  const hits=all.filter(i=>words.every(w=>norm(i.title+" "+i.body+" "+i.label).includes(w)));
  byId("match").textContent=hits.length+" coincidencias"+(!searchLoaded?" · cargando biblioteca e historial…":partial?" · índice parcial":"");
- byId("hits").replaceChildren(...hits.slice(0,limit).map(i=>{const node=el("article",null,"row"),copy=el("div",null,"copy"),t=i.open?el("button",i.title,"title"):link(i.title,i.url);if(i.open)t.onclick=i.open;copy.append(t,el("p",i.label,"sub"));node.append(copy);return node;}));byId("next").hidden=hits.length<=limit;
+ byId("hits").replaceChildren(...hits.map(i=>{const node=el("article",null,"row"),copy=el("div",null,"copy"),t=i.open?el("button",i.title,"title"):link(i.title,i.url);if(i.open)t.onclick=i.open;copy.append(t,el("p",i.label,"sub"));node.append(copy);return node;}));byId("next").hidden=true;
 }
 let indexes;
 async function newsIndex() {
@@ -131,7 +104,7 @@ async function newsIndex() {
   const html = new DOMParser().parseFromString(await response.text(), "text/html");
   return [...html.querySelectorAll("#titulares article[id]")].map(article => ({
     title: article.querySelector("h2").textContent, body: article.textContent,
-    label: "Noticias mundiales", url: "noticias.html#" + encodeURIComponent(article.id)
+    label: "Noticias mundiales", url: SignalReader.href("noticia",article.id)
   }));
 }
 function loadIndexes() {
@@ -149,7 +122,7 @@ function loadIndexes() {
 byId("q").oninput=()=>{limit=20;search();if(byId("q").value)loadIndexes();};byId("next").onclick=()=>{limit+=20;search();};
 function setDate(value){
  if(date!=="all")lastDay=date;
- if(value==="all"){date="all";archive=true;}else{date=value;lastDay=value;archive=false;}
+ if(value==="all"){date="all";archive=true;}else{date=value;lastDay=value;archive=true;}
  byId("day").value=date;byId("level").value="";render();syncView();
 }
 byId("day").onchange=e=>setDate(e.target.value);

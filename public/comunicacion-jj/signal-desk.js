@@ -12,9 +12,9 @@
  const sourceName=s=>{try{return new URL(s).hostname.replace(/^www\./,"")}catch{return "Publicación original"}};
  const textCover=(el,url)=>{el.classList.add("source-tile");el.append(make("span",null,"FUENTE ORIGINAL"),make("strong",null,sourceName(url)),make("small",null,"Consultar publicación ↗"));};
  const fetchJSON=async path=>{const r=await fetch(path,{cache:"no-cache",signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error("No disponible");return r.json()};
- const stories=$("desk-stories"), more=$("desk-more");let all=[],shown=8,active=[];
+ const stories=$("desk-stories"), more=$("desk-more");let all=[],shown=Infinity,active=[];
  try{const v=JSON.parse(localStorage.getItem("timonfx27.intereses")||"[]");if(Array.isArray(v))active=v.filter(x=>["modelos","agentes","desarrollo","productividad","audiovisual"].includes(x))}catch{}
- const filterStories=()=>active.length?all.filter(a=>active.some(t=>a.temas.includes(t))):all;
+ const filterStories=()=>all;
  const playCover=(e,a)=>{
    e.preventDefault();
    const player=make("video","desk-video");player.controls=true;player.playsInline=true;player.preload="none";player.src=a.mp4;
@@ -23,18 +23,16 @@
    player.setAttribute("aria-label","Cápsula: "+a.title);
    e.currentTarget.replaceWith(player);player.focus();player.play().catch(()=>{});
  };
- function story(a,eager=false){
+ function story(a){
    const art=make("article","desk-story");art.dataset.story=a.id;
-   const target="noticias.html#"+encodeURIComponent(a.id);
-   const cover=link("",target,"desk-cover");cover.setAttribute("aria-label",(a.mp4?"Reproducir cápsula: ":"Leer: ")+a.title);if(realAsset(a.pic))cover.append(image(a.pic,eager));else textCover(cover,a.source);
-   if(a.mp4){cover.append(make("span","desk-play","▶"));cover.addEventListener("click",e=>playCover(e,a));}
+   const target=SignalReader.href("noticia",a.id);
+   const cover=SignalReader.visual(a.id,a.title,a.meta,Boolean(a.mp4),target);
    const copy=make("div","desk-story-copy"),meta=make("div","desk-meta");meta.append(make("span",null,a.meta),make("span",null,a.date));
    const title=make("h3");title.append(link(a.title,target));
-   const actions=make("div","desk-story-links");actions.append(link("Leer resumen en español →",target));
-   if(validHttps(a.source))actions.append(sourceLink("Fuente original ↗",a.source));
-   if(a.mp4)actions.append(make("span",null,"Video en español"));
-   if(a.credit){const cred=validHttps(a.creditLink)?sourceLink(a.credit,a.creditLink,"desk-credit"):make("span","desk-credit",a.credit);actions.append(cred)}
-   copy.append(meta,title,make("p",null,a.intro),actions);art.append(cover,copy);return art;
+   const actions=make("div","desk-story-links");actions.append(link("Ver más",target,"reader-more"));if(a.mp4)actions.append(link("▶ Ver vídeo",target));
+   copy.append(meta,title,make("p",null,a.intro),actions);
+   const side=make("div","reader-side");side.append(make("strong",null,"Detalle práctico"),make("p",null,a.detail||"Abre la explicación en español para conocer las condiciones y la fuente."));
+   art.append(cover,copy,side);return art;
  }
  function renderStories(append=false){
    const rows=filterStories();$("desk-news-count").textContent=rows.length;
@@ -55,7 +53,7 @@
      const temas=(a.dataset.temas||"").split(/\s+/).filter(Boolean);
      const mp4=video?.querySelector("source")?.getAttribute("src")||video?.getAttribute("src");
      const pic=video?.getAttribute("poster")||fig?.querySelector("img")?.getAttribute("src")||a.querySelector("img")?.getAttribute("src");
-     return {id:a.id,title,temas,pic:realAsset(pic)?pic:null,mp4:validAsset(mp4)?mp4:null,subs:video?.querySelector("track")?.getAttribute("src"),date:a.querySelector(".news-meta time, time")?.textContent?.trim()||"",meta:a.querySelector(".news-meta span")?.textContent?.trim()||temas.map(t=>topics[t]||t).join(" · "),intro:a.querySelector(".news-intro p,p")?.textContent?.trim()||"",credit:fig?.querySelector("figcaption")?.textContent?.trim()||"Sin captura documental verificada.",creditLink:fig?.querySelector("figcaption a")?.getAttribute("href"),source:(a.querySelector(".news-source")||a.querySelector("a[href^='https://']"))?.getAttribute("href")};
+     return {id:a.id,title,temas,pic:realAsset(pic)?pic:null,mp4:validAsset(mp4)?mp4:null,subs:video?.querySelector("track")?.getAttribute("src"),date:a.querySelector(".news-meta time, time")?.textContent?.trim()||"",meta:a.querySelector(".news-meta span")?.textContent?.trim()||temas.map(t=>topics[t]||t).join(" · "),intro:a.querySelector(".news-intro p,p")?.textContent?.trim()||"",detail:a.querySelector(".news-full p")?.textContent?.trim()||"",credit:fig?.querySelector("figcaption")?.textContent?.trim()||"Sin captura documental verificada.",creditLink:fig?.querySelector("figcaption a")?.getAttribute("href"),source:(a.querySelector(".news-source")||a.querySelector("a[href^='https://']"))?.getAttribute("href")};
    }).filter(a=>a.title);
    if(all.length&&!stories.querySelector("video"))renderStories();
  }
@@ -71,13 +69,12 @@
  }
  toolQuery.addEventListener("input",filterTools);type.addEventListener("change",filterTools);filterTools();
  function tool(h,m){
-   const target="herramientas.html#herr-"+encodeURIComponent(h.id),li=make("li","desk-tool");
+   const target=SignalReader.href("herramienta",h.id),li=make("li","desk-tool");
    li.dataset.tool=h.id;li.dataset.kind=h.tipo;li.dataset.search=[h.nombre,h.editor,h.tipo,h.funcion,h.prueba].join(" ");
-   const cover=link("",target,"desk-tool-cover");cover.setAttribute("aria-label","Ver ficha"+(m?.mp4?" y video":"")+" de "+h.nombre);
-   if(realAsset(m?.imagen))cover.append(image(m.imagen));else textCover(cover,h.url);if(validAsset(m?.mp4))cover.append(make("span","desk-tool-play","▶"));
-   const copy=make("div","desk-tool-copy");copy.append(link(h.nombre,target,"desk-tool-name"),make("p",null,h.funcion),make("small",null,h.tipo+" · "+h.editor+" · "+(h.incorporada||"")));
-   const source=sourceLink("↗",h.url,"desk-open");source.setAttribute("aria-label","Fuente oficial de "+h.nombre);source.title="Fuente oficial";
-   li.append(cover,copy,source);return li;
+   const cover=SignalReader.visual(h.id,m?.titulo||h.nombre,h.tipo,validAsset(m?.mp4),target);
+   const copy=make("div","desk-tool-copy");copy.append(link(h.nombre,target,"desk-tool-name"),make("p",null,h.funcion),make("small",null,h.tipo+" · "+h.editor+" · "+(h.incorporada||"")),link("Ver más",target,"reader-more"));
+   const side=make("div","reader-side");side.append(make("strong",null,"Cómo probar"),make("p",null,h.prueba));
+   li.append(cover,copy,side);return li;
  }
  async function loadCatalog(){
    const url="https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/catalogo.json";
