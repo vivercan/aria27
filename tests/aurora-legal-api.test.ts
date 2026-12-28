@@ -3,9 +3,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import records from "../scripts/legal-load/manifests/template_catalog.json";
 const mocks = vi.hoisted(() => ({ authorized: true, row: null as unknown, error: null as unknown,
-  from: vi.fn(), download: vi.fn(), rpc: vi.fn(), exportPdf: vi.fn(), exportWord: vi.fn(), filters: [] as unknown[] }));
+  from: vi.fn(), download: vi.fn(), createSignedUrl: vi.fn(), rpc: vi.fn(), exportPdf: vi.fn(), exportWord: vi.fn(), filters: [] as unknown[] }));
 vi.mock("@/lib/aurora/server", () => ({ requireAurora: async () => mocks.authorized ? { ok: true, email: "Aurora", workspace_id:"90000000-0000-4000-8000-000000000001", account_id:null } : { ok: false, res: Response.json({ error: "Login" }, { status: 401 }) }, json: (b: unknown, status = 200) => Response.json(b, { status }), dbError: () => Response.json({ error: "db" }, { status: 500 }) }));
-vi.mock("@/lib/supabase-server", () => ({ getSupabaseAdmin: () => ({ from: mocks.from, rpc: mocks.rpc, storage: { from: () => ({ download: mocks.download }) } }) }));
+vi.mock("@/lib/supabase-server", () => ({ getSupabaseAdmin: () => ({ from: mocks.from, rpc: mocks.rpc, storage: { from: () => ({ download: mocks.download, createSignedUrl: mocks.createSignedUrl }) } }) }));
 vi.mock("@/lib/aurora/export-document", () => ({ exportPdf: mocks.exportPdf, exportWord: mocks.exportWord }));
 import { GET as legal } from "../app/api/aurora/legal/route";
 import { GET as download } from "../app/api/aurora/legal/download/route";
@@ -40,6 +40,7 @@ describe("API del archivo legal, sin operaciones reales", () => {
     expect((await download(request("kind=document&id=" + id))).status).toBe(401);
     expect((await exportTemplate(exportRequest())).status).toBe(401);
     expect(mocks.from).not.toHaveBeenCalled(); expect(mocks.download).not.toHaveBeenCalled();
+    expect(mocks.createSignedUrl).not.toHaveBeenCalled();
   });
   it("rechaza consultas inválidas antes de acceder a datos", async () => {
     expect((await legal(request("mode=document&id=invalid"))).status).toBe(400);
@@ -82,5 +83,34 @@ describe("API del archivo legal, sin operaciones reales", () => {
     expect(mocks.exportPdf.mock.calls[0][0].body).toBe(draft.body);
     expect(mocks.filters).toContainEqual(["source_type", "borrador"]);
     expect(mocks.filters).toContainEqual(["format", "docx"]);
+  });
+  it("entrega un PDF grande por enlace privado breve después de comprobar su hash", async () => {
+    const bytes = new Uint8Array(5_000_000).fill(65), hash = createHash("sha256").update(bytes).digest("hex");
+    const path = `originals/${hash.slice(0, 2)}/${hash}.pdf`;
+    mocks.row = { storage_path: "legal-raw/" + path, content_hash: hash, title: "Guía de prevención" };
+    mocks.download.mockResolvedValue({ data: new Blob([bytes]), error: null });
+    const signedUrl = "https://storage.example.test/private.pdf?token=test";
+    mocks.createSignedUrl.mockResolvedValue({ data: { signedUrl }, error: null });
+    const response = await download(request("kind=document&id=" + id));
+    expect(response.status).toBe(302);
+    expect(response.headers.get("Location")).toBe(signedUrl);
+    expect(response.headers.get("Cache-Control")).toBe("private, no-store");
+    expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");
+    expect(response.headers.get("X-Content-SHA256")).toBe(hash);
+    expect(await response.text()).toBe("");
+    expect(mocks.createSignedUrl).toHaveBeenCalledWith(path, 60, { download: "Guia_de_prevencion.pdf" });
+  });
+  it("no firma el enlace de un original grande cuyo contenido cambió", async () => {
+    mocks.row = { storage_path: "legal-raw/originals/aa/" + "a".repeat(64) + ".pdf", content_hash: "a".repeat(64), title: "Guía" };
+    mocks.download.mockResolvedValue({ data: new Blob([new Uint8Array(5_000_000)]), error: null });
+    expect((await download(request("kind=document&id=" + id))).status).toBe(409);
+    expect(mocks.createSignedUrl).not.toHaveBeenCalled();
+  });
+  it("informa el fallo de firma sin entregar una respuesta grande truncada", async () => {
+    const bytes = new Uint8Array(5_000_000), hash = createHash("sha256").update(bytes).digest("hex");
+    mocks.row = { storage_path: `legal-raw/originals/${hash.slice(0, 2)}/${hash}.pdf`, content_hash: hash, title: "Guía" };
+    mocks.download.mockResolvedValue({ data: new Blob([bytes]), error: null });
+    mocks.createSignedUrl.mockResolvedValue({ data: null, error: { message: "unavailable" } });
+    expect((await download(request("kind=document&id=" + id))).status).toBe(503);
   });
 });

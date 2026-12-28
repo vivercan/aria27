@@ -1,0 +1,26 @@
+{
+  "date_local": "2026-12-27",
+  "timezone": "America/Mexico_City",
+  "documents": 32,
+  "pages": 917,
+  "raw_bytes": 116635538,
+  "documents_with_partial_ocr": 20,
+  "unique_hashes": 32,
+  "review_status": "no_revisado",
+  "source_groups": {
+    "STPS": 15,
+    "IMSS": 15,
+    "SAT": 2
+  },
+  "stage_success": 32,
+  "stage_failures": 0,
+  "checks": {
+    "api_tests": 11,
+    "loader_existing_tests": 59,
+    "cookie_scope_tests": 2,
+    "typecheck": "passed",
+    "focused_lint": "passed",
+    "zip_crc_and_32_hashes": "passed"
+  },
+  "scope": "Downloaded originals and local automated checks. Production verification is documented separately; no physical-device or professional legal review."
+}

@@ -201,3 +201,25 @@ python scripts/legal-load/smoke_published.py `
     --supplement scripts/legal-load/manifests/supplemental-state-followup-20261225.json `
     --supplement scripts/legal-load/manifests/excluded-proposals-20261225.json
 ```
+
+## Guías oficiales de apoyo — 27 de diciembre de 2026
+
+`manifests/supplemental-guides-20261227.json` incorpora 32 PDF originales,
+917 páginas: 14 guías informativas y un protocolo de STPS, 15 recursos ELSSA
+del IMSS, y el manual y directorio de reparto de utilidades 2026 del SAT.
+Cada entrada fija su SHA-256, procedencia y alcance; ninguna crea artículos
+normativos. Las ediciones históricas y el OCR parcial se conservan identificados.
+La descarga y extracción no equivalen a revisión jurídica: estado `no_revisado`.
+
+```powershell
+python scripts/legal-load/intake.py --sources scripts/legal-load/manifests/supplemental-guides-20261227.json --only=1 --dry-run
+python scripts/legal-load/intake.py --sources scripts/legal-load/manifests/supplemental-guides-20261227.json --only=1 --apply --resume --connection-file $conexion --directory ./_local/guias-20261227
+```
+
+Los PDF/Word de más de 4 MB se entregan desde Storage mediante un enlace privado
+de 60 segundos, después de autenticar, validar la ruta y comprobar el hash del
+original. Así se evita el límite de respuesta de Vercel. Los HTML mantienen la
+descarga inerte. La comprobación publicada limita la cookie de Aurora a su host
+HTTPS y conserva la verificación de hash al seguir la redirección.
+
+El inventario verificable está en `docs/evidence/legal-load/20261227-guides/`.

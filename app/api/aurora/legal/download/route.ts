@@ -25,5 +25,15 @@ export async function GET(req: NextRequest) {
   const ext = path.split(".").pop()!;
   const filename = (row.title || row.name).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/gi, "_").slice(0, 90);
   const mime = ext === "pdf" ? "application/pdf" : ext === "docx" ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : "application/octet-stream";
+  // Vercel limits buffered responses to 4.5 MB. Verify the original before
+  // issuing a short-lived download; keep HTML behind the inert response below.
+  if (bytes.byteLength > 4_000_000 && (ext === "pdf" || ext === "docx")) {
+    const signed = await db.storage.from("legal-raw").createSignedUrl(path.slice("legal-raw/".length), 60, { download: `${filename}.${ext}` });
+    if (signed.error || !signed.data?.signedUrl) return json({ error: "No fue posible preparar la descarga del original" }, 503);
+    return new Response(null, { status: 302, headers: {
+      "Location": signed.data.signedUrl, "Cache-Control": "private, no-store", "Vary": "Cookie",
+      "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff", "X-Content-SHA256": row.content_hash,
+    } });
+  }
   return new Response(bytes, { headers: { "Content-Type": mime, "Content-Disposition": `attachment; filename="${filename}.${ext}"`, "Cache-Control": "private, no-store", "Vary": "Cookie", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "sandbox", "X-Content-SHA256": row.content_hash } });
 }
