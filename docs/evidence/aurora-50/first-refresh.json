@@ -1,0 +1,65 @@
+{
+  "run_id": "26044479-7e68-40c5-a4eb-554dafb4097b",
+  "started_at": "2026-12-28T05:03:20.133790+00:00",
+  "applied": true,
+  "results": [
+    {
+      "source_url": "https://elssa.imss.gob.mx/",
+      "outcome": "index_checked",
+      "matching_pdf_links": 11,
+      "discovered": 9,
+      "http_status": 200
+    },
+    {
+      "source_url": "https://elssa.imss.gob.mx/files/2.Actividades de empuje o arrastre manual de cargas.pdf",
+      "outcome": "blocked",
+      "error_code": "document_identity_mismatch",
+      "raw_error_recorded": false
+    },
+    {
+      "source_url": "https://elssa.imss.gob.mx/files/13.Guia Tecnica para la Evaluacion y Prevencion de Riesgos Relativos a la Manipulacion Manual de Cargas del INSST.pdf",
+      "outcome": "imported",
+      "document_id": "eb89c12f-9bfb-52c8-889d-5a6596a905e7",
+      "hash": "81516ee1d2a4f8e53dc30ff12020514ca2db97e3dfddaec44a84b8587cf309d0",
+      "bytes": 401279,
+      "articles": 0,
+      "ocr": false,
+      "http_status": 200,
+      "quality_analyzed": true,
+      "readback": true,
+      "legal_change_verified": false,
+      "review_status": "no_revisado"
+    },
+    {
+      "source_url": "https://elssa.imss.gob.mx/files/14.Guia para la recopilacion de datos en el desarrollo de evaluaciones ergonomicas por Manejo Manual de Cargas a traves de grabaciones.pdf",
+      "outcome": "imported",
+      "document_id": "ee49371b-eb73-5af7-b495-f859bc9e35bb",
+      "hash": "27ff8fafdbe4b475481321ba946debe54a1167d4e983a089bec3427723fb53c1",
+      "bytes": 2274524,
+      "articles": 0,
+      "ocr": false,
+      "http_status": 200,
+      "quality_analyzed": true,
+      "readback": true,
+      "legal_change_verified": false,
+      "review_status": "no_revisado"
+    }
+  ],
+  "status": "partial",
+  "checked_at": "2026-12-28T05:03:58.103997+00:00",
+  "summary": {
+    "imported": 2,
+    "unchanged": 0,
+    "index_checked": 1,
+    "retry": 0,
+    "blocked": 1,
+    "processed": 4,
+    "discovered": 9,
+    "quality_analyzed": 2,
+    "remaining_in_batch": 50,
+    "budget_exhausted": false,
+    "requested_limit": 4,
+    "document_review_status": "no_revisado"
+  },
+  "finished_at": "2026-12-28T05:04:00.110300+00:00"
+}

@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "prepare": "git config core.hooksPath .githooks && node scripts/aurora/prepare-web-media.mjs && node scripts/aurora/prepare-document-tools.mjs",
-    "precheck": "npm run typecheck && npm test"
+    "precheck": "npm run typecheck && npm test",
+    "test:ui": "playwright test"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.71.2",
@@ -50,6 +51,8 @@
     "zod": "^4.1.13"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@playwright/test": "1.66.1",
     "@types/imap": "^0.8.43",
     "@types/mailparser": "^3.4.6",
     "@types/node": "^20.19.43",

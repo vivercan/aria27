@@ -7,8 +7,9 @@ export type ArchivedDocument = {
   fetched_at: string; content_hash: string; last_amendment: string | null;
   effective_date: string | null; review_status: string; notes: string | null;
   media_type: string; ocr: boolean;
+  published_date?: string | null; institution?: string; document_type?: string; family_count?: number;
 };
-export type LegalHit = { kind: string; record_id: string; title: string; source_url: string; excerpt: string };
+export type LegalHit = { kind: string; record_id: string; title: string; source_url: string; excerpt: string; document_id?: string | null; institution?: string; document_type?: string; total?: number };
 export type ArchivedAuthority = { id: string; entity: string; type: string; name: string;
   address: string | null; phone: string | null; source_url: string; url: string;
   verified_at: string; status: string; competence: string | null };
@@ -21,6 +22,9 @@ export const legalQuerySchema = z.object({
   jurisdiction: z.string().regex(/^MX(?:-[A-Z]{3})?$/).optional(),
   entity: z.string().min(1).max(80).optional(),
   article: z.string().trim().min(1).max(30).optional(),
+  institution: z.string().trim().min(1).max(100).optional(),
+  document_type: z.string().trim().min(1).max(100).optional(),
+  sort: z.enum(["title", "publication", "incorporation", "relevance"]).default("title"),
 }).strict().refine(v => !["document", "article"].includes(v.mode) || !!v.id,
   { message: "Falta el identificador del documento o artículo" });
 export function archiveTemplateId(id: string) { return id.startsWith("archive:") ? z.uuid().safeParse(id.slice(8)) : null; }

@@ -1,0 +1,161 @@
+{
+  "checked_at": "2026-12-28T05:07:22.739Z",
+  "environment": "isolated PostgreSQL/PGlite and in-memory ZIP; entirely synthetic data",
+  "production_writes": 0,
+  "documents": 5000,
+  "articles": 50000,
+  "query_comparison": "Same v2 query before/after its indexed prefilter; identical selected results asserted. Not production network latency.",
+  "measurements": [
+    {
+      "query": "vacaciones",
+      "returned": 36,
+      "total": 484,
+      "same_results": true,
+      "without_prefilter": {
+        "samples_ms": [
+          181,
+          188,
+          233,
+          234,
+          304
+        ],
+        "p50_ms": 233,
+        "p95_ms": 304
+      },
+      "indexed_prefilter": {
+        "samples_ms": [
+          80,
+          81,
+          97,
+          98,
+          254
+        ],
+        "p50_ms": 97,
+        "p95_ms": 254
+      }
+    },
+    {
+      "query": "LFT aguinaldo",
+      "returned": 36,
+      "total": 484,
+      "same_results": true,
+      "without_prefilter": {
+        "samples_ms": [
+          170,
+          170,
+          170,
+          174,
+          194
+        ],
+        "p50_ms": 170,
+        "p95_ms": 194
+      },
+      "indexed_prefilter": {
+        "samples_ms": [
+          82,
+          83,
+          84,
+          85,
+          361
+        ],
+        "p50_ms": 84,
+        "p95_ms": 361
+      }
+    },
+    {
+      "query": "PTU",
+      "returned": 36,
+      "total": 484,
+      "same_results": true,
+      "without_prefilter": {
+        "samples_ms": [
+          158,
+          160,
+          163,
+          164,
+          187
+        ],
+        "p50_ms": 163,
+        "p95_ms": 187
+      },
+      "indexed_prefilter": {
+        "samples_ms": [
+          87,
+          89,
+          91,
+          103,
+          111
+        ],
+        "p50_ms": 91,
+        "p95_ms": 111
+      }
+    }
+  ],
+  "downloads": [
+    {
+      "original_bytes": 10485760,
+      "zip_bytes": 10486115,
+      "create_and_verify_ms": 50,
+      "hash_verified": true
+    },
+    {
+      "original_bytes": 33554432,
+      "zip_bytes": 33554787,
+      "create_and_verify_ms": 161,
+      "hash_verified": true
+    }
+  ],
+  "network_transfer_measured": false,
+  "prefilter_plan": [
+    {
+      "QUERY PLAN": [
+        {
+          "Plan": {
+            "Node Type": "Seq Scan",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "legal_documents",
+            "Alias": "legal_documents",
+            "Startup Cost": 0,
+            "Total Cost": 896.5,
+            "Plan Rows": 44,
+            "Plan Width": 16,
+            "Actual Startup Time": 0.165,
+            "Actual Total Time": 3.739,
+            "Actual Rows": 44,
+            "Actual Loops": 1,
+            "Disabled": false,
+            "Filter": "(tsv @@ '''aguinald'''::tsquery)",
+            "Rows Removed by Filter": 4956,
+            "Shared Hit Blocks": 834,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "Planning": {
+            "Shared Hit Blocks": 4,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "Planning Time": 3.954,
+          "Triggers": [],
+          "Execution Time": 3.989
+        }
+      ]
+    }
+  ],
+  "elapsed_ms": 36686
+}

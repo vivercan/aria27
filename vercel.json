@@ -63,6 +63,14 @@
     {
       "path": "/api/cron/aurora-sourcing-retention",
       "schedule": "30 10 * * *"
+    },
+    {
+      "path": "/api/cron/aurora-backup",
+      "schedule": "7,27,47 * * * *"
+    },
+    {
+      "path": "/api/cron/aurora-legal-refresh",
+      "schedule": "3,23,43 * * * *"
     }
   ]
 }

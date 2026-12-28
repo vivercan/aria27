@@ -1,0 +1,1001 @@
+{
+  "project": "AURORA RH",
+  "baseline": {
+    "documents": 197,
+    "sources": 233,
+    "ocr_pending": 30,
+    "articles": 14533,
+    "ocr_pending_meaning": "30 documentos con OCR aplicado y texto archivado, pendientes de revisión humana de calidad; no 30 archivos sin extraer."
+  },
+  "as_of": "2026-12-27 America/Mexico_City",
+  "production_baseline_commit": "8e770b7a94f65470df61813b362b38f653589da9",
+  "items": [
+    {
+      "id": 1,
+      "title": "Programar una revisión diaria de las fuentes oficiales seleccionadas.",
+      "acceptance": "Una ejecución diaria observada, con horario, resultado y reanudación verificables.",
+      "initial": "Incorporación manual; programación automática de originales sin comprobar.",
+      "change": "Cron Vercel cada 20 minutos procesa fuentes vencidas a 24 h; worker persistente, pendiente de publicación y observación.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [
+        "Programación existente Vercel en implementación; workflow Python requiere secretos GitHub."
+      ],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 2,
+      "title": "Detectar nuevos PDF publicados en los índices oficiales que monitoreemos.",
+      "acceptance": "Un índice oficial de prueba descubre un PDF nuevo sin incorporar dominios no autorizados.",
+      "initial": "233 fuentes registradas; descubrimiento automático no comprobado.",
+      "change": "Descubrimiento de PDF en índices oficiales con lista autorizada; primera ejecución real descubrió nueve.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 3,
+      "title": "Descargar, extraer y archivar automáticamente esas nuevas versiones en Aurora.",
+      "acceptance": "El original se conserva privado, SHA-256 coincide y texto o diagnóstico de OCR quedan registrados.",
+      "initial": "197 originales conservados mediante cargas previas.",
+      "change": "Archivo privado por SHA256, extracción digital, versiones inmutables, diagnóstico OCR y procedencia; primera ejecución añadió dos documentos.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [
+        "OCR avanzado programado en GitHub requiere secretos; cron Vercel conserva originales escaneados como OCR pendiente."
+      ],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 4,
+      "title": "Reintentar las fuentes temporalmente caídas con límites y registro de errores.",
+      "acceptance": "Fallo transitorio reintentado con límite, recuperación registrada y sin duplicar documentos.",
+      "initial": "Reintentos manuales; ausencia de prueba del proceso programado.",
+      "change": "Reintentos acotados, espera creciente, errores por fuente, lease e idempotencia; OCR pendiente separado de fallo de origen.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 5,
+      "title": "Mostrar dentro de Aurora el resumen diario de documentos incorporados.",
+      "acceptance": "El resumen del día coincide con los documentos realmente incorporados.",
+      "initial": "Sin resumen de incorporación diaria en Aurora.",
+      "change": "Resumen diario calculado sobre eventos de incorporación; original guardado sin OCR se presenta por separado.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 6,
+      "title": "Mostrar la última incorporación exitosa de cada fuente.",
+      "acceptance": "Una incorporación nueva actualiza la fecha; una consulta sin cambio no la altera.",
+      "initial": "Catálogo con fecha de consulta, sin última incorporación por fuente.",
+      "change": "Fechas distintas para consulta, original guardado y texto incorporado.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 7,
+      "title": "Crear un tablero de fuentes caídas, atrasadas o pendientes de extracción.",
+      "acceptance": "El tablero distingue fuente caída, atrasada y extracción pendiente con evidencia.",
+      "initial": "Sin tablero unificado de fuentes y extracción.",
+      "change": "Tablero con fuentes pendientes, caídas, atrasadas y pendientes de extracción.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 8,
+      "title": "Agrupar las distintas versiones de una misma norma o documento.",
+      "acceptance": "Versiones de la misma fuente quedan agrupadas y conservan originales/revisión anteriores.",
+      "initial": "Versiones conservadas por huella; sin agrupación visible.",
+      "change": "Agrupación por URL de fuente y lista de huellas/fechas; no implica reforma.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 9,
+      "title": "Comparar dos versiones y señalar los fragmentos que cambiaron.",
+      "acceptance": "Dos versiones muestran fragmentos distintos sin etiquetar automáticamente una reforma.",
+      "initial": "Sin comparación visible de versiones.",
+      "change": "Comparación literal paginada por fragmentos de versiones de una misma fuente.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [
+        "No hay dos versiones archivadas de una misma URL en el corte actual; comparación real pendiente. Prueba sintética disponible."
+      ],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 10,
+      "title": "Crear una bandeja para asignar la revisión documental a un responsable.",
+      "acceptance": "Asignación a responsable autorizado de la empresa persiste y otra empresa no puede verla.",
+      "initial": "Sin bandeja de revisión por empresa.",
+      "change": "Asignación de responsable y seguimiento por empresa; no cambia estado jurídico del documento.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 11,
+      "title": "Analizar técnicamente los 30 documentos con OCR pendiente y detectar anomalías.",
+      "acceptance": "Los 30 OCR iniciales tienen diagnóstico técnico por documento, sin aprobación jurídica.",
+      "initial": "30 documentos con OCR aplicado, texto ya archivado y estado no_revisado; sin diagnóstico estructurado de calidad por página.",
+      "change": "199 documentos y 7381 páginas diagnosticados. Corte inicial OCR:30 documentos/1386 páginas/85 páginas señaladas.",
+      "tests": [
+        "30 OCR iniciales:1386páginas,85señaladas,0fallos.199documentosdiagnosticadosenbase real."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": true,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 12,
+      "title": "Marcar páginas con texto incompleto o ilegible para facilitar su revisión.",
+      "acceptance": "Páginas vacías o incompletas aparecen marcadas y enlazadas al original.",
+      "initial": "Sin señalamiento específico de páginas defectuosas.",
+      "change": "Diagnóstico por página y visor de anomalías, con procedencia OCR cuando existe evidencia.",
+      "tests": [
+        "30 OCR iniciales:1386páginas,85señaladas,0fallos.199documentosdiagnosticadosenbase real."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": true,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 13,
+      "title": "Depurar encabezados repetidos del índice de búsqueda, conservando el original.",
+      "acceptance": "El texto de búsqueda elimina repeticiones verificadas sin modificar el texto literal/original.",
+      "initial": "Texto íntegro indexado con encabezados repetidos.",
+      "change": "Índice derivado sin márgenes repetidos; texto completo y original conservados.",
+      "tests": [
+        "30 OCR iniciales:1386páginas,85señaladas,0fallos.199documentosdiagnosticadosenbase real."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": true,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 14,
+      "title": "Detectar metadatos faltantes y completarlos cuando la fuente los publique.",
+      "acceptance": "Campos recuperados tienen fuente; fechas no publicadas permanecen desconocidas.",
+      "initial": "Fechas legales incompletas; no completar sin fuente expresa.",
+      "change": "Detección de metadatos ausentes y complemento de NULL con cita literal/hash para cuatro URLs Cámara; otras fuentes/fechas siguen pendientes cuando falta evidencia.",
+      "tests": [
+        "93 pruebas Python,20 TypeScript y42 contratos SQL del bloque. En producción se completaron2 fechas publicadas con cita literal y hash; fuentes/fechas fuera del alcance quedan pendientes."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": true,
+        "physical_device_verified": false
+      },
+      "dependencies": [
+        "Sólo cuatro URLs con encabezado explícito; fuentes sin evidencia de fechas permanecen pendientes."
+      ],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 15,
+      "title": "Mostrar una matriz de cobertura de las 32 entidades: original, enlace o pendiente.",
+      "acceptance": "Las 32 entidades aparecen con distinción original/enlace/pendiente y conteos verificables.",
+      "initial": "Directorio de entidades; no distingue originales archivados y enlaces.",
+      "change": "Vista de32 entidades con originales, OCR y fuentes registradas; sin declarar cobertura jurídica total.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 16,
+      "title": "Combinar filtros de búsqueda por institución, tipo de documento y entidad.",
+      "acceptance": "Institución, tipo y entidad se combinan y devuelven sólo las coincidencias.",
+      "initial": "Filtros no combinados de institución/tipo/entidad.",
+      "change": "Filtros combinados en catálogo y búsqueda.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 17,
+      "title": "Ordenar documentos por fecha de publicación o incorporación, según el dato disponible.",
+      "acceptance": "Orden por publicación/incorporación funciona y coloca fechas desconocidas explícitamente.",
+      "initial": "Orden limitado sin criterio publicación/incorporación.",
+      "change": "Orden por publicación o incorporación, nulos explícitos.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 18,
+      "title": "Ampliar la búsqueda con siglas y variantes habituales de términos de RH.",
+      "acceptance": "Pruebas con siglas y variantes de RH encuentran los documentos esperados.",
+      "initial": "Búsqueda literal sin expansión controlada de siglas.",
+      "change": "Expansión controlada de siglas/variantes RH y prefiltro indexado.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 19,
+      "title": "Mostrar el fragmento donde aparece la coincidencia, en lugar del inicio del documento.",
+      "acceptance": "El fragmento de resultado contiene la coincidencia aunque no esté al inicio.",
+      "initial": "Fragmentos no centrados sistemáticamente en coincidencia.",
+      "change": "Fragmento alrededor de coincidencias, limitado a resultados de página.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 20,
+      "title": "Resaltar las palabras encontradas dentro del texto consultado.",
+      "acceptance": "Resaltado literal seguro, sin ejecutar HTML procedente del documento.",
+      "initial": "Sin resaltado consistente de coincidencias.",
+      "change": "Marcadores seguros renderizados como texto resaltado, sin HTML de documentos.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 21,
+      "title": "Agregar un visor de PDF dentro de Aurora con navegación por páginas.",
+      "acceptance": "PDF autorizado se renderiza, cambia de página y conserva aislamiento de acceso.",
+      "initial": "Descarga externa de PDF sin visor paginado.",
+      "change": "Visor PDF.js con páginas, zoom y texto accesible; deshabilita contenido ejecutable.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 22,
+      "title": "Crear navegación por apartados para manuales que no se dividen en artículos.",
+      "acceptance": "Manual sin artículos ofrece apartados o páginas con navegación funcional.",
+      "initial": "Articulado disponible; manuales sin navegación por apartados.",
+      "change": "Apartados detectados y vinculados por página para manuales.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 23,
+      "title": "Permitir guardar documentos favoritos por usuario.",
+      "acceptance": "Favoritos persisten por usuario y no aparecen en otro usuario/empresa.",
+      "initial": "Sin favoritos individuales en servidor.",
+      "change": "Favoritos privados por principal y empresa.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 24,
+      "title": "Crear enlaces directos a documentos y artículos, conservando el control de acceso.",
+      "acceptance": "Documento/artículo abre por enlace tras autenticación y bloquea sesión ausente.",
+      "initial": "Sin selección persistente por URL de documentos/artículos.",
+      "change": "URLs directas sujetas a la misma sesión y permisos.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 25,
+      "title": "Descargar varios originales de la biblioteca en un solo ZIP con índice.",
+      "acceptance": "ZIP contiene originales autorizados, índice y hashes coincidentes, con límites explícitos.",
+      "initial": "Descargas individuales; sin ZIP múltiple con índice.",
+      "change": "Paquete de hasta10 originales: manifiesto autenticado, bytes verificados SHA256 e índice ZIP.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 26,
+      "title": "Señalar posibles candidatos duplicados por correo o teléfono dentro de la empresa.",
+      "acceptance": "Correo/teléfono señalan coincidencias sólo dentro de la empresa, sin fusión.",
+      "initial": "Captura sin aviso de contactos repetidos.",
+      "change": "Coincidencias de correo/teléfono normalizados dentro de la empresa, excluyendo el registro actual. Aviso al capturar o importar. No une personas.",
+      "tests": [
+        "SQL aislado y API: empresa ajena excluida; sin escrituras. En curso: falta comprobar interfaz publicada."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 27,
+      "title": "Permitir importar varios CV mediante una cola de procesamiento.",
+      "acceptance": "Varios CV se procesan en cola con estado/reintento y confirmación individual.",
+      "initial": "Importador de un CV por apertura.",
+      "change": "Cola secuencial de hasta 20 archivos, 4 MB cada uno; lectura, revisión, guardado u omisión individual. UUID estable por candidato y original.",
+      "tests": [
+        "Regresión extractor y reintentos API. En curso: probar cola real publicada. Los archivos pendientes permanecen sólo en memoria de la pestaña."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 28,
+      "title": "Facilitar la comparación visual entre el CV original y los campos extraídos.",
+      "acceptance": "El original y campos extraídos pueden revisarse juntos antes de guardar.",
+      "initial": "Texto extraído en un desplegable.",
+      "change": "Original PDF paginado o imagen al lado de campos; DOCX/TXT muestran texto extraído y enlace a la copia original.",
+      "tests": [
+        "Visor compartido con biblioteca; extractor existente probado. En curso: revisión visual del PDF/imagen publicado. Word conserva enlace al original; no reproduce su diseño dentro de Aurora."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 29,
+      "title": "Agregar un tablero de candidatos por etapa y vacante, con movimientos manuales.",
+      "acceptance": "Candidato cambia manualmente de etapa y se filtra por vacante con permisos.",
+      "initial": "Tabla filtrable de candidatos.",
+      "change": "Tablero por etapa/vacante con movimientos manuales, revisión optimista y número de registros cargados visible.",
+      "tests": [
+        "API rechaza revisión antigua y responsable ajeno. En curso: recorrido autenticado publicado."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 30,
+      "title": "Mostrar días en cada etapa y fecha del próximo seguimiento del candidato.",
+      "acceptance": "Días de etapa verificables; antigüedad histórica no disponible no se inventa.",
+      "initial": "Sin fecha observada de entrada en etapa.",
+      "change": "Trigger registra entrada en altas/cambios futuros; muestra días naturales en México y próximo seguimiento.",
+      "tests": [
+        "SQL comprueba que no inventa antigüedad histórica ni acepta fecha cliente. En curso: interfaz/producción."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 31,
+      "title": "Agregar a Inicio una lista compacta de asuntos que requieren atención hoy.",
+      "acceptance": "Inicio reúne tareas del día pertenecientes a la empresa y abre su detalle.",
+      "initial": "Inicio sin lista de asuntos.",
+      "change": "Lista compacta de hoy y vencidos; abre registros autorizados.",
+      "tests": [
+        "SQL de atención por empresa y API preparada. En curso: comprobación visual y autenticada."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 32,
+      "title": "Mostrar vencimientos y pendientes de los próximos siete días.",
+      "acceptance": "Próximos siete días cubren límites de fecha y zona horaria.",
+      "initial": "Fechas repartidas entre pantallas.",
+      "change": "Atención reúne vencidos, hoy y próximos siete días de candidatos, casos, evaluaciones, documentos y agenda.",
+      "tests": [
+        "SQL excluye otras empresas y originales sustituidos. En curso: datos sintéticos en producción."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 33,
+      "title": "Crear una agenda interna de entrevistas y evaluaciones.",
+      "acceptance": "Entrevista/evaluación se crea, consulta y modifica en agenda con aislamiento.",
+      "initial": "Sin agenda interna.",
+      "change": "Entrevistas, evaluaciones y seguimientos con inicio/final, estado y vínculos; horario de Ciudad de México y paginación.",
+      "tests": [
+        "SQL FKs, API/validación; creación idempotente. En curso: interfaz publicada."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 34,
+      "title": "Asignar responsables de seguimiento a candidatos y vacantes.",
+      "acceptance": "Responsables válidos de la empresa se guardan y responsables ajenos se rechazan.",
+      "initial": "Sin responsable por cuenta en candidato/vacante.",
+      "change": "Asignación a cuentas activas de la misma empresa.",
+      "tests": [
+        "API comprueba cuenta activa/empresa y FK compuesta impide cruce. En curso: recorrido publicado. Requiere que existan cuentas de responsables."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 35,
+      "title": "Generar avisos internos de seguimiento vencido, sin enviar mensajes externos.",
+      "acceptance": "Seguimiento vencido genera aviso interno; no se envían mensajes externos.",
+      "initial": "Sin aviso interno de seguimiento vencido.",
+      "change": "Atención etiqueta vencidos y se actualiza cada minuto mientras está abierta.",
+      "tests": [
+        "Consulta SQL sintética; ningún envío externo añadido. En curso: comprobación real."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 36,
+      "title": "Configurar listas de documentos requeridos según la vacante o el puesto.",
+      "acceptance": "Checklist se configura por vacante/puesto y el expediente muestra cumplimiento real.",
+      "initial": "Sin lista estructurada por vacante.",
+      "change": "Hasta 40 requisitos de documento, sin duplicados; presencia comparada con tipos de los archivos cargados del candidato.",
+      "tests": [
+        "Validación/checklist unitarios. En curso: UI. Presencia no acredita autenticidad; lista puede ser parcial si aún faltan archivos por cargar."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 37,
+      "title": "Registrar vencimientos de documentos y mostrar alertas internas.",
+      "acceptance": "Vencimientos se guardan y alertas distinguen vencidos/próximos/sin fecha.",
+      "initial": "Sin vencimiento de archivo.",
+      "change": "Fecha por versión y aviso en Atención; se excluyen originales que ya tienen sucesor.",
+      "tests": [
+        "SQL + validación API. En curso: comprobación real publicada."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 38,
+      "title": "Conservar y consultar el historial de versiones de los archivos del expediente.",
+      "acceptance": "Una nueva versión conserva el archivo anterior y puede consultarse autorizadamente.",
+      "initial": "Archivos independientes sin cadena.",
+      "change": "Nueva versión conserva bytes, relación e historial lineal; originales descargables.",
+      "tests": [
+        "SQL real: rechaza ramificaciones, otro expediente/empresa y modificación de ubicación/huella. En curso: recorrido publicado."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 39,
+      "title": "Exportar un expediente en ZIP con su informe, índice y originales autorizados.",
+      "acceptance": "ZIP de expediente incluye informe, índice y originales con control de empresa.",
+      "initial": "Informe PDF/Word sin bytes originales.",
+      "change": "ZIP de expediente de candidato y sus estudios: índice CSV, informe, originales y huellas. Hasta 50 archivos/32 MB; respuesta transmitida por bloques.",
+      "tests": [
+        "API ZIP: integridad, archivos ausentes, ámbito, viewer y rechazo de cortes parciales. Informe Word si el PDF no representa caracteres. En curso: ZIP real >4.5 MB pendiente de script. Alcance actual: candidatos y sus estudios."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 40,
+      "title": "Agregar una vista previa paginada del PDF de los formatos antes de descargar.",
+      "acceptance": "Vista previa PDF paginada coincide con el PDF descargado.",
+      "initial": "Vista de texto antes de descargar formato.",
+      "change": "Vista previa PDF con páginas usando el mismo generador; se invalida al cambiar campos.",
+      "tests": [
+        "Integración visor y typecheck. En curso: recorrido visual publicado."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 41,
+      "title": "Guardar borradores privados en el servidor para recuperar capturas interrumpidas.",
+      "acceptance": "Borrador privado reaparece tras interrupción y otro usuario no puede leerlo.",
+      "initial": "Capturas principales sólo en memoria.",
+      "change": "Borradores privados en servidor de candidatos, vacantes, personas, casos, evaluaciones y jornadas; recuperación explícita y revisión optimista.",
+      "tests": [
+        "SQL/API: empresa + principal servidor, otro usuario no lo ve, conflicto de revisiones. En curso: navegador real. La agenda, plantillas y revisión legal tienen advertencia de salida; no usan este almacén de borradores."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 42,
+      "title": "Advertir antes de abandonar un formulario que tenga cambios sin guardar.",
+      "acceptance": "Salir con cambios no guardados advierte; guardar/cancelar tiene conducta verificable.",
+      "initial": "Cierre de captura sin advertencia.",
+      "change": "Guardia de pestaña y navegación interna; editor principal, CV, subida, agenda, seguimiento, requisitos, vencimiento y formatos. La biblioteca reutiliza la misma guardia.",
+      "tests": [
+        "Lint/typecheck y rutas de cierre revisadas. En curso: teclado/Escape/navegación real."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 43,
+      "title": "Mostrar si una operación alcanzó a guardarse cuando se pierde la conexión.",
+      "acceptance": "Respuesta perdida no se declara guardada sin comprobación; reconciliación evita duplicados.",
+      "initial": "UUID de reintento limitado a CV; subida podía eliminar bytes tras fallo ambiguo de base.",
+      "change": "UUID en todas las altas principales, lectura de confirmación tras respuesta perdida, reintento de archivo por huella y conservación ante commit incierto. Borrador también relee su confirmación.",
+      "tests": [
+        "Pruebas de red simulada: estado confirmado frente a incierto; no segundo registro, no borrado de original comprometido. En curso: interrupción real controlada."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 44,
+      "title": "Revisar y corregir la navegación por teclado y el foco en formularios y ventanas.",
+      "acceptance": "Recorrido de teclado verifica nombre accesible, foco, cierre y retorno de ventanas.",
+      "initial": "Formularios y ventanas requerían verificación conjunta de teclado y foco.",
+      "change": "Diálogos nativos, foco inicial/restaurado, etiquetas y guardas de salida; recorridos de teclado preparados.",
+      "tests": [
+        "Pruebas unitarias/SQL aisladas del bloque aprobadas; comprobación publicada pendiente."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 45,
+      "title": "Probar todas las pantallas autenticadas en tamaños de móvil y tableta simulados.",
+      "acceptance": "Cada pantalla autenticada se registra en tamaños móvil/tableta; no se afirma dispositivo físico.",
+      "initial": "Sin recorrido completo automatizado de todos los tamaños solicitados.",
+      "change": "Recorridos automatizados en escritorio, celular y tableta simulados; capturas, detección de desbordamiento y fallos de aplicación. Primera ejecución detectó foco/etiquetas, corregidos para repetir CI.",
+      "tests": [
+        "Cuatro recorridos por tres tamaños simulados, incluidos CV. CI inicial pasó unitarias/SQL/build y falló arranque UI por variable ficticia ausente; corregida, nueva ejecución en curso."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [
+        "Prueba física requiere dispositivo real; no confundir con simulación."
+      ],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 46,
+      "title": "Comprobar que el respaldo programado incluya tablas y archivos de Aurora.",
+      "acceptance": "Corte programado verifica todas las tablas y originales Aurora con manifiesto íntegro.",
+      "initial": "Respaldo genérico existente sin cobertura actual de Aurora demostrada.",
+      "change": "Respaldo lógico privado de tablas Aurora/legal y archivos aurora-rh/legal-raw; copia/relectura SHA, puntos durables, leases y reintentos con límite.",
+      "tests": [
+        "Respaldo real completo: 673 elementos verificados, 53 tablas y 386 archivos; cero referencias faltantes.",
+        "Interrupción y reanudación del mismo run verificadas: 337→354 elementos tras recuperación y 673 al terminar.",
+        "19 contratos SQL aislados y 7 pruebas de restauración aprobados."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar el cron y observar una invocación programada real; comprobar el panel de salud en producción."
+    },
+    {
+      "id": 47,
+      "title": "Probar una restauración en un entorno aislado, sin reemplazar producción.",
+      "acceptance": "Respaldo restaura filas y archivos en entorno aislado sin escribir a producción.",
+      "initial": "Sin restauración aislada reciente documentada de Aurora.",
+      "change": "Restauración lógica del respaldo real en PostgreSQL aislado: datos y originales recuperados y cotejados sin reemplazar producción.",
+      "tests": [
+        "53 tablas, 23,978 filas, 386 archivos (221,922,108 bytes), 673 huellas, 393 referencias y 163 comprobaciones relacionales: aprobado.",
+        "Sólo se registró el resultado de verificación del respaldo en producción; cero datos restaurados sobre producción."
+      ],
+      "status": "terminada",
+      "evidence": {
+        "code_prepared": true,
+        "published": true,
+        "production_verified": true,
+        "physical_device_verified": false,
+        "report": "docs/evidence/aurora-50/restore-production-cut.json",
+        "scope": "Respaldo real verificado en entorno aislado. No prueba de recuperación de RLS, triggers ni servicios de Supabase; no implica que la interfaz nueva esté publicada."
+      },
+      "dependencies": [],
+      "next_step": "Repetir periódicamente la restauración lógica; recuperación integral de la plataforma queda fuera de esta prueba."
+    },
+    {
+      "id": 48,
+      "title": "Medir y mejorar búsquedas y descargas con volúmenes mayores de datos de prueba.",
+      "acceptance": "Volumen sintético medido antes/después con latencias, plan de búsqueda y hashes de descargas.",
+      "initial": "Sin medición reproducible con mayor volumen sintético.",
+      "change": "Benchmark aislado con5000 documentos/50000 artículos y ZIP10/32MiB; resultados idénticos, medianas menores; p95 no mejora en todos los casos.",
+      "tests": [
+        "Mismos resultados ytotalescon/sinprefiltro;medianasmejoradas,p95nouniforme.10/32MBZIPdescomprimidoSHAcorrecto."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 49,
+      "title": "Automatizar recorridos de interfaz con cuentas y expedientes sintéticos.",
+      "acceptance": "Recorridos reproducibles de interfaz crean/leen/editan expedientes sintéticos con limpieza de accesos.",
+      "initial": "Sin recorridos completos de Aurora automatizados.",
+      "change": "Cinco recorridos por tamaño de pantalla: todas las secciones, candidato/agenda, biblioteca/PDF, cola CV y respuesta perdida. La interrupción sólo se induce en fixture local; modo QA con cuentas sintéticas y alcance explícito.",
+      "tests": [
+        "Cuatro recorridos por tres tamaños simulados, incluidos CV. CI inicial pasó unitarias/SQL/build y falló arranque UI por variable ficticia ausente; corregida, nueva ejecución en curso."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    },
+    {
+      "id": 50,
+      "title": "Mostrar en un panel la salud de la app, las actualizaciones y los respaldos.",
+      "acceptance": "Panel autenticado muestra salud, revisión de fuentes y respaldo basados en ejecuciones reales.",
+      "initial": "Sin panel interno de salud, actualización y respaldos.",
+      "change": "Panel interno con versión publicada, salud biblioteca, programación, respaldo y restauración; errores y antigüedad explícitos.",
+      "tests": [
+        "Unitarias de evidencia ausente, vencida o con fecha inválida."
+      ],
+      "status": "en curso",
+      "evidence": {
+        "code_prepared": true,
+        "published": false,
+        "production_verified": false,
+        "physical_device_verified": false
+      },
+      "dependencies": [],
+      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+    }
+  ],
+  "current_verified": {
+    "documents": 199,
+    "sources": 235,
+    "diagnosed_documents": 199,
+    "diagnosed_pages": 7381,
+    "monitored_sources": 54,
+    "first_refresh_run": "26044479-7e68-40c5-a4eb-554dafb4097b",
+    "backup_run": "b8aaac7e-333f-4603-af53-eb174f226943",
+    "physical_device_test": false,
+    "metadata_completed": 2,
+    "backup_restore": {
+      "run_id": "b8aaac7e-333f-4603-af53-eb174f226943",
+      "status": "passed",
+      "report": "docs/evidence/aurora-50/restore-production-cut.json",
+      "tables": 53,
+      "rows": 23978,
+      "files": 386
+    },
+    "ocr_text_available": 30,
+    "originals_waiting_for_extractor": 0
+  },
+  "continuation": "Esperar CI y corrección del deadline de incorporación; publicar, comprobar APIs/interfaz/cron, desactivar QA y actualizar estados individuales. Respaldo completo y restauración lógica real ya aprobados."
+}

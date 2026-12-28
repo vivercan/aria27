@@ -8,7 +8,7 @@ export const privateTables = new Set([
   "aurora_vacancies", "aurora_candidates", "aurora_evaluations", "aurora_people", "aurora_cases",
   "aurora_time_entries", "aurora_documents", "aurora_audit", "aurora_chat", "aurora_workspace_settings",
   "aurora_templates", "aurora_communications", "aurora_sourcing_leads", "aurora_external_connections",
-  "aurora_labor_reviews",
+  "aurora_labor_reviews", "aurora_agenda", "aurora_drafts", "aurora_legal_favorites", "aurora_legal_reviews",
 ]);
 const sharedReadTables = new Set(["template_catalog", "legal_template_current", "legal_documents", "legal_document_current", "legal_sources", "legal_articles", "legal_authorities", "legal_termination_rules", "legal_salary_rules", "legal_overtime_rules"]);
 
@@ -49,7 +49,7 @@ export function permittedAuroraRequest(role: string, method: string, pathname: s
   const manage = /^\/api\/aurora\/(?:accounts|workspaces|backup)(?:\/|$)/.test(pathname);
   if (manage && !canManageAurora(role)) return false;
   if (["GET", "HEAD"].includes(method)) return true;
-  if (["/api/aurora/protocol/export", "/api/aurora/templates/export", "/api/aurora/labor/export"].includes(pathname)) return true;
+  if (method === "POST" && ["/api/aurora/protocol/export", "/api/aurora/templates/export", "/api/aurora/labor/export", "/api/aurora/legal/bundle", "/api/aurora/legal/favorites", "/api/aurora/dossier/archive"].includes(pathname)) return true;
   if (role === "viewer") return false;
   if (/^\/api\/aurora\/(?:settings|connections)(?:\/|$)/.test(pathname) && !canManageAurora(role)) return false;
   return true;

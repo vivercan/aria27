@@ -27,9 +27,9 @@ const shortcuts = [
   { page: "cases", label: "SEGUIMIENTO", lines: ["Atender", "un caso"], detail: "Cada paso, con seguimiento.", icon: CircleAlert, tone: "sand" },
 ] as const;
 type Destination = Resource | "documents" | "chat" | "updates";
-type Props = { name: string; date: string; loading: boolean; totals: Record<"candidates" | "vacancies" | "people" | "cases", number>; onNavigate: (page: Destination) => void; onNewVacancy: () => void; onNewPerson: () => void; onNewTime: () => void; onNewCase: () => void; onReload: () => void };
+type Props = { name: string; date: string; loading: boolean; totals: Record<"candidates" | "vacancies" | "people" | "cases", number>; onNavigate: (page: Destination) => void; onNewVacancy: () => void; onNewPerson: () => void; onNewTime: () => void; onNewCase: () => void; onReload: () => void; attention?: React.ReactNode; health?: React.ReactNode };
 
-export default function AuroraHome({ name, date, loading, totals, onNavigate, onNewVacancy, onNewPerson, onNewTime, onNewCase, onReload }: Props) {
+export default function AuroraHome({ name, date, loading, totals, onNavigate, onNewVacancy, onNewPerson, onNewTime, onNewCase, onReload, attention, health }: Props) {
   const [tip,setTip]=useState(()=>dailyTip());
   useEffect(()=>{const timer=setInterval(()=>setTip(dailyTip()),60000);return()=>clearInterval(timer);},[]);
   const [index, setIndex] = useState(0);
@@ -70,5 +70,6 @@ export default function AuroraHome({ name, date, loading, totals, onNavigate, on
       {shortcuts.map((item,i) => <button key={item.page} className={"aur-album-card cover-"+i} aria-label={item.lines.join(" ")} onClick={() => item.page === "cases" ? onNewCase() : item.page === "time_entries" ? onNewTime() : onNavigate(item.page)}><span className={"aur-album-cover art-"+i}><span className="aur-album-tag">{item.label}</span><span className="aur-album-open"><item.icon size={21}/></span></span><strong>{item.lines.join(" ")}</strong><span className="aur-album-caption">{item.detail}</span></button>)}
     </div>
     <div className="aur-overview-actions"><button className="aur-home-tip" onClick={()=>onNavigate("updates")} title={tip.text}><small>CONSEJO DEL DÍA</small>{tip.title}<ArrowUpRight size={14}/></button><div><button className="aur-secondary" onClick={onNewVacancy}><Plus size={15} />Crear vacante</button><button className="aur-outline" onClick={onNewPerson}><Plus size={15} />Agregar persona</button></div></div>
+    {attention}{health}
   </section>;
 }

@@ -78,3 +78,7 @@ supabase/.temp/
 /public/aurora-rh/hummingbird-loop-5min.mp4.tmp
 
 /public/aurora-rh/document-tools/
+
+# Python test bytecode is local build output.
+__pycache__/
+*.py[cod]

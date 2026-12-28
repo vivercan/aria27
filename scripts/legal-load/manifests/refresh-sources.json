@@ -1,0 +1,639 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-12-27",
+  "scope": "Fuentes oficiales seleccionadas; incorporación pendiente de revisión humana.",
+  "documents": [
+    {
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/807654/GUIA_INFORMATIVA_NOM-01_1.pdf",
+      "title": "STPS · Guía 001: Edificios",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+      "required_text": [
+        "GUÍA INFORMATIVA",
+        "NOM-001-STPS-2008"
+      ],
+      "agency": "STPS"
+    },
+    {
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/807653/GUIA_INFORMATIVA_NOM-002_2.pdf",
+      "title": "STPS · Guía 002: Incendios",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+      "required_text": [
+        "GUÍA INFORMATIVA",
+        "NOM-002-STPS-2010"
+      ],
+      "agency": "STPS"
+    },
+    {
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/807655/GUIA_INFORMATIVA_NOM-004.pdf",
+      "title": "STPS · Guía 004: Sistemas de protección",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+      "required_text": [
+        "GUÍA INFORMATIVA",
+        "NOM-004-STPS-1999"
+      ],
+      "agency": "STPS"
+    },
+    {
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/807421/GUIA_INFORMATIVA_NOM-009.pdf",
+      "title": "STPS · Guía 009: Trabajos en altura",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+      "required_text": [
+        "GUÍA INFORMATIVA",
+        "NOM-009-STPS-2011"
+      ],
+      "agency": "STPS"
+    },
+    {
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/915609/GUIA_INFORMATIVA_NOM-018-V1.pdf",
+      "title": "STPS · Guía 018: Sustancias químicas peligrosas en los centros de trabajo",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+      "required_text": [
+        "GUÍA INFORMATIVA",
+        "NOM-018-STPS-2015"
+      ],
+      "agency": "STPS"
+    },
+    {
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/915608/GUIA_INFORMATIVA_NOM-020.pdf",
+      "title": "STPS · Guía 020: Recipientes sujetos a presión, calderas y condiciones de seguridad",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+      "required_text": [
+        "GUÍA INFORMATIVA",
+        "NOM-020-STPS-2011"
+      ],
+      "agency": "STPS"
+    },
+    {
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/915610/GUIA_INFORMATIVA_NOM-022_2.pdf",
+      "title": "STPS · Guía 022: Electricidad estática en los centros de trabajo",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+      "required_text": [
+        "GUÍA INFORMATIVA",
+        "NOM-022-STPS-2015"
+      ],
+      "agency": "STPS"
+    },
+    {
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/649834/Condiciones_de_Seguridad_y_Salud_en_las_Minas.pdf",
+      "title": "STPS · Guía 023: Minas",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+      "required_text": [
+        "GUÍA INFORMATIVA",
+        "NOM-023-STPS-2012"
+      ],
+      "agency": "STPS"
+    },
+    {
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/807422/GUIA_INFORMATIVA_NOM-026.pdf",
+      "title": "STPS · Guía 026: Colores, señales de seguridad e identificación de tuberías",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+      "required_text": [
+        "GUÍA INFORMATIVA",
+        "NOM-026-STPS-2008"
+      ],
+      "agency": "STPS"
+    },
+    {
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/807414/GUIA_INFORMATIVA_NOM-030_vf.pdf",
+      "title": "STPS · Guía 030: Servicios Preventivos",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+      "required_text": [
+        "GUÍA INFORMATIVA",
+        "NOM-030-STPS-2009"
+      ],
+      "agency": "STPS"
+    },
+    {
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/915611/GUIA_INFORMATIVA_NOM-033_VERSION_FINAL_1.pdf",
+      "title": "STPS · Guía 033: Trabajos en espacios confinados",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+      "required_text": [
+        "GUÍA INFORMATIVA",
+        "NOM-033-STPS-2015"
+      ],
+      "agency": "STPS"
+    },
+    {
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/915612/GUIA_INFORMATIVA_NOM-034.pdf",
+      "title": "STPS · Guía 034: Acceso y desarrollo de trabajadores con discapacidad en los centros de trabajo",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+      "required_text": [
+        "GUÍA INFORMATIVA",
+        "NOM-034-STPS-2016"
+      ],
+      "agency": "STPS"
+    },
+    {
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/503381/NOM035_guia.pdf",
+      "title": "STPS · Guía 035: Riesgo psicosocial",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+      "required_text": [
+        "GUÍA INFORMATIVA",
+        "NOM-035-STPS-2018"
+      ],
+      "agency": "STPS"
+    },
+    {
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/915613/GUIA_INFORMATIVA_NOM-37_1_1.pdf",
+      "title": "STPS · Guía 037: Teletrabajo",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+      "required_text": [
+        "GUÍA INFORMATIVA",
+        "NOM-037-STPS-2023"
+      ],
+      "agency": "STPS"
+    },
+    {
+      "url": "https://elssa.imss.gob.mx/files/Plan Anual PAT_Documento Rector.pdf",
+      "title": "IMSS · ELSSA · Plan Anual para la Prevención de Accidentes de Trabajo — Documento rector",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://elssa.imss.gob.mx/",
+      "required_text": [
+        "Prevención de Accidentes de Trabajo"
+      ],
+      "agency": "IMSS"
+    },
+    {
+      "url": "https://elssa.imss.gob.mx/files/L1-FT-PC6.pdf",
+      "title": "IMSS · ELSSA · Programa de capacitación para la prevención de riesgos",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://elssa.imss.gob.mx/",
+      "required_text": [
+        "Programa de capacitación para la prevención de riesgos"
+      ],
+      "agency": "IMSS"
+    },
+    {
+      "url": "https://elssa.imss.gob.mx/files/25.Guia tecnica de capacitacion para el manejo de cargas trabajadores de nuevo ingreso.pdf",
+      "title": "IMSS · ELSSA · Guía técnica de capacitación para el manejo seguro de cargas a trabajadores de nuevo ingreso · referencias históricas",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://elssa.imss.gob.mx/",
+      "required_text": [
+        "trabajadores de nuevo ingreso"
+      ],
+      "agency": "IMSS"
+    },
+    {
+      "url": "https://elssa.imss.gob.mx/files/3.1_Diagnostico.pdf",
+      "title": "IMSS · ELSSA · Diagnóstico de Seguridad y Salud en el Trabajo",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://elssa.imss.gob.mx/",
+      "required_text": [
+        "Diagnóstico de Seguridad y Salud en el Trabajo"
+      ],
+      "agency": "IMSS"
+    },
+    {
+      "url": "https://elssa.imss.gob.mx/files/3.3.23_Investigacion_AT.pdf",
+      "title": "IMSS · ELSSA · Investigación de accidentes y enfermedades de trabajo",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://elssa.imss.gob.mx/",
+      "required_text": [
+        "investigación de accidentes y enfermedades de trabajo"
+      ],
+      "agency": "IMSS"
+    },
+    {
+      "url": "https://elssa.imss.gob.mx/files/3.3.24_Plan_trabajo.pdf",
+      "title": "IMSS · ELSSA · Plan de trabajo de Seguridad y Salud en el Trabajo",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://elssa.imss.gob.mx/",
+      "required_text": [
+        "plan de trabajo",
+        "Seguridad y Salud"
+      ],
+      "agency": "IMSS"
+    },
+    {
+      "url": "https://elssa.imss.gob.mx/files/4.1_Politica.pdf",
+      "title": "IMSS · ELSSA · Política de prevención de factores de riesgos psicosociales",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://elssa.imss.gob.mx/",
+      "required_text": [
+        "Política de prevención de factores de riesgos psicosociales"
+      ],
+      "agency": "IMSS"
+    },
+    {
+      "url": "https://elssa.imss.gob.mx/files/4.1_Ejemplo_Politica.pdf",
+      "title": "IMSS · ELSSA · Ejemplo Política de prevención de factores de riesgos psicosociales",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://elssa.imss.gob.mx/",
+      "required_text": [
+        "POLÍTICA DE PREVENCIÓN DE RIESGOS PSICOSOCIALES"
+      ],
+      "agency": "IMSS"
+    },
+    {
+      "url": "https://elssa.imss.gob.mx/files/4.2_Identificacion_y_analisis.pdf",
+      "title": "IMSS · ELSSA · Identificación y análisis de factores de riesgo psicosocial, y evaluación del entorno organizacional favorable",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://elssa.imss.gob.mx/",
+      "required_text": [
+        "Identificación y análisis de factores de riesgo psicosocial"
+      ],
+      "agency": "IMSS"
+    },
+    {
+      "url": "https://elssa.imss.gob.mx/files/4.2_Violencia_laboral.pdf",
+      "title": "IMSS · ELSSA · Actos de violencia laboral",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://elssa.imss.gob.mx/",
+      "required_text": [
+        "Actos de violencia laboral"
+      ],
+      "agency": "IMSS"
+    },
+    {
+      "url": "https://elssa.imss.gob.mx/files/4.3.22_Distribucion_adecuada_de_cargas_de_trabajo.pdf",
+      "title": "IMSS · ELSSA · La distribución adecuada de cargas de trabajo con jornadas laborales regulares conforme a la Ley Federal del Trabajo",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://elssa.imss.gob.mx/",
+      "required_text": [
+        "distribución adecuada de cargas de trabajo"
+      ],
+      "agency": "IMSS"
+    },
+    {
+      "url": "https://elssa.imss.gob.mx/files/4.3.24_Implementacion_de_estrategias_de_intervencion.pdf",
+      "title": "IMSS · ELSSA · Implementación de estrategias de intervención con el objetivo de controlar o eliminar los factores de riesgo psicosocial",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://elssa.imss.gob.mx/",
+      "required_text": [
+        "Implementación de estrategias de intervención"
+      ],
+      "agency": "IMSS"
+    },
+    {
+      "url": "https://elssa.imss.gob.mx/files/Guía Rápida para la Implementación de Salas de Lactancia.pdf",
+      "title": "IMSS · ELSSA · Guía Rápida para la Implementación de Salas de Lactancia",
+      "jurisdiction": "MX",
+      "type": "guia_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://elssa.imss.gob.mx/",
+      "required_text": [
+        "Implementación de Salas de Lactancia"
+      ],
+      "agency": "IMSS"
+    },
+    {
+      "url": "https://elssa.imss.gob.mx/files/Listados de comprobación ELSSA_120224.pdf",
+      "title": "IMSS · ELSSA · Listados de comprobación",
+      "jurisdiction": "MX",
+      "type": "manual_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://elssa.imss.gob.mx/",
+      "required_text": [
+        "Listas de Comprobación",
+        "Entornos Laborales Seguros y Saludables"
+      ],
+      "agency": "IMSS"
+    },
+    {
+      "url": "https://elssa.imss.gob.mx/files/Manual ELSSA_V2.0.pdf",
+      "title": "IMSS · ELSSA · Manual de usuario V2.0",
+      "jurisdiction": "MX",
+      "type": "manual_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://elssa.imss.gob.mx/",
+      "required_text": [
+        "Manual de usuario",
+        "Entornos Laborales Seguros y Saludables"
+      ],
+      "agency": "IMSS"
+    },
+    {
+      "url": "https://reformalaboral.stps.gob.mx/sitio/rl/doc/Protocolo_Violencia_Laboral_0603-1amGMX__1_.pdf",
+      "title": "STPS · Modelo de protocolo para prevenir, atender y erradicar la violencia laboral · marzo 2020",
+      "jurisdiction": "MX",
+      "type": "modelo_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://reformalaboral.stps.gob.mx/",
+      "required_text": [
+        "Modelo de Protocolo",
+        "violencia laboral"
+      ],
+      "agency": "STPS"
+    },
+    {
+      "url": "https://www.sat.gob.mx/minisitio/RepartodeUtilidades/documentos/manuallaboralfiscal2026.pdf",
+      "title": "SAT y autoridades laborales · Manual laboral y fiscal sobre reparto de utilidades · 2026",
+      "jurisdiction": "MX",
+      "type": "manual_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://www.sat.gob.mx/minisitio/RepartodeUtilidades/contacto.html",
+      "required_text": [
+        "Manual laboral",
+        "Reparto de utilidades 2026"
+      ],
+      "agency": "SAT"
+    },
+    {
+      "url": "https://www.sat.gob.mx/minisitio/RepartodeUtilidades/documentos/directorioautoridadesfiscales2026.pdf",
+      "title": "SAT · Directorio de autoridades fiscales y laborales · reparto de utilidades 2026",
+      "jurisdiction": "MX",
+      "type": "directorio_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "discovery_url": "https://www.sat.gob.mx/minisitio/RepartodeUtilidades/contacto.html",
+      "required_text": [
+        "DIRECTORIO",
+        "2026"
+      ],
+      "agency": "SAT"
+    },
+    {
+      "url": "https://www.poderjudicial-gto.gob.mx/pdfs/Ley%20del%20Trabajo%20de%20los%20Servidores%20Publicos%20al%20Servicio%20del%20Estado%20y%20de%20los%20Municipios.pdf",
+      "title": "Ley del Trabajo de los Servidores Públicos al Servicio del Estado y de los Municipios de Guanajuato",
+      "jurisdiction": "MX-GUA",
+      "type": "ley_estatal",
+      "pdf": true,
+      "required_text": [
+        "LEY DEL TRABAJO DE LOS SERVIDORES PÚBLICOS",
+        "Artículo 1"
+      ],
+      "agency": "Autoridad estatal"
+    },
+    {
+      "url": "https://so.secoem.michoacan.gob.mx/wp-content/uploads/2026/04/Ley-de-Trabajadores-al-servicio-del-Estado-de-Michoacan-de-Ocampo-y-sus-Municipios_2026.pdf",
+      "title": "Ley de los Trabajadores al Servicio del Estado de Michoacán de Ocampo y de sus Municipios",
+      "jurisdiction": "MX-MIC",
+      "type": "ley_estatal",
+      "pdf": true,
+      "required_text": [
+        "LEY DE LOS TRABAJADORES AL SERVICIO DEL ESTADO DE MICHOACÁN",
+        "ARTICULO 1o."
+      ],
+      "agency": "Autoridad estatal"
+    },
+    {
+      "url": "https://centrolaboral.gob.mx/documentos/lconciliacion_viaremota.pdf",
+      "title": "Lineamientos para el procedimiento de conciliación prejudicial individual vía remota del CFCRL",
+      "jurisdiction": "MX",
+      "type": "lineamientos",
+      "pdf": true,
+      "index_articles": false,
+      "required_text": [
+        "conciliación",
+        "solicitud"
+      ],
+      "agency": "CFCRL"
+    },
+    {
+      "url": "https://centrolaboral.gob.mx/documentos/lineamientos_conciliacion.pdf",
+      "title": "CFCRL · Lineamientos para el Procedimiento de Conciliación Prejudicial Individual · publicación 17/02/2021",
+      "jurisdiction": "MX",
+      "type": "lineamientos",
+      "pdf": true,
+      "required_text": [
+        "Lineamientos para el Procedimiento de Conciliación",
+        "Numeral 53"
+      ],
+      "index_articles": false,
+      "agency": "CFCRL"
+    },
+    {
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFTSE.pdf",
+      "title": "Ley Federal de los Trabajadores al Servicio del Estado, Reglamentaria del Apartado B del Artículo 123 Constitucional",
+      "jurisdiction": "MX",
+      "type": "ley_federal",
+      "pdf": true,
+      "required_text": [
+        "LEY FEDERAL DE LOS TRABAJADORES AL SERVICIO DEL ESTADO",
+        "Artículo 1o."
+      ],
+      "agency": "Cámara de Diputados"
+    },
+    {
+      "url": "https://www.tsjtlaxcala.gob.mx/transparencia/Fracciones_a63/I/leyes/2t26-Tx-Ley_laboral_de_servPub-050626.pdf",
+      "title": "Ley Laboral de los Servidores Públicos del Estado de Tlaxcala y sus Municipios",
+      "jurisdiction": "MX-TLA",
+      "type": "ley_estatal",
+      "pdf": true,
+      "index_articles": true,
+      "required_text": [
+        "LEY LABORAL DE LOS SERVIDORES PÚBLICOS DEL ESTADO DE TLAXCALA",
+        "Artículo 1"
+      ],
+      "agency": "Autoridad estatal"
+    },
+    {
+      "url": "https://transparenciadocs.hidalgo.gob.mx/dependencias/salud/articulo69/fracc1/2do-t-22-fraccion01/15-LTSGEMOD.pdf",
+      "title": "Ley de los Trabajadores al Servicio de los Gobiernos Estatal y Municipales, así como de los Organismos Descentralizados del Estado de Hidalgo",
+      "jurisdiction": "MX-HID",
+      "type": "ley_estatal",
+      "pdf": true,
+      "index_articles": true,
+      "required_text": [
+        "LEY DE LOS TRABAJADORES AL SERVICIO DE LOS GOBIERNOS ESTATAL Y MUNICIPALES",
+        "Artículo 1"
+      ],
+      "agency": "Autoridad estatal"
+    },
+    {
+      "url": "https://cilab.centrolaboral.gob.mx/wp-content/uploads/2024/12/MOP_CGCI_2024-.pdf",
+      "title": "CFCRL · Manual de Organización y Procedimientos de la Coordinación General de Conciliación Individual · 2024",
+      "jurisdiction": "MX",
+      "type": "manual_oficial",
+      "pdf": true,
+      "index_articles": false,
+      "required_text": [
+        "COORDINACIÓN GENERAL DE CONCILIACIÓN INDIVIDUAL",
+        "MANUAL DE ORGANIZACIÓN Y PROCEDIMIENTOS"
+      ],
+      "agency": "CFCRL"
+    },
+    {
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+      "title": "Ley Federal del Trabajo",
+      "jurisdiction": "MX",
+      "type": "ley_federal",
+      "agency": "Cámara de Diputados",
+      "pdf": true,
+      "index_articles": true,
+      "required_text": [
+        "Ley Federal del Trabajo",
+        "Artículo 1"
+      ]
+    },
+    {
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf",
+      "title": "Ley del Seguro Social",
+      "jurisdiction": "MX",
+      "type": "ley_federal",
+      "agency": "Cámara de Diputados",
+      "pdf": true,
+      "index_articles": true,
+      "required_text": [
+        "Ley del Seguro Social",
+        "Artículo 1"
+      ]
+    },
+    {
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
+      "title": "Constitución Política de los Estados Unidos Mexicanos",
+      "jurisdiction": "MX",
+      "type": "constitucion",
+      "agency": "Cámara de Diputados",
+      "pdf": true,
+      "index_articles": true,
+      "required_text": [
+        "Constitución Política de los Estados Unidos Mexicanos",
+        "Artículo 1"
+      ]
+    }
+  ],
+  "indexes": [
+    {
+      "url": "https://www.sat.gob.mx/minisitio/RepartodeUtilidades/contacto.html",
+      "title": "SAT · Índice de documentos de reparto de utilidades",
+      "agency": "SAT",
+      "jurisdiction": "MX",
+      "rules": [
+        {
+          "hosts": [
+            "www.sat.gob.mx"
+          ],
+          "path_pattern": "^/minisitio/RepartodeUtilidades/documentos/.*manual.*\\.pdf$",
+          "required_text": [
+            "utilidades",
+            "trabajadores"
+          ],
+          "type": "manual_oficial",
+          "title_prefix": "SAT · ",
+          "fallback_title": "Manual laboral y fiscal de reparto de utilidades"
+        },
+        {
+          "hosts": [
+            "www.sat.gob.mx"
+          ],
+          "path_pattern": "^/minisitio/RepartodeUtilidades/documentos/.*directorio.*\\.pdf$",
+          "required_text": [
+            "directorio",
+            "autoridades"
+          ],
+          "type": "directorio_oficial",
+          "title_prefix": "SAT · ",
+          "fallback_title": "Directorio de autoridades fiscales y laborales"
+        }
+      ]
+    },
+    {
+      "url": "https://elssa.imss.gob.mx/",
+      "title": "IMSS · Índice de manuales ELSSA",
+      "agency": "IMSS",
+      "jurisdiction": "MX",
+      "rules": [
+        {
+          "hosts": [
+            "elssa.imss.gob.mx"
+          ],
+          "path_pattern": "^/files/.*(?:manual|listado|violencia|riesgos.*psicosociales|lactancia).*\\.pdf$",
+          "required_text": [
+            "trabajo"
+          ],
+          "type": "guia_oficial",
+          "title_prefix": "IMSS ELSSA · ",
+          "fallback_title": "Material oficial para centros de trabajo"
+        }
+      ]
+    }
+  ]
+}

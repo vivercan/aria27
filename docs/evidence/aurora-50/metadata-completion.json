@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-12-28T05:23:45.489623+00:00",
+  "applied": true,
+  "documents": 3,
+  "completed_fields": 2,
+  "results": [
+    {
+      "document_id": "4d2d7009-6b49-52ab-acb3-5767f717c1a1",
+      "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+      "content_hash": "12f09393a1951a91c3f57f579bf611b034edf1a5f78cdbfb828e23ff3a9acbf7",
+      "evidence": {
+        "published_date": {
+          "value_date": "1970-04-01",
+          "quote": "Nueva Ley publicada en el Diario Oficial de la Federación el 1º de abril de 1970"
+        }
+      },
+      "completed_fields": [
+        "published_date"
+      ]
+    },
+    {
+      "document_id": "f8e58d72-bdd3-597f-9046-057d7aeb1393",
+      "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFTSE.pdf",
+      "content_hash": "2055ea67ac6fb6642ef90d1970e8ebf9870a0cb40c71930aa99d12dd446870fe",
+      "evidence": {},
+      "completed_fields": []
+    },
+    {
+      "document_id": "2089b0c8-752f-5173-a8ed-5e31b89dcf14",
+      "source_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf",
+      "content_hash": "8a28a16e1dce1f8e666f4cce5ed19745bc912b2ab1ca49787d5d4bef229398ed",
+      "evidence": {
+        "published_date": {
+          "value_date": "1995-12-21",
+          "quote": "Nueva Ley publicada en el Diario Oficial de la Federación el 21 de diciembre de 1995"
+        }
+      },
+      "completed_fields": [
+        "published_date"
+      ]
+    }
+  ]
+}

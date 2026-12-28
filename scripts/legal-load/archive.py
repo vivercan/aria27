@@ -141,14 +141,17 @@ class OfficialFetcher:
                 if attempt==2:raise
                 time.sleep(2**(attempt+1))
         raise RuntimeError('Fetch retries exhausted')
-def extract(data,cache):
+def extract(data,cache,*,max_pages=1500,max_seconds=None):
     if not data.startswith(b'%PDF-'):
         soup=BeautifulSoup(data,'lxml')
         for tag in soup(['script','style']):tag.decompose()
         return soup.get_text(' ',strip=True),False
     pages=[];ocr=False;digest=sha(data);cache=Path(cache)/digest;cache.mkdir(parents=True,exist_ok=True)
-    reader=PdfReader(io.BytesIO(data))
+    reader=PdfReader(io.BytesIO(data));started=time.monotonic()
+    if len(reader.pages)>max_pages:raise ValueError('PDF page limit exceeded')
     for index,page in enumerate(reader.pages):
+        if max_seconds is not None and time.monotonic()-started>max_seconds:
+            raise TimeoutError('Extraction time budget exceeded; page cache retained')
         p=cache/(str(index+1)+'.json')
         if p.exists():
             entry=json.loads(p.read_text(encoding='utf-8'))
@@ -164,9 +167,9 @@ def extract(data,cache):
             with tempfile.TemporaryDirectory() as temporary:
                 src=Path(temporary)/'source.pdf';src.write_bytes(data)
                 prefix=Path(temporary)/'page'
-                subprocess.run(['pdftoppm','-f',str(index+1),'-l',str(index+1),'-r','200','-singlefile','-png',str(src),str(prefix)],check=True,capture_output=True)
+                subprocess.run(['pdftoppm','-f',str(index+1),'-l',str(index+1),'-r','200','-singlefile','-png',str(src),str(prefix)],check=True,capture_output=True,timeout=90)
                 with Image.open(str(prefix)+'.png') as image:
-                    text=pytesseract.image_to_string(image,lang='spa')
+                    text=pytesseract.image_to_string(image,lang='spa',timeout=90)
             used_ocr=True
         if '\0' in text:raise ValueError('NUL remains after alternate extraction')
         write_json(p,{'text':text,'text_hash':sha(text.encode()),'ocr':used_ocr,'extractor_version':3})
