@@ -4,7 +4,8 @@
     "documents": 197,
     "sources": 233,
     "ocr_pending": 30,
-    "articles": 14533
+    "articles": 14533,
+    "ocr_pending_meaning": "30 documentos con OCR aplicado y texto archivado, pendientes de revisión humana de calidad; no 30 archivos sin extraer."
   },
   "as_of": "2026-12-27 America/Mexico_City",
   "production_baseline_commit": "8e770b7a94f65470df61813b362b38f653589da9",
@@ -209,7 +210,7 @@
       "id": 11,
       "title": "Analizar técnicamente los 30 documentos con OCR pendiente y detectar anomalías.",
       "acceptance": "Los 30 OCR iniciales tienen diagnóstico técnico por documento, sin aprobación jurídica.",
-      "initial": "30 documentos señalados para OCR sin diagnóstico por página.",
+      "initial": "30 documentos con OCR aplicado, texto ya archivado y estado no_revisado; sin diagnóstico estructurado de calidad por página.",
       "change": "199 documentos y 7381 páginas diagnosticados. Corte inicial OCR:30 documentos/1386 páginas/85 páginas señaladas.",
       "tests": [
         "30 OCR iniciales:1386páginas,85señaladas,0fallos.199documentosdiagnosticadosenbase real."
@@ -858,7 +859,7 @@
       "title": "Probar todas las pantallas autenticadas en tamaños de móvil y tableta simulados.",
       "acceptance": "Cada pantalla autenticada se registra en tamaños móvil/tableta; no se afirma dispositivo físico.",
       "initial": "Sin recorrido completo automatizado de todos los tamaños solicitados.",
-      "change": "Tres recorridos × escritorio/celular/tableta simulados, capturas y comprobación de desbordamiento; todavía no ejecutados en CI.",
+      "change": "Recorridos automatizados en escritorio, celular y tableta simulados; capturas, detección de desbordamiento y fallos de aplicación. Primera ejecución detectó foco/etiquetas, corregidos para repetir CI.",
       "tests": [
         "Cuatro recorridos por tres tamaños simulados, incluidos CV. CI inicial pasó unitarias/SQL/build y falló arranque UI por variable ficticia ausente; corregida, nueva ejecución en curso."
       ],
@@ -941,7 +942,7 @@
       "title": "Automatizar recorridos de interfaz con cuentas y expedientes sintéticos.",
       "acceptance": "Recorridos reproducibles de interfaz crean/leen/editan expedientes sintéticos con limpieza de accesos.",
       "initial": "Sin recorridos completos de Aurora automatizados.",
-      "change": "Recorridos reproducibles con fixtures aislados y modo QA explícito; scripts API con cuatro cuentas/dos empresas sintéticas.",
+      "change": "Cinco recorridos por tamaño de pantalla: todas las secciones, candidato/agenda, biblioteca/PDF, cola CV y respuesta perdida. La interrupción sólo se induce en fixture local; modo QA con cuentas sintéticas y alcance explícito.",
       "tests": [
         "Cuatro recorridos por tres tamaños simulados, incluidos CV. CI inicial pasó unitarias/SQL/build y falló arranque UI por variable ficticia ausente; corregida, nueva ejecución en curso."
       ],
@@ -992,7 +993,9 @@
       "tables": 53,
       "rows": 23978,
       "files": 386
-    }
+    },
+    "ocr_text_available": 30,
+    "originals_waiting_for_extractor": 0
   },
-  "continuation": "Integrar CI, publicar, comprobar APIs/interfaz/cron, completar respaldo/restauración, desactivar QA y actualizar estados individuales."
+  "continuation": "Esperar CI y corrección del deadline de incorporación; publicar, comprobar APIs/interfaz/cron, desactivar QA y actualizar estados individuales. Respaldo completo y restauración lógica real ya aprobados."
 }

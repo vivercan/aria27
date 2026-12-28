@@ -1,0 +1,18 @@
+{
+  "environment": "Vercel protected preview",
+  "commit": "71b0783c8814921749f6c50a362e75ec21424a2b",
+  "deployment": "dpl_Dpv1yR8JBunSGCsuCb6fQFmw4vbt",
+  "production_release": false,
+  "physical_device": false,
+  "account_scope": "Dedicated synthetic QA company; existing normal application sign-in",
+  "observations": [
+    {"check": "Initial candidate focus", "result": "passed", "observed": "Nombre completo focused after opening; Nuevo candidato focused after closing"},
+    {"check": "Health panel against real storage", "result": "passed", "observed": "199 documents, 235 sources, 673/673 verified backup elements, 53 tables, 386 files, isolated restoration timestamp"},
+    {"check": "Scheduled ingestion status", "result": "passed", "observed": "Panel correctly reports no recent scheduled execution; it does not label a manual run as scheduled"},
+    {"check": "Daily incorporation and monitored sources", "result": "passed", "observed": "Two incorporated documents, two preserved originals, nine discovered PDFs, one identity mismatch and 54 monitored sources; consultation, preservation and incorporation have separate dates"},
+    {"check": "OCR distinction", "result": "passed", "observed": "199 archived originals, 30 with OCR extraction; no claim of completed legal review"}
+  ],
+  "qa_setup_correction": "The manually provisioned QA companies initially lacked workspace settings. Added only the two missing QA settings rows; reloaded sign-in session and verified the error cleared. No real company settings changed.",
+  "cleanup": {"signed_out": true, "temporary_preview_link_revoked": true},
+  "limits": "Read-only interactive checks of this preview. Candidate Tab cycling is still failing in automated CI and remains open. Production acceptance follows the final approved release."
+}

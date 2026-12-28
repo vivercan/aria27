@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { extractCv, type ExtractedCv, type CvFields } from "@/lib/aurora/cv";
 import { auroraRequest } from "@/lib/aurora/client";
 import { saveAuroraRecord } from "@/lib/aurora/save-record";
+import { keepDialogFocus } from "@/lib/aurora/dialog-focus";
 import AuroraPdfViewer from "./AuroraPdfViewer";
 import { AuroraDuplicates } from "./AuroraOperations";
 import { useUnsavedGuard } from "./useAuroraDraft";
@@ -64,7 +65,7 @@ export default function AuroraCvImport({ onClose, onDone }: { onClose: () => voi
       {multiline ? <textarea id={id} name={key} aria-labelledby={labelId} value={fields?.[key] || ""} maxLength={max} rows={4} onChange={e => setFields(f => f && ({ ...f, [key]: e.target.value }))} /> : <input id={id} name={key} aria-labelledby={labelId} value={fields?.[key] || ""} type={key === "email" ? "email" : "text"} required={key === "full_name"} maxLength={max} onChange={e => setFields(f => f && ({ ...f, [key]: e.target.value }))} />}
     </div>;
   };
-  return <dialog ref={dialog} className="aur-dialog" aria-labelledby="aur-cv-title" onCancel={e => { e.preventDefault(); close(); }}>
+  return <dialog ref={dialog} className="aur-dialog" aria-labelledby="aur-cv-title" onKeyDown={e => keepDialogFocus(e,e.currentTarget)} onCancel={e => { e.preventDefault(); close(); }}>
     <div className="aur-dialog-head"><h2 id="aur-cv-title">Cola de currículums</h2><button className="aur-outline" onClick={close} disabled={busy}>Cerrar</button></div>
     <div className="aur-dialog-body">
       <p>Hasta 20 archivos · PDF, Word, texto o imagen · 4 MB por CV. Se leen uno por uno en este dispositivo y se guardan sólo después de tu revisión. Los archivos pendientes de la cola no se conservan al cerrar la pestaña.</p>

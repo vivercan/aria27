@@ -14,6 +14,7 @@ import AuroraOperations, {AuroraAttention, AuroraCandidateBoard, AuroraDuplicate
 import AuroraDocumentVersions from "./AuroraDocumentVersions";
 import {useAuroraDraft, useUnsavedGuard, confirmAuroraNavigation} from "./useAuroraDraft";
 import {saveAuroraRecord} from "@/lib/aurora/save-record";
+import {keepDialogFocus} from "@/lib/aurora/dialog-focus";
 import {parseLegalLink} from "@/lib/aurora/legal-workbench";
 import AuroraNatureVideo from "./AuroraNatureVideo";
 import AuroraAccounts from "./AuroraAccounts";
@@ -58,10 +59,10 @@ function Modal({title,onClose,children}:{title:string;onClose:()=>void;children:
   // field only after the native modal opens; draft renders must not move it again.
   dialog?.showModal();
   dialog?.querySelector<HTMLElement>('input:not([type="hidden"]):not(:disabled),select:not(:disabled),textarea:not(:disabled)')?.focus({preventScroll:true});
-  // showModal keeps the native keyboard trap and background inertness intact.
+  // showModal retains native background inertness. Tab boundaries wrap below.
   return()=>{dialog?.close();if(trigger?.isConnected)trigger.focus({preventScroll:true});};
  },[]);
- return <dialog className="aur-dialog" aria-labelledby={heading} ref={ref} onCancel={e=>{e.preventDefault();onClose();}}><div className="aur-dialog-head"><h2 id={heading}>{title}</h2><button className="aur-icon-btn" aria-label="Cerrar" onClick={onClose}><X size={20}/></button></div><div className="aur-dialog-body">{children}</div></dialog>;
+ return <dialog className="aur-dialog" aria-labelledby={heading} ref={ref} onKeyDown={e=>keepDialogFocus(e,e.currentTarget)} onCancel={e=>{e.preventDefault();onClose();}}><div className="aur-dialog-head"><h2 id={heading}>{title}</h2><button className="aur-icon-btn" aria-label="Cerrar" onClick={onClose}><X size={20}/></button></div><div className="aur-dialog-body">{children}</div></dialog>;
 }
 
 export default function AuroraApp({initialPage="home"}:{initialPage?:"home"|"biometrics"}={}){

@@ -27,10 +27,17 @@ test.describe("Aurora authenticated UI",()=>{
    const trigger=page.getByRole("button",{name:"Nuevo candidato",exact:true});await trigger.focus();await page.keyboard.press("Enter");
    const dialog=page.getByRole("dialog",{name:"Nuevo candidato",exact:true});await expect(dialog).toBeVisible();await expect(dialog.getByLabel(/^Nombre completo/)).toBeFocused();
    for(let index=0;index<20;index++){await page.keyboard.press("Tab");expect(await dialog.evaluate(element=>element.contains(document.activeElement)),"Focus must remain inside the modal").toBe(true);}
+   for(let index=0;index<20;index++){await page.keyboard.press("Shift+Tab");expect(await dialog.evaluate(element=>element.contains(document.activeElement)),"Reverse focus must remain inside the modal").toBe(true);}
+   const close=dialog.getByRole("button",{name:"Cerrar",exact:true}),save=dialog.getByRole("button",{name:"Guardar",exact:true});await expect(save).toBeEnabled();
+   await close.focus();await page.keyboard.press("Shift+Tab");await expect(save).toBeFocused();await page.keyboard.press("Tab");await expect(close).toBeFocused();
    await dialog.getByLabel(/^Nombre completo/).fill(name);await dialog.getByLabel("Puesto de interés",{exact:true}).fill("Analista E2E");await dialog.getByLabel("Fuente del candidato",{exact:true}).fill(tag);
    await expect(dialog.getByText(/Borrador privado guardado en el servidor/)).toBeVisible({timeout:20000});
    await Promise.all([page.waitForEvent("dialog").then(async prompt=>{try{expect(prompt.type()).toBe("confirm");expect(prompt.message()).toContain("cambios sin guardar");}finally{await prompt.dismiss();}}),page.keyboard.press("Escape")]);
    await expect(dialog).toBeVisible();await expect(dialog.getByLabel(/^Nombre completo/)).toHaveValue(name);await noHorizontalOverflow(page,"modal candidato");await evidence(page,testInfo,viewport.name+"-candidate-dialog");
+   await Promise.all([page.waitForEvent("dialog").then(async prompt=>{try{expect(prompt.type()).toBe("confirm");expect(prompt.message()).toContain("cambios sin guardar");}finally{await prompt.accept();}}),close.click()]);
+   await expect(dialog).not.toBeVisible();await expect(trigger).toBeFocused();await trigger.click();await expect(dialog).toBeVisible();
+   await expect(dialog.getByText(/Hay un borrador privado de /)).toBeVisible();await dialog.getByRole("button",{name:"Recuperar captura",exact:true}).click();
+   await expect(dialog.getByLabel(/^Nombre completo/)).toHaveValue(name);await expect(dialog.getByLabel("Puesto de interés",{exact:true})).toHaveValue("Analista E2E");await expect(dialog.getByLabel("Fuente del candidato",{exact:true})).toHaveValue(tag);await evidence(page,testInfo,viewport.name+"-draft-recovered");
    const created=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/aurora/candidates"&&response.request().method()==="POST");
    await dialog.getByRole("button",{name:"Guardar",exact:true}).click();const createResponse=await created;expect(createResponse.status()).toBe(201);candidateId=(await createResponse.json()).item.id;
    await expect(dialog).not.toBeVisible();await expect(trigger).toBeFocused();await run.settle();

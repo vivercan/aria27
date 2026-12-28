@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { PDFDocument, StandardFonts } from "pdf-lib";
 import { diagnosePages, discoverOfficial, extractDigital, fetchOfficial, legalIdentity, officialUrl, runLegalRefresh, type RefreshSource } from "@/lib/aurora/legal-refresh";
 import selected from "../scripts/legal-load/manifests/refresh-sources.json";
+import { createLegalRefreshClient } from "@/lib/aurora/legal-refresh-client";
 const url = "https://www.imss.gob.mx/synthetic.pdf";
 const hash = (data: Uint8Array) => createHash("sha256").update(data).digest("hex");
 const source = (): RefreshSource => ({ id: "synthetic-source", source_url: url, title: "SYNTHETIC MANUAL", kind: "document", config: { url, title: "SYNTHETIC MANUAL", required_text: ["SYNTHETIC MANUAL"], index_articles: false, pdf: true }, enabled: true, status: "pending", consecutive_failures: 0, next_attempt_at: null, last_checked_at: null });
@@ -52,6 +53,7 @@ describe("official refresh boundaries", () => {
 class MemoryDb {
   tables: Record<string, Row[]> = { legal_documents: [], legal_sources: [], legal_document_quality: [], legal_refresh_events: [], legal_refresh_sources: [] };
   objects = new Map<string, Uint8Array>(); triggers: unknown[] = []; busy = false; run = 0; failQuality = false;
+  transportStorage?: SupabaseClient["storage"];
   constructor(row = source()) {
     this.tables.legal_refresh_sources = [row as unknown as Row, ...[...selected.documents, ...selected.indexes].map(config => ({ source_url: config.url, enabled: false }))];
   }
@@ -98,11 +100,34 @@ class MemoryDb {
     upload: async (path: string, data: Uint8Array) => { if (!this.objects.has(path)) this.objects.set(path, Uint8Array.from(data)); return { data: {}, error: null }; },
     download: async (path: string) => ({ data: new Blob([Uint8Array.from(this.objects.get(path)!)]), error: null }),
   }) };
-  client() { return this as unknown as SupabaseClient; }
+  client() { return { from: this.from.bind(this), rpc: this.rpc, storage: this.transportStorage || this.storage } as unknown as SupabaseClient; }
   dueAgain() { this.tables.legal_refresh_sources[0].next_attempt_at = null; }
 }
 
 describe("durable digital ingestion", () => {
+  it("checkpoints a timed-out storage transfer and resumes without duplicate documents", async () => {
+    const data = await pdfBytes(); const db = new MemoryDb(); let failUpload = true; let uploaded: Uint8Array | null = null;
+    const storageFetch: typeof fetch = async (_input, init) => {
+      if (init?.method === "POST") {
+        if (failUpload) {
+          failUpload = false;
+          return new Promise((_resolve, reject) => init.signal?.addEventListener("abort", () => reject(init.signal?.reason), { once: true }));
+        }
+        uploaded = new Uint8Array(await new Response(init.body).arrayBuffer());
+        return new Response('{"Key":"synthetic"}', { headers: { "Content-Type": "application/json" } });
+      }
+      return uploaded ? new Response(Uint8Array.from(uploaded)) : new Response('{"message":"not found"}', { status: 404, headers: { "Content-Type": "application/json" } });
+    };
+    const transport = () => createLegalRefreshClient("https://synthetic.supabase.co", "synthetic-key", { invocationMs: 5000, requestMs: 30, fetcher: storageFetch }).storage;
+    db.transportStorage = transport(); vi.stubGlobal("fetch", vi.fn(async () => new Response(Uint8Array.from(data))));
+    const interrupted = await runLegalRefresh(db.client(), { limit: 1, trigger: "manual" });
+    expect(interrupted.summary?.retry).toBe(1); expect(db.tables.legal_refresh_events[0].p_error_code).toBe("archive_transport_failure");
+    expect(db.tables.legal_documents).toHaveLength(0); db.dueAgain(); db.transportStorage = transport();
+    expect((await runLegalRefresh(db.client(), { limit: 1, trigger: "manual" })).summary?.imported).toBe(1);
+    expect(db.tables.legal_documents).toHaveLength(1); expect(hash(uploaded!)).toBe(hash(data)); db.dueAgain();
+    expect((await runLegalRefresh(db.client(), { limit: 1, trigger: "manual" })).summary?.unchanged).toBe(1);
+    expect(db.tables.legal_documents).toHaveLength(1);
+  });
   it("records manual verification separately from a scheduler run", async () => {
     const data = await pdfBytes(); const db = new MemoryDb();
     vi.stubGlobal("fetch", vi.fn(async () => new Response(Uint8Array.from(data))));

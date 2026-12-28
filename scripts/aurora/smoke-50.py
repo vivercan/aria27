@@ -4,6 +4,8 @@
 Usage: python3 scripts/aurora/smoke-50.py --credentials-file /private/qa.json --report /private/qa-report.json
 Root provisions and deactivates the synthetic workspaces/accounts. This script never deletes records.
 The report distinguishes pass/fail/blocked; process exit is nonzero unless every check passed.
+The same run_id resumes its known synthetic records, including originals already uploaded.
+Use a fresh run_id when starting a new acceptance cut; the four QA accounts can be reused.
 """
 from __future__ import annotations
 
@@ -72,6 +74,29 @@ class SameHostCookies(http.cookiejar.DefaultCookiePolicy):
 
     def return_ok(self, cookie, request):
         return origin_of(request.full_url) == self.origin and super().return_ok(cookie, request)
+
+
+class NoSignedRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise CheckFailure("signed_original_redirect_blocked")
+
+
+def read_signed_original(url: str, workspace_id: str, document_id: str, expected: bytes) -> dict[str, int]:
+    """Read only the synthetic original returned by Aurora; never forward app cookies."""
+    parsed = urllib.parse.urlsplit(url)
+    require(parsed.scheme == "https" and not parsed.username and not parsed.password and parsed.port in (None, 443), "invalid_signed_original_origin")
+    require(bool(re.fullmatch(r"[a-z0-9-]+\.supabase\.co", parsed.hostname or "")), "invalid_signed_original_host")
+    require(parsed.path == f"/storage/v1/object/sign/aurora-rh/documents/{workspace_id}/{document_id}.txt", "invalid_signed_original_path")
+    require(bool(urllib.parse.parse_qs(parsed.query).get("token")), "signed_original_token_missing")
+    request = urllib.request.Request(url, headers={"Accept": "application/octet-stream", "User-Agent": "Aurora-Synthetic-Acceptance/1"}, method="GET")
+    started = time.monotonic()
+    # This independent opener has no cookie jar or application authorization header.
+    opener = urllib.request.build_opener(NoSignedRedirect())
+    with opener.open(request, timeout=90) as response:
+        data = response.read(4 * 1024 * 1024 + 1)
+        require(response.status == 200, "signed_original_http_status")
+        require(data == expected, "signed_original_bytes_mismatch")
+    return {"status": 200, "bytes": len(data), "elapsed_ms": round((time.monotonic() - started) * 1000)}
 
 
 @dataclass
@@ -145,7 +170,7 @@ class Client:
         return self.request("POST", "/api/aurora/documents", request_id=document_id, raw=data, content_type=content_type)
 
 
-def validate_archive(response: Result, expected: dict[str, bytes]) -> dict[str, Any]:
+def validate_archive(response: Result, expected: dict[str, bytes], expected_links: dict[str, str] | None = None) -> dict[str, Any]:
     require(response.status == 200, "zip_http_status")
     require("application/zip" in response.headers.get("content-type", ""), "zip_content_type")
     require("private" in response.headers.get("cache-control", "") and "no-store" in response.headers.get("cache-control", ""), "zip_private_cache")
@@ -154,18 +179,27 @@ def validate_archive(response: Result, expected: dict[str, bytes]) -> dict[str, 
         require(len(archive.infolist()) <= 60 and sum(item.file_size for item in archive.infolist()) <= MAX_RESPONSE, "zip_expanded_size_limit")
         require(archive.testzip() is None, "zip_crc_failure")
         names = archive.namelist()
-        require("indice.csv" in names and ("informe.pdf" in names or "informe.docx" in names), "zip_report_or_index_missing")
+        require(len(names) == len(set(names)), "zip_duplicate_entry")
+        reports = {"informe.pdf", "informe.docx"}.intersection(names)
+        require("indice.csv" in names and "LEEME.txt" in names and len(reports) == 1, "zip_report_or_index_missing")
         require(all(not n.startswith("/") and ".." not in n.split("/") for n in names), "zip_unsafe_path")
         index = list(csv.reader(io.StringIO(archive.read("indice.csv").decode("utf-8-sig"))))
-        rows = {row[1]: row for row in index[1:] if len(row) >= 6}
+        require(bool(index) and all(len(row) >= 6 for row in index), "zip_invalid_index_row")
+        require(len({row[1] for row in index[1:]}) == len(index) - 1, "zip_duplicate_index_id")
+        require(len({row[0] for row in index[1:]}) == len(index) - 1, "zip_duplicate_index_path")
+        rows = {row[1]: row for row in index[1:]}
         require(set(rows) == set(expected), "zip_unexpected_or_missing_originals")
+        require(set(names) == {"indice.csv", "LEEME.txt", *reports, *(row[0] for row in rows.values())}, "zip_unindexed_entry")
         for document_id, original in expected.items():
             require(document_id in rows, "zip_original_missing_from_index")
             row = rows[document_id]
-            require(row[0] in names, "zip_index_path_missing")
+            require(row[0].startswith("originales/") and row[0] in names, "zip_index_path_missing")
             require(archive.read(row[0]) == original, "zip_original_bytes_changed")
+            require(row[3] == str(len(original)), "zip_index_bytes_mismatch")
             require(row[4] == hashlib.sha256(original).hexdigest(), "zip_hash_mismatch")
             require(row[5] == row[4], "zip_recorded_hash_mismatch")
+            if expected_links is not None:
+                require(row[2] == expected_links.get(document_id), "zip_dossier_link_mismatch")
         return {"status": response.status, "bytes": len(response.body), "files": len(names), "originals_verified": len(expected), "elapsed_ms": response.elapsed_ms}
     except (zipfile.BadZipFile, UnicodeDecodeError, KeyError, csv.Error):
         raise CheckFailure("invalid_zip_or_index") from None
@@ -186,6 +220,7 @@ class Smoke:
         self.authenticated: set[str] = set()
         self.items: dict[str, dict] = {}
         self.bytes: dict[str, bytes] = {}
+        self.links: dict[str, str] = {}
         self.report_path = report_path
         self.report = {"run_id": self.run_id, "started_at": datetime.now(timezone.utc).isoformat(), "checks": [], "ids": {"workspaces": sorted({self.users[r]["workspace_id"] for r in ROLES}), "accounts": {r: self.users[r]["id"] for r in ROLES}}, "synthetic_records_deleted": False}
         self.day = datetime.now(ZoneInfo("America/Mexico_City")).date()
@@ -246,7 +281,8 @@ class Smoke:
             previous = client.request("GET", f"/api/aurora/{resource}?id={record_id}")
             require(previous.status == 200, "existing_synthetic_record_unavailable")
             item = previous.json().get("item", {})
-            require(item.get("full_name", item.get("title", "")).startswith(self.marker), "existing_record_marker_mismatch")
+            marker_field = {"candidates": "full_name", "vacancies": "title", "evaluations": "consent_reference"}.get(resource, "title")
+            require(str(item.get(marker_field, "")).startswith(self.marker), "existing_record_marker_mismatch")
         else:
             require(result.status in (200, 201), "create_http_status")
             item = result.json().get("item", {})
@@ -256,16 +292,38 @@ class Smoke:
         self.report["ids"][key] = record_id
         return {"status": result.status, "id": record_id}
 
+    def large_original_bytes(self, number: int) -> bytes:
+        pattern = (self.marker + f" synthetic large original {number}\n").encode()
+        size = 3 * 1024 * 1024
+        return (pattern * (size // len(pattern) + 1))[:size]
+
+    def resume_large_originals(self):
+        """Known later-step originals may exist on rerun; unknown ZIP entries still fail."""
+        for number in (1, 2):
+            document_id = self.ident("large_" + str(number))
+            prior = self.clients["admin"].request("GET", "/api/aurora/documents?id=" + document_id + "&metadata=1")
+            require(prior.status in (200, 404), "large_original_preflight_failed")
+            if prior.status == 404:
+                continue
+            row = prior.json().get("item", {}); content = self.large_original_bytes(number)
+            require(row.get("id") == document_id and row.get("candidate_id") == self.ident("candidate") and row.get("evaluation_id") is None
+                    and row.get("name") == f"synthetic-large-{number}.txt" and row.get("mime_type") == "text/plain"
+                    and row.get("size_bytes") == len(content) and row.get("content_sha256") == hashlib.sha256(content).hexdigest(), "existing_large_original_mismatch")
+            self.bytes[document_id] = content
+            self.links[document_id] = "candidato:" + self.ident("candidate")
+
     def run(self):
         for role in ROLES:
             self.check("login_" + role, lambda r=role: self.login(r))
         admin = self.clients["admin"]; viewer = self.clients["viewer"]; peer = self.clients["peer"]; foreign = self.clients["foreign"]
         self.check("create_vacancy", lambda: self.create("vacancy", "vacancies", "admin", {"title": self.marker + " vacancy"}), ("admin",))
         contact = self.ident("contact").replace("-", "")[:18] + "@example.invalid"
-        values = {"full_name": self.marker + " candidate", "email": contact, "source": "qa:" + self.run_id, "vacancy_id": self.ident("vacancy")}
+        phone = "55" + str(uuid.UUID(self.ident("phone")).int % 100000000).zfill(8)
+        formatted_phone = f"({phone[:2]}) {phone[2:6]}-{phone[6:]}"
+        values = {"full_name": self.marker + " candidate", "email": contact, "phone": formatted_phone, "source": "qa:" + self.run_id, "vacancy_id": self.ident("vacancy")}
         self.check("create_candidate", lambda: self.create("candidate", "candidates", "admin", values), ("admin", "vacancy"))
-        self.check("create_same_company_duplicate", lambda: self.create("duplicate", "candidates", "admin", {**values, "full_name": self.marker + " duplicate"}), ("admin", "vacancy"))
-        self.check("create_foreign_duplicate", lambda: self.create("foreign_candidate", "candidates", "foreign", {"full_name": self.marker + " foreign", "email": contact}), ("foreign",))
+        self.check("create_same_company_duplicate", lambda: self.create("duplicate", "candidates", "admin", {**values, "full_name": self.marker + " duplicate", "phone": phone}), ("admin", "vacancy"))
+        self.check("create_foreign_duplicate", lambda: self.create("foreign_candidate", "candidates", "foreign", {"full_name": self.marker + " foreign", "email": contact, "phone": phone}), ("foreign",))
 
         def idempotency():
             current = admin.request("GET", "/api/aurora/candidates?id=" + self.ident("candidate")).json()["item"]
@@ -285,6 +343,18 @@ class Smoke:
             require(other.status == 200 and other_ids == {self.ident("foreign_candidate")}, "foreign_duplicate_boundary")
             return {"status": result.status, "ids": sorted(ids), "foreign_ids": sorted(other_ids)}
         self.check("duplicate_workspace_isolation", duplicate_isolation, ("candidate", "duplicate", "foreign_candidate"))
+
+        def duplicate_normalization():
+            statuses = []
+            for query in ({"email": "  " + contact.upper() + "  "}, {"phone": formatted_phone}):
+                result = admin.request("GET", "/api/aurora/duplicates?" + urllib.parse.urlencode({**query, "exclude": self.ident("candidate")}))
+                require(result.status == 200, "normalized_duplicates_http_status")
+                require({item["id"] for item in result.json().get("items", [])} == {self.ident("duplicate")}, "normalized_duplicate_workspace_boundary")
+                statuses.append(result.status)
+            other = foreign.request("GET", "/api/aurora/duplicates?" + urllib.parse.urlencode({"phone": formatted_phone}))
+            require(other.status == 200 and {item["id"] for item in other.json().get("items", [])} == {self.ident("foreign_candidate")}, "foreign_phone_duplicate_boundary")
+            return {"statuses": statuses, "foreign_status": other.status}
+        self.check("duplicates_phone_and_email_normalization", duplicate_normalization, ("candidate", "duplicate", "foreign_candidate"))
 
         def assignment():
             row = admin.request("GET", "/api/aurora/candidates?id=" + self.ident("candidate")).json()["item"]
@@ -307,29 +377,61 @@ class Smoke:
 
         def agenda():
             body = {"action": "agenda", "id": self.ident("agenda"), "updated_at": None, "values": {"title": self.marker + " interview", "kind": "entrevista", "starts_at": str(self.day) + "T10:00:00-06:00", "ends_at": str(self.day) + "T10:30:00-06:00", "status": "programado", "candidate_id": self.ident("candidate"), "vacancy_id": self.ident("vacancy"), "assigned_account_id": self.users["peer"]["id"], "notes": "Synthetic acceptance only"}}
-            result = admin.request("POST", "/api/aurora/operations", body); require(result.status in (200, 201), "agenda_create_status")
+            result = admin.request("POST", "/api/aurora/operations", body)
+            resumed = result.status == 409
+            if resumed:
+                # A run resumed on another Mexico City day keeps its IDs. Only
+                # its own marked appointment can be rescheduled for today's check.
+                previous = None
+                for offset in range(0, 1000, 100):
+                    query = admin.request("GET", "/api/aurora/operations?" + urllib.parse.urlencode({"mode": "agenda", "from": str(self.day - timedelta(days=365)), "until": str(self.day + timedelta(days=1)), "offset": offset}))
+                    require(query.status == 200, "resume_agenda_list_status")
+                    previous = next((item for item in query.json().get("items", []) if item["id"] == body["id"]), None)
+                    if previous or query.json().get("next") is None:
+                        break
+                require(bool(previous) and previous.get("title") == body["values"]["title"] and previous.get("candidate_id") == self.ident("candidate")
+                        and previous.get("vacancy_id") == self.ident("vacancy") and previous.get("created_by") == self.users["admin"]["username"].lower(), "resume_agenda_marker_mismatch")
+                result = admin.request("POST", "/api/aurora/operations", {**body, "updated_at": previous["updated_at"]})
+            require(result.status in (200, 201), "agenda_create_status")
             again = admin.request("POST", "/api/aurora/operations", body); require(again.status == 200 and again.json()["item"]["id"] == body["id"], "agenda_idempotency_failed")
             self.items["agenda"] = result.json()["item"]; self.report["ids"]["agenda"] = body["id"]
             query = admin.request("GET", "/api/aurora/operations?" + urllib.parse.urlencode({"mode": "agenda", "from": str(self.day), "until": str(self.day + timedelta(days=7))}))
             require(query.status == 200 and body["id"] in {i["id"] for i in query.json()["items"]}, "agenda_not_visible")
-            return {"status": result.status, "repeated_status": again.status, "id": body["id"]}
+            return {"status": result.status, "repeated_status": again.status, "id": body["id"], "resumed_existing": resumed}
         self.check("agenda_create_repeat_and_list", agenda, ("candidate", "vacancy", "peer"))
 
         def private_draft():
             path = "/api/aurora/drafts?resource=candidates&record_id=" + self.ident("candidate")
             prior = admin.request("GET", path); require(prior.status == 200, "draft_initial_status")
             existing = prior.json().get("item")
+            peer_prior = peer.request("GET", path); require(peer_prior.status == 200, "peer_draft_initial_status")
+            peer_existing = peer_prior.json().get("item")
             body = {"action": "save", "resource": "candidates", "record_id": self.ident("candidate"), "record_version": self.items["candidate"]["updated_at"], "request_id": self.ident("draft_request"), "revision": existing["revision"] if existing else 0, "payload": {"full_name": self.marker + " unfinished", "email": "incomplete"}}
             result = admin.request("POST", "/api/aurora/drafts", body); require(result.status == 200, "draft_save_status")
-            own = admin.request("GET", path); require(own.json().get("item", {}).get("payload") == body["payload"], "draft_not_recovered")
-            for role in ("peer", "foreign", "viewer"):
+            own = admin.request("GET", path); require(own.status == 200 and own.json().get("item", {}).get("payload") == body["payload"], "draft_not_recovered")
+            peer_before_save = peer.request("GET", path)
+            require(peer_before_save.status == 200 and peer_before_save.json().get("item") == peer_existing, "admin_write_changed_peer_draft")
+            for role in ("foreign", "viewer"):
                 other = self.clients[role].request("GET", path); require(other.status == 200 and other.json().get("item") is None, "draft_leaked_to_other_principal")
+            peer_body = {**body, "request_id": self.ident("peer_draft_request"), "revision": peer_existing["revision"] if peer_existing else 0, "payload": {"full_name": self.marker + " peer unfinished", "email": "peer-incomplete"}}
+            peer_saved = peer.request("POST", "/api/aurora/drafts", peer_body); require(peer_saved.status == 200, "peer_draft_save_status")
+            peer_own = peer.request("GET", path); require(peer_own.status == 200 and peer_own.json().get("item", {}).get("payload") == peer_body["payload"], "peer_draft_not_recovered")
+            unchanged = admin.request("GET", path)
+            require(unchanged.status == 200 and unchanged.json().get("item") == own.json()["item"], "peer_write_changed_admin_draft")
+            require(peer_own.json()["item"]["id"] != own.json()["item"]["id"], "draft_principals_share_record")
             stale = admin.request("POST", "/api/aurora/drafts", body); require(stale.status == 409, "draft_stale_revision_accepted")
             denied = viewer.request("POST", "/api/aurora/drafts", body); require(denied.status == 403, "viewer_saved_draft")
+            foreign_write = foreign.request("POST", "/api/aurora/drafts", body); require(foreign_write.status == 404, "foreign_saved_linked_draft")
             latest = own.json()["item"]
             cleared = admin.request("POST", "/api/aurora/drafts", {**body, "action": "clear", "payload": {}, "revision": latest["revision"]})
             require(cleared.status == 200, "draft_clear_status")
-            return {"status": result.status, "stale_status": stale.status, "viewer_status": denied.status, "revision": latest["revision"]}
+            after_clear = admin.request("GET", path)
+            require(after_clear.status == 200 and after_clear.json()["item"]["payload"] == {} and bool(after_clear.json()["item"]["cleared_at"]), "draft_clear_not_confirmed")
+            peer_unchanged = peer.request("GET", path)
+            require(peer_unchanged.status == 200 and peer_unchanged.json().get("item") == peer_own.json()["item"], "admin_clear_changed_peer_draft")
+            peer_cleared = peer.request("POST", "/api/aurora/drafts", {**peer_body, "action": "clear", "payload": {}, "revision": peer_own.json()["item"]["revision"]})
+            require(peer_cleared.status == 200, "peer_draft_clear_status")
+            return {"status": result.status, "peer_status": peer_saved.status, "stale_status": stale.status, "viewer_status": denied.status, "foreign_status": foreign_write.status, "revision": latest["revision"]}
         self.check("draft_privacy_recovery_and_conflict", private_draft, ("candidate", "peer", "viewer", "foreign"))
 
         def upload_original():
@@ -346,6 +448,7 @@ class Smoke:
             again = admin.upload(document_id, self.ident("candidate"), "synthetic-original.txt", data, expires_on=expiry)
             require(again.status == 200 and again.json()["item"]["id"] == document_id, "original_retry_duplicated")
             self.items["document"] = result.json()["item"]; self.bytes[document_id] = data; self.report["ids"]["document"] = document_id
+            self.links[document_id] = "candidato:" + self.ident("candidate")
             return {"status": result.status, "repeated_status": again.status, "id": document_id, "bytes": len(data)}
         self.check("original_upload_and_idempotency", upload_original, ("candidate",))
 
@@ -366,8 +469,36 @@ class Smoke:
             updated = admin.request("POST", "/api/aurora/operations", {"action": "document", "id": document_id, "updated_at": metadata["updated_at"], "values": {"expires_on": str(self.day + timedelta(days=3))}})
             require(updated.status == 200, "expiry_update_failed")
             self.items["document_version"] = result.json()["item"]; self.bytes[document_id] = data; self.report["ids"]["document_version"] = document_id
+            self.links[document_id] = "candidato:" + self.ident("candidate")
             return {"status": result.status, "id": document_id, "versions": 2, "expiry_status": updated.status}
         self.check("document_versions_and_expiry", versions, ("document",))
+
+        def viewer_versions():
+            expected_ids = {self.ident("document"), self.ident("document_version")}
+            for version_id in expected_ids:
+                result = viewer.request("GET", "/api/aurora/documents?history=" + version_id)
+                require(result.status == 200 and {item["id"] for item in result.json().get("items", [])} == expected_ids, "viewer_version_history_incomplete")
+            signed = viewer.request("GET", "/api/aurora/documents?id=" + self.ident("document"))
+            require(signed.status == 200 and isinstance(signed.json().get("url"), str), "viewer_original_url_missing")
+            facts = read_signed_original(signed.json()["url"], self.users["viewer"]["workspace_id"], self.ident("document"), self.bytes[self.ident("document")])
+            return {**facts, "versions": 2, "signed_url_status": signed.status}
+        self.check("viewer_version_history_and_original_download", viewer_versions, ("document", "document_version", "viewer"))
+
+        self.check("create_synthetic_study", lambda: self.create("study", "evaluations", "admin", {
+            "candidate_id": self.ident("candidate"), "type": "referencias_laborales", "responsible": self.marker,
+            "consent_reference": self.marker + " synthetic authorization", "consent_date": str(self.day),
+        }), ("candidate",))
+
+        def study_original():
+            document_id = self.ident("study_document"); data = (self.marker + " synthetic study original\n").encode()
+            result = admin.upload(document_id, "", "synthetic-study.txt", data, evaluation_id=self.ident("study"), category="Informe sintético")
+            require(result.status in (200, 201), "study_original_upload_status")
+            metadata = admin.request("GET", "/api/aurora/documents?id=" + document_id + "&metadata=1")
+            require(metadata.status == 200 and metadata.json().get("item", {}).get("evaluation_id") == self.ident("study") and metadata.json()["item"].get("candidate_id") is None, "study_original_link_incorrect")
+            self.items["study_document"] = result.json()["item"]; self.bytes[document_id] = data
+            self.links[document_id] = "evaluacion:" + self.ident("study"); self.report["ids"]["study_document"] = document_id
+            return {"status": result.status, "id": document_id, "bytes": len(data)}
+        self.check("study_original_in_dossier", study_original, ("study",))
 
         def attention():
             response = admin.request("GET", "/api/aurora/operations"); require(response.status == 200, "attention_http_status")
@@ -378,7 +509,7 @@ class Smoke:
         self.check("today_week_and_overdue_notices", attention, ("candidate", "agenda", "document_version"))
 
         def isolation():
-            results = [foreign.request("GET", "/api/aurora/candidates?id=" + self.ident("candidate")), foreign.request("GET", "/api/aurora/documents?id=" + self.ident("document") + "&metadata=1"), foreign.request("POST", "/api/aurora/dossier/archive", {"candidate_id": self.ident("candidate")})]
+            results = [foreign.request("GET", "/api/aurora/candidates?id=" + self.ident("candidate")), foreign.request("GET", "/api/aurora/documents?id=" + self.ident("document") + "&metadata=1"), foreign.request("GET", "/api/aurora/documents?id=" + self.ident("document")), foreign.request("POST", "/api/aurora/dossier/archive", {"candidate_id": self.ident("candidate")})]
             require(all(r.status == 404 for r in results), "foreign_record_or_export_accessible")
             histories = foreign.request("GET", "/api/aurora/documents?history=" + self.ident("document"))
             require(histories.status == 200 and histories.json().get("items") == [], "foreign_version_history_leaked")
@@ -393,24 +524,27 @@ class Smoke:
             return {"statuses": [r.status for r in results]}
         self.check("viewer_mutations_denied", viewer_rules, ("candidate", "viewer"))
 
-        self.check("viewer_zip_report_index_hashes", lambda: validate_archive(viewer.request("POST", "/api/aurora/dossier/archive", {"candidate_id": self.ident("candidate")}), self.bytes), ("candidate", "document", "document_version", "viewer"))
+        def first_zip():
+            self.resume_large_originals()
+            return validate_archive(viewer.request("POST", "/api/aurora/dossier/archive", {"candidate_id": self.ident("candidate")}), self.bytes, self.links)
+        self.check("viewer_zip_report_index_hashes", first_zip, ("candidate", "document", "document_version", "study_document", "viewer"))
 
         def large_original(number: int):
             label = "large_" + str(number); document_id = self.ident(label)
-            pattern = (self.marker + f" synthetic large original {number}\n").encode()
-            size = 3 * 1024 * 1024; data = (pattern * (size // len(pattern) + 1))[:size]
+            data = self.large_original_bytes(number); size = len(data)
             result = admin.upload(document_id, self.ident("candidate"), f"synthetic-large-{number}.txt", data)
             require(result.status in (200, 201), "large_original_upload_failed")
             self.items[label] = result.json()["item"]; self.bytes[document_id] = data; self.report["ids"][label] = document_id
+            self.links[document_id] = "candidato:" + self.ident("candidate")
             return {"status": result.status, "id": document_id, "bytes": size}
         for number in (1, 2):
             self.check("upload_3mb_original_" + str(number), lambda n=number: large_original(n), ("candidate",))
 
         def streamed_zip():
-            facts = validate_archive(viewer.request("POST", "/api/aurora/dossier/archive", {"candidate_id": self.ident("candidate")}), self.bytes)
+            facts = validate_archive(viewer.request("POST", "/api/aurora/dossier/archive", {"candidate_id": self.ident("candidate")}), self.bytes, self.links)
             require(facts["bytes"] > 4.5 * 1024 * 1024, "zip_below_streaming_threshold")
             return facts
-        self.check("streamed_zip_over_4_5mb", streamed_zip, ("large_1", "large_2", "viewer"))
+        self.check("streamed_zip_over_4_5mb", streamed_zip, ("large_1", "large_2", "study_document", "viewer"))
 
         def health():
             visible = viewer.request("GET", "/api/aurora/health"); private = admin.request("GET", "/api/aurora/health")
