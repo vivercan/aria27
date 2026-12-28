@@ -11,15 +11,20 @@ export async function GET(req: NextRequest) {
   const p = parsed.data, db = getSupabaseAdmin(), end = p.offset + 35;
   if (p.mode === "search") {
     if (p.q.length < 2) return json({ items: [] });
-    const r = await db.rpc("aurora_legal_search", { q: p.q, take: 60 });
-    return r.error ? dbError(r.error) : json({ items: r.data || [], review_status: "no_revisado" });
+    const r = await db.rpc("aurora_legal_search_v2", { q: p.q, take: 36, skip: p.offset,
+      jurisdictions: p.jurisdiction ? documentJurisdictionAliases(p.jurisdiction) : null,
+      institution_filter: p.institution || null, type_filter: p.document_type || null,
+      sort_by: p.sort === "title" ? "relevance" : p.sort });
+    const total = Number(r.data?.[0]?.total || 0);
+    return r.error ? dbError(r.error) : json({ items: r.data || [], total,
+      next: total > end + 1 ? end + 1 : null, review_status: "no_revisado" });
   }
   if (p.mode === "article") {
     const r = await db.from("legal_articles").select("id,document_id,article_number,title,text,section,occurrence,source_url,source_content_hash,review_status").eq("id", p.id!).maybeSingle();
     return r.error ? dbError(r.error) : r.data ? json({ item: r.data }) : json({ error: "Artículo no encontrado" }, 404);
   }
   if (p.mode === "document") {
-    const d = await db.from("legal_documents").select(DOCUMENT_COLUMNS).eq("id", p.id!).maybeSingle();
+    const d = await db.from("legal_document_catalog").select(DOCUMENT_COLUMNS).eq("id", p.id!).maybeSingle();
     if (d.error) return dbError(d.error); if (!d.data) return json({ error: "Documento no encontrado" }, 404);
     let query = db.from("legal_articles").select("id,article_number,title,section,occurrence", { count: "exact" }).eq("document_id", p.id!);
     if (p.article) query = query.eq("article_number", p.article);
@@ -45,8 +50,12 @@ export async function GET(req: NextRequest) {
     const error = salary.error || overtime.error || termination.error;
     return error ? dbError(error) : json({ salary: salary.data, overtime: overtime.data, termination: termination.data });
   }
-  let query = db.from("legal_documents").select(DOCUMENT_COLUMNS, { count: "exact" });
+  let query = db.from("legal_document_catalog").select(DOCUMENT_COLUMNS, { count: "exact" });
   if (p.jurisdiction) query = query.in("jurisdiction", documentJurisdictionAliases(p.jurisdiction));
-  const r = await query.order("jurisdiction").order("title").order("fetched_at", { ascending: false }).order("id").range(p.offset, end);
+  if (p.institution) query = query.eq("institution", p.institution);
+  if (p.document_type) query = query.eq("document_type", p.document_type);
+  if (p.sort === "publication") query = query.order("published_date", { ascending: false, nullsFirst: false });
+  if (p.sort === "incorporation") query = query.order("fetched_at", { ascending: false });
+  const r = await query.order("title").order("fetched_at", { ascending: false }).order("id").range(p.offset, end);
   return r.error ? dbError(r.error) : json({ items: r.data, total: r.count, next: (r.count || 0) > end + 1 ? end + 1 : null });
 }

@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["pdfjs-dist"],
+  outputFileTracingIncludes: {
+    "/api/cron/aurora-legal-refresh": ["./node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs"],
+  },
   // 11-Oct-2026: versión del build para que el celular se actualice solo al publicar cambios
   env: { NEXT_PUBLIC_BUILD: process.env.VERCEL_GIT_COMMIT_SHA || "dev" },
   async redirects() {

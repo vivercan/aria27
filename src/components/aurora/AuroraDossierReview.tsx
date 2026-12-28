@@ -7,18 +7,18 @@ import type { ProtocolRecord } from "@/lib/aurora/protocol";
 export default function AuroraDossierReview({ data, onStudy, onUpload, onExport }: {
   data: DossierData; onStudy: (study: ProtocolRecord) => void; onUpload: (study: ProtocolRecord) => void; onExport?: (format: "pdf" | "docx") => Promise<void>;
 }) {
-  const [busy, setBusy] = useState<"pdf" | "docx" | null>(null), [error, setError] = useState("");
+  const [busy, setBusy] = useState<"pdf" | "docx" | "zip" | null>(null), [error, setError] = useState("");
   const day = mexicoDay(new Date());
   const reviews = data.evaluations.map(study => reviewStudy(study, data.documents, day));
   const active = reviews.filter(review => !review.cancelled);
   const ready = active.filter(review => review.readyForReview).length;
   const completeCut = dossierCoverage(data);
-  const download = async (format: "pdf" | "docx") => {
+  const download = async (format: "pdf" | "docx" | "zip") => {
     setBusy(format); setError("");
     try {
-      if (onExport) { await onExport(format); return; }
-      const response = await fetch("/api/aurora/protocol/export", { method: "POST", credentials: "same-origin", cache: "no-store",
-        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ candidate_id: data.candidate.id, format }) });
+      if (onExport && format!=="zip") { await onExport(format); return; }
+      const response = await fetch(format==="zip"?"/api/aurora/dossier/archive":"/api/aurora/protocol/export", { method: "POST", credentials: "same-origin", cache: "no-store",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ candidate_id: data.candidate.id, ...(format==="zip"?{}:{format}) }) });
       if (!response.ok) {
         const result = await response.json().catch(() => null);
         throw new Error(result?.error || "No se pudo descargar el expediente");
@@ -35,9 +35,9 @@ export default function AuroraDossierReview({ data, onStudy, onUpload, onExport 
     <div className="aur-page-head"><div><div className="aur-eyebrow">REVISIÓN DOCUMENTAL</div><h2 id="aur-dossier-title">Que cada dato tenga respaldo.</h2>
       <p>{active.length ? `${ready} de ${active.length} estudios activos tienen los campos y un archivo para revisión.` : "Aún no hay estudios activos para revisar."}</p></div>
       <div className="aur-actions"><button className="aur-secondary" disabled={!!busy || !completeCut} onClick={() => download("pdf")}><Download size={16}/>{busy === "pdf" ? "Generando PDF…" : "Expediente PDF"}</button>
-        <button className="aur-outline" disabled={!!busy || !completeCut} onClick={() => download("docx")}><FileText size={16}/>{busy === "docx" ? "Generando Word…" : "Expediente Word"}</button></div>
+        <button className="aur-outline" disabled={!!busy || !completeCut} onClick={() => download("docx")}><FileText size={16}/>{busy === "docx" ? "Generando Word…" : "Expediente Word"}</button>{!onExport&&<button className="aur-outline" disabled={!!busy||!completeCut} onClick={()=>download("zip")}>{busy==="zip"?"Reuniendo originales…":"ZIP con informe y originales"}</button>}</div>
     </div>
-    <p className="aur-footnote">Los indicadores revisan campos y vínculos, no la veracidad del contenido. La descarga incluye resultados registrados, fuentes, autorizaciones, índice de archivos y pendientes; los originales se abren desde Documentos.</p>
+    <p className="aur-footnote">Los indicadores revisan campos y vínculos, no la veracidad del contenido. La descarga incluye resultados registrados, fuentes, autorizaciones, índice de archivos y pendientes; el ZIP incorpora informe, índice y originales autorizados (hasta 50 archivos y 32 MB).</p>
     {!completeCut && <p className="aur-banner" role="status">Vista parcial: {data.evaluations.length} de {data.counts.evaluations} estudios y {data.documents.length} de {data.counts.documents} documentos. La exportación está bloqueada para no entregar un expediente incompleto.</p>}
     {error && <p className="aur-banner error" role="alert">{error}</p>}
     {reviews.map((review, index) => <details className="aur-dossier-study" key={review.id}>

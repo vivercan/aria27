@@ -5,19 +5,23 @@ import { getSupabaseAdmin } from "@/lib/supabase-server";
 import { requireAurora, json, dbError } from "@/lib/aurora/server";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
-const input = z.object({ kind: z.enum(["document", "template"]), id: z.uuid() }).strict();
+const input = z.object({ kind: z.enum(["document", "template", "source"]), id: z.uuid() }).strict();
 export async function GET(req: NextRequest) {
   const auth = await requireAurora(req); if (!auth.ok) return auth.res;
   const p = input.safeParse(Object.fromEntries(req.nextUrl.searchParams));
   if (!p.success) return json({ error: "Descarga inválida" }, 400);
-  const db = getSupabaseAdmin(), isDocument = p.data.kind === "document";
-  const r = isDocument
+  const db = getSupabaseAdmin(), isDocument = p.data.kind === "document", isSource = p.data.kind === "source";
+  const r = isSource
+    ? await db.from("legal_refresh_sources").select("storage_path:last_original_storage_path,content_hash:last_original_hash,title").eq("id", p.data.id).maybeSingle()
+    : isDocument
     ? await db.from("legal_documents").select("storage_path,content_hash,title,media_type").eq("id", p.data.id).maybeSingle()
     : await db.from("template_catalog").select("file_path,content_hash,name,format").eq("id", p.data.id).maybeSingle();
   if (r.error) return dbError(r.error); if (!r.data) return json({ error: "Original no encontrado" }, 404);
   const row = r.data as Record<string, string>;
   const path = row.storage_path || row.file_path;
-  if (!/^legal-raw\/(originals|templates)\/[a-f0-9]{2}\/[a-f0-9]{64}\.(pdf|html|docx)$/.test(path) || !path.includes("/" + row.content_hash + ".")) return json({ error: "Referencia de archivo inconsistente" }, 409);
+  if(isSource&&!path)return json({error:"Esta fuente aún no tiene un original conservado"},404);
+  const suffix=path?.split(".").pop();
+  if (!/^[a-f0-9]{64}$/.test(row.content_hash)||!["pdf","html","docx"].includes(suffix||"")||path!==`legal-raw/${isDocument||isSource?"originals":"templates"}/${row.content_hash.slice(0,2)}/${row.content_hash}.${suffix}`) return json({ error: "Referencia de archivo inconsistente" }, 409);
   const file = await db.storage.from("legal-raw").download(path.slice("legal-raw/".length));
   if (file.error || !file.data) return json({ error: "No fue posible recuperar el original" }, 503);
   const bytes = new Uint8Array(await file.data.arrayBuffer());

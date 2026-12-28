@@ -6,10 +6,18 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   quality:
     name: lint + typecheck + test
     runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      DO_NOT_TRACK: "1"
+      SUPABASE_TELEMETRY_DISABLED: "1"
+      SUPABASE_NO_UPDATE_NOTIFIER: "1"
     steps:
       - uses: actions/checkout@v4
 
@@ -43,9 +51,48 @@ jobs:
       - name: Unit tests (Vitest) — blocking
         run: npm test
 
+      - name: Aurora backup database contracts — isolated PostgreSQL
+        run: node scripts/aurora/test-backup-database.mjs
+
+      - name: Aurora isolated restoration — synthetic data
+        run: node scripts/aurora/test-restore-isolated.mjs
+
+      - name: Aurora legal refresh database contracts
+        run: node scripts/legal-load/test-refresh-database.mjs
+
+      - name: Aurora explicit metadata evidence contracts
+        run: node scripts/legal-load/test-metadata-database.mjs
+
+      - name: Aurora legal search and review contracts
+        run: node scripts/aurora/test-legal-experience-database.mjs
+
+      - name: Aurora synthetic acceptance runner contracts
+        run: python3 -m unittest discover -s scripts/aurora -p 'test_smoke_50.py' -v
+
       - name: FaceID maintenance failure paths — blocking
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_aurora_faceid_rotation.py' -v
 
       - name: Build dry-run (parser + bundler check)
         # Espejo lo mas cercano posible al build de Vercel. Si esto pasa, Vercel pasa.
         run: npm run build || (echo "::error::Vercel build fallaria. Revisar errores arriba." && exit 1)
+
+      - name: Install Chromium for synthetic interface verification
+        run: npx playwright install --with-deps chromium
+
+      - name: Aurora interface — synthetic local fixtures, desktop/mobile/tablet
+        env:
+          AURORA_E2E_MODE: fixture
+          AURORA_E2E_URL: http://127.0.0.1:3100
+        run: npm run test:ui
+
+      - name: Aurora interface evidence (no production credentials)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aurora-interface-synthetic
+          path: |
+            _local/playwright-report/
+            _local/playwright-results.json
+            _local/playwright-output/
+          if-no-files-found: ignore
+          retention-days: 14

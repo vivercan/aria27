@@ -42,6 +42,22 @@ describe("API del archivo legal, sin operaciones reales", () => {
     expect(mocks.from).not.toHaveBeenCalled(); expect(mocks.download).not.toHaveBeenCalled();
     expect(mocks.createSignedUrl).not.toHaveBeenCalled();
   });
+  it("combina institución, tipo y entidad tanto en listado como búsqueda paginada", async () => {
+    mocks.row=[];
+    expect((await legal(request("mode=documents&jurisdiction=MX-MIC&institution=IMSS&document_type=manual&sort=publication"))).status).toBe(200);
+    expect(mocks.filters).toContainEqual(["institution","IMSS"]);expect(mocks.filters).toContainEqual(["document_type","manual"]);expect(mocks.filters).toContainEqual(["jurisdiction",["MX-MIC","MX-Michoacán"]]);
+    mocks.rpc.mockResolvedValue({data:[{record_id:id,kind:"documento",total:80}],error:null});
+    const response=await legal(request("mode=search&q=RH&offset=36&jurisdiction=MX-MIC&institution=IMSS&document_type=manual&sort=publication"));
+    expect(await response.json()).toMatchObject({total:80,next:72});
+    expect(mocks.rpc).toHaveBeenCalledWith("aurora_legal_search_v2",{q:"RH",take:36,skip:36,jurisdictions:["MX-MIC","MX-Michoacán"],institution_filter:"IMSS",type_filter:"manual",sort_by:"publication"});
+  });
+  it("descarga un original conservado pendiente de OCR sin inventar un documento extraído",async()=>{
+    const bytes="%PDF-SYNTHETIC",hash=createHash("sha256").update(bytes).digest("hex");
+    mocks.row={storage_path:`legal-raw/originals/${hash.slice(0,2)}/${hash}.pdf`,content_hash:hash,title:"Synthetic scan"};
+    mocks.download.mockResolvedValue({data:new Blob([bytes]),error:null});
+    const response=await download(request("kind=source&id="+id));expect(response.status).toBe(200);expect(await response.text()).toBe(bytes);expect(mocks.filters).toContainEqual(["table","legal_refresh_sources"]);
+    mocks.row={storage_path:null,content_hash:null,title:"Not yet archived"};expect((await download(request("kind=source&id="+id))).status).toBe(404);
+  });
   it("rechaza consultas inválidas antes de acceder a datos", async () => {
     expect((await legal(request("mode=document&id=invalid"))).status).toBe(400);
     expect((await download(request("kind=document&id=" + id + "&path=../private"))).status).toBe(400);
@@ -52,7 +68,7 @@ describe("API del archivo legal, sin operaciones reales", () => {
     mocks.rpc.mockResolvedValue({ data: hits, error: null });
     const r = await legal(request("mode=search&q=prima%20de%20antig%C3%BCedad"));
     expect((await r.json()).items).toEqual(hits);
-    expect(mocks.rpc).toHaveBeenCalledWith("aurora_legal_search", { q: "prima de antigüedad", take: 60 });
+    expect(mocks.rpc).toHaveBeenCalledWith("aurora_legal_search_v2", { q: "prima de antigüedad", take: 36, skip: 0, jurisdictions:null, institution_filter:null, type_filter:null, sort_by:"relevance" });
   });
   it("no descarga una ruta fuera del bucket direccionado por contenido", async () => {
     mocks.row = { storage_path: "documents/private.pdf", content_hash: "a".repeat(64), title: "Ley" };

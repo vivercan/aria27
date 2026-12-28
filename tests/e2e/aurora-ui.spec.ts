@@ -1,0 +1,80 @@
+import {test,expect} from "@playwright/test";
+import {api,archiveOwnCandidate,cancelOwnAgenda,evidence,execution,login,navigate,noHorizontalOverflow,prepare,sections,syntheticRun,type Row} from "./aurora-ui-helpers";
+
+const headings:Record<string,RegExp>={candidates:/^Candidatos$/,sourcing:/Buscar perfiles profesionales externos/,operations:/^Agenda y seguimiento$/,vacancies:/^Vacantes$/,evaluations:/^Evaluaciones$/,people:/^Personas$/,time_entries:/^Jornadas$/,cases:/^Casos$/,biometrics:/Tu presencia cuenta/,documents:/Todo, en su expediente/,templates:/Dale forma al acuerdo/,library:/Encuentra el fundamento/,updates:/Que RH no se quede ayer/,calculator:/Cada hora, explicada/,chat:/Una buena pregunta/,settings:/Tu empresa/};
+// Each test reports its explicit environment. These viewport simulations are not physical-device proof.
+test.describe("Aurora authenticated UI",()=>{
+ test.setTimeout(240000);
+ test("login y todas las secciones disponibles, sin errores ni desbordamiento",async({page},testInfo)=>{
+  const viewport={name:testInfo.project.name,...(page.viewportSize()||{width:0,height:0})};
+  const run=await prepare(page,testInfo);await login(page);await run.settle();
+  const available=await sections(page);expect(available.length).toBeGreaterThanOrEqual(16);
+  for(const section of available){await test.step(section.label,async()=>{
+   await navigate(page,section.id);await run.settle();
+   if(section.id==="home")await expect(page.getByRole("main").getByRole("heading",{level:1})).toBeVisible();
+   else await expect(page.getByRole("main").getByRole("heading",{name:headings[section.id]}).first()).toBeVisible();
+   await expect(page.getByRole("alert")).toHaveCount(0);await noHorizontalOverflow(page,section.label);await evidence(page,testInfo,viewport.name+"-"+section.id);
+  });}
+  await testInfo.attach("section-coverage.json",{body:Buffer.from(JSON.stringify({mode:run.config.mode,viewport,physical_device:false,sections:available},null,2)),contentType:"application/json"});
+  await navigate(page,"home");await run.settle();await page.locator("summary").filter({hasText:"Salud de Aurora"}).click();await expect(page.getByText("Aplicación",{exact:true})).toBeVisible();
+  await navigate(page,"settings");await run.settle();await page.getByRole("main").getByRole("button",{name:"Cerrar sesión",exact:true}).click();await expect(page.getByLabel("Usuario",{exact:true})).toBeVisible();await run.verify();
+ });
+ test("candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",async({page},testInfo)=>{
+  const viewport={name:testInfo.project.name,...(page.viewportSize()||{width:0,height:0})};
+  const run=await prepare(page,testInfo),tag=syntheticRun(testInfo),name=tag+" Candidato";let candidateId="",appointment:Row|null=null;
+  try{
+   await login(page);await run.settle();await navigate(page,"candidates");await run.settle();
+   const trigger=page.getByRole("button",{name:"Nuevo candidato",exact:true});await trigger.focus();await page.keyboard.press("Enter");
+   const dialog=page.getByRole("dialog",{name:"Nuevo candidato",exact:true});await expect(dialog).toBeVisible();await expect(dialog.getByLabel(/^Nombre completo/)).toBeFocused();
+   for(let index=0;index<20;index++){await page.keyboard.press("Tab");expect(await dialog.evaluate(element=>element.contains(document.activeElement)),"Focus must remain inside the modal").toBe(true);}
+   await dialog.getByLabel(/^Nombre completo/).fill(name);await dialog.getByLabel("Puesto de interés",{exact:true}).fill("Analista E2E");await dialog.getByLabel("Fuente del candidato",{exact:true}).fill(tag);
+   await expect(dialog.getByText(/Borrador privado guardado en el servidor/)).toBeVisible({timeout:20000});
+   await Promise.all([page.keyboard.press("Escape"),page.waitForEvent("dialog").then(async prompt=>{try{expect(prompt.type()).toBe("confirm");expect(prompt.message()).toContain("cambios sin guardar");}finally{await prompt.dismiss();}})]);
+   await expect(dialog).toBeVisible();await expect(dialog.getByLabel(/^Nombre completo/)).toHaveValue(name);await noHorizontalOverflow(page,"modal candidato");await evidence(page,testInfo,viewport.name+"-candidate-dialog");
+   const created=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/aurora/candidates"&&response.request().method()==="POST");
+   await dialog.getByRole("button",{name:"Guardar",exact:true}).click();const createResponse=await created;expect(createResponse.status()).toBe(201);candidateId=(await createResponse.json()).item.id;
+   await expect(dialog).not.toBeVisible();await expect(trigger).toBeFocused();await run.settle();
+   await page.getByRole("button",{name,exact:true}).click();const edit=page.getByRole("dialog",{name,exact:true});await edit.getByLabel("Etapa",{exact:true}).selectOption("entrevista");await edit.getByLabel("Seguimiento de entrevista",{exact:true}).fill("Seguimiento sintético: "+tag);
+   const updated=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/aurora/candidates/"+candidateId&&response.request().method()==="PATCH");await edit.getByRole("button",{name:"Guardar",exact:true}).click();expect((await updated).status()).toBe(200);await expect(edit).not.toBeVisible();await run.settle();
+   await page.getByRole("button",{name:"Ver tablero por etapa y vacante",exact:true}).click();await expect(page.getByRole("heading",{name:"Tablero por etapa",exact:true})).toBeVisible();await run.settle();
+   const card=page.locator("article").filter({has:page.getByText(name,{exact:true})});await card.getByRole("button",{name:"Mover / seguimiento",exact:true}).click();
+   const follow=page.locator("form").filter({has:page.getByRole("heading",{name:"Seguimiento · "+name,exact:true})});await follow.getByLabel("Etapa",{exact:true}).selectOption("evaluacion");
+   const tomorrow=await page.evaluate(()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(Date.now()+86400000)));
+   await follow.getByLabel("Próximo seguimiento",{exact:true}).fill(tomorrow);await follow.getByRole("button",{name:"Guardar seguimiento",exact:true}).click();await expect(follow).not.toBeVisible();await run.settle();
+   const persisted=await api<{item:Row}>(page,"/api/aurora/candidates?id="+candidateId);expect(persisted.status).toBe(200);expect(persisted.body.item.stage).toBe("evaluacion");expect(persisted.body.item.follow_up_on).toBe(tomorrow);
+   await navigate(page,"operations");await run.settle();await page.getByRole("button",{name:"Agendar entrevista o evaluación",exact:true}).click();
+   const agenda=page.locator("form").filter({has:page.getByRole("heading",{name:"Nueva cita",exact:true})});await agenda.getByLabel("Asunto",{exact:true}).fill(tag+" Entrevista");await agenda.getByLabel("Inicio · Ciudad de México",{exact:true}).fill(tomorrow+"T12:00");await agenda.getByLabel("Candidato",{exact:true}).selectOption(candidateId);await agenda.getByLabel("Notas internas",{exact:true}).fill(tag);
+   const scheduled=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/aurora/operations"&&response.request().method()==="POST"&&response.request().postDataJSON().action==="agenda");await agenda.getByRole("button",{name:"Guardar cita",exact:true}).click();const scheduledResponse=await scheduled;expect(scheduledResponse.status()).toBe(201);appointment=(await scheduledResponse.json()).item;
+   await expect(agenda).not.toBeVisible();await expect(page.getByText(tag+" Entrevista",{exact:true})).toBeVisible();await run.settle();await noHorizontalOverflow(page,"agenda y tablero");await evidence(page,testInfo,viewport.name+"-agenda");await run.verify();
+  }finally{
+   await testInfo.attach("synthetic-records.json",{body:Buffer.from(JSON.stringify({mode:execution().mode,tag,candidate_id:candidateId||null,appointment_id:appointment?.id||null,cleanup:"archive candidate; cancel appointment; no DELETE; workspace/account retirement belongs to operator"},null,2)),contentType:"application/json"});
+   if(appointment)await cancelOwnAgenda(page,appointment,tag);if(candidateId)await archiveOwnCandidate(page,candidateId,tag);
+  }
+ });
+ test("biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",async({page},testInfo)=>{
+  const viewport={name:testInfo.project.name,...(page.viewportSize()||{width:0,height:0})};
+  const run=await prepare(page,testInfo);let documentId="",restoreFavorite=false;
+  try{
+   await login(page);await run.settle();
+   const catalog=await api<{items:Row[]}>(page,"/api/aurora/legal?mode=documents");expect(catalog.status).toBe(200);
+   const target=catalog.body.items.find(item=>item.media_type==="application/pdf");expect(target,"QA needs at least one archived PDF").toBeTruthy();documentId=String(target!.id);
+   await navigate(page,"library");await page.getByRole("button",{name:"Archivo, NOM y autoridades",exact:true}).click();await run.settle();
+   await page.getByLabel("Institución",{exact:true}).selectOption(String(target!.institution));await page.getByLabel("Tipo de documento",{exact:true}).selectOption(String(target!.document_type));
+   const jurisdiction=String(target!.jurisdiction),scope=page.getByLabel("Ámbito del archivo",{exact:true});const choices=await scope.locator("option").evaluateAll(nodes=>nodes.map(n=>({value:(n as HTMLOptionElement).value,label:n.textContent||""})));
+   const chosen=choices.find(c=>c.value===(jurisdiction==="MX"?"MX":jurisdiction.replace(/^MX-/,""))||c.label===jurisdiction.replace(/^MX-/,""));expect(chosen,"Jurisdiction should have a matching UI option").toBeTruthy();await scope.selectOption(chosen!.value);await page.getByLabel("Orden",{exact:true}).selectOption("publication");await run.settle();
+   const card=page.locator("article.aur-law-card").filter({has:page.locator(`a[href="/api/aurora/legal/download?kind=document&id=${documentId}"]`)});await expect(card).toBeVisible();
+   const favorite=card.getByRole("button",{name:/Guardar favorito|Quitar favorito/});const already=await favorite.getAttribute("aria-pressed")==="true";
+   if(!already){restoreFavorite=true;await favorite.click();await expect(favorite).toHaveAttribute("aria-pressed","true");}
+   await page.getByRole("button",{name:"Mis favoritos",exact:true}).click();await run.settle();await expect(page.locator("article.aur-law-card").filter({has:page.locator(`a[href="/api/aurora/legal/download?kind=document&id=${documentId}"]`)})).toBeVisible();
+   await page.goto(run.config.url+"?legal=document&id="+documentId);await run.settle();await expect(page.getByRole("button",{name:"Ver PDF",exact:true})).toBeVisible();
+   await page.getByRole("button",{name:"Calidad de extracción",exact:true}).click();await run.settle();await page.getByRole("button",{name:"Versiones",exact:true}).click();await run.settle();
+   await page.getByRole("button",{name:"Ver PDF",exact:true}).click();const canvas=page.locator('canvas[role="img"]');await expect(canvas).toBeVisible({timeout:45000});await expect.poll(()=>canvas.evaluate(c=>(c as HTMLCanvasElement).width),{timeout:45000}).toBeGreaterThan(0);
+   const label=await canvas.getAttribute("aria-label"),pages=Number(label?.match(/de (\d+)/)?.[1]||0);expect(pages).toBeGreaterThan(0);
+   if(pages>1){await page.getByRole("button",{name:"Página siguiente",exact:true}).click();await expect(canvas).toHaveAttribute("aria-label",`Página 2 de ${pages}`);}else testInfo.annotations.push({type:"coverage-limit",description:"Chosen real PDF has one page; next-page navigation covered by the two-page fixture only."});
+   await noHorizontalOverflow(page,"visor PDF de biblioteca");await evidence(page,testInfo,viewport.name+"-library-pdf");
+   await navigate(page,"templates");await run.settle();await page.getByRole("button",{name:"Usar machote",exact:true}).first().click();await page.getByRole("button",{name:"Vista previa PDF paginada",exact:true}).click();await expect(page.locator('canvas[role="img"]')).toBeVisible({timeout:45000});await noHorizontalOverflow(page,"vista previa de formato");await evidence(page,testInfo,viewport.name+"-format-pdf");await run.verify();
+  }finally{
+   if(restoreFavorite&&documentId){const result=await api(page,"/api/aurora/legal/favorites","POST",{document_id:documentId,favorite:false});expect(result.status,"Restore the QA account's original preference").toBe(200);}
+  }
+ });
+});

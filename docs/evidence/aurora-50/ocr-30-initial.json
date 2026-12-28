@@ -1,0 +1,822 @@
+{
+  "started_at": "2026-12-28T05:00:40.854754+00:00",
+  "applied": true,
+  "scope": "Technical extraction diagnostics, not legal review",
+  "success": [
+    {
+      "document_id": "020a1e24-e0e1-54f4-bcc0-86961a487c15",
+      "title": "STPS · Guía 034: Acceso y desarrollo de trabajadores con discapacidad en los centros de trabajo",
+      "pages": 28,
+      "flagged_pages": [
+        1,
+        28
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "3be9c8e6f60f0e3bbf6b4c72a6774d804797c91e325595642d57982573d145d7"
+    },
+    {
+      "document_id": "098d7d84-cc88-51e9-a1f5-9393e6035958",
+      "title": "STPS · Guía 001: Edificios",
+      "pages": 32,
+      "flagged_pages": [
+        1
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "e37170091ff47edb2e8b1967d8c3db7dff22e2ed324d2a820b326e0c8c034117"
+    },
+    {
+      "document_id": "1493e5fa-0fa5-5ede-998e-162de9fe282e",
+      "title": "STPS · Modelo de protocolo para prevenir, atender y erradicar la violencia laboral · marzo 2020",
+      "pages": 48,
+      "flagged_pages": [
+        1,
+        2,
+        8,
+        22,
+        23,
+        24,
+        36,
+        37,
+        38,
+        48
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "020e6bbb3a6e555f9eab609e29e8f374e5769970263f378f62d2080ed26d7a49"
+    },
+    {
+      "document_id": "154f5735-22dc-54ce-a807-670de3bc92b0",
+      "title": "SAT · Directorio de autoridades fiscales y laborales · reparto de utilidades 2026",
+      "pages": 60,
+      "flagged_pages": [
+        1,
+        60
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "03434f42f7b1708a524a04eea66c6d8bad92b7565ef77df7e78360a984295f20"
+    },
+    {
+      "document_id": "18560e52-0333-5a58-ac90-bec51d9a7397",
+      "title": "NOM-103-STPS-1994 · original STPS recuperado",
+      "pages": 8,
+      "flagged_pages": [],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "page_ocr_unknown",
+          "detail": "No existe trazabilidad OCR por página en esta extracción histórica."
+        },
+        {
+          "code": "repeated_margins_removed",
+          "detail": "7 encabezados o pies repetidos excluidos únicamente del índice derivado."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "008433c7db00f2792253087ebb9a8d9181213dd5fcc70e1494261324efc12eec"
+    },
+    {
+      "document_id": "1ae3e2a3-9a86-5a45-a5b9-5bdec57a3eb8",
+      "title": "STPS · Guía 035: Riesgo psicosocial",
+      "pages": 26,
+      "flagged_pages": [
+        1,
+        2
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "2362aacef734aaa9830d0a3ec60af5acc8ae66398987d82d610a376c8f7bcbf8"
+    },
+    {
+      "document_id": "2207c09b-e4d2-5dbc-96d1-51c064f77314",
+      "title": "STPS · Guía 004: Sistemas de protección",
+      "pages": 23,
+      "flagged_pages": [
+        1,
+        7,
+        21,
+        22,
+        23
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "0278917a21895669eea6c243128cba48899986907f043f6583e36312c8f5b3c6"
+    },
+    {
+      "document_id": "29cbc0d7-f332-58ce-b235-5e85be867f6a",
+      "title": "STPS · Guía 037: Teletrabajo",
+      "pages": 30,
+      "flagged_pages": [
+        1,
+        6,
+        20,
+        30
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "2abf9c027cab1de1b3f897a7612284a9d08f291af379414ef95bc7b4c907521c"
+    },
+    {
+      "document_id": "37426d1e-2d93-5ade-a603-7e29a9dbd107",
+      "title": "DOF 14 de junio de 2013 — edición original de capacitación y anexos",
+      "pages": 320,
+      "flagged_pages": [
+        5,
+        6,
+        19,
+        20,
+        88,
+        89,
+        90,
+        91,
+        92
+      ],
+      "missing_metadata": [
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "page_ocr_unknown",
+          "detail": "No existe trazabilidad OCR por página en esta extracción histórica."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "c44981130ea791803ccadf06b4081d7e7830e423ac08f815db7819c56c663e0e"
+    },
+    {
+      "document_id": "3b2d7256-d2f8-5ca6-9cec-82641d491115",
+      "title": "STPS · Guía 020: Recipientes sujetos a presión, calderas y condiciones de seguridad",
+      "pages": 48,
+      "flagged_pages": [
+        1,
+        7,
+        48
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "90ccdd7f30263e34945dd7cacee6875912cdb80bdd6e2f823d030b4ba48cd82f"
+    },
+    {
+      "document_id": "3df1d36a-d7f6-5db4-8c7f-e6c7933c3fe9",
+      "title": "IMSS · ELSSA · Plan Anual para la Prevención de Accidentes de Trabajo — Documento rector",
+      "pages": 96,
+      "flagged_pages": [
+        1,
+        2,
+        96
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "9cae5eccc8dce59be233563ccb325ed3ace282dad5403d90f68190da55ddbfef"
+    },
+    {
+      "document_id": "41409ec1-6499-5288-b95b-1e060fa189c4",
+      "title": "CFCRL — Manual de organización y procedimientos de conciliación individual, 2024",
+      "pages": 105,
+      "flagged_pages": [
+        41,
+        60,
+        67,
+        75
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "page_ocr_unknown",
+          "detail": "No existe trazabilidad OCR por página en esta extracción histórica."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "4d0b6738fcd26c1c26b72921e34c4476c56cae3050959b4b1aae46572be1113c"
+    },
+    {
+      "document_id": "46ac82f5-b8d3-58f0-baca-b72614ff10d4",
+      "title": "STPS · Guía 023: Minas",
+      "pages": 34,
+      "flagged_pages": [
+        1,
+        14,
+        34
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "17b144217d6bba819dbc7ee4efe97a6daf2a28ec423d71de1b6228999f03ba4b"
+    },
+    {
+      "document_id": "55a72d66-f39c-52ec-b603-cb96c087668d",
+      "title": "NOM-102-STPS-1994 · original STPS recuperado",
+      "pages": 9,
+      "flagged_pages": [],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "page_ocr_unknown",
+          "detail": "No existe trazabilidad OCR por página en esta extracción histórica."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "4a1c6e7d7225999b0f5666c0b1f8110358d844802600da80fe58570496469f40"
+    },
+    {
+      "document_id": "5f1a2cff-1beb-5fcd-a5ba-3ae75ec4a0f2",
+      "title": "IMSS · ELSSA · Guía Rápida para la Implementación de Salas de Lactancia",
+      "pages": 11,
+      "flagged_pages": [
+        1,
+        11
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "779423120518c0657da50bf75e3387cf6ef7091aee8d0857de277807f2248231"
+    },
+    {
+      "document_id": "670f00cd-b3ed-507e-b79a-7a8f52079df6",
+      "title": "IMSS · ELSSA · Manual de usuario V2.0",
+      "pages": 50,
+      "flagged_pages": [
+        1,
+        4,
+        7,
+        10,
+        42,
+        50
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "18c52574da493956a703a0cc0b911bb1881a18faf073916304128b1a0a38f05a"
+    },
+    {
+      "document_id": "6cd6c0ba-60d3-5474-abea-b3b5c991de18",
+      "title": "NOM-100-STPS-1994 · original STPS recuperado",
+      "pages": 8,
+      "flagged_pages": [
+        8
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "page_ocr_unknown",
+          "detail": "No existe trazabilidad OCR por página en esta extracción histórica."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "8cc996d37572f998150522f3a8a644ac5197ae063ee1b1d09673d61201b7db64"
+    },
+    {
+      "document_id": "70a4525d-3583-5cf8-8afa-814260fd869b",
+      "title": "STPS · Guía 018: Sustancias químicas peligrosas en los centros de trabajo",
+      "pages": 88,
+      "flagged_pages": [
+        1,
+        6,
+        81,
+        85,
+        88
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "cf6d2ea75f46d827289d591c1ab4ed1dd32b79178d2cab82002afe95c3950412"
+    },
+    {
+      "document_id": "79bfec41-f766-5a5e-add3-8dc0c3ede91d",
+      "title": "STPS · Guía 033: Trabajos en espacios confinados",
+      "pages": 34,
+      "flagged_pages": [
+        6,
+        11,
+        34
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "6ee533493f3762a55841baecfe15fe0a760819bb529cbc2f79113c70f31c6ae1"
+    },
+    {
+      "document_id": "89accaf3-e8ff-5a99-ab51-efbbceee532e",
+      "title": "IMSS · ELSSA · Listados de comprobación",
+      "pages": 30,
+      "flagged_pages": [
+        30
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "8566d3b3015c0658eb460f15afb706d47b8b694f38b8e9b7d934df421c8ae894"
+    },
+    {
+      "document_id": "89fd99b7-b474-5416-96b1-001f1f402977",
+      "title": "NOM-106-STPS-1994 · original STPS recuperado",
+      "pages": 12,
+      "flagged_pages": [
+        10,
+        11
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "page_ocr_unknown",
+          "detail": "No existe trazabilidad OCR por página en esta extracción histórica."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "c8b18978aff04e1d1da67f13f64aab027c6293ec85615e46cbbacab4de7ccdcd"
+    },
+    {
+      "document_id": "90b7dd41-6cc5-5686-87cf-45d7252c66ce",
+      "title": "CFCRL · Lineamientos para el Procedimiento de Conciliación Prejudicial Individual · publicación 17/02/2021",
+      "pages": 23,
+      "flagged_pages": [],
+      "missing_metadata": [
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "page_ocr_unknown",
+          "detail": "No existe trazabilidad OCR por página en esta extracción histórica."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "61c034e1b9f35cd0c5b4c515aed862c10ab9aea44c83b43cc48f5533ea659840"
+    },
+    {
+      "document_id": "9793be06-a7a8-5802-abdf-1379b3e9704d",
+      "title": "STPS · Guía 002: Incendios",
+      "pages": 23,
+      "flagged_pages": [
+        1,
+        23
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "77c95ae845fd50d114a33e45e9afd437120a6748ad9f868ea6f92d7f4c75284c"
+    },
+    {
+      "document_id": "a974a713-dc3e-5d9c-accf-bd263a12e7de",
+      "title": "Guanajuato · Decreto Legislativo 197 · Periódico Oficial 128, tercera parte, 29/06/2026",
+      "pages": 9,
+      "flagged_pages": [
+        9
+      ],
+      "missing_metadata": [
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "page_ocr_unknown",
+          "detail": "No existe trazabilidad OCR por página en esta extracción histórica."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "dee0de0aba59c0393849e28a4a45dbc18447c05fb7be5366ff9a8d22d30c90e8"
+    },
+    {
+      "document_id": "b77832fb-11a0-545a-aab4-c18df87b75f1",
+      "title": "Ley del Fondo de la Vivienda para los Trabajadores de la Educación al Servicio del Estado de Coahuila de Zaragoza PDF WORD",
+      "pages": 28,
+      "flagged_pages": [
+        25
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "page_ocr_unknown",
+          "detail": "No existe trazabilidad OCR por página en esta extracción histórica."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "df911ccd8a1c617c41a4e96417bc9702cec593691e37d45ad8f8e17fda84c5ff"
+    },
+    {
+      "document_id": "bb4379f0-17cb-57a1-a12d-9e22cb8081fd",
+      "title": "STPS · Guía 022: Electricidad estática en los centros de trabajo",
+      "pages": 26,
+      "flagged_pages": [
+        1,
+        6,
+        12,
+        26
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "9c413dd379fdb02c130a9f1c99c9bd913a0050f1add8f7783f02fde56dca40e1"
+    },
+    {
+      "document_id": "cbaa7a78-4c9b-5e3d-969c-95264836bb53",
+      "title": "STPS · Guía 030: Servicios Preventivos",
+      "pages": 19,
+      "flagged_pages": [
+        1,
+        18,
+        19
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "8b2aa134d64bed3fb8a6e9c8aa73d7d54db0c21a96fea06930ae4aaf8fffe6dd"
+    },
+    {
+      "document_id": "cfdc88d7-1783-57d9-9f07-56e29e7aede3",
+      "title": "STPS · Guía 009: Trabajos en altura",
+      "pages": 56,
+      "flagged_pages": [
+        1,
+        56
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "f4f7e701570e8b87f22f04e487fbe76150008961e7dc1c8c352ba2afcbe0bc45"
+    },
+    {
+      "document_id": "df68636b-5ac9-5d70-bdfc-800eaa3f7aa5",
+      "title": "STPS · Guía 026: Colores, señales de seguridad e identificación de tuberías",
+      "pages": 40,
+      "flagged_pages": [
+        1,
+        40
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "1791f76ee83515924f9eab4020c53b36aeb58a79b0f527742f6f87e49d14f1f7"
+    },
+    {
+      "document_id": "ff4d0dc9-0d6e-57fe-a53b-3f74481a1917",
+      "title": "NOM-003-STPS-2023 · Actividades agrícolas-Condiciones de SST",
+      "pages": 62,
+      "flagged_pages": [
+        55,
+        62
+      ],
+      "missing_metadata": [
+        "published_date",
+        "effective_date",
+        "last_amendment"
+      ],
+      "issues": [
+        {
+          "code": "document_has_ocr",
+          "detail": "Extracción OCR pendiente de revisión humana; este diagnóstico no acredita exactitud."
+        },
+        {
+          "code": "page_ocr_unknown",
+          "detail": "No existe trazabilidad OCR por página en esta extracción histórica."
+        },
+        {
+          "code": "missing_legal_dates",
+          "detail": "Fechas no determinadas: published_date, effective_date, last_amendment. No se infieren de la descarga ni del nombre del archivo."
+        }
+      ],
+      "source_content_hash": "d5433ec12560bfbcfb80e70e8f43a3db2dc489725c22896d5c3882e38d0972cb"
+    }
+  ],
+  "failures": [],
+  "checked_at": "2026-12-28T05:01:10.746053+00:00"
+}

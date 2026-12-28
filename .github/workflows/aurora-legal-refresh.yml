@@ -1,0 +1,52 @@
+name: Aurora official originals and OCR
+on:
+  schedule:
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aurora-legal-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      OMP_THREAD_LIMIT: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check worker configuration
+        run: |
+          test -n "$SUPABASE_URL" && test -n "$SUPABASE_SERVICE_ROLE_KEY" || { echo 'Required Aurora worker secrets are not configured. OCR scheduling is not operational.'; exit 1; }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/legal-load/requirements.txt
+      - name: Install open source extraction tools
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-spa
+      - run: python -m pip install -r scripts/legal-load/requirements.txt
+      - run: python -m unittest discover -s scripts/legal-load -p 'test_*.py'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            _local/legal-refresh/raw
+            _local/legal-refresh/pages
+          key: official-originals-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: official-originals-v1-${{ runner.os }}-
+      - name: Refresh due official sources with durable checkpoints
+        env:
+          RUN_KEY: github-${{ github.run_id }}-${{ github.run_attempt }}
+          RUN_TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || 'manual' }}
+        run: python scripts/legal-load/refresh.py --apply --trigger "$RUN_TRIGGER" --run-key "$RUN_KEY" --limit 250 --max-seconds 2100
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aurora-official-refresh-${{ github.run_id }}
+          path: _local/legal-refresh/refresh-report.json
+          if-no-files-found: ignore
+          retention-days: 30

@@ -1,0 +1,14 @@
+"use client";
+import { useEffect, useState, type FormEvent } from "react";
+import {useUnsavedGuard} from "./useAuroraDraft";
+import { auroraRequest } from "@/lib/aurora/client";
+import type { OperationsRow } from "@/lib/aurora/operations";
+import styles from "./AuroraOperations.module.css";
+export default function AuroraDocumentVersions({ document, readOnly, onNewVersion, onOpen, onSaved }: { document: OperationsRow; readOnly: boolean; onNewVersion: (row: OperationsRow) => void; onOpen: (id: string) => void; onSaved: () => Promise<void> }) {
+  const [items, setItems] = useState<OperationsRow[]>([]), [expires, setExpires] = useState(String(document.expires_on || "")), [error, setError] = useState(""), [busy, setBusy] = useState(false), [truncated, setTruncated] = useState(false);
+  useEffect(() => { auroraRequest<{ items: OperationsRow[]; truncated: boolean }>("/api/aurora/documents?history=" + document.id).then(r => { setItems(r.items); setTruncated(r.truncated); }).catch(e => setError(e.message)); }, [document.id, document.updated_at]);
+  const save = async (e: FormEvent) => { e.preventDefault(); setBusy(true); setError(""); try { await auroraRequest("/api/aurora/operations", { method: "POST", body: JSON.stringify({ action: "document", id: document.id, updated_at: document.updated_at, values: { expires_on: expires || null } }) }); await onSaved(); } catch (e) { setError((e as Error).message); } finally { setBusy(false); } };
+  const canClose=useUnsavedGuard(!readOnly&&expires!==String(document.expires_on||""));
+  const latest = items[items.length - 1];
+  return <section className={styles.panel}><h2>Versiones y vencimiento · {String(document.name)}</h2>{error && <p role="alert">{error}</p>}<form onSubmit={save}><label className="aur-field">Vencimiento de esta versión<input type="date" value={expires} onChange={e => setExpires(e.target.value)} disabled={readOnly || busy} /></label>{!readOnly && <button className="aur-primary blue" disabled={busy}>Guardar vencimiento</button>}</form><ol className={styles.list}>{items.map((d, i) => <li key={d.id}><strong>Versión {i + 1} · {String(d.name)}</strong> · {new Date(String(d.created_at)).toLocaleString("es-MX", { timeZone: "America/Mexico_City" })}<p>Vencimiento: {String(d.expires_on || "sin registrar")} · {d.content_sha256 ? "Huella del original registrada" : "Sin huella histórica"}</p><button className="aur-outline" onClick={() => onOpen(d.id)}>Descargar esta versión</button></li>)}</ol>{truncated && <p role="status">Se muestran las primeras 200 versiones. La incorporación está bloqueada en esta vista parcial.</p>}{!readOnly && latest && !truncated && <button className="aur-secondary" onClick={() => {if(canClose())onNewVersion(latest);}}>Incorporar nueva versión</button>}<p className={styles.muted}>Cada versión conserva su archivo. La nueva versión queda en el mismo expediente y no sobrescribe los originales.</p></section>;
+}
