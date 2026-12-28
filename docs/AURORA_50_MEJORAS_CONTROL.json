@@ -881,7 +881,9 @@
       "initial": "Respaldo genérico existente sin cobertura actual de Aurora demostrada.",
       "change": "Respaldo lógico privado de tablas Aurora/legal y archivos aurora-rh/legal-raw; copia/relectura SHA, puntos durables, leases y reintentos con límite.",
       "tests": [
-        "19 contratos PostgreSQL aislado y7 pruebas unitarias aprobados; copia real reanudada tras corregir timeout y leases."
+        "Respaldo real completo: 673 elementos verificados, 53 tablas y 386 archivos; cero referencias faltantes.",
+        "Interrupción y reanudación del mismo run verificadas: 337→354 elementos tras recuperación y 673 al terminar.",
+        "19 contratos SQL aislados y 7 pruebas de restauración aprobados."
       ],
       "status": "en curso",
       "evidence": {
@@ -891,26 +893,29 @@
         "physical_device_verified": false
       },
       "dependencies": [],
-      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+      "next_step": "Publicar el cron y observar una invocación programada real; comprobar el panel de salud en producción."
     },
     {
       "id": 47,
       "title": "Probar una restauración en un entorno aislado, sin reemplazar producción.",
       "acceptance": "Respaldo restaura filas y archivos en entorno aislado sin escribir a producción.",
       "initial": "Sin restauración aislada reciente documentada de Aurora.",
-      "change": "Restaurador aislado PGlite: tablas tipadas, originales, huellas, PK/únicos/FKs internas; no restaura servicios/configuración Supabase.",
+      "change": "Restauración lógica del respaldo real en PostgreSQL aislado: datos y originales recuperados y cotejados sin reemplazar producción.",
       "tests": [
-        "7 pruebas sintéticas de restauración aprobadas; copia real todavía en curso."
+        "53 tablas, 23,978 filas, 386 archivos (221,922,108 bytes), 673 huellas, 393 referencias y 163 comprobaciones relacionales: aprobado.",
+        "Sólo se registró el resultado de verificación del respaldo en producción; cero datos restaurados sobre producción."
       ],
-      "status": "en curso",
+      "status": "terminada",
       "evidence": {
         "code_prepared": true,
-        "published": false,
-        "production_verified": false,
-        "physical_device_verified": false
+        "published": true,
+        "production_verified": true,
+        "physical_device_verified": false,
+        "report": "docs/evidence/aurora-50/restore-production-cut.json",
+        "scope": "Respaldo real verificado en entorno aislado. No prueba de recuperación de RLS, triggers ni servicios de Supabase; no implica que la interfaz nueva esté publicada."
       },
       "dependencies": [],
-      "next_step": "Publicar después de CI y comprobar el resultado verificable en la aplicación."
+      "next_step": "Repetir periódicamente la restauración lógica; recuperación integral de la plataforma queda fuera de esta prueba."
     },
     {
       "id": 48,
@@ -979,7 +984,15 @@
     "first_refresh_run": "26044479-7e68-40c5-a4eb-554dafb4097b",
     "backup_run": "b8aaac7e-333f-4603-af53-eb174f226943",
     "physical_device_test": false,
-    "metadata_completed": 2
+    "metadata_completed": 2,
+    "backup_restore": {
+      "run_id": "b8aaac7e-333f-4603-af53-eb174f226943",
+      "status": "passed",
+      "report": "docs/evidence/aurora-50/restore-production-cut.json",
+      "tables": 53,
+      "rows": 23978,
+      "files": 386
+    }
   },
   "continuation": "Integrar CI, publicar, comprobar APIs/interfaz/cron, completar respaldo/restauración, desactivar QA y actualizar estados individuales."
 }

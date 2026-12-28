@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { extractCv, type ExtractedCv, type CvFields } from "@/lib/aurora/cv";
 import { auroraRequest } from "@/lib/aurora/client";
 import { saveAuroraRecord } from "@/lib/aurora/save-record";
@@ -11,6 +11,7 @@ type QueueItem = { file: File; candidate: string; document: string; status: "pen
 
 export default function AuroraCvImport({ onClose, onDone }: { onClose: () => void; onDone: () => Promise<void> }) {
   const dialog = useRef<HTMLDialogElement>(null), controller = useRef<AbortController | null>(null);
+  const fieldPrefix = useId();
   const [queue, setQueue] = useState<QueueItem[]>([]), [index, setIndex] = useState(-1);
   const [result, setResult] = useState<ExtractedCv | null>(null), [fields, setFields] = useState<CvFields | null>(null), [busy, setBusy] = useState(false), [message, setMessage] = useState("");
   const [error, setError] = useState(""), [reviewed, setReviewed] = useState(false), [candidateId, setCandidateId] = useState("");
@@ -54,7 +55,15 @@ export default function AuroraCvImport({ onClose, onDone }: { onClose: () => voi
       await onDone(); await advance("guardado");
     } catch (e) { setError((e as Error).message + " Reintenta en esta captura: se conserva la referencia del candidato y del archivo."); } finally { setBusy(false); }
   };
-  const edit = (key: keyof CvFields, label: string, max: number, multiline = false) => <label className={"aur-field" + (multiline ? " wide" : "")} key={key}>{label}{multiline ? <textarea value={fields?.[key] || ""} maxLength={max} rows={4} onChange={e => setFields(f => f && ({ ...f, [key]: e.target.value }))} /> : <input value={fields?.[key] || ""} type={key === "email" ? "email" : "text"} required={key === "full_name"} maxLength={max} onChange={e => setFields(f => f && ({ ...f, [key]: e.target.value }))} />}</label>;
+  const edit = (key: keyof CvFields, label: string, max: number, multiline = false) => {
+    const id = `${fieldPrefix}-${key}`, labelId = id + "-label";
+    // Keep a textarea's captured content outside its label's text. The visible
+    // caption remains the stable accessible name before and after extraction.
+    return <div className={"aur-field" + (multiline ? " wide" : "")} key={key}>
+      <label id={labelId} htmlFor={id}>{label}</label>
+      {multiline ? <textarea id={id} name={key} aria-labelledby={labelId} value={fields?.[key] || ""} maxLength={max} rows={4} onChange={e => setFields(f => f && ({ ...f, [key]: e.target.value }))} /> : <input id={id} name={key} aria-labelledby={labelId} value={fields?.[key] || ""} type={key === "email" ? "email" : "text"} required={key === "full_name"} maxLength={max} onChange={e => setFields(f => f && ({ ...f, [key]: e.target.value }))} />}
+    </div>;
+  };
   return <dialog ref={dialog} className="aur-dialog" aria-labelledby="aur-cv-title" onCancel={e => { e.preventDefault(); close(); }}>
     <div className="aur-dialog-head"><h2 id="aur-cv-title">Cola de currículums</h2><button className="aur-outline" onClick={close} disabled={busy}>Cerrar</button></div>
     <div className="aur-dialog-body">

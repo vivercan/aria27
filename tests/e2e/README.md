@@ -2,7 +2,7 @@
 
 Estos archivos **preparan pruebas reproducibles**. Su presencia, TypeScript o un fixture aprobado no acreditan operación en producción ni un dispositivo físico.
 
-La configuración de Playwright define los proyectos de escritorio (1440), celular simulado (390) y tableta simulada (820). Los specs contienen cuatro pruebas por proyecto; no duplican las dimensiones dentro de los archivos.
+La configuración de Playwright define los proyectos de escritorio (1440), celular simulado (390) y tableta simulada (820). Los specs contienen cinco pruebas por proyecto; no duplican las dimensiones dentro de los archivos. La prueba de pérdida de respuesta se ejecuta únicamente en fixture y se omite explícitamente en QA.
 
 ## Fixture local explícito
 
@@ -33,6 +33,7 @@ El favorito de biblioteca se devuelve a su estado inicial. No se modifican docum
 2. Alta y edición de candidato, foco inicial/restaurado, recorrido de teclado dentro del diálogo, advertencia al salir con cambios, borrador confirmado, movimiento de etapa y seguimiento, cita interna. Los datos son sintéticos.
 3. Filtros combinados de biblioteca, favorito privado, acceso directo autenticado, calidad/versiones, visor PDF y vista previa paginada de formato. Si el PDF real seleccionado sólo tiene una página, el reporte lo indica; la navegación a una segunda página se cubre con el PDF de fixture.
 4. Cola de dos CV TXT sintéticos: extracción local real, comparación de original y campos, corrección manual, consentimiento obligatorio por archivo, guardado del primero y omisión del segundo. Comprueba un candidato y un original con nombre, tamaño y SHA-256 esperados; el fixture interpreta el multipart TXT sin acceder al almacenamiento. En QA archiva sólo el candidato marcado de esa ejecución y conserva su original sintético, sin borrarlo. Los IDs y el resultado de la limpieza quedan en `synthetic-cv-records.json`.
+5. Interrupción local después de guardar: una opción explícita del fixture conserva la fila del candidato y corta su primera respuesta POST. La interfaz debe consultar el mismo ID, confirmar el guardado y mostrar exactamente una fila, sin un segundo POST. `interrupted-save.json` registra el alcance simulado y los conteos. No se induce ninguna interrupción sobre QA o producción.
 
 Cada sección deja una captura con modo y proyecto en el nombre. `section-coverage.json` registra la lista recorrida y `physical_device: false`. Las anotaciones del reporte distinguen `LOCAL FIXTURE UI` de `REAL QA WORKSPACE`.
 

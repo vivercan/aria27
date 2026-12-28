@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import {useCallback,useEffect,useRef,useState,useId, type FormEvent} from "react";
+import {useCallback,useEffect,useLayoutEffect,useRef,useState,useId, type FormEvent} from "react";
 import {Home,Users,Newspaper,CircleAlert,ScanFace,BriefcaseBusiness,ClipboardCheck,Clock,FolderOpen,BookOpen,Calculator,MessageCircle,Search,Plus,Download,X,LogOut,ArrowUpRight,FileText,RefreshCw,FilePenLine,History,Settings, type LucideIcon} from "lucide-react";
 import {fields,titles,singular,labels,descriptions} from "@/lib/aurora/fields";
 import {RESOURCES,schemas,csvCell,overtime,type Resource} from "@/lib/aurora/schema";
@@ -52,7 +52,15 @@ async function request<T>(url:string,options:RequestInit={}):Promise<T>{
 function Badge({value}:{value:unknown}){const v=str(value);return <span className={"aur-status "+(["completado","activo","contratado","resuelto","aclarado","cubierta"].includes(v)?"ok":["pendiente","en_revision","por_aclarar","entrevista","evaluacion"].includes(v)?"wait":"")}>{label(value)||"Sin estado"}</span>;}
 function Modal({title,onClose,children}:{title:string;onClose:()=>void;children:React.ReactNode}){
  const ref=useRef<HTMLDialogElement>(null),heading=useId();
- useEffect(()=>{const trigger=document.activeElement as HTMLElement|null;const dialog=ref.current;dialog?.showModal();return()=>{dialog?.close();if(trigger?.isConnected)trigger.focus();};},[]);
+ useLayoutEffect(()=>{
+  const trigger=document.activeElement as HTMLElement|null,dialog=ref.current;
+  // React's autoFocus runs while the dialog is hidden. Focus the first usable
+  // field only after the native modal opens; draft renders must not move it again.
+  dialog?.showModal();
+  dialog?.querySelector<HTMLElement>('input:not([type="hidden"]):not(:disabled),select:not(:disabled),textarea:not(:disabled)')?.focus({preventScroll:true});
+  // showModal keeps the native keyboard trap and background inertness intact.
+  return()=>{dialog?.close();if(trigger?.isConnected)trigger.focus({preventScroll:true});};
+ },[]);
  return <dialog className="aur-dialog" aria-labelledby={heading} ref={ref} onCancel={e=>{e.preventDefault();onClose();}}><div className="aur-dialog-head"><h2 id={heading}>{title}</h2><button className="aur-icon-btn" aria-label="Cerrar" onClick={onClose}><X size={20}/></button></div><div className="aur-dialog-body">{children}</div></dialog>;
 }
 

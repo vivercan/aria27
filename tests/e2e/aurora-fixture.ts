@@ -6,16 +6,18 @@ import {jurisdictions} from "../../src/lib/aurora/jurisdictions";
 
 export const fixtureCredentials={username:"qa50_fixture",password:"fixture-local-only"};
 export const fixtureIds={workspace:"90000000-0000-4000-8000-000000000051",account:"80000000-0000-4000-8000-000000000051",document:"10000000-0000-4000-8000-000000000051",vacancy:"20000000-0000-4000-8000-000000000051"};
+export type AuroraFixtureOptions={dropFirstCandidateSaveResponse?:boolean};
 type Row=Record<string,unknown>;
 const now=()=>new Date().toISOString();
 const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-export async function installAuroraFixture(page:Page,baseUrl:string){
+export async function installAuroraFixture(page:Page,baseUrl:string,options:AuroraFixtureOptions={}){
  const base=new URL(baseUrl);if(!["127.0.0.1","localhost","[::1]"].includes(base.hostname)||base.protocol!=="http:")throw new Error("Fixture is restricted to local HTTP loopback; never intercept a deployed service.");
  const pdf=await PDFDocument.create(),font=await pdf.embedFont(StandardFonts.Helvetica);
  for(let i=1;i<=2;i++){const sheet=pdf.addPage([595,842]);sheet.drawText(`AURORA SYNTHETIC FIXTURE - PAGE ${i}`,{x:40,y:790,size:15,font});sheet.drawText("Synthetic content for interface verification only.",{x:40,y:750,size:11,font});}
  const pdfBytes=Buffer.from(await pdf.save()),hash=createHash("sha256").update(pdfBytes).digest("hex");
  let authenticated=false;
  const unexpected:string[]=[],favorites=new Set<string>(),drafts=new Map<string,Row>();
+ const faults={candidateSaveResponsesDropped:0};
  const document={id:fixtureIds.document,title:"Manual sintético de Recursos Humanos",jurisdiction:"MX",institution:"Institución sintética",document_type:"manual",family_count:1,source_url:"https://example.gob.mx/synthetic.pdf",fetched_at:now(),published_date:"2026-01-01",content_hash:hash,last_amendment:null,effective_date:null,review_status:"no_revisado",notes:"SYNTHETIC FIXTURE. No es un documento jurídico ni un registro de producción.",media_type:"application/pdf",ocr:false};
  const tables:Record<string,Row[]>={
   vacancies:[{id:fixtureIds.vacancy,title:"Vacante sintética QA",department:"Pruebas",location:"Entorno simulado",description:"Fixture",requirements:"Fixture",status:"abierta",document_checklist:["CV"],created_at:now(),updated_at:now()}],
@@ -110,10 +112,16 @@ export async function installAuroraFixture(page:Page,baseUrl:string){
    if(method==="POST"||method==="PATCH"){
     const input=body(),values=method==="PATCH"?input.values as Row:input,recordId=id||req.headers()["x-aurora-request-id"]||randomUUID(),previous=tables[resource].find(r=>r.id===recordId);
     if(method==="PATCH"&&previous?.updated_at!==input.updated_at)return reply(route,{error:"El registro cambió"},409);
-    const row={...previous,...values,id:recordId,created_at:previous?.created_at||now(),updated_at:now()};tables[resource]=[row,...tables[resource].filter(r=>r.id!==recordId)];return reply(route,{item:row},method==="POST"?201:200);
+    const row={...previous,...values,id:recordId,created_at:previous?.created_at||now(),updated_at:now()};tables[resource]=[row,...tables[resource].filter(r=>r.id!==recordId)];
+    if(options.dropFirstCandidateSaveResponse&&resource==="candidates"&&method==="POST"&&!faults.candidateSaveResponsesDropped){
+     // The synthetic server has committed the row; only the response is lost.
+     // This route is installed exclusively on explicit local HTTP loopback fixtures.
+     faults.candidateSaveResponsesDropped++;return route.abort("connectionreset");
+    }
+    return reply(route,{item:row},method==="POST"?201:200);
    }
   }
   unexpected.push(`${method} ${url.pathname}`);return reply(route,{error:"Ruta no cubierta por el fixture local"},501);
  });
- return {unexpected,document,pdfBytes};
+ return {unexpected,document,pdfBytes,faults};
 }

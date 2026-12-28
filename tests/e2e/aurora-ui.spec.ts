@@ -1,5 +1,5 @@
-import {test,expect} from "@playwright/test";
-import {api,archiveOwnCandidate,cancelOwnAgenda,evidence,execution,login,navigate,noHorizontalOverflow,prepare,sections,syntheticRun,type Row} from "./aurora-ui-helpers";
+import {test,expect,type Request} from "@playwright/test";
+import {api,archiveOwnCandidate,cancelOwnAgenda,evidence,execution,login,navigate,noApplicationAlerts,noHorizontalOverflow,prepare,sections,syntheticRun,type Row} from "./aurora-ui-helpers";
 
 const headings:Record<string,RegExp>={candidates:/^Candidatos$/,sourcing:/Buscar perfiles profesionales externos/,operations:/^Agenda y seguimiento$/,vacancies:/^Vacantes$/,evaluations:/^Evaluaciones$/,people:/^Personas$/,time_entries:/^Jornadas$/,cases:/^Casos$/,biometrics:/Tu presencia cuenta/,documents:/Todo, en su expediente/,templates:/Dale forma al acuerdo/,library:/Encuentra el fundamento/,updates:/Que RH no se quede ayer/,calculator:/Cada hora, explicada/,chat:/Una buena pregunta/,settings:/Tu empresa/};
 // Each test reports its explicit environment. These viewport simulations are not physical-device proof.
@@ -13,7 +13,7 @@ test.describe("Aurora authenticated UI",()=>{
    await navigate(page,section.id);await run.settle();
    if(section.id==="home")await expect(page.getByRole("main").getByRole("heading",{level:1})).toBeVisible();
    else await expect(page.getByRole("main").getByRole("heading",{name:headings[section.id]}).first()).toBeVisible();
-   await expect(page.getByRole("alert")).toHaveCount(0);await noHorizontalOverflow(page,section.label);await evidence(page,testInfo,viewport.name+"-"+section.id);
+   await noApplicationAlerts(page);await noHorizontalOverflow(page,section.label);await evidence(page,testInfo,viewport.name+"-"+section.id);
   });}
   await testInfo.attach("section-coverage.json",{body:Buffer.from(JSON.stringify({mode:run.config.mode,viewport,physical_device:false,sections:available},null,2)),contentType:"application/json"});
   await navigate(page,"home");await run.settle();await page.locator("summary").filter({hasText:"Salud de Aurora"}).click();await expect(page.getByText("Aplicación",{exact:true})).toBeVisible();
@@ -45,7 +45,7 @@ test.describe("Aurora authenticated UI",()=>{
    await navigate(page,"operations");await run.settle();await page.getByRole("button",{name:"Agendar entrevista o evaluación",exact:true}).click();
    const agenda=page.locator("form").filter({has:page.getByRole("heading",{name:"Nueva cita",exact:true})});await agenda.getByLabel("Asunto",{exact:true}).fill(tag+" Entrevista");await agenda.getByLabel("Inicio · Ciudad de México",{exact:true}).fill(tomorrow+"T12:00");await agenda.getByLabel(/^Candidato/).selectOption(candidateId);await agenda.getByLabel("Notas internas",{exact:true}).fill(tag);
    const scheduled=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/aurora/operations"&&response.request().method()==="POST"&&response.request().postDataJSON().action==="agenda");await agenda.getByRole("button",{name:"Guardar cita",exact:true}).click();const scheduledResponse=await scheduled;expect(scheduledResponse.status()).toBe(201);appointment=(await scheduledResponse.json()).item;
-   await expect(agenda).not.toBeVisible();await expect(page.getByText(tag+" Entrevista",{exact:true})).toBeVisible();await run.settle();await noHorizontalOverflow(page,"agenda y tablero");await evidence(page,testInfo,viewport.name+"-agenda");await run.verify();
+   await expect(agenda).not.toBeVisible();const agendaSection=page.locator("section").filter({has:page.getByRole("heading",{name:"Agenda interna",exact:true})});await expect(agendaSection.getByText(tag+" Entrevista",{exact:true})).toBeVisible();await run.settle();await noHorizontalOverflow(page,"agenda y tablero");await evidence(page,testInfo,viewport.name+"-agenda");await run.verify();
   }finally{
    await testInfo.attach("synthetic-records.json",{body:Buffer.from(JSON.stringify({mode:execution().mode,tag,candidate_id:candidateId||null,appointment_id:appointment?.id||null,cleanup:"archive candidate; cancel appointment; no DELETE; workspace/account retirement belongs to operator"},null,2)),contentType:"application/json"});
    if(appointment)await cancelOwnAgenda(page,appointment,tag);if(candidateId)await archiveOwnCandidate(page,candidateId,tag);
@@ -82,6 +82,30 @@ test.describe("Aurora authenticated UI",()=>{
    await navigate(page,"templates");await run.settle();await page.getByRole("button",{name:"Usar machote",exact:true}).first().click();await page.getByRole("button",{name:"Vista previa PDF paginada",exact:true}).click();await expect(page.locator('canvas[role="img"]')).toBeVisible({timeout:45000});await noHorizontalOverflow(page,"vista previa de formato");await evidence(page,testInfo,viewport.name+"-format-pdf");await run.verify();
   }finally{
    if(restoreFavorite&&documentId){const result=await api(page,"/api/aurora/legal/favorites","POST",{document_id:documentId,favorite:false});expect(result.status,"Restore the QA account's original preference").toBe(200);}
+  }
+ });
+ test("interrupción local: confirma el guardado sin crear otro candidato",async({page},testInfo)=>{
+  test.skip(execution().mode!=="fixture","La pérdida de respuesta sólo se induce en el fixture local; nunca en QA o producción.");
+  const run=await prepare(page,testInfo,{dropFirstCandidateSaveResponse:true}),tag=syntheticRun(testInfo),name=tag+" Recuperación";
+  const posts:Request[]=[];let candidateId="";
+  const track=(request:Request)=>{const url=new URL(request.url());if(url.origin===run.config.origin&&url.pathname==="/api/aurora/candidates"&&request.method()==="POST")posts.push(request);};
+  page.on("request",track);
+  try{
+   await login(page);await run.settle();await navigate(page,"candidates");await run.settle();
+   await page.getByRole("button",{name:"Nuevo candidato",exact:true}).click();const dialog=page.getByRole("dialog",{name:"Nuevo candidato",exact:true});
+   await dialog.getByLabel(/^Nombre completo/).fill(name);await dialog.getByLabel("Fuente del candidato",{exact:true}).fill(tag);
+   const sent=page.waitForRequest(request=>new URL(request.url()).pathname==="/api/aurora/candidates"&&request.method()==="POST");
+   const recovered=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname==="/api/aurora/candidates"&&url.searchParams.has("id")&&response.request().method()==="GET";});
+   await dialog.getByRole("button",{name:"Guardar",exact:true}).click();candidateId=(await sent).headers()["x-aurora-request-id"]||"";expect(candidateId).toMatch(/^[a-f0-9-]{36}$/i);
+   const checked=await recovered;expect(checked.status()).toBe(200);expect(new URL(checked.url()).searchParams.get("id")).toBe(candidateId);
+   expect((await checked.json()).item).toMatchObject({id:candidateId,full_name:name,source:tag});
+   await expect(dialog).not.toBeVisible();await expect(page.getByRole("status").filter({hasText:"Guardado confirmado después de comprobar el servidor"})).toBeVisible();await run.settle();
+   expect(run.fixture?.faults.candidateSaveResponsesDropped,"A response must actually have been lost after persistence").toBe(1);expect(posts,"The UI must recover by reading, without a second POST").toHaveLength(1);
+   const listed=await api<{items:Row[]}>(page,"/api/aurora/candidates");expect(listed.status).toBe(200);expect(listed.body.items.filter(item=>item.source===tag).map(item=>item.id)).toEqual([candidateId]);
+   await expect(page.getByRole("button",{name,exact:true})).toBeVisible();await evidence(page,testInfo,testInfo.project.name+"-save-recovered");await run.verify();
+  }finally{
+   page.off("request",track);if(candidateId)await archiveOwnCandidate(page,candidateId,tag);
+   await testInfo.attach("interrupted-save.json",{body:Buffer.from(JSON.stringify({mode:run.config.mode,physical_device:false,candidate_id:candidateId||null,post_attempts:posts.length,responses_dropped:run.fixture?.faults.candidateSaveResponsesDropped||0,scope:"Local fixture only. Row persisted before response was aborted; recovery uses the same ID."},null,2)),contentType:"application/json"});
   }
  });
 });

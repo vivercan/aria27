@@ -1,5 +1,5 @@
 import {expect,type Page,type TestInfo,type Request} from "@playwright/test";
-import {fixtureCredentials,installAuroraFixture} from "./aurora-fixture";
+import {fixtureCredentials,installAuroraFixture,type AuroraFixtureOptions} from "./aurora-fixture";
 import {fields} from "../../src/lib/aurora/fields";
 export type E2EMode="fixture"|"qa";
 export function execution(){
@@ -20,9 +20,10 @@ export async function api<T>(page:Page,path:string,method="GET",body?:unknown):P
  return page.evaluate(async({path,method,body})=>{const r=await fetch(path,{method,credentials:"same-origin",cache:"no-store",headers:body===undefined?undefined:{"content-type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});return {status:r.status,body:await r.json()};},{path,method,body});
 }
 let nextQaGet=0;
-export async function prepare(page:Page,testInfo:TestInfo){
+export async function prepare(page:Page,testInfo:TestInfo,fixtureOptions:AuroraFixtureOptions={}){
  const config=execution(),pending=new Set<Request>(),errors:string[]=[],apiErrors:string[]=[];
- const fixture=config.mode==="fixture"?await installAuroraFixture(page,config.origin):null;
+ if(config.mode!=="fixture"&&Object.keys(fixtureOptions).length)throw new Error("Fault injection is restricted to explicit local fixture mode; never QA APIs.");
+ const fixture=config.mode==="fixture"?await installAuroraFixture(page,config.origin,fixtureOptions):null;
  if(config.mode==="qa")await page.route("**/api/aurora/**",async route=>{
   // Pace live QA reads below the existing 120/min account limit. Responses remain real.
   if(route.request().method()==="GET"){const wait=Math.max(0,nextQaGet-Date.now());nextQaGet=Math.max(Date.now(),nextQaGet)+800;if(wait)await new Promise(resolve=>setTimeout(resolve,wait));}
@@ -34,7 +35,15 @@ export async function prepare(page:Page,testInfo:TestInfo){
  page.on("response",response=>{const path=new URL(response.url()).pathname;if(path.startsWith("/api/")&&response.status()>=400&&!(path==="/api/aurora/session"&&response.status()===401))apiErrors.push(`${response.status()} ${path}`);});
  testInfo.annotations.push({type:"evidence-scope",description:config.mode==="fixture"?"LOCAL FIXTURE UI — intercepted synthetic APIs; not production E2E or physical hardware":"REAL QA WORKSPACE — qa50_* synthetic account; simulated viewport, not physical hardware"});
  const settle=async()=>{await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));await expect.poll(()=>pending.size,{timeout:30000,message:"Aurora API requests should settle"}).toBe(0);};
- return {config,fixture,settle,async verify(){await settle();expect(fixture?.unexpected||[],"Every fixture route must be explicit").toEqual([]);expect(errors,"Uncaught browser errors").toEqual([]);expect(apiErrors,"Unexpected API errors").toEqual([]);}};
+ return {config,fixture,settle,async verify(){await settle();await noApplicationAlerts(page);expect(fixture?.unexpected||[],"Every fixture route must be explicit").toEqual([]);expect(errors,"Uncaught browser errors").toEqual([]);expect(apiErrors,"Unexpected API errors").toEqual([]);}};
+}
+export async function noApplicationAlerts(page:Page){
+ // Next uses this exact shadow-root node to announce route titles to screen readers.
+ // It is not an application error. Do not exempt any other alert, including empty ones.
+ await expect.poll(()=>page.getByRole("alert",{includeHidden:true}).evaluateAll(nodes=>nodes.filter(node=>{
+  const root=node.getRootNode();
+  return !(node.id==="__next-route-announcer__"&&root instanceof ShadowRoot&&root.host.localName==="next-route-announcer");
+ }).map(node=>({id:node.id,text:(node.textContent||"").slice(0,400)}))),{message:"Aurora should not contain application error alerts"}).toEqual([]);
 }
 export async function login(page:Page){
  const config=execution();await page.goto(config.url);await expect(page.getByLabel("Usuario",{exact:true})).toBeVisible();

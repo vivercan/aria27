@@ -52,6 +52,8 @@ test.describe("Aurora CV queue", () => {
       await expect(dialog.getByLabel("Puesto buscado", { exact: true })).toHaveValue("Analista sintético");
       await expect(dialog.getByLabel("Habilidades", { exact: true })).toHaveValue("Organización y hojas de cálculo");
       await expect(dialog.getByLabel("Experiencia", { exact: true })).toHaveValue("Empresa sintética · captura de expedientes de prueba");
+      await expect(dialog.getByLabel("Habilidades", { exact: true })).toHaveAccessibleName("Habilidades");
+      await expect(dialog.getByLabel("Experiencia", { exact: true })).toHaveAccessibleName("Experiencia");
 
       // Reviewing a corrected field must not change the displayed original.
       await dialog.getByLabel("Puesto buscado", { exact: true }).fill("Analista sintético revisado");
