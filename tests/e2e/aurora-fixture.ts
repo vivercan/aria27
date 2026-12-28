@@ -87,6 +87,21 @@ export async function installAuroraFixture(page:Page,baseUrl:string){
    const match=(!url.searchParams.get("institution")||url.searchParams.get("institution")===document.institution)&&(!url.searchParams.get("document_type")||url.searchParams.get("document_type")==="manual")&&(!url.searchParams.get("jurisdiction")||url.searchParams.get("jurisdiction")==="MX");
    return reply(route,{items:match?[document]:[],total:match?1:0,next:null});
   }
+  if(path==="documents"&&method==="POST"){
+   // Browser FormData is intentionally kept intact. This local fixture covers
+   // synthetic TXT CVs only; it does not emulate private storage or server ACLs.
+   const raw=req.postDataBuffer(),contentType=req.headers()["content-type"]||"";
+   if(!raw||!contentType.startsWith("multipart/form-data;"))return reply(route,{error:"Fixture: se requiere multipart"},400);
+   const form=await new Response(new Uint8Array(raw).buffer,{headers:{"content-type":contentType}}).formData().catch(()=>null);
+   const file=form?.get("file"),candidateId=String(form?.get("candidate_id")||"");
+   if(!file||typeof file==="string"||file.type!=="text/plain"||!file.size||file.size>4*1024*1024)return reply(route,{error:"Fixture: CV TXT sintético inválido"},400);
+   if(!tables.candidates.some(item=>item.id===candidateId))return reply(route,{error:"Fixture: candidato no encontrado"},404);
+   const bytes=Buffer.from(await file.arrayBuffer()),sha=createHash("sha256").update(bytes).digest("hex");
+   const id=req.headers()["x-aurora-request-id"]||randomUUID(),previous=tables.documents.find(item=>item.id===id),category=String(form?.get("category")||"documento");
+   if(previous)return reply(route,previous.content_sha256===sha&&previous.candidate_id===candidateId&&previous.category===category?{item:previous}:{error:"Fixture: referencia distinta"},previous.content_sha256===sha&&previous.candidate_id===candidateId&&previous.category===category?200:409);
+   const row={id,name:file.name,mime_type:file.type,size_bytes:bytes.length,content_sha256:sha,category,candidate_id:candidateId,person_id:null,evaluation_id:null,expires_on:null,supersedes_id:null,workspace_id:fixtureIds.workspace,created_by:fixtureCredentials.username,created_at:now(),updated_at:now()};
+   tables.documents.unshift(row);return reply(route,{item:row},201);
+  }
   const [resource,id]=path.split("/");if(["candidates","vacancies","evaluations","people","cases","time_entries","documents"].includes(resource)){
    if(method==="GET"){
     const selected=url.searchParams.get("id");if(selected){const item=tables[resource].find(r=>r.id===selected);return reply(route,item?{item}:{error:"No encontrado"},item?200:404);}

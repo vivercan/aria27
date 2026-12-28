@@ -15,5 +15,5 @@ export default defineConfig({
     { name: "mobile-simulated", use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
     { name: "tablet-simulated", use: { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true } },
   ],
-  webServer: mode === "fixture" ? { command: "npm run start -- --hostname 127.0.0.1 --port 3100", url: baseURL, timeout: 120_000, reuseExistingServer: !process.env.CI, env: { NEXT_TELEMETRY_DISABLED: "1" } } : undefined,
+  webServer: mode === "fixture" ? { command: "npm run start -- --hostname 127.0.0.1 --port 3100", url: new URL("/aurora-rh", baseURL).href, timeout: 120_000, reuseExistingServer: !process.env.CI, env: { NEXT_TELEMETRY_DISABLED: "1" } } : undefined,
 });
