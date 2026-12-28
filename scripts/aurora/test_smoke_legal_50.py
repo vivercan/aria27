@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-SPEC=importlib.util.spec_from_file_location('aurora_legal_smoke_local',Path(__file__).resolve().parents[1]/'scripts/aurora/smoke-legal-50.py')
+SPEC=importlib.util.spec_from_file_location('aurora_legal_smoke_local',Path(__file__).with_name('smoke-legal-50.py'))
 MODULE=importlib.util.module_from_spec(SPEC);sys.modules[SPEC.name]=MODULE;SPEC.loader.exec_module(MODULE)
 CONTENT=b'%PDF-SYNTHETIC LOCAL TEST';HASH=hashlib.sha256(CONTENT).hexdigest()
 URL=f'https://syntheticproject.supabase.co/storage/v1/object/sign/legal-raw/originals/{HASH[:2]}/{HASH}.pdf?token=synthetic-only&download=synthetic.pdf'

@@ -269,13 +269,13 @@
       "initial": "Fechas legales incompletas; no completar sin fuente expresa.",
       "change": "Detección de metadatos ausentes y complemento de NULL con cita literal/hash para cuatro URLs Cámara; otras fuentes/fechas siguen pendientes cuando falta evidencia.",
       "tests": [
-        "30 OCR iniciales:1386páginas,85señaladas,0fallos.199documentosdiagnosticadosenbase real."
+        "93 pruebas Python,20 TypeScript y42 contratos SQL del bloque. En producción se completaron2 fechas publicadas con cita literal y hash; fuentes/fechas fuera del alcance quedan pendientes."
       ],
       "status": "en curso",
       "evidence": {
         "code_prepared": true,
         "published": false,
-        "production_verified": false,
+        "production_verified": true,
         "physical_device_verified": false
       },
       "dependencies": [
@@ -860,7 +860,7 @@
       "initial": "Sin recorrido completo automatizado de todos los tamaños solicitados.",
       "change": "Tres recorridos × escritorio/celular/tableta simulados, capturas y comprobación de desbordamiento; todavía no ejecutados en CI.",
       "tests": [
-        "Autoría y typecheck aprobados; CI de interfaz pendiente."
+        "Cuatro recorridos por tres tamaños simulados, incluidos CV. CI inicial pasó unitarias/SQL/build y falló arranque UI por variable ficticia ausente; corregida, nueva ejecución en curso."
       ],
       "status": "en curso",
       "evidence": {
@@ -881,7 +881,7 @@
       "initial": "Respaldo genérico existente sin cobertura actual de Aurora demostrada.",
       "change": "Respaldo lógico privado de tablas Aurora/legal y archivos aurora-rh/legal-raw; copia/relectura SHA, puntos durables, leases y reintentos con límite.",
       "tests": [
-        "18 contratos PostgreSQL aislado y7 pruebas unitarias aprobados; copia real reanudada tras corregir timeout y leases."
+        "19 contratos PostgreSQL aislado y7 pruebas unitarias aprobados; copia real reanudada tras corregir timeout y leases."
       ],
       "status": "en curso",
       "evidence": {
@@ -938,7 +938,7 @@
       "initial": "Sin recorridos completos de Aurora automatizados.",
       "change": "Recorridos reproducibles con fixtures aislados y modo QA explícito; scripts API con cuatro cuentas/dos empresas sintéticas.",
       "tests": [
-        "Autoría y typecheck aprobados; CI de interfaz pendiente."
+        "Cuatro recorridos por tres tamaños simulados, incluidos CV. CI inicial pasó unitarias/SQL/build y falló arranque UI por variable ficticia ausente; corregida, nueva ejecución en curso."
       ],
       "status": "en curso",
       "evidence": {
@@ -978,7 +978,8 @@
     "monitored_sources": 54,
     "first_refresh_run": "26044479-7e68-40c5-a4eb-554dafb4097b",
     "backup_run": "b8aaac7e-333f-4603-af53-eb174f226943",
-    "physical_device_test": false
+    "physical_device_test": false,
+    "metadata_completed": 2
   },
   "continuation": "Integrar CI, publicar, comprobar APIs/interfaz/cron, completar respaldo/restauración, desactivar QA y actualizar estados individuales."
 }

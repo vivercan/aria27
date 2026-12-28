@@ -68,7 +68,7 @@ jobs:
         run: node scripts/aurora/test-legal-experience-database.mjs
 
       - name: Aurora synthetic acceptance runner contracts
-        run: python3 -m unittest discover -s scripts/aurora -p 'test_smoke_50.py' -v
+        run: python3 -m unittest discover -s scripts/aurora -p 'test_smoke*.py' -v
 
       - name: FaceID maintenance failure paths — blocking
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_aurora_faceid_rotation.py' -v
