@@ -1,0 +1,470 @@
+[
+  {
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/807654/GUIA_INFORMATIVA_NOM-01_1.pdf",
+    "title": "STPS · Guía 001: Edificios",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+    "notes": "Guía informativa publicada por STPS, archivada como material de apoyo. Se conserva la edición original; no acredita actualización de todas sus referencias ni sustituye la NOM vigente. Sin revisión jurídica. Edición declarada: NOVIEMBRE DE 2022.",
+    "expected_hash": "e37170091ff47edb2e8b1967d8c3db7dff22e2ed324d2a820b326e0c8c034117",
+    "required_text": [
+      "GUÍA INFORMATIVA",
+      "NOM-001-STPS-2008"
+    ]
+  },
+  {
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/807653/GUIA_INFORMATIVA_NOM-002_2.pdf",
+    "title": "STPS · Guía 002: Incendios",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+    "notes": "Guía informativa publicada por STPS, archivada como material de apoyo. Se conserva la edición original; no acredita actualización de todas sus referencias ni sustituye la NOM vigente. Sin revisión jurídica. Edición declarada: FEBRERO DE 2023.",
+    "expected_hash": "77c95ae845fd50d114a33e45e9afd437120a6748ad9f868ea6f92d7f4c75284c",
+    "required_text": [
+      "GUÍA INFORMATIVA",
+      "NOM-002-STPS-2010"
+    ]
+  },
+  {
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/807655/GUIA_INFORMATIVA_NOM-004.pdf",
+    "title": "STPS · Guía 004: Sistemas de protección",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+    "notes": "Guía informativa publicada por STPS, archivada como material de apoyo. Se conserva la edición original; no acredita actualización de todas sus referencias ni sustituye la NOM vigente. Sin revisión jurídica. Edición declarada: DICIEMBRE DE 2022.",
+    "expected_hash": "0278917a21895669eea6c243128cba48899986907f043f6583e36312c8f5b3c6",
+    "required_text": [
+      "GUÍA INFORMATIVA",
+      "NOM-004-STPS-1999"
+    ]
+  },
+  {
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/807421/GUIA_INFORMATIVA_NOM-009.pdf",
+    "title": "STPS · Guía 009: Trabajos en altura",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+    "notes": "Guía informativa publicada por STPS, archivada como material de apoyo. Se conserva la edición original; no acredita actualización de todas sus referencias ni sustituye la NOM vigente. Sin revisión jurídica. Edición declarada: JULIO DE 2022.",
+    "expected_hash": "f4f7e701570e8b87f22f04e487fbe76150008961e7dc1c8c352ba2afcbe0bc45",
+    "required_text": [
+      "GUÍA INFORMATIVA",
+      "NOM-009-STPS-2011"
+    ]
+  },
+  {
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/915609/GUIA_INFORMATIVA_NOM-018-V1.pdf",
+    "title": "STPS · Guía 018: Sustancias químicas peligrosas en los centros de trabajo",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+    "notes": "Guía informativa publicada por STPS, archivada como material de apoyo. Se conserva la edición original; no acredita actualización de todas sus referencias ni sustituye la NOM vigente. Sin revisión jurídica. Edición declarada: JUNIO DE 2023.",
+    "expected_hash": "cf6d2ea75f46d827289d591c1ab4ed1dd32b79178d2cab82002afe95c3950412",
+    "required_text": [
+      "GUÍA INFORMATIVA",
+      "NOM-018-STPS-2015"
+    ]
+  },
+  {
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/915608/GUIA_INFORMATIVA_NOM-020.pdf",
+    "title": "STPS · Guía 020: Recipientes sujetos a presión, calderas y condiciones de seguridad",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+    "notes": "Guía informativa publicada por STPS, archivada como material de apoyo. Se conserva la edición original; no acredita actualización de todas sus referencias ni sustituye la NOM vigente. Sin revisión jurídica. Edición declarada: OCTUBRE DE 2023.",
+    "expected_hash": "90ccdd7f30263e34945dd7cacee6875912cdb80bdd6e2f823d030b4ba48cd82f",
+    "required_text": [
+      "GUÍA INFORMATIVA",
+      "NOM-020-STPS-2011"
+    ]
+  },
+  {
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/915610/GUIA_INFORMATIVA_NOM-022_2.pdf",
+    "title": "STPS · Guía 022: Electricidad estática en los centros de trabajo",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+    "notes": "Guía informativa publicada por STPS, archivada como material de apoyo. Se conserva la edición original; no acredita actualización de todas sus referencias ni sustituye la NOM vigente. Sin revisión jurídica. Edición declarada: ABRIL DE 2023.",
+    "expected_hash": "9c413dd379fdb02c130a9f1c99c9bd913a0050f1add8f7783f02fde56dca40e1",
+    "required_text": [
+      "GUÍA INFORMATIVA",
+      "NOM-022-STPS-2015"
+    ]
+  },
+  {
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/649834/Condiciones_de_Seguridad_y_Salud_en_las_Minas.pdf",
+    "title": "STPS · Guía 023: Minas",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+    "notes": "Guía informativa publicada por STPS, archivada como material de apoyo. Se conserva la edición original; no acredita actualización de todas sus referencias ni sustituye la NOM vigente. Sin revisión jurídica. Edición declarada: ENERO DE 2021.",
+    "expected_hash": "17b144217d6bba819dbc7ee4efe97a6daf2a28ec423d71de1b6228999f03ba4b",
+    "required_text": [
+      "GUÍA INFORMATIVA",
+      "NOM-023-STPS-2012"
+    ]
+  },
+  {
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/807422/GUIA_INFORMATIVA_NOM-026.pdf",
+    "title": "STPS · Guía 026: Colores, señales de seguridad e identificación de tuberías",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+    "notes": "Guía informativa publicada por STPS, archivada como material de apoyo. Se conserva la edición original; no acredita actualización de todas sus referencias ni sustituye la NOM vigente. Sin revisión jurídica. Edición declarada: SEPTIEMBRE DE 2022.",
+    "expected_hash": "1791f76ee83515924f9eab4020c53b36aeb58a79b0f527742f6f87e49d14f1f7",
+    "required_text": [
+      "GUÍA INFORMATIVA",
+      "NOM-026-STPS-2008"
+    ]
+  },
+  {
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/807414/GUIA_INFORMATIVA_NOM-030_vf.pdf",
+    "title": "STPS · Guía 030: Servicios Preventivos",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+    "notes": "Guía informativa publicada por STPS, archivada como material de apoyo. Se conserva la edición original; no acredita actualización de todas sus referencias ni sustituye la NOM vigente. Sin revisión jurídica. Edición declarada: SEPTIEMBRE DE 2021.",
+    "expected_hash": "8b2aa134d64bed3fb8a6e9c8aa73d7d54db0c21a96fea06930ae4aaf8fffe6dd",
+    "required_text": [
+      "GUÍA INFORMATIVA",
+      "NOM-030-STPS-2009"
+    ]
+  },
+  {
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/915611/GUIA_INFORMATIVA_NOM-033_VERSION_FINAL_1.pdf",
+    "title": "STPS · Guía 033: Trabajos en espacios confinados",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+    "notes": "Guía informativa publicada por STPS, archivada como material de apoyo. Se conserva la edición original; no acredita actualización de todas sus referencias ni sustituye la NOM vigente. Sin revisión jurídica. Edición declarada: AGOSTO DE 2023.",
+    "expected_hash": "6ee533493f3762a55841baecfe15fe0a760819bb529cbc2f79113c70f31c6ae1",
+    "required_text": [
+      "GUÍA INFORMATIVA",
+      "NOM-033-STPS-2015"
+    ]
+  },
+  {
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/915612/GUIA_INFORMATIVA_NOM-034.pdf",
+    "title": "STPS · Guía 034: Acceso y desarrollo de trabajadores con discapacidad en los centros de trabajo",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+    "notes": "Guía informativa publicada por STPS, archivada como material de apoyo. Se conserva la edición original; no acredita actualización de todas sus referencias ni sustituye la NOM vigente. Sin revisión jurídica. Edición declarada: NOVIEMBRE 2023.",
+    "expected_hash": "3be9c8e6f60f0e3bbf6b4c72a6774d804797c91e325595642d57982573d145d7",
+    "required_text": [
+      "GUÍA INFORMATIVA",
+      "NOM-034-STPS-2016"
+    ]
+  },
+  {
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/503381/NOM035_guia.pdf",
+    "title": "STPS · Guía 035: Riesgo psicosocial",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+    "notes": "Guía informativa publicada por STPS, archivada como material de apoyo. Se conserva la edición original; no acredita actualización de todas sus referencias ni sustituye la NOM vigente. Sin revisión jurídica.",
+    "expected_hash": "2362aacef734aaa9830d0a3ec60af5acc8ae66398987d82d610a376c8f7bcbf8",
+    "required_text": [
+      "GUÍA INFORMATIVA",
+      "NOM-035-STPS-2018"
+    ]
+  },
+  {
+    "url": "https://www.gob.mx/cms/uploads/attachment/file/915613/GUIA_INFORMATIVA_NOM-37_1_1.pdf",
+    "title": "STPS · Guía 037: Teletrabajo",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://www.gob.mx/stps/documentos/guias-de-seguridad-y-salud-en-el-trabajo-328075",
+    "notes": "Guía informativa publicada por STPS, archivada como material de apoyo. Se conserva la edición original; no acredita actualización de todas sus referencias ni sustituye la NOM vigente. Sin revisión jurídica. Edición declarada: JUNIO DE 2023.",
+    "expected_hash": "2abf9c027cab1de1b3f897a7612284a9d08f291af379414ef95bc7b4c907521c",
+    "required_text": [
+      "GUÍA INFORMATIVA",
+      "NOM-037-STPS-2023"
+    ]
+  },
+  {
+    "url": "https://elssa.imss.gob.mx/files/Plan Anual PAT_Documento Rector.pdf",
+    "title": "IMSS · ELSSA · Plan Anual para la Prevención de Accidentes de Trabajo — Documento rector",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://elssa.imss.gob.mx/",
+    "notes": "Recurso de apoyo del programa ELSSA del IMSS. Se conserva el documento original y su edición. No equivale a evaluación de una empresa, diagnóstico médico, certificación ni disposición normativa nueva. Referencias y aplicabilidad pendientes de revisión humana.",
+    "expected_hash": "9cae5eccc8dce59be233563ccb325ed3ace282dad5403d90f68190da55ddbfef",
+    "required_text": [
+      "Prevención de Accidentes de Trabajo"
+    ]
+  },
+  {
+    "url": "https://elssa.imss.gob.mx/files/L1-FT-PC6.pdf",
+    "title": "IMSS · ELSSA · Programa de capacitación para la prevención de riesgos",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://elssa.imss.gob.mx/",
+    "notes": "Recurso de apoyo del programa ELSSA del IMSS. Se conserva el documento original y su edición. No equivale a evaluación de una empresa, diagnóstico médico, certificación ni disposición normativa nueva. Referencias y aplicabilidad pendientes de revisión humana.",
+    "expected_hash": "ad894afdef42878b15c63ef87807ec29c0289841fa26f9897b724f9b5f5a7562",
+    "required_text": [
+      "Programa de capacitación para la prevención de riesgos"
+    ]
+  },
+  {
+    "url": "https://elssa.imss.gob.mx/files/25.Guia tecnica de capacitacion para el manejo de cargas trabajadores de nuevo ingreso.pdf",
+    "title": "IMSS · ELSSA · Guía técnica de capacitación para el manejo seguro de cargas a trabajadores de nuevo ingreso · referencias históricas",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://elssa.imss.gob.mx/",
+    "notes": "Recurso de apoyo del programa ELSSA del IMSS. Se conserva el documento original y su edición. No equivale a evaluación de una empresa, diagnóstico médico, certificación ni disposición normativa nueva. Referencias y aplicabilidad pendientes de revisión humana. Alerta documental: cita NOM-019-STPS-2004; el catálogo de Aurora conserva NOM-019-STPS-2011. Esa referencia del original requiere actualización antes de su uso normativo.",
+    "expected_hash": "081afecf9da8258a315d3d01cae1320f69a2d1ec03ff6ddb4523ecb6fd9aa5f0",
+    "required_text": [
+      "trabajadores de nuevo ingreso"
+    ]
+  },
+  {
+    "url": "https://elssa.imss.gob.mx/files/3.1_Diagnostico.pdf",
+    "title": "IMSS · ELSSA · Diagnóstico de Seguridad y Salud en el Trabajo",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://elssa.imss.gob.mx/",
+    "notes": "Recurso de apoyo del programa ELSSA del IMSS. Se conserva el documento original y su edición. No equivale a evaluación de una empresa, diagnóstico médico, certificación ni disposición normativa nueva. Referencias y aplicabilidad pendientes de revisión humana.",
+    "expected_hash": "2f9ee904fba28307b62233145c60194dc1744f79dd5590dde3f998fc21bf655a",
+    "required_text": [
+      "Diagnóstico de Seguridad y Salud en el Trabajo"
+    ]
+  },
+  {
+    "url": "https://elssa.imss.gob.mx/files/3.3.23_Investigacion_AT.pdf",
+    "title": "IMSS · ELSSA · Investigación de accidentes y enfermedades de trabajo",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://elssa.imss.gob.mx/",
+    "notes": "Recurso de apoyo del programa ELSSA del IMSS. Se conserva el documento original y su edición. No equivale a evaluación de una empresa, diagnóstico médico, certificación ni disposición normativa nueva. Referencias y aplicabilidad pendientes de revisión humana.",
+    "expected_hash": "37466fdca1524f7a27e80fb151219c2358a90f528d9dc5b725fc5de524e7d89a",
+    "required_text": [
+      "investigación de accidentes y enfermedades de trabajo"
+    ]
+  },
+  {
+    "url": "https://elssa.imss.gob.mx/files/3.3.24_Plan_trabajo.pdf",
+    "title": "IMSS · ELSSA · Plan de trabajo de Seguridad y Salud en el Trabajo",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://elssa.imss.gob.mx/",
+    "notes": "Recurso de apoyo del programa ELSSA del IMSS. Se conserva el documento original y su edición. No equivale a evaluación de una empresa, diagnóstico médico, certificación ni disposición normativa nueva. Referencias y aplicabilidad pendientes de revisión humana.",
+    "expected_hash": "3dd98ed442fb59d7476ae4ea056cad1efccec38c0fcbef5f89482df165180624",
+    "required_text": [
+      "plan de trabajo",
+      "Seguridad y Salud"
+    ]
+  },
+  {
+    "url": "https://elssa.imss.gob.mx/files/4.1_Politica.pdf",
+    "title": "IMSS · ELSSA · Política de prevención de factores de riesgos psicosociales",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://elssa.imss.gob.mx/",
+    "notes": "Recurso de apoyo del programa ELSSA del IMSS. Se conserva el documento original y su edición. No equivale a evaluación de una empresa, diagnóstico médico, certificación ni disposición normativa nueva. Referencias y aplicabilidad pendientes de revisión humana.",
+    "expected_hash": "6c6d8df59798329ab3c7ca23f8b9f50613bd181d48a93cb5c0747d4d388e43d1",
+    "required_text": [
+      "Política de prevención de factores de riesgos psicosociales"
+    ]
+  },
+  {
+    "url": "https://elssa.imss.gob.mx/files/4.1_Ejemplo_Politica.pdf",
+    "title": "IMSS · ELSSA · Ejemplo Política de prevención de factores de riesgos psicosociales",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://elssa.imss.gob.mx/",
+    "notes": "Recurso de apoyo del programa ELSSA del IMSS. Se conserva el documento original y su edición. No equivale a evaluación de una empresa, diagnóstico médico, certificación ni disposición normativa nueva. Referencias y aplicabilidad pendientes de revisión humana.",
+    "expected_hash": "285e959a5d5fa0781a21c0a084ec8dc4994fecc6c8edf6239be0071a595d1969",
+    "required_text": [
+      "POLÍTICA DE PREVENCIÓN DE RIESGOS PSICOSOCIALES"
+    ]
+  },
+  {
+    "url": "https://elssa.imss.gob.mx/files/4.2_Identificacion_y_analisis.pdf",
+    "title": "IMSS · ELSSA · Identificación y análisis de factores de riesgo psicosocial, y evaluación del entorno organizacional favorable",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://elssa.imss.gob.mx/",
+    "notes": "Recurso de apoyo del programa ELSSA del IMSS. Se conserva el documento original y su edición. No equivale a evaluación de una empresa, diagnóstico médico, certificación ni disposición normativa nueva. Referencias y aplicabilidad pendientes de revisión humana.",
+    "expected_hash": "3f6a000cc6079719e115207cec6954c05e2ed49c17357d1b649bf32d5bf3d2f9",
+    "required_text": [
+      "Identificación y análisis de factores de riesgo psicosocial"
+    ]
+  },
+  {
+    "url": "https://elssa.imss.gob.mx/files/4.2_Violencia_laboral.pdf",
+    "title": "IMSS · ELSSA · Actos de violencia laboral",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://elssa.imss.gob.mx/",
+    "notes": "Recurso de apoyo del programa ELSSA del IMSS. Se conserva el documento original y su edición. No equivale a evaluación de una empresa, diagnóstico médico, certificación ni disposición normativa nueva. Referencias y aplicabilidad pendientes de revisión humana.",
+    "expected_hash": "8823481faf1bd778c2b5b477473e4ddc6e4494bf2d7a1a87b94d72e2b9f4d0b8",
+    "required_text": [
+      "Actos de violencia laboral"
+    ]
+  },
+  {
+    "url": "https://elssa.imss.gob.mx/files/4.3.22_Distribucion_adecuada_de_cargas_de_trabajo.pdf",
+    "title": "IMSS · ELSSA · La distribución adecuada de cargas de trabajo con jornadas laborales regulares conforme a la Ley Federal del Trabajo",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://elssa.imss.gob.mx/",
+    "notes": "Recurso de apoyo del programa ELSSA del IMSS. Se conserva el documento original y su edición. No equivale a evaluación de una empresa, diagnóstico médico, certificación ni disposición normativa nueva. Referencias y aplicabilidad pendientes de revisión humana. Material de organización del trabajo; no incorpora automáticamente las reformas posteriores a su edición. Consultar la LFT y los transitorios archivados para la jornada aplicable.",
+    "expected_hash": "fe8353076ce3f55641cc168ebf70916831a20f786ac76bfeb9aa4b9edaa8dd36",
+    "required_text": [
+      "distribución adecuada de cargas de trabajo"
+    ]
+  },
+  {
+    "url": "https://elssa.imss.gob.mx/files/4.3.24_Implementacion_de_estrategias_de_intervencion.pdf",
+    "title": "IMSS · ELSSA · Implementación de estrategias de intervención con el objetivo de controlar o eliminar los factores de riesgo psicosocial",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://elssa.imss.gob.mx/",
+    "notes": "Recurso de apoyo del programa ELSSA del IMSS. Se conserva el documento original y su edición. No equivale a evaluación de una empresa, diagnóstico médico, certificación ni disposición normativa nueva. Referencias y aplicabilidad pendientes de revisión humana.",
+    "expected_hash": "876d8abfb0134a53218feb5974257df4f144d3e1b7649119e2d417bd1d8e1158",
+    "required_text": [
+      "Implementación de estrategias de intervención"
+    ]
+  },
+  {
+    "url": "https://elssa.imss.gob.mx/files/Guía Rápida para la Implementación de Salas de Lactancia.pdf",
+    "title": "IMSS · ELSSA · Guía Rápida para la Implementación de Salas de Lactancia",
+    "jurisdiction": "MX",
+    "type": "guia_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://elssa.imss.gob.mx/",
+    "notes": "Recurso de apoyo del programa ELSSA del IMSS. Se conserva el documento original y su edición. No equivale a evaluación de una empresa, diagnóstico médico, certificación ni disposición normativa nueva. Referencias y aplicabilidad pendientes de revisión humana.",
+    "expected_hash": "779423120518c0657da50bf75e3387cf6ef7091aee8d0857de277807f2248231",
+    "required_text": [
+      "Implementación de Salas de Lactancia"
+    ]
+  },
+  {
+    "url": "https://elssa.imss.gob.mx/files/Listados de comprobación ELSSA_120224.pdf",
+    "title": "IMSS · ELSSA · Listados de comprobación",
+    "jurisdiction": "MX",
+    "type": "manual_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://elssa.imss.gob.mx/",
+    "notes": "Manual o listado oficial disponible en el portal ELSSA al consultar. Se conserva la edición y su fecha original; no acredita que cada pantalla o referencia siga igual ni certifica cumplimiento del centro de trabajo. La portada declara Ciudad de México, 2 de mayo de 2022; el nombre del archivo no sustituye esa fecha impresa.",
+    "expected_hash": "8566d3b3015c0658eb460f15afb706d47b8b694f38b8e9b7d934df421c8ae894",
+    "required_text": [
+      "Listas de Comprobación",
+      "Entornos Laborales Seguros y Saludables"
+    ]
+  },
+  {
+    "url": "https://elssa.imss.gob.mx/files/Manual ELSSA_V2.0.pdf",
+    "title": "IMSS · ELSSA · Manual de usuario V2.0",
+    "jurisdiction": "MX",
+    "type": "manual_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://elssa.imss.gob.mx/",
+    "notes": "Manual o listado oficial disponible en el portal ELSSA al consultar. Se conserva la edición y su fecha original; no acredita que cada pantalla o referencia siga igual ni certifica cumplimiento del centro de trabajo.",
+    "expected_hash": "18c52574da493956a703a0cc0b911bb1881a18faf073916304128b1a0a38f05a",
+    "required_text": [
+      "Manual de usuario",
+      "Entornos Laborales Seguros y Saludables"
+    ]
+  },
+  {
+    "url": "https://reformalaboral.stps.gob.mx/sitio/rl/doc/Protocolo_Violencia_Laboral_0603-1amGMX__1_.pdf",
+    "title": "STPS · Modelo de protocolo para prevenir, atender y erradicar la violencia laboral · marzo 2020",
+    "jurisdiction": "MX",
+    "type": "modelo_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://reformalaboral.stps.gob.mx/",
+    "notes": "Modelo oficial de marzo de 2020. Conserva anexos de carta compromiso, plan de trabajo, queja y entrevista. Requiere adaptación y revisión jurídica; su descarga no acredita adopción por una empresa ni actualización automática a reformas posteriores.",
+    "expected_hash": "020e6bbb3a6e555f9eab609e29e8f374e5769970263f378f62d2080ed26d7a49",
+    "required_text": [
+      "Modelo de Protocolo",
+      "violencia laboral"
+    ]
+  },
+  {
+    "url": "https://www.sat.gob.mx/minisitio/RepartodeUtilidades/documentos/manuallaboralfiscal2026.pdf",
+    "title": "SAT y autoridades laborales · Manual laboral y fiscal sobre reparto de utilidades · 2026",
+    "jurisdiction": "MX",
+    "type": "manual_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://www.sat.gob.mx/minisitio/RepartodeUtilidades/contacto.html",
+    "required_text": [
+      "Manual laboral",
+      "Reparto de utilidades 2026"
+    ],
+    "expected_hash": "eb69588fce3ff38bdaf00b789d2e4dfa281211a025b7ea7bf0b66ef3bff38055",
+    "notes": "Edición oficial 2026 del material de reparto de utilidades. No se presenta como tabla ni cálculo para 2027. Datos y referencias sujetos a comprobación de actualidad y revisión profesional. El directorio no acredita atención ni verificación telefónica."
+  },
+  {
+    "url": "https://www.sat.gob.mx/minisitio/RepartodeUtilidades/documentos/directorioautoridadesfiscales2026.pdf",
+    "title": "SAT · Directorio de autoridades fiscales y laborales · reparto de utilidades 2026",
+    "jurisdiction": "MX",
+    "type": "directorio_oficial",
+    "pdf": true,
+    "index_articles": false,
+    "discovery_url": "https://www.sat.gob.mx/minisitio/RepartodeUtilidades/contacto.html",
+    "required_text": [
+      "DIRECTORIO",
+      "2026"
+    ],
+    "expected_hash": "03434f42f7b1708a524a04eea66c6d8bad92b7565ef77df7e78360a984295f20",
+    "notes": "Edición oficial 2026 del material de reparto de utilidades. No se presenta como tabla ni cálculo para 2027. Datos y referencias sujetos a comprobación de actualidad y revisión profesional. El directorio no acredita atención ni verificación telefónica."
+  }
+]

@@ -13,10 +13,23 @@ import time
 import zipfile
 import uuid
 import xml.etree.ElementTree as ET
+from urllib.parse import urlsplit
 
 from pypdf import PdfReader
 import requests
 from archive import manifest
+
+
+def authenticated_session(base, cookies):
+    """Keep Aurora cookies on its host when downloads redirect to Storage."""
+    parsed = urlsplit(base)
+    if parsed.scheme != 'https' or not parsed.hostname:
+        raise ValueError('Production verification requires an HTTPS origin')
+    session = requests.Session()
+    for key, value in cookies.items():
+        session.cookies.set(key, value, domain=parsed.hostname, path='/', secure=True)
+    session.headers.update({'Origin': base, 'User-Agent': 'AuroraRH-LegalVerification/1.0'})
+    return session
 
 
 def main():
@@ -28,9 +41,7 @@ def main():
                         help='Check catalogued or evidence-only sources from an intake manifest')
     args = parser.parse_args()
     base = args.base_url.rstrip('/')
-    session = requests.Session()
-    session.cookies.update(json.loads(args.cookie_file.read_text()))
-    session.headers.update({'Origin': base, 'User-Agent': 'AuroraRH-LegalVerification/1.0'})
+    session = authenticated_session(base, json.loads(args.cookie_file.read_text()))
     checks = []
     report = {'base_url': base, 'checked_at': datetime.now(timezone.utc).isoformat(),
               'scope': 'Authenticated production API; no saved test records, no physical device', 'checks': checks}
@@ -133,7 +144,8 @@ def main():
         r = get('/api/aurora/legal/download', kind=kind, id=item['id'])
         actual = hashlib.sha256(r.content).hexdigest()
         inert = item is not html or r.headers.get('Content-Type') == 'application/octet-stream'
-        record('original_' + item['id'], actual == item['content_hash'] == r.headers.get('X-Content-SHA256') and inert and r.headers.get('Content-Disposition', '').startswith('attachment;'),
+        original_headers = r.history[0].headers if r.history else r.headers
+        record('original_' + item['id'], actual == item['content_hash'] == original_headers.get('X-Content-SHA256') and inert and r.headers.get('Content-Disposition', '').startswith('attachment;'),
                sha256=actual, bytes=len(r.content), source_url=item['source_url'], mime=r.headers.get('Content-Type'))
     chosen = [next(t for t in included if t['base_key'] == key) for key in ['contrato-teletrabajo', 'aviso-privacidad-laboral']]
     for template in chosen:

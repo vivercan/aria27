@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-28T02:34:08.703634+00:00",
+  "documents_before": 165,
+  "documents_after": 197,
+  "new_documents": 32,
+  "baseline_unchanged": true,
+  "new_review_statuses": [
+    "no_revisado"
+  ],
+  "new_unique_hashes": 32
+}
