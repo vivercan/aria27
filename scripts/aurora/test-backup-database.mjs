@@ -65,3 +65,6 @@ await assert.rejects(db.query('select aurora_backup_begin($1)',[worker]),/permis
 await db.exec('reset role');
 console.log(JSON.stringify({passed:19,environment:'isolated in-memory PostgreSQL',production_mutations:0,checks:['chunking','empty table','scope','lease','resume','no duplicates','source version','private tables','private RPC','attempt before IO','expired lease','successor fencing','retry limit','all reference hashes']}));
 await db.close();
+
+// Exercise the current additive retry migration after the original backup contracts.
+await import('./test-backup-backoff-database.mjs');
