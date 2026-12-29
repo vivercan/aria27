@@ -93,7 +93,7 @@ export async function noHorizontalOverflow(page:Page,label:string){
  expect(size.scroll,`${label}: document overflow; candidates ${JSON.stringify(size.offenders)}`).toBeLessThanOrEqual(size.width+2);
 }
 export async function evidence(page:Page,testInfo:TestInfo,name:string){const mode=execution().mode;await testInfo.attach(`${mode}-${name}.png`,{body:await page.screenshot({fullPage:true,animations:"disabled"}),contentType:"image/png"});}
-export function syntheticRun(testInfo:TestInfo){return `AURORA E2E ${testInfo.workerIndex}-${Date.now()}-${Math.random().toString(16).slice(2,7)}`;}
+export function syntheticRun(testInfo:TestInfo){return `AURORA QA E2E ${testInfo.workerIndex}-${Date.now()}-${Math.random().toString(16).slice(2,7)}`;}
 export async function archiveOwnCandidate(page:Page,id:string,tag:string){
  const current=await api<{item:Row}>(page,"/api/aurora/candidates?id="+id);expect(current.status).toBe(200);expect(current.body.item.source,"Only this run's synthetic candidate may be archived").toBe(tag);expect(String(current.body.item.full_name)).toContain(tag);
  const values=Object.fromEntries(fields.candidates.map(f=>[f.key,current.body.item[f.key]]));values.stage="archivado";

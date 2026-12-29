@@ -53,9 +53,41 @@ class TemporarySessionContracts(unittest.TestCase):
                 config = {"base_url": module.ORIGIN, "auth_mode": "temporary_sessions", "users": {"admin": {"session_token": "e" * 64}}}
                 module.write_private(folder / "ui.json", config)
                 (reports / "invalid.json").write_text(json.dumps({"unexpected": "e" * 64}))
-                with self.assertRaisesRegex(ValueError, "artifact_contains_session_token"):
+                log = io.StringIO()
+                with contextlib.redirect_stdout(log), self.assertRaisesRegex(ValueError, "artifact_contains_session_token"):
                     module.prepare_artifact(folder, reports)
+                self.assertNotIn("AURORA_QA_REPORT", log.getvalue())
                 self.assertTrue((folder / "ui.json").exists())
+            finally:
+                os.chdir(previous)
+
+
+    def test_verified_reports_reach_logs_and_size_limits_are_explicit(self):
+        previous = Path.cwd()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); os.chdir(root)
+            try:
+                folder = root / "private"; folder.mkdir(); reports = root / "reports"; reports.mkdir()
+                config = {"base_url": module.ORIGIN, "auth_mode": "temporary_sessions", "users": {"admin": {"session_token": "e" * 64}}}
+                module.write_private(folder / "ui.json", config)
+                (reports / "rh-production.json").write_text(json.dumps({"summary": {"pass": 2, "fail": 1}, "checks": [{"check": "synthetic", "result": "fail"}]}))
+                (reports / "oversized.json").write_text(json.dumps({"summary": {"fail": 1}, "large": "x" * (65 * 1024)}))
+                log = io.StringIO()
+                with contextlib.redirect_stdout(log):
+                    module.prepare_artifact(folder, reports)
+                lines = log.getvalue().splitlines()
+                emitted = [json.loads(line.removeprefix("AURORA_QA_REPORT ")) for line in lines if line.startswith("AURORA_QA_REPORT ")]
+                self.assertEqual(len(emitted), 1)
+                self.assertEqual(emitted[0]["file"], "rh-production.json")
+                self.assertEqual(emitted[0]["report"]["summary"]["fail"], 1)
+                limited = [json.loads(line.removeprefix("AURORA_QA_REPORT_LIMIT ")) for line in lines if line.startswith("AURORA_QA_REPORT_LIMIT ")]
+                self.assertEqual(len(limited), 1)
+                self.assertEqual(limited[0]["file"], "oversized.json")
+                self.assertTrue(limited[0]["full_report_preserved_in_artifact"])
+                self.assertEqual(limited[0]["summary"]["fail"], 1)
+                self.assertNotIn("e" * 64, log.getvalue())
+                self.assertFalse((folder / "ui.json").exists())
+                self.assertTrue((reports / "oversized.json").exists())
             finally:
                 os.chdir(previous)
 
