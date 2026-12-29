@@ -3,20 +3,40 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - '.github/workflows/aurora-ocr-oidc-checks.yml'
+      - 'src/lib/aurora/legal-ocr-*.ts'
+      - 'app/api/aurora/legal/ocr-worker/**'
+      - 'tests/aurora-legal-ocr-*.test.ts'
+      - 'scripts/legal-load/**'
+      - 'supabase/migrations/*aurora_legal_ocr_oidc.sql'
+      - '.github/workflows/aurora*ocr*'
+      - 'package.json'
+      - 'package-lock.json'
 permissions:
   contents: read
 jobs:
-  migration-filename:
+  isolated-ocr:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/legal-load/requirements.txt
       - run: npm ci --no-audit --no-fund
-      - name: Generate migration filename using existing CLI
-        run: |
-          npx --no-install supabase --version
-          npx --no-install supabase migration new --help
-          npx --no-install supabase migration new aurora_legal_ocr_oidc
+      - run: python -m pip install -r scripts/legal-load/requirements.txt
+      - name: Install native tools for synthetic scanned-PDF fixture
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-spa fonts-dejavu-core
+      - run: npx --no-install vitest run tests/aurora-legal-ocr-identity.test.ts tests/aurora-legal-ocr-worker.test.ts tests/aurora-legal-ocr-route.test.ts
+      - run: node scripts/legal-load/test-ocr-oidc-database.mjs
+      - name: Native OCR and transport contracts with synthetic fixtures
+        env:
+          AURORA_OCR_REAL_FIXTURE: '1'
+        run: python -m unittest discover -s scripts/legal-load -p 'test_ocr_oidc.py' -v
