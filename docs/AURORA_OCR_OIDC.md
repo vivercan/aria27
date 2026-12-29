@@ -1,6 +1,6 @@
 # OCR oficial con identidad temporal de GitHub
 
-Estado: código preparado para revisión y pruebas sintéticas. No activado, no programado y sin ejecución del endpoint en producción. El flujo no demuestra por sí solo que la mejora 3 esté operativa.
+Estado: preparado para aceptación manual, sin programación nueva. La publicación del código y una cola vacía no demuestran por sí solas que la mejora 3 esté operativa. La evidencia de despliegue y de ejecución real se registra por separado.
 
 ## Alcance y decisión
 
@@ -17,7 +17,7 @@ La revisión digital y descarga oficial siguen a cargo del cron existente de Ver
 | app/api/aurora/legal/ocr-worker/route.ts | Endpoint desactivado por defecto; límite de cuerpo, autenticación previa a cliente privilegiado, respuestas privadas y errores sin datos sensibles. |
 | supabase/migrations/20261229033914_aurora_legal_ocr_oidc.sql | Transacción de importación, lease compartida, consumo de jti, reintento exacto idempotente, checkpoints y límite persistente de tres fallos OCR por fuente/huella. |
 | scripts/legal-load/ocr_oidc.py | Renovación de identidad por comando, descarga limitada y verificada, extractor Python existente y reporte sin tokens ni URLs firmadas. |
-| .github/workflows/aurora-legal-ocr-oidc.yml | Ejecución manual en main, sin schedule y condicionada a variable de habilitación. |
+| .github/workflows/aurora-legal-ocr-oidc.yml | Ejecución manual en main, sin schedule ni variable GitHub; el interruptor del endpoint en Vercel controla el acceso. |
 | .github/workflows/aurora-ocr-oidc-checks.yml | Contratos JWT/API/PostgreSQL aislado y OCR nativo de PDF sintético, sin credenciales ni producción. |
 
 ## Límite de confianza
@@ -49,14 +49,26 @@ El nombre de la migración lo generó Supabase CLI 2.89.1 en el runner de compro
 
 1. Revisar y aprobar la PR y todos los checks. Aplicar la migración aditiva y desplegar el código mediante el proceso existente. Con los valores por defecto no hay worker activo.
 2. Comprobar los claims OIDC reales del workflow en main, registrando sólo valores no sensibles y resultado de validación, nunca el JWT. Si la configuración de subject difiere de los dos formatos documentados, revisar la confianza explícitamente; no relajarla a un prefijo.
-3. Establecer AURORA_LEGAL_OCR_OIDC_ENABLED=true en Vercel y la variable de repositorio de igual nombre para una ejecución manual controlada. Son interruptores, no secretos. El workflow no requiere SUPABASE_SERVICE_ROLE_KEY ni SUPABASE_URL en GitHub.
+3. La raíz de la ejecución prepara una aceptación manual y establece AURORA_LEGAL_OCR_OIDC_ENABLED=true en Vercel sólo durante la comprobación autorizada. No hace falta variable ni secreto de repositorio. El interruptor de Vercel permanece apagado hasta esa activación explícita; GitHub no recibe SUPABASE_SERVICE_ROLE_KEY ni SUPABASE_URL.
 4. Ejecutar manualmente limit=1 cuando haya un original oficial realmente pendiente. Verificar huella del original, texto/páginas, estado no_revisado, evento, diagnóstico y ausencia de duplicado ante reintento. Si la cola está vacía, documentar autenticación/cola vacía y mantener pendiente la aceptación de OCR real.
 5. Verificar fallo controlado, recuperación y revocación por interruptor, sin alterar datos RH ni originales reales. Usar un entorno aislado para provocar corrupción o interrupciones destructivas.
 6. Sólo después de la aceptación, decidir la sustitución del workflow anterior y agregar la programación diaria. Este cambio no agrega schedule ni elimina el workflow existente.
 
-Para detener acceso, desactivar primero el interruptor de Vercel. Desactivar también la variable del repositorio impide nuevas ejecuciones del workflow. Las URLs de lectura ya emitidas expiran en cinco minutos; nunca dan acceso a escrituras ni a RH. La lease restante vence o se cierra mediante el coordinador.
+Para detener acceso, desactivar el interruptor de Vercel. El workflow sólo se dispara manualmente en main; no tiene schedule. Las URLs de lectura ya emitidas expiran en cinco minutos; nunca dan acceso a escrituras ni a RH. La lease restante vence o se cierra mediante el coordinador.
 
 Los documentos de salida demasiado grandes para el límite del endpoint (3.75 MB en JSON de entrada) quedan pendientes/registrados y, tras tres fallos, bloqueados para revisión. No se truncan. La extracción no acredita vigencia ni reforma jurídica y no completa fechas jurídicas por inferencia.
+
+## Evidencia de aceptación manual
+
+El workflow reutiliza el verificador exacto del endpoint para comprobar firma y claims antes de emitir únicamente issuer, audience, subject, repositorio y sus IDs, ref, workflow, evento y ejecución. Puede registrar duración exp-iat y edad en segundos. No registra JWT, JTI, tokens, cookies, cuerpos upstream ni URLs firmadas. La verificación local del token no se confunde con autenticación aceptada por Aurora.
+
+Una petición POST anónima debe devolver 401/unauthorized para continuar. Un 503/worker_disabled queda documentado como interruptor apagado y detiene el worker. Redirecciones, otro 401 u otra respuesta no acreditan la protección de Aurora. El script no sigue redirecciones ni envía cookies o autorización en esa prueba.
+
+Al finalizar, una lista explícita de campos conserva sólo el resumen y referencias documentales permitidas del JSON del worker. Esa versión sanitizada se escribe al log con prefijo AURORA_OCR_ACCEPTANCE y se guarda como acceptance-*.json. El reporte original del worker no se publica como artifact. Una cola con cero documentos mantiene ocr_original_verified=false y operational_acceptance=false.
+
+El agente raíz hará el workflow_dispatch manual mediante un bootstrap puntual con GITHUB_TOKEN y actions:write, y comprobará después autenticación y cola. El bootstrap no forma parte de este cambio, no crea acceso temporal compartido ni agrega secretos. La aceptación de un PDF oficial real y la programación diaria continúan pendientes hasta reunir evidencia suficiente.
+
+CI ejecuta únicamente fixtures sintéticos de claims firmados, respuestas HTTP simuladas y sanitización; no ejecuta los modos claims/anonymous/report contra producción.
 
 ## Fuentes primarias
 

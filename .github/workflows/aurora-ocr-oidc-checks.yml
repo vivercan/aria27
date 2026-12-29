@@ -35,6 +35,8 @@ jobs:
       - name: Install native tools for synthetic scanned-PDF fixture
         run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-spa fonts-dejavu-core
       - run: npx --no-install vitest run tests/aurora-legal-ocr-identity.test.ts tests/aurora-legal-ocr-worker.test.ts tests/aurora-legal-ocr-route.test.ts
+      - name: Acceptance evidence contracts without production calls
+        run: node --test scripts/legal-load/test-ocr-oidc-acceptance.mjs
       - run: node scripts/legal-load/test-ocr-oidc-database.mjs
       - name: Native OCR and transport contracts with synthetic fixtures
         env:
