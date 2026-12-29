@@ -96,6 +96,37 @@ describe("RH API authentication, isolation and actor ownership", () => {
     expect(mocks.filters).toContainEqual(["aurora_candidates", "updated_at", body.updated_at]);
     expect(mocks.writes[0]).toEqual(["aurora_candidates", "update", expect.objectContaining({ workspace_id: workspace, updated_by: "synthetic@example.invalid" })]);
   });
+  it("uses the Mexico day and exactly seven calendar days for attention at midnight", async () => {
+    vi.useFakeTimers();
+    try {
+      mocks.rpcData = [];
+      for (const [instant, today, until] of [
+        ["2026-12-28T05:59:59Z", "2026-12-27", "2027-01-03"],
+        ["2026-12-28T06:00:00Z", "2026-12-28", "2027-01-04"],
+      ]) {
+        vi.setSystemTime(new Date(instant));
+        const response = await getOperations(req("operations"));
+        expect(response.status).toBe(200);
+        expect(await response.json()).toMatchObject({ today, until, items: [] });
+        expect(mocks.rpc).toHaveBeenLastCalledWith("aurora_operations_attention", { p_workspace: workspace, p_today: today, p_until: until }, { count: "exact" });
+      }
+    } finally { vi.useRealTimers(); }
+  });
+  it("validates a vacancy assignee before saving and returns its persisted responsibility", async () => {
+    const body = { action: "vacancy", id, updated_at: "2026-12-27T12:00:00Z", values: { assigned_account_id: mocks.account, document_checklist: ["CV", "Autorización"] } };
+    expect((await saveOperation(req("operations", "POST", body))).status).toBe(400);
+    expect(mocks.writes).toEqual([]);
+    expect(mocks.filters).toContainEqual(["aurora_accounts", "workspace_id", workspace]);
+    expect(mocks.filters).toContainEqual(["aurora_accounts", "active", true]);
+    mocks.rows.aurora_accounts = { id: mocks.account };
+    mocks.rows.aurora_vacancies = { id, ...body.values, updated_at: "2026-12-27T12:01:00Z" };
+    const saved = await saveOperation(req("operations", "POST", body));
+    expect(saved.status).toBe(200);
+    expect(await saved.json()).toMatchObject({ item: { id, ...body.values } });
+    expect(mocks.writes).toEqual([["aurora_vacancies", "update", expect.objectContaining({ ...body.values, workspace_id: workspace, updated_by: "synthetic@example.invalid" })]]);
+    expect(mocks.filters).toContainEqual(["aurora_vacancies", "workspace_id", workspace]);
+    expect(mocks.filters).toContainEqual(["aurora_vacancies", "updated_at", body.updated_at]);
+  });
   it("retrieves uncertain write status only within the session company", async () => {
     mocks.rows.aurora_people = { id, full_name: "Synthetic" };
     const response = await getRecord(req("people?id=" + id), { params: Promise.resolve({ resource: "people" }) });

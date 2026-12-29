@@ -27,7 +27,7 @@ jobs:
         run: |
           python3 -m unittest discover -s scripts/aurora -p 'test_smoke*.py' -v
           npm run typecheck
-          AURORA_E2E_MODE=fixture npx playwright test --list
+          AURORA_E2E_MODE=fixture npx playwright test --list --reporter=list
       - name: Install browser
         run: npx playwright install --with-deps chromium
       - name: Prepare ephemeral sessions (operator provisions only public hashes)
@@ -68,7 +68,9 @@ jobs:
           AURORA_E2E_MODE: qa
           AURORA_E2E_URL: https://aurora.jjcrm27.com/aurora-rh
           AURORA_E2E_SESSION_FILE: ${{ runner.temp }}/aurora-qa/ui.json
-        run: npm run test:ui
+        run: |
+          python3 scripts/aurora/temporary-session-qa.py ui-start --private-dir "$RUNNER_TEMP/aurora-qa"
+          npm run test:ui
       - name: Revoke every temporary session and verify rejection
         if: always() && steps.prepare.outcome == 'success'
         id: close
@@ -77,6 +79,8 @@ jobs:
       - name: Select and check evidence for credentials
         if: always() && steps.prepare.outcome == 'success'
         id: export
+        env:
+          AURORA_UI_STEP_OUTCOME: ${{ steps.ui.outcome }}
         run: python3 scripts/aurora/temporary-session-qa.py artifact --private-dir "$RUNNER_TEMP/aurora-qa"
       - name: Remove runner-owned secret configuration
         if: always()
@@ -85,7 +89,7 @@ jobs:
           import os
           from pathlib import Path
           folder = Path(os.environ["RUNNER_TEMP"]) / "aurora-qa"
-          for name in ("rh.json", "legal.json", "ui.json", "manifest.json", "readiness-private.json"):
+          for name in ("rh.json", "legal.json", "ui.json", "manifest.json", "readiness-private.json", "ui-start.json"):
               (folder / name).unlink(missing_ok=True)
           PY
       - name: Sanitized evidence only (no traces, HTTP bodies, cookies, configuration or originals)
@@ -98,4 +102,6 @@ jobs:
           retention-days: 14
       - name: Evaluate real failures and keep missing evidence explicit
         if: always() && steps.prepare.outcome == 'success'
+        env:
+          AURORA_UI_STEP_OUTCOME: ${{ steps.ui.outcome }}
         run: python3 scripts/aurora/temporary-session-qa.py assess --private-dir "$RUNNER_TEMP/aurora-qa"

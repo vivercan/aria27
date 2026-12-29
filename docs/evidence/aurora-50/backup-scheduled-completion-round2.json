@@ -1,0 +1,48 @@
+{
+  "run_id": "bf9ad384-6512-4779-8fee-c404cb91d374",
+  "started_at": "2026-12-29T00:07:49Z",
+  "completed_at": "2026-12-29T04:44:00.036Z",
+  "status": "complete",
+  "items_verified": 690,
+  "items_total": 690,
+  "tables": 54,
+  "files": 395,
+  "table_chunks": 294,
+  "schema_items": 1,
+  "errors": 0,
+  "retries": 0,
+  "coverage_errors": 0,
+  "missing_or_size_mismatch": 0,
+  "expected_original_hashes_compared": 392,
+  "expected_original_hash_mismatches": 0,
+  "verified_file_hashes": 395,
+  "altered_or_missing_original_versions": 0,
+  "staging_payloads_remaining": 0,
+  "daily_cuts": 1,
+  "progress": [
+    375,
+    435,
+    492,
+    552,
+    612,
+    672,
+    690
+  ],
+  "workers_after_deployment": 11,
+  "manifest": {
+    "private_bucket": "backups",
+    "bytes": 363750,
+    "sha256": "3fc3577073d1d88ae349984ea931e16d57bcd3593d630cfa95b3c977dc12dd74"
+  },
+  "verification_scope": "Published worker performed original/copy byte reads and hash verification. Independent read-only inspection verified database checkpoints, expected hashes, storage presence, sizes and unchanged source versions.",
+  "restore_of_this_cut": false,
+  "new_tables_after_cut": [
+    "legal_document_families",
+    "legal_document_family_sources",
+    "legal_ocr_attempts",
+    "legal_ocr_requests"
+  ],
+  "new_tables_scope": "Dynamic legal_* inventory, service permissions and isolated backup/restoration tests verified inclusion. The next normal daily cut must verify their first real copy; this earlier snapshot does not contain them.",
+  "monitor_active": false,
+  "manual_backup_invocations": 0
+}

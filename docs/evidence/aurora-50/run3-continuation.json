@@ -1,0 +1,17 @@
+{
+  "run_id": 52452457667,
+  "job_id": 162261634535,
+  "branch": "codex/aurora-50-run3-20261228",
+  "execution_commit": "7b09bd82ba28bd11772a2e163e519dd5c774ea7c",
+  "production_commit": "c4a10f7d25d5a56034b405a655970cd4be8b0e25",
+  "deployment_id": "dpl_HZJcLY62WtSezF7MtvyY6FK9kT9H",
+  "production_ready_alias_verified": true,
+  "provisioned_at": "2026-12-29T04:58:20.136773+00:00",
+  "expires_at": "2026-12-29T05:27:33.314622+00:00",
+  "accounts": 4,
+  "sessions": 12,
+  "workspaces": 2,
+  "raw_tokens_recorded": false,
+  "retirement_required": true,
+  "result": "in_progress"
+}

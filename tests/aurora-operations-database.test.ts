@@ -57,6 +57,51 @@ describe("Actual additive RH migration in isolated PostgreSQL", () => {
     const items = (await db.query<{ kind: string; record_id: string }>(`select * from aurora_operations_attention('${wa}','2026-12-27','2027-01-03')`)).rows;
     expect(items.some(i => i.record_id === ca)).toBe(true); expect(items.some(i => i.record_id === cb || i.record_id === da)).toBe(false); expect(items.some(i => i.kind === "agenda")).toBe(true);
   });
+  it("keeps seven-day attention boundaries in Mexico time, including year rollover", async () => {
+    const prefix = "51000000-0000-4000-8000-";
+    const key = (n: number) => prefix + String(n).padStart(12, "0");
+    await db.exec("begin");
+    try {
+      for (const [n, due] of [[1, "2026-12-26"], [2, "2026-12-27"], [3, "2027-01-03"], [4, "2027-01-04"], [5, null]] as const) {
+        await db.query("insert into aurora_candidates(id,workspace_id,full_name,follow_up_on,created_by,updated_by) values($1,$2,$3,$4,'qa','qa')", [key(n), wa, "Synthetic boundary " + n, due]);
+      }
+      for (const [n, instant] of [[6, "2026-12-27T05:59:59Z"], [7, "2026-12-27T06:00:00Z"], [8, "2027-01-04T05:59:59Z"], [9, "2027-01-04T06:00:00Z"]] as const) {
+        await db.query("insert into aurora_agenda(id,workspace_id,title,kind,starts_at,created_by,updated_by) values($1,$2,$3,'entrevista',$4,'qa','qa')", [key(n), wa, "Synthetic midnight " + n, instant]);
+      }
+      const rows = (await db.query<{ record_id: string; date: string; overdue: boolean }>("select * from aurora_operations_attention($1,'2026-12-27','2027-01-03')", [wa])).rows.filter(row => row.record_id.startsWith(prefix));
+      expect(rows.map(row => row.record_id).sort()).toEqual([1, 2, 3, 6, 7, 8].map(key).sort());
+      const byId = new Map(rows.map(row => [row.record_id, row]));
+      expect(byId.get(key(1))).toMatchObject({ date: "2026-12-26", overdue: true });
+      expect(byId.get(key(2))).toMatchObject({ date: "2026-12-27", overdue: false });
+      expect(byId.get(key(3))).toMatchObject({ date: "2027-01-03", overdue: false });
+      expect(byId.get(key(6))).toMatchObject({ date: "2026-12-26", overdue: true });
+      expect(byId.get(key(7))).toMatchObject({ date: "2026-12-27", overdue: false });
+      expect(byId.get(key(8))).toMatchObject({ date: "2027-01-03", overdue: false });
+      expect((await db.query<{ record_id: string }>("select * from aurora_operations_attention($1,'2026-12-27','2027-01-03')", [wb])).rows.some(row => row.record_id.startsWith(prefix))).toBe(false);
+    } finally { await db.exec("rollback"); }
+  });
+  it("persists a same-company vacancy assignee and rejects a foreign account without changing it", async () => {
+    const vacancy = "52000000-0000-4000-8000-000000000001";
+    await db.query("insert into aurora_vacancies(id,workspace_id,title,created_by,updated_by) values($1,$2,'Synthetic assignment','qa','qa')", [vacancy, wa]);
+    await db.query("update aurora_vacancies set assigned_account_id=$1,document_checklist='[\"CV\",\"Autorización\"]' where id=$2", [aa, vacancy]);
+    await expect(db.query("update aurora_vacancies set assigned_account_id=$1 where id=$2", [ab, vacancy])).rejects.toMatchObject({ code: "23503" });
+    expect((await db.query("select assigned_account_id,document_checklist from aurora_vacancies where id=$1 and workspace_id=$2", [vacancy, wa])).rows).toEqual([{ assigned_account_id: aa, document_checklist: ["CV", "Autorización"] }]);
+  });
+  it("distinguishes current expired, upcoming and undated originals without inventing dates", async () => {
+    const prefix = "53000000-0000-4000-8000-";
+    const key = (n: number) => prefix + String(n).padStart(12, "0");
+    await db.exec("begin");
+    try {
+      for (const [n, expires] of [[1, "2026-12-26"], [2, "2027-01-03"], [3, null], [4, "2027-01-04"]] as const) {
+        await db.query("insert into aurora_documents(id,workspace_id,candidate_id,name,storage_path,mime_type,size_bytes,expires_on,created_by,updated_by) values($1,$2,$3,$4,$5,'text/plain',1,$6,'qa','qa')", [key(n), wa, ca, "Synthetic expiry " + n, "documents/" + wa + "/" + key(n) + ".txt", expires]);
+      }
+      const rows = (await db.query<{ record_id: string; date: string; overdue: boolean }>("select * from aurora_operations_attention($1,'2026-12-27','2027-01-03')", [wa])).rows.filter(row => row.record_id.startsWith(prefix));
+      expect(rows.map(row => ({ id: row.record_id, date: row.date, overdue: row.overdue }))).toEqual([
+        { id: key(1), date: "2026-12-26", overdue: true }, { id: key(2), date: "2027-01-03", overdue: false },
+      ]);
+      expect((await db.query("select expires_on from aurora_documents where id=$1", [key(3)])).rows).toEqual([{ expires_on: null }]);
+    } finally { await db.exec("rollback"); }
+  });
   it("exposes neither tables nor RPCs to public browser roles", async () => {
     expect((await db.query<{ relrowsecurity: boolean }>("select relrowsecurity from pg_class where relname in ('aurora_agenda','aurora_drafts')")).rows.every(r => r.relrowsecurity)).toBe(true);
     const result = await db.query<{ table_access: boolean; rpc_access: boolean }>("select has_table_privilege('authenticated','aurora_drafts','select') table_access,has_function_privilege('anon','aurora_operations_attention(uuid,date,date)','execute') rpc_access");
