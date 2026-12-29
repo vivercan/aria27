@@ -44,11 +44,16 @@ export async function installAuroraFixture(page:Page,baseUrl:string,options:Auro
    if(method==="POST"){
     const input=body(),values=input.values as Row,id=String(input.id);const table=input.action==="agenda"?"agenda":input.action==="candidate"?"candidates":"vacancies";
     const previous=tables[table].find(r=>r.id===id);if(previous&&previous.updated_at!==input.updated_at)return reply(route,{error:"El registro cambió"},409);
-    const row={...previous,...values,id,created_at:previous?.created_at||now(),updated_at:now()};tables[table]=[row,...tables[table].filter(r=>r.id!==id)];return reply(route,{item:row},previous?200:201);
+    const stage=table==="candidates"?{stage_entered_at:previous&&previous.stage===values.stage?previous.stage_entered_at:now()}:{};
+    const row={...previous,...values,...stage,id,created_at:previous?.created_at||now(),updated_at:now()};tables[table]=[row,...tables[table].filter(r=>r.id!==id)];return reply(route,{item:row},previous?200:201);
    }
    const mode=url.searchParams.get("mode");if(mode==="lookups")return reply(route,{accounts:[{id:fixtureIds.account,name:"QA sintético",role:"admin"}],vacancies:tables.vacancies,truncated:false});
    if(mode==="agenda")return reply(route,{items:tables.agenda,total:tables.agenda.length,next:null});
-   return reply(route,{today:today(),until:today(),items:[],total:0,truncated:false});
+   // This fixture models only synthetic candidate follow-up. Real date/isolation
+   // semantics are exercised separately against the actual PostgreSQL function.
+   const day=today(),end=new Date(day+"T12:00:00Z");end.setUTCDate(end.getUTCDate()+7);const until=end.toISOString().slice(0,10);
+   const items=tables.candidates.filter(row=>row.follow_up_on&&String(row.follow_up_on)<=until&&!["archivado","contratado"].includes(String(row.stage))).map(row=>({id:"candidate:"+row.id,kind:"candidate",record_id:row.id,title:row.full_name,date:row.follow_up_on,overdue:String(row.follow_up_on)<day})).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+   return reply(route,{today:day,until,items,total:items.length,truncated:false});
   }
   if(path==="drafts"){
    if(method==="GET")return reply(route,{item:drafts.get(`${url.searchParams.get("resource")}:${url.searchParams.get("record_id")||"new"}`)||null});
@@ -119,7 +124,8 @@ export async function installAuroraFixture(page:Page,baseUrl:string,options:Auro
    if(method==="POST"||method==="PATCH"){
     const input=body(),values=method==="PATCH"?input.values as Row:input,recordId=id||req.headers()["x-aurora-request-id"]||randomUUID(),previous=tables[resource].find(r=>r.id===recordId);
     if(method==="PATCH"&&previous?.updated_at!==input.updated_at)return reply(route,{error:"El registro cambió"},409);
-    const row={...previous,...values,id:recordId,created_at:previous?.created_at||now(),updated_at:now()};tables[resource]=[row,...tables[resource].filter(r=>r.id!==recordId)];
+    const stage=resource==="candidates"?{stage_entered_at:previous&&previous.stage===values.stage?previous.stage_entered_at:now()}:{};
+    const row={...previous,...values,...stage,id:recordId,created_at:previous?.created_at||now(),updated_at:now()};tables[resource]=[row,...tables[resource].filter(r=>r.id!==recordId)];
     if(options.dropFirstCandidateSaveResponse&&resource==="candidates"&&method==="POST"&&!faults.candidateSaveResponsesDropped){
      // The synthetic server has committed the row; only the response is lost.
      // This route is installed exclusively on explicit local HTTP loopback fixtures.
