@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "application": "https://aurora.jjcrm27.com/aurora-rh",
+  "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
+  "deployment_id": "dpl_Qj2T1r3P6VLJ2VAYKB74HG84p51Y",
+  "status": "authentication_and_empty_queue_verified",
+  "operational_acceptance": false,
+  "ocr_original_verified": false,
+  "observed_at": "2026-12-29T04:26:47.698433+00:00",
+  "disabled_boundary": {
+    "run_id": 52446423773,
+    "http_status": 503,
+    "error": "worker_disabled"
+  },
+  "anonymous_boundary": {
+    "http_status": 401,
+    "error": "unauthorized"
+  },
+  "busy_run": {
+    "run_id": 52448218435,
+    "request": {
+      "result": {
+        "reason": "busy",
+        "run_id": "0ffd52da-1e54-4115-bbc5-cdaf44914be5",
+        "claimed": false
+      },
+      "command": "begin",
+      "run_key": "github-ocr-52448218435-1",
+      "created_at": "2026-12-29T04:23:33.87687+00:00"
+    },
+    "digital_finished_at": "2026-12-29T04:23:42.902291+00:00"
+  },
+  "accepted_run": {
+    "github_run_id": 52448580221,
+    "claims_and_worker": [
+      {
+        "format": "aurora-ocr-acceptance-v1",
+        "check": "github_identity",
+        "operational_acceptance": false,
+        "ocr_original_verified": false,
+        "status": "verified",
+        "claims": {
+          "iss": "https://token.actions.githubusercontent.com",
+          "aud": "https://aurora.jjcrm27.com/api/aurora/legal/ocr-worker",
+          "sub": "repo:vivercan/aria27:ref:refs/heads/main",
+          "repository": "vivercan/aria27",
+          "repository_id": "1112107232",
+          "repository_owner": "vivercan",
+          "repository_owner_id": "223209888",
+          "ref": "refs/heads/main",
+          "ref_type": "branch",
+          "workflow_ref": "vivercan/aria27/.github/workflows/aurora-legal-ocr-oidc.yml@refs/heads/main",
+          "event_name": "workflow_dispatch",
+          "run_id": "52448580221",
+          "run_attempt": "1"
+        },
+        "lifetime_seconds": 300,
+        "age_seconds": 0,
+        "server_authentication_proven": false
+      },
+      {
+        "format": "aurora-ocr-acceptance-v1",
+        "check": "anonymous",
+        "operational_acceptance": false,
+        "ocr_original_verified": false,
+        "status": "authentication_required",
+        "http_status": 401,
+        "anonymous_denied": true,
+        "passed": true
+      },
+      {
+        "format": "aurora-ocr-acceptance-v1",
+        "check": "worker",
+        "operational_acceptance": false,
+        "ocr_original_verified": false,
+        "status": "finished",
+        "worker_report_present": true,
+        "run_id": "c9db91eb-c62e-4ed7-b770-d544f0511396",
+        "summary": {
+          "imported": 0,
+          "unchanged": 0,
+          "retry": 0,
+          "blocked": 0,
+          "processed": 0,
+          "worker_failed": false,
+          "runtime": "github-oidc-ocr",
+          "advanced_ocr_scheduled": false
+        },
+        "results": [],
+        "queue_observation": "empty"
+      }
+    ],
+    "database": {
+      "run": {
+        "id": "c9db91eb-c62e-4ed7-b770-d544f0511396",
+        "status": "success",
+        "run_key": "github-ocr-52448580221-1",
+        "summary": {
+          "retry": 0,
+          "blocked": 0,
+          "runtime": "github-oidc-ocr",
+          "imported": 0,
+          "processed": 0,
+          "unchanged": 0,
+          "worker_failed": false,
+          "advanced_ocr_scheduled": false
+        },
+        "trigger": "manual",
+        "error_code": null,
+        "started_at": "2026-12-29T04:26:14.154481+00:00",
+        "finished_at": "2026-12-29T04:26:14.488202+00:00",
+        "heartbeat_at": "2026-12-29T04:26:14.488202+00:00"
+      },
+      "sources": 239,
+      "requests": [
+        {
+          "result": {
+            "run_id": "c9db91eb-c62e-4ed7-b770-d544f0511396",
+            "claimed": true
+          },
+          "command": "begin",
+          "run_key": "github-ocr-52448580221-1",
+          "created_at": "2026-12-29T04:26:14.154481+00:00"
+        },
+        {
+          "result": {
+            "run_id": "c9db91eb-c62e-4ed7-b770-d544f0511396",
+            "source": null
+          },
+          "command": "next",
+          "run_key": "github-ocr-52448580221-1",
+          "created_at": "2026-12-29T04:26:14.310782+00:00"
+        },
+        {
+          "result": {
+            "run_id": "c9db91eb-c62e-4ed7-b770-d544f0511396",
+            "summary": {
+              "retry": 0,
+              "blocked": 0,
+              "runtime": "github-oidc-ocr",
+              "imported": 0,
+              "processed": 0,
+              "unchanged": 0,
+              "worker_failed": false,
+              "advanced_ocr_scheduled": false
+            },
+            "finished": true
+          },
+          "command": "finish",
+          "run_key": "github-ocr-52448580221-1",
+          "created_at": "2026-12-29T04:26:14.488202+00:00"
+        }
+      ],
+      "documents": 203,
+      "observed_at": "2026-12-29T04:26:47.698433+00:00",
+      "eligible_ocr_sources": 0
+    }
+  },
+  "dispatch_helpers_retired": {
+    "sha": "e20cdcdad8c83b030b86284f6ed28aa1fe277b2a",
+    "tree": "fdb40911994296dfa9696b0bcebea6a105c23e9b",
+    "success": true
+  },
+  "production_service_credentials_in_github": false,
+  "new_schedule": false,
+  "dependency": "Una fuente oficial elegible con original archivado y extracción OCR realmente pendiente; no se alteraron estados ni originales para fabricar una prueba.",
+  "artifacts": [
+    {
+      "id": 18113852430,
+      "name": "aurora-ocr-oidc-52448218435",
+      "size_in_bytes": 1168,
+      "url": "https://api.github.com/repos/vivercan/aria27/actions/artifacts/18113852430",
+      "archive_download_url": "https://api.github.com/repos/vivercan/aria27/actions/artifacts/18113852430/zip",
+      "expired": false,
+      "created_at": "2026-12-29T04:23:35Z",
+      "expires_at": "2027-01-12T04:23:34Z",
+      "updated_at": "2026-12-29T04:23:35Z",
+      "digest": "sha256:6de9c0f76527a43039de9f67447ca00410d374f366c7ede57824d6de55c9f4e2",
+      "workflow_run": {
+        "id": 52448218435,
+        "repository_id": 1112107232,
+        "head_repository_id": 1112107232,
+        "head_branch": "main",
+        "head_sha": "30162ff90b457994adb8ddd438005bdaf5ab495b"
+      }
+    },
+    {
+      "id": 18112894626,
+      "name": "aurora-ocr-oidc-52448580221",
+      "size_in_bytes": 1280,
+      "url": "https://api.github.com/repos/vivercan/aria27/actions/artifacts/18112894626",
+      "archive_download_url": "https://api.github.com/repos/vivercan/aria27/actions/artifacts/18112894626/zip",
+      "expired": false,
+      "created_at": "2026-12-29T04:26:15Z",
+      "expires_at": "2027-01-12T04:26:14Z",
+      "updated_at": "2026-12-29T04:26:15Z",
+      "digest": "sha256:e7850a88ab0cd1458d40c399034f46ebc2d523dd15bd46c0c45afc7445942143",
+      "workflow_run": {
+        "id": 52448580221,
+        "repository_id": 1112107232,
+        "head_repository_id": 1112107232,
+        "head_branch": "main",
+        "head_sha": "30162ff90b457994adb8ddd438005bdaf5ab495b"
+      }
+    }
+  ]
+}

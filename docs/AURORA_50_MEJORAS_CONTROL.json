@@ -7,8 +7,8 @@
     "articles": 14533,
     "ocr_pending_meaning": "30 documentos con OCR aplicado y texto archivado, pendientes de revisión humana de calidad; no 30 archivos sin extraer."
   },
-  "as_of": "2026-12-27 America/Mexico_City",
-  "production_baseline_commit": "8e770b7a94f65470df61813b362b38f653589da9",
+  "as_of": "2026-12-29T04:26:47.698433+00:00",
+  "production_baseline_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
   "items": [
     {
       "id": 1,
@@ -26,7 +26,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "62 ejecuciones programadas registradas; frecuencia de 20 minutos para revisar fuentes vencidas a 24 horas. Máximo observado: 16.98 segundos por lote."
       },
@@ -51,7 +51,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Índice oficial real descubrió nueve PDF en la ejecución inicial. El cron volvió a consultar índices; no se observaron PDF nuevos en esas consultas."
       },
@@ -65,6 +65,7 @@
       "initial": "197 originales conservados mediante cargas previas.",
       "change": "Archivo privado por SHA256, extracción digital, versiones inmutables, diagnóstico OCR y procedencia; primera ejecución añadió dos documentos.",
       "tests": [
+        "Cuatro originales incorporados por cron, sin duplicados. OIDC real autenticado: una ejecución respetó lease ocupada y otra completó cola vacía; 0 originales elegibles para OCR. Programación diaria OCR en preparación; extracción real de un nuevo escaneado aún no comprobada.",
         "Seis incorporaciones reales: dos iniciales y cuatro programadas. Original, texto y diagnóstico conservados; cero duplicados. OCR avanzado programado sigue pendiente.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -74,12 +75,12 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Seis incorporaciones reales: dos iniciales y cuatro programadas. Original, texto y diagnóstico conservados; cero duplicados. OCR avanzado programado sigue pendiente."
       },
       "dependencies": [
-        "OCR avanzado programado en GitHub requiere secretos; cron Vercel conserva originales escaneados como OCR pendiente."
+        "Probar OCR avanzado de un original oficial realmente pendiente; cola elegible actual vacía. Programación diaria en preparación, sin dependencia de secretos GitHub."
       ],
       "next_step": "Seis incorporaciones reales: dos iniciales y cuatro programadas. Original, texto y diagnóstico conservados; cero duplicados. OCR avanzado programado sigue pendiente."
     },
@@ -99,7 +100,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Once reintentos programados, límite/backoff registrados y recuperación HTTP observada; documento con identidad incorrecta quedó bloqueado, sin importación."
       },
@@ -122,7 +123,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Resumen diario concuerda con los eventos: dos incorporaciones iniciales y cuatro programadas; consultas sin cambio se distinguen."
       },
@@ -145,7 +146,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Consulta, archivo e incorporación se conservan en fechas distintas; cuarenta consultas sin cambio no se contabilizan como originales nuevos."
       },
@@ -159,16 +160,17 @@
       "initial": "Sin tablero unificado de fuentes y extracción.",
       "change": "Tablero con fuentes pendientes, caídas, atrasadas y pendientes de extracción.",
       "tests": [
+        "API real distingue 0 extracciones pendientes de 22 revisiones técnicas; filtros del tablero comprobados en la prueba 52440591703.",
         "Tablero publicado. Se corrige en PR184 la confusión entre cero extracciones pendientes y 22 revisiones técnicas.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
-      "status": "en curso",
+      "status": "terminada",
       "evidence": {
         "code_prepared": true,
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Tablero publicado. Se corrige en PR184 la confusión entre cero extracciones pendientes y 22 revisiones técnicas."
       },
@@ -182,6 +184,7 @@
       "initial": "Versiones conservadas por huella; sin agrupación visible.",
       "change": "Agrupación por URL de fuente y lista de huellas/fechas; no implica reforma.",
       "tests": [
+        "Dos originales reales de Hidalgo agrupados en producción con procedencia y huellas conservadas. Migración aplicada; aceptación API/UI RUN2 en curso.",
         "Familias por fuente disponibles. No hay todavía un par real de versiones conservadas de una misma URL.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -191,7 +194,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Familias por fuente disponibles. No hay todavía un par real de versiones conservadas de una misma URL."
       },
@@ -205,22 +208,21 @@
       "initial": "Sin comparación visible de versiones.",
       "change": "Comparación literal paginada por fragmentos de versiones de una misma fuente.",
       "tests": [
+        "Comparador literal publicado para el par real de Hidalgo entre URLs distintas. RUN2 comprobará fragmentos y navegación; no certifica una reforma ni vigencia jurídica.",
         "Comparación aislada aprobada y rechazos de versiones no comparables comprobados en producción. Falta un par real de la misma fuente.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
-      "status": "bloqueada",
+      "status": "en curso",
       "evidence": {
         "code_prepared": true,
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Comparación aislada aprobada y rechazos de versiones no comparables comprobados en producción. Falta un par real de la misma fuente."
       },
-      "dependencies": [
-        "No hay dos versiones archivadas de una misma URL en el corte actual; comparación real pendiente. Prueba sintética disponible."
-      ],
+      "dependencies": [],
       "next_step": "Comparación aislada aprobada y rechazos de versiones no comparables comprobados en producción. Falta un par real de la misma fuente."
     },
     {
@@ -239,7 +241,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Asignación real por empresa aprobada; viewer 403, responsable ajeno 409 y revisión obsoleta 409; original oficial conservado."
       },
@@ -262,7 +264,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "203 documentos y 7,816 páginas diagnosticados; los 30 OCR iniciales tienen texto y diagnóstico."
       },
@@ -285,7 +287,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "En los 30 OCR: 1,386 páginas revisadas técnicamente y 85 señaladas; navegación y texto por página comprobados por API."
       },
@@ -308,7 +310,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "28 documentos tienen texto de búsqueda depurado; cero discrepancias entre hash diagnóstico y original."
       },
@@ -331,7 +333,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Cuatro campos completados con evidencia literal: tres fechas de publicación y una de última reforma. Fechas sin fuente siguen desconocidas."
       },
@@ -356,7 +358,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "API devuelve exactamente 32 entidades con conteos distintos de originales y fuentes registradas."
       },
@@ -379,7 +381,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Combinación institución/tipo/entidad probada contra catálogo real."
       },
@@ -402,7 +404,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Orden por publicación e incorporación probado con fechas conocidas; datos ausentes no inventados."
       },
@@ -425,7 +427,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Búsquedas PTU y LFT vacaciones comprobadas contra documentos reales."
       },
@@ -448,7 +450,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Resultados reales incluyen fragmentos con coincidencias, acotados y marcados."
       },
@@ -471,7 +473,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Marcadores reales y renderizado seguro probados en CI; comprobación visual autenticada completa pendiente."
       },
@@ -494,7 +496,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "PDF archivado de 42 páginas abierto en producción; página 1 y cambio a página 2 comprobados visualmente."
       },
@@ -517,7 +519,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "API de apartados y páginas publicada y comprobada; recorrido visual completo de manual sin artículos pendiente."
       },
@@ -540,7 +542,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Favoritos privados e idempotentes verificados con cuatro identidades; aislados de compañeros y otra empresa."
       },
@@ -563,7 +565,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Acceso por ID de artículo autenticado 200 y anónimo 401; enlace de navegación probado en CI, recorrido publicado pendiente."
       },
@@ -586,7 +588,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Manifiesto y dos originales reales verificados por hash, 469,893 bytes. Descarga ZIP desde navegador aún pendiente."
       },
@@ -600,6 +602,7 @@
       "initial": "Captura sin aviso de contactos repetidos.",
       "change": "Coincidencias de correo/teléfono normalizados dentro de la empresa, excluyendo el registro actual. Aviso al capturar o importar. No une personas.",
       "tests": [
+        "API real aprobada: duplicados por correo/teléfono normalizados sólo dentro de la empresa, sin fusión; aislamiento externo comprobado. Próxima ronda cierra interfaz.",
         "Datos sintéticos creados en dos empresas; comprobación completa de duplicados por API en repetición.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -609,7 +612,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Datos sintéticos creados en dos empresas; comprobación completa de duplicados por API en repetición."
       },
@@ -632,7 +635,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Cola de dos CV pasó CI en tres tamaños. La carga real fue interrumpida por fallo del navegador y se repetirá."
       },
@@ -655,7 +658,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Comparación original/campos pasó CI; comprobación publicada pendiente."
       },
@@ -669,6 +672,7 @@
       "initial": "Tabla filtrable de candidatos.",
       "change": "Tablero por etapa/vacante con movimientos manuales, revisión optimista y número de registros cargados visible.",
       "tests": [
+        "API de movimiento, responsable y conflicto 409 aprobada; el recorrido visual llegó al tablero pero falló por configuración inicial de empresa, ya corregida en PR190.",
         "Tablero publicado y visualizado con candidato sintético. Se repite aceptación completa de movimientos/filtros.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -678,7 +682,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Tablero publicado y visualizado con candidato sintético. Se repite aceptación completa de movimientos/filtros."
       },
@@ -692,6 +696,7 @@
       "initial": "Sin fecha observada de entrada en etapa.",
       "change": "Trigger registra entrada en altas/cambios futuros; muestra días naturales en México y próximo seguimiento.",
       "tests": [
+        "Etapa y seguimiento guardados en producción con datos sintéticos; límites y antigüedad cubiertos. Se repite interfaz tras PR190.",
         "Etapa, días y próximo seguimiento visibles en producción; se repiten cambios/límites con datos sintéticos.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -701,7 +706,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Etapa, días y próximo seguimiento visibles en producción; se repiten cambios/límites con datos sintéticos."
       },
@@ -715,6 +720,7 @@
       "initial": "Inicio sin lista de asuntos.",
       "change": "Lista compacta de hoy y vencidos; abre registros autorizados.",
       "tests": [
+        "API real de asuntos de hoy, próximos siete días y vencidos aprobada; se repite recorrido visual tras corregir configuración inicial.",
         "Inicio y avisos pasan CI; aceptación completa con backend publicado pendiente.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -724,7 +730,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Inicio y avisos pasan CI; aceptación completa con backend publicado pendiente."
       },
@@ -738,6 +744,7 @@
       "initial": "Fechas repartidas entre pantallas.",
       "change": "Atención reúne vencidos, hoy y próximos siete días de candidatos, casos, evaluaciones, documentos y agenda.",
       "tests": [
+        "Consulta real de próximos siete días aprobada con registros sintéticos; límites de fecha y zona horaria comprobados.",
         "Límites de siete días y zona horaria cubiertos por pruebas; aceptación publicada pendiente.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -747,7 +754,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Límites de siete días y zona horaria cubiertos por pruebas; aceptación publicada pendiente."
       },
@@ -761,6 +768,7 @@
       "initial": "Sin agenda interna.",
       "change": "Entrevistas, evaluaciones y seguimientos con inicio/final, estado y vínculos; horario de Ciudad de México y paginación.",
       "tests": [
+        "Agenda real: creación 201, repetición idempotente 200 y consulta aprobadas; recorrido visual será repetido tras PR190.",
         "Agenda publicada y recorrida con fixtures; aceptación real de altas y aislamiento pendiente.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -770,7 +778,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Agenda publicada y recorrida con fixtures; aceptación real de altas y aislamiento pendiente."
       },
@@ -784,6 +792,7 @@
       "initial": "Sin responsable por cuenta en candidato/vacante.",
       "change": "Asignación a cuentas activas de la misma empresa.",
       "tests": [
+        "Asignación real y movimientos aprobados; responsable ajeno rechazado y revisión obsoleta 409. Próxima ronda verifica la interfaz sin el error de configuración.",
         "Asignación a cuentas de empresa publicada; aceptación real de candidato/vacante pendiente.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -793,7 +802,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Asignación a cuentas de empresa publicada; aceptación real de candidato/vacante pendiente."
       },
@@ -807,6 +816,7 @@
       "initial": "Sin aviso interno de seguimiento vencido.",
       "change": "Atención etiqueta vencidos y se actualiza cada minuto mientras está abierta.",
       "tests": [
+        "Avisos internos de seguimiento vencido aparecen en la consulta real; no se enviaron mensajes externos.",
         "Avisos exclusivamente internos publicados; aceptación real de vencimientos pendiente.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -816,7 +826,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Avisos exclusivamente internos publicados; aceptación real de vencimientos pendiente."
       },
@@ -830,6 +840,7 @@
       "initial": "Sin lista estructurada por vacante.",
       "change": "Hasta 40 requisitos de documento, sin duplicados; presencia comparada con tipos de los archivos cargados del candidato.",
       "tests": [
+        "Requisitos de vacante y faltantes comprobados con expediente sintético mediante API publicada.",
         "Checklist publicado; pendiente repetir presencia/faltantes con originales sintéticos.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -839,7 +850,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Checklist publicado; pendiente repetir presencia/faltantes con originales sintéticos."
       },
@@ -853,6 +864,7 @@
       "initial": "Sin vencimiento de archivo.",
       "change": "Fecha por versión y aviso en Atención; se excluyen originales que ya tienen sucesor.",
       "tests": [
+        "Vencimientos de documentos y avisos aprobados en la API real con versiones sintéticas conservadas.",
         "Vencimientos por versión publicados; pendiente aceptación real completa.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -862,7 +874,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Vencimientos por versión publicados; pendiente aceptación real completa."
       },
@@ -876,6 +888,7 @@
       "initial": "Archivos independientes sin cadena.",
       "change": "Nueva versión conserva bytes, relación e historial lineal; originales descargables.",
       "tests": [
+        "Dos versiones reales de archivo sintético y descarga del histórico por viewer aprobadas; originales íntegros y reintento sin duplicado.",
         "Original sintético y repetición de subida comprobados; historial completo pendiente de repetir.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -885,7 +898,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Original sintético y repetición de subida comprobados; historial completo pendiente de repetir."
       },
@@ -899,6 +912,7 @@
       "initial": "Informe PDF/Word sin bytes originales.",
       "change": "ZIP de expediente de candidato y sus estudios: índice CSV, informe, originales y huellas. Hasta 50 archivos/32 MB; respuesta transmitida por bloques.",
       "tests": [
+        "Dos ZIP reales aprobados: informe, índice y hashes de originales; el mayor contiene 6,301,379 bytes y cinco originales verificados.",
         "ZIP transmitido por bloques publicado. Pendiente prueba completa real de informe, índice y todos los originales.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -908,7 +922,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "ZIP transmitido por bloques publicado. Pendiente prueba completa real de informe, índice y todos los originales."
       },
@@ -931,7 +945,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Vista previa paginada pasó CI con el mismo generador; comparación publicada de bytes pendiente."
       },
@@ -945,6 +959,7 @@
       "initial": "Capturas principales sólo en memoria.",
       "change": "Borradores privados en servidor de candidatos, vacantes, personas, casos, evaluaciones y jornadas; recuperación explícita y revisión optimista.",
       "tests": [
+        "Borrador real privado: recuperación 200, acceso de otra empresa 404, viewer 403 y conflicto obsoleto 409. PR187 corrige descarte interrumpido; 21 recorridos aislados aprobados. Falta repetir interfaz publicada.",
         "Privacidad de borradores comprobada, pero conflicto obsoleto dio 504. PR184 cambia a PT409 y limita espera; se repetirá aceptación HTTP.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -954,7 +969,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Privacidad de borradores comprobada, pero conflicto obsoleto dio 504. PR184 cambia a PT409 y limita espera; se repetirá aceptación HTTP."
       },
@@ -977,7 +992,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Guardas de salida publicadas y probadas con fixtures; repetición visual publicada pendiente."
       },
@@ -991,6 +1006,7 @@
       "initial": "UUID de reintento limitado a CV; subida podía eliminar bytes tras fallo ambiguo de base.",
       "change": "UUID en todas las altas principales, lectura de confirmación tras respuesta perdida, reintento de archivo por huella y conservación ante commit incierto. Borrador también relee su confirmación.",
       "tests": [
+        "Idempotencia real de candidato y archivo aprobada; pérdida de respuesta y recuperación sin segundo POST comprobadas sólo en el entorno aislado.",
         "Prueba CI pierde respuesta tras guardar y confirma por GET sin segundo POST; aceptación real idempotente parcial.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -1000,7 +1016,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Prueba CI pierde respuesta tras guardar y confirma por GET sin segundo POST; aceptación real idempotente parcial."
       },
@@ -1014,6 +1030,7 @@
       "initial": "Formularios y ventanas requerían verificación conjunta de teclado y foco.",
       "change": "Diálogos nativos, foco inicial/restaurado, etiquetas y guardas de salida; recorridos de teclado preparados.",
       "tests": [
+        "21 recorridos aislados aprobados. La ronda real detectó el error de configuración inicial ya corregido y publicado; se repite antes de cerrar la validación visual.",
         "Foco y retorno corregidos; 15 recorridos CI aprobados. Recorrido completo publicado en preparación.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -1023,7 +1040,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Foco y retorno corregidos; 15 recorridos CI aprobados. Recorrido completo publicado en preparación."
       },
@@ -1046,7 +1063,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "17 pantallas autenticadas verificadas en tres tamaños simulados con la app compilada y APIs sintéticas. No prueba de teléfono físico."
       },
@@ -1062,6 +1079,7 @@
       "initial": "Respaldo genérico existente sin cobertura actual de Aurora demostrada.",
       "change": "Respaldo lógico privado de tablas Aurora/legal y archivos aurora-rh/legal-raw; copia/relectura SHA, puntos durables, leases y reintentos con límite.",
       "tests": [
+        "Copia anterior 673/673 íntegra y restaurada. Corte programado actual: 345/690, 54 tablas y 395 archivos, sin errores a las 03:58 UTC del registro; cierre todavía pendiente.",
         "Copia real anterior 673/673 verificada; nuevo corte programado 255/690 al observarlo. Su cierre aún pendiente.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -1071,7 +1089,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Copia real anterior 673/673 verificada; nuevo corte programado 255/690 al observarlo. Su cierre aún pendiente."
       },
@@ -1096,7 +1114,7 @@
         "physical_device_verified": false,
         "report": "docs/evidence/aurora-50/restore-production-cut.json",
         "scope": "Restauración lógica real aislada: 53 tablas, 23,978 filas y 386 archivos; cero reemplazos de producción.",
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337"
       },
       "dependencies": [],
@@ -1118,7 +1136,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "5,000 documentos/50,000 artículos sintéticos; resultados idénticos, medianas menores. p95 LFT empeoró 194→361 ms; ZIP 10/32 MiB con hashes válidos."
       },
@@ -1132,6 +1150,7 @@
       "initial": "Sin recorridos completos de Aurora automatizados.",
       "change": "Cinco recorridos por tamaño de pantalla: todas las secciones, candidato/agenda, biblioteca/PDF, cola CV y respuesta perdida. La interrupción sólo se induce en fixture local; modo QA con cuentas sintéticas y alcance explícito.",
       "tests": [
+        "Runner real publicado. Primera ronda: RH32 aprobadas, biblioteca23 aprobadas y2 pendientes; interfaz12 fallos por configuración inicial y9 omisiones deliberadas. Sesiones y cuentas temporales retiradas; se repite tras PR190.",
         "15 recorridos automatizados CI aprobados. Aceptación real está en preparación; cuatro accesos anteriores retirados.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -1141,7 +1160,7 @@
         "published": true,
         "production_verified": false,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "15 recorridos automatizados CI aprobados. Aceptación real está en preparación; cuatro accesos anteriores retirados."
       },
@@ -1164,7 +1183,7 @@
         "published": true,
         "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "f49804dd25021e081835965ed59234023ba317e4",
+        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
         "scope": "Panel real mostró SHA publicado, biblioteca y respaldo/restauración. Conteos de ejecución contrastados con base."
       },
@@ -1195,8 +1214,18 @@
     "technical_quality_pending": 22,
     "scheduled_refresh_runs": 62,
     "scheduled_imports": 4,
-    "qa_previous_active_accounts": 0
+    "qa_previous_active_accounts": 0,
+    "ocr_oidc": {
+      "authentication_verified": true,
+      "anonymous_denied": true,
+      "busy_lease_respected": true,
+      "empty_queue_completed": true,
+      "original_processed": false,
+      "github_run_id": 52448580221
+    },
+    "current_backup_run": "bf9ad384-6512-4779-8fee-c404cb91d374"
   },
-  "continuation": "Completar CI PR184, aplicar dos migraciones aditivas, publicar y repetir aceptación autenticada RH/biblioteca con ejecutor GitHub y accesos efímeros. Verificar cierre del nuevo respaldo; registrar cada prueba y retirar accesos.",
-  "checkpoint_utc": "2026-12-29T02:52:42.49699Z"
+  "continuation": "Terminar RUN2 GitHub52448192042 contra producción30162ff; leer informes y adjuntos sanitizados, retirar4cuentas/12sesiones/2empresas, corregir fallos reales. Cerrar evidencia del respaldo bf9ad384…; revisar PRs independientes de pruebas y programación OCR; actualizar50estados con alcance explícito. No repetir migraciones por diferencia de timestamp.",
+  "checkpoint_utc": "2026-12-29T04:26:47.698433+00:00",
+  "checkpoint_note": "RUN2 de aceptación real activo; estados no se cierran por compilación ni por pasos parciales."
 }
