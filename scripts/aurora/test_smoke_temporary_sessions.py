@@ -1,4 +1,5 @@
 """Offline contracts for temporary QA credentials and artifact selection."""
+import base64
 import contextlib
 import hashlib
 import importlib.util
@@ -95,6 +96,86 @@ class TemporarySessionContracts(unittest.TestCase):
                 self.assertTrue((reports / "oversized.json").exists())
             finally:
                 os.chdir(previous)
+
+
+    def test_playwright_embedded_json_png_and_owned_path_are_preserved(self):
+        previous = Path.cwd()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); os.chdir(root)
+            try:
+                private = root / "private"; private.mkdir(); reports = root / "reports"
+                output = root / "_local" / "playwright-output"; output.mkdir(parents=True)
+                owned = output / "coverage.json"; owned.write_text('{"pages":17}')
+                attachments = [
+                    {"name": "zip-evidence", "contentType": "application/json", "body": base64.b64encode(b'{"hashes_verified":true}').decode()},
+                    {"name": "screen", "contentType": "image/png", "body": base64.b64encode(b"\x89PNG\r\n\x1a\nsynthetic-test").decode()},
+                    {"name": "coverage", "contentType": "application/json", "path": str(owned)},
+                    {"name": "trace", "contentType": "application/zip", "body": "invalid-ignored"},
+                ]
+                document = {"stats": {"expected": 1}, "suites": [{"title": "UI", "specs": [{"title": "archive", "tests": [
+                    {"projectName": "tablet-simulated", "status": "expected", "results": [{"status": "passed", "attachments": attachments}]}]}]}]}
+                (root / "_local" / "playwright-results.json").write_text(json.dumps(document))
+                log = io.StringIO()
+                with contextlib.redirect_stdout(log):
+                    module.prepare_artifact(private, reports)
+                summary = json.loads((reports / "ui-summary.json").read_text())
+                self.assertEqual(len(summary["attachments"]), 3)
+                self.assertTrue(all(x["project"] == "tablet-simulated" for x in summary["attachments"]))
+                for item in summary["attachments"]:
+                    content = (reports / item["file"]).read_bytes()
+                    self.assertEqual(hashlib.sha256(content).hexdigest(), item["sha256"])
+                    self.assertEqual(len(content), item["bytes"])
+                self.assertIn('"hashes_verified":true', log.getvalue())
+                self.assertIn('"pages":17', log.getvalue())
+                self.assertNotIn("invalid-ignored", log.getvalue())
+            finally:
+                os.chdir(previous)
+
+    def test_encoded_attachment_secret_blocks_all_report_emission(self):
+        previous = Path.cwd()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); os.chdir(root)
+            try:
+                folder = root / "private"; folder.mkdir(); reports = root / "reports"
+                module.write_private(folder / "ui.json", {"base_url": module.ORIGIN, "auth_mode": "temporary_sessions",
+                    "users": {"admin": {"session_token": "a" * 64}}})
+                local = root / "_local"; local.mkdir()
+                secret_json = ('{"secret":"' + "\\u0061" * 64 + '"}').encode()
+                document = {"suites": [{"specs": [{"tests": [{"results": [{"attachments": [
+                    {"name": "encoded", "contentType": "application/json", "body": base64.b64encode(secret_json).decode()}
+                ]}]}]}]}]}
+                (local / "playwright-results.json").write_text(json.dumps(document))
+                log = io.StringIO()
+                with contextlib.redirect_stdout(log), self.assertRaisesRegex(ValueError, "artifact_contains_escaped_session_token"):
+                    module.prepare_artifact(folder, reports)
+                self.assertNotIn("AURORA_QA_REPORT", log.getvalue())
+                self.assertTrue((folder / "ui.json").exists())
+            finally:
+                os.chdir(previous)
+
+    def test_attachment_paths_cannot_read_outside_runner_output_or_follow_symlinks(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); output = root / "output"; output.mkdir()
+            outside = root / "outside.json"; outside.write_text('{"private":true}')
+            linked = output / "linked.json"; linked.symlink_to(outside)
+            for path in (outside, linked):
+                document = {"suites": [{"specs": [{"tests": [{"results": [{"attachments": [
+                    {"name": "unsafe", "contentType": "application/json", "path": str(path)}
+                ]}]}]}]}]}
+                with self.assertRaisesRegex(ValueError, "unsafe_attachment_path"):
+                    module.collect_playwright_attachments(document, root / "reports", output)
+
+    def test_attachment_content_must_match_explicit_safe_format(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for attachment in (
+                {"name": "bad-json", "contentType": "application/json", "body": base64.b64encode(b"not-json").decode()},
+                {"name": "bad-png", "contentType": "image/png", "body": base64.b64encode(b"not-png").decode()},
+                {"name": "bad-base64", "contentType": "image/png", "body": "invalid*"},
+            ):
+                document = {"suites": [{"specs": [{"tests": [{"results": [{"attachments": [attachment]}]}]}]}]}
+                with self.assertRaises(ValueError):
+                    module.collect_playwright_attachments(document, root / "reports", root / "output")
 
 if __name__ == "__main__":
     unittest.main()

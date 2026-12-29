@@ -1,0 +1,17 @@
+{
+  "run_id": 52440591703,
+  "retired_at": "2026-12-29T03:37:22.36151Z",
+  "active_accounts": 0,
+  "passwords": 0,
+  "unrevoked_sessions": 0,
+  "active_workspaces": 0,
+  "records_deleted": false,
+  "originals_deleted": false,
+  "artifact": {
+    "id": 18110739692,
+    "bytes": 2749546,
+    "sha256": "4831b7b10aa0b55a32cdc44c36a02f928f18c4223d734292174559ed21b1e541"
+  },
+  "application_commit": "fae9079cda1c9d9cf94c219b3bbb074fe01049c2",
+  "result": "API passed; UI failed on missing settings for new QA companies; not an all-50 acceptance"
+}

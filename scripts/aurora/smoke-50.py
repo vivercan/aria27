@@ -5,7 +5,7 @@ Usage: python3 scripts/aurora/smoke-50.py --credentials-file /private/qa.json --
 Root provisions and deactivates the synthetic workspaces/accounts. This script never deletes records.
 The report distinguishes pass/fail/blocked; process exit is nonzero unless every check passed.
 The same run_id resumes its known synthetic records, including originals already uploaded.
-Use a fresh run_id when starting a new acceptance cut; the four QA accounts can be reused.
+Use fresh synthetic workspaces for a new acceptance cut; the same run_id resumes its own marked settings.
 """
 from __future__ import annotations
 
@@ -335,10 +335,65 @@ class Smoke:
             self.bytes[document_id] = content
             self.links[document_id] = "candidato:" + self.ident("candidate")
 
+    def settings_roundtrip(self):
+        """Exercise first save through the real API, only in blank or this run's marked workspaces."""
+        path = "/api/aurora/settings"
+        before = {}
+        names = {"admin": self.marker + " principal", "foreign": self.marker + " externa"}
+        for role in names:
+            response = self.clients[role].request("GET", path)
+            require(response.status == 200, "settings_initial_read_failed")
+            require(response.headers.get("cache-control") == "private, no-store", "settings_private_cache_missing")
+            body = response.json()
+            require(isinstance(body.get("settings"), dict) and bool(body["settings"]) and "updated_at" in body, "settings_response_invalid")
+            values = body["settings"]
+            blank = all(value == "" or value == [] for value in values.values())
+            own = values.get("company_name") == names[role]
+            require(blank or own, "settings_workspace_not_blank_or_owned_by_run")
+            require(body["updated_at"] is not None or blank, "settings_unsaved_defaults_not_empty")
+            before[role] = body
+        # Both companies are checked before the first PATCH, so a mismatched
+        # account/configuration cannot cause a partial overwrite during preflight.
+        initial_missing_rows = sum(body["updated_at"] is None for body in before.values())
+        values_a = {**before["admin"]["settings"], "company_name": names["admin"], "departments": ["Pruebas sintéticas A"]}
+        result_a = self.clients["admin"].request("PATCH", path, {"values": values_a, "updated_at": before["admin"]["updated_at"]})
+        require(result_a.status == 200, "settings_first_save_a_failed")
+        saved_a = result_a.json()
+        require(saved_a.get("settings") == values_a and isinstance(saved_a.get("updated_at"), str), "settings_saved_a_mismatch")
+        untouched_b = self.clients["foreign"].request("GET", path)
+        require(untouched_b.status == 200 and untouched_b.json() == before["foreign"], "settings_other_company_changed")
+        for role in ("peer", "viewer"):
+            read = self.clients[role].request("GET", path)
+            require(read.status == 200 and read.json() == saved_a, "settings_same_company_read_failed")
+            denied = self.clients[role].request("PATCH", path, {"values": values_a, "updated_at": saved_a["updated_at"]})
+            require(denied.status == 403, "settings_nonadmin_write_allowed")
+        values_b = {**before["foreign"]["settings"], "company_name": names["foreign"], "departments": ["Pruebas sintéticas B"]}
+        result_b = self.clients["foreign"].request("PATCH", path, {"values": values_b, "updated_at": before["foreign"]["updated_at"]})
+        require(result_b.status == 200, "settings_first_save_b_failed")
+        saved_b = result_b.json()
+        require(saved_b.get("settings") == values_b and isinstance(saved_b.get("updated_at"), str), "settings_saved_b_mismatch")
+        untouched_a = self.clients["admin"].request("GET", path)
+        require(untouched_a.status == 200 and untouched_a.json() == saved_a, "settings_original_company_changed")
+        edited_a = {**values_a, "phone": "5500000051"}
+        changed = self.clients["admin"].request("PATCH", path, {"values": edited_a, "updated_at": saved_a["updated_at"]})
+        require(changed.status == 200 and changed.json().get("settings") == edited_a, "settings_update_failed")
+        fresh_a = changed.json()
+        require(isinstance(fresh_a.get("updated_at"), str) and fresh_a["updated_at"] != saved_a["updated_at"], "settings_revision_not_advanced")
+        stale = self.clients["admin"].request("PATCH", path, {"values": values_a, "updated_at": saved_a["updated_at"]})
+        duplicate = self.clients["admin"].request("PATCH", path, {"values": values_a, "updated_at": None})
+        require(stale.status == 409 and duplicate.status == 409, "settings_conflict_not_preserved")
+        final_a = self.clients["admin"].request("GET", path)
+        final_b = self.clients["foreign"].request("GET", path)
+        require(final_a.status == 200 and final_a.json() == fresh_a, "settings_retry_overwrote_a")
+        require(final_b.status == 200 and final_b.json() == saved_b, "settings_retry_overwrote_b")
+        return {"status": 200, "initial_missing_rows": initial_missing_rows, "first_saves_verified": initial_missing_rows,
+                "companies_verified": 2, "nonadmin_writes_denied": 2, "stale_and_duplicate_save_status": 409}
+
     def run(self):
         for role in ROLES:
             self.check(("session_" if self.session_mode else "login_") + role, lambda r=role: self.login(r))
         admin = self.clients["admin"]; viewer = self.clients["viewer"]; peer = self.clients["peer"]; foreign = self.clients["foreign"]
+        self.check("workspace_settings_initial_save_and_isolation", self.settings_roundtrip, ("admin", "peer", "viewer", "foreign"))
         self.check("create_vacancy", lambda: self.create("vacancy", "vacancies", "admin", {"title": self.marker + " vacancy"}), ("admin",))
         contact = self.ident("contact").replace("-", "")[:18] + "@example.invalid"
         phone = "55" + str(uuid.UUID(self.ident("phone")).int % 100000000).zfill(8)

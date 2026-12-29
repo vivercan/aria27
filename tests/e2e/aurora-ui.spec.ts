@@ -70,6 +70,27 @@ test.describe("Aurora authenticated UI",()=>{
    await navigate(page,"library");await page.getByRole("button",{name:"Archivo, NOM y autoridades",exact:true}).click();await run.settle();
 
    if(run.config.mode==="qa"){
+    const search=page.getByLabel("Buscar ley o reglamento",{exact:true});
+    const searchResponse=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname==="/api/aurora/legal"&&url.searchParams.get("mode")==="search"&&url.searchParams.get("q")==="LFT vacaciones";});
+    await search.fill("LFT vacaciones");const found=await searchResponse;expect(found.status()).toBe(200);const hits=(await found.json()).items as Row[];
+    await run.settle();await expect(page.locator("article.aur-law-card mark").first()).toBeVisible();
+    const articleHit=hits.find(item=>item.kind==="articulo");expect(articleHit,"Search should expose a real archived article").toBeTruthy();
+    const articleCard=page.locator("article.aur-law-card").filter({has:page.getByRole("heading",{name:String(articleHit!.title),exact:true})}).first();
+    await articleCard.getByRole("button",{name:"Leer texto archivado",exact:true}).click();await run.settle();await expect(page.locator("pre mark").first()).toBeVisible();
+    const articleLink=run.config.url+"?legal=article&id="+String(articleHit!.record_id);await page.goto(articleLink);await run.settle();
+    await expect(page.getByRole("button",{name:"Ver documento y otras versiones del artículo",exact:true})).toBeVisible();
+    const anonymous=await page.context().browser()!.newContext();
+    try{const guest=await anonymous.newPage();await guest.goto(articleLink);await expect(guest.getByLabel("Usuario",{exact:true})).toBeVisible();}finally{await anonymous.close();}
+    const manual=catalog.body.items.find(item=>/Manual de usuario/i.test(String(item.title)));expect(manual,"QA needs an archived manual").toBeTruthy();
+    await page.goto(run.config.url+"?legal=document&id="+String(manual!.id));await run.settle();
+    const navigation=page.getByRole("navigation",{name:"Páginas y apartados del documento",exact:true});await expect(navigation).toBeVisible();
+    const pageResponse=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname==="/api/aurora/legal/workbench"&&url.searchParams.get("mode")==="pages"&&url.searchParams.get("id")===String(manual!.id)&&url.searchParams.get("page")==="2";});
+    await navigation.getByRole("button",{name:/^Página 2(?:\s|$)/}).click();const pageResult=await pageResponse;expect(pageResult.status()).toBe(200);
+    const extracted=(await pageResult.json()).items[0] as {page_number:number;text:string};expect(extracted.page_number).toBe(2);
+    await expect(page.getByRole("heading",{name:"Página 2",exact:true})).toBeVisible();await expect(page.locator("pre")).toContainText(extracted.text.slice(0,80));
+    await evidence(page,testInfo,viewport.name+"-manual-page");
+    await testInfo.attach("real-search-and-navigation.json",{body:Buffer.from(JSON.stringify({query:"LFT vacaciones",search_highlight_visible:true,article_highlight_visible:true,article_id:articleHit!.record_id,authenticated_article_link:true,anonymous_link_requires_login:true,manual_id:manual!.id,manual_page:2,manual_text_verified:true,physical_device:false},null,2)),contentType:"application/json"});
+    await navigate(page,"library");await page.getByRole("button",{name:"Archivo, NOM y autoridades",exact:true}).click();await page.getByRole("button",{name:"Textos y artículos",exact:true}).click();await run.settle();
     const expected=catalog.body.items.filter(item=>item.media_type==="application/pdf").slice(0,2);expect(expected).toHaveLength(2);
     for(const original of expected){const archiveCard=page.locator("article.aur-law-card").filter({has:page.locator('a[href="/api/aurora/legal/download?kind=document&id='+String(original.id)+'"]')});await archiveCard.getByRole("checkbox",{name:/Seleccionar .* para ZIP/}).check();}
     const downloadPromise=page.waitForEvent("download");await page.getByRole("button",{name:"Descargar selección ZIP",exact:true}).click();const download=await downloadPromise;
