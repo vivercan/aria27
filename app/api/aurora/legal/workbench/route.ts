@@ -55,19 +55,21 @@ export async function GET(req:NextRequest){
  const doc=await db.from("legal_document_catalog").select(DOCUMENT_COLUMNS).eq("id",p.id!).maybeSingle();
  if(doc.error)return dbError(doc.error);if(!doc.data)return json({error:"Documento no encontrado"},404);
  if(p.mode==="versions"){
-  const versions=await db.from("legal_document_catalog").select(DOCUMENT_COLUMNS,{count:"exact"}).eq("source_url",doc.data.source_url).order("fetched_at",{ascending:false}).range(p.offset,p.offset+35);
+  const versions=await db.from("legal_document_catalog").select(DOCUMENT_COLUMNS,{count:"exact"}).eq("family_key",doc.data.family_key).order("fetched_at",{ascending:false}).order("id").range(p.offset,p.offset+35);
   if(versions.error)return dbError(versions.error);
-  return json({document:doc.data,items:versions.data,total:versions.count,next:(versions.count||0)>p.offset+36?p.offset+36:null,grouping:"Misma URL de fuente; una nueva huella no acredita una reforma."});
+  return json({document:doc.data,items:versions.data,total:versions.count,next:(versions.count||0)>p.offset+36?p.offset+36:null,grouping:doc.data.family_title?`Familia documental explícita: ${doc.data.family_title}. Asociación sustentada en los encabezados y la procedencia de los originales archivados. No determina vigencia ni acredita una reforma.`:"Agrupación por la misma URL de fuente. Una nueva huella no acredita una reforma ni determina vigencia."});
  }
  if(p.mode==="compare"){
+  const other=await db.from("legal_document_catalog").select("id,family_key").eq("id",p.other!).maybeSingle();
+  if(other.error)return dbError(other.error);if(!other.data)return json({error:"No se encontraron ambas versiones"},404);
+  if(!doc.data.family_key||doc.data.family_key!==other.data.family_key)return json({error:"Selecciona versiones de la misma familia documental"},400);
   const r=await db.from("legal_documents").select("id,title,source_url,fetched_at,content_hash,full_text").in("id",[p.id!,p.other!]);
   if(r.error)return dbError(r.error);const left=r.data?.find(x=>x.id===p.id),right=r.data?.find(x=>x.id===p.other);
   if(!left||!right)return json({error:"No se encontraron ambas versiones"},404);
-  if(left.source_url!==right.source_url)return json({error:"Selecciona versiones de la misma fuente"},400);
   const blocks=Math.max(1,Math.ceil(Math.max(left.full_text.length,right.full_text.length)/COMPARE_BLOCK));
   if(p.block>=blocks)return json({error:"Fragmento fuera del documento"},400);
   const start=p.block*COMPARE_BLOCK,parts=literalDiff(left.full_text.slice(start,start+COMPARE_BLOCK),right.full_text.slice(start,start+COMPARE_BLOCK));
-  return json({left:{id:left.id,title:left.title,fetched_at:left.fetched_at,content_hash:left.content_hash},right:{id:right.id,title:right.title,fetched_at:right.fetched_at,content_hash:right.content_hash},parts,block:p.block,blocks,characters_per_block:COMPARE_BLOCK,note:"Comparación literal por fragmentos de texto. No interpreta consecuencias jurídicas; un desplazamiento de contenido puede aparecer como cambio."});
+  return json({left:{id:left.id,title:left.title,source_url:left.source_url,fetched_at:left.fetched_at,content_hash:left.content_hash},right:{id:right.id,title:right.title,source_url:right.source_url,fetched_at:right.fetched_at,content_hash:right.content_hash},parts,block:p.block,blocks,characters_per_block:COMPARE_BLOCK,note:"Comparación literal por fragmentos de texto. No interpreta consecuencias jurídicas; un desplazamiento de contenido puede aparecer como cambio."});
  }
  if(p.mode==="quality"){
   const r=await db.from("legal_document_quality").select("id,source_content_hash,pages_count,flagged_pages,missing_metadata,issues,checked_at,analyzer_version").eq("id",p.id!).maybeSingle();

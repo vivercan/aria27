@@ -7,7 +7,7 @@ export type ArchivedDocument = {
   fetched_at: string; content_hash: string; last_amendment: string | null;
   effective_date: string | null; review_status: string; notes: string | null;
   media_type: string; ocr: boolean;
-  published_date?: string | null; institution?: string; document_type?: string; family_count?: number;
+  published_date?: string | null; institution?: string; document_type?: string; family_count?: number; family_key?: string; family_title?: string | null;
 };
 export type LegalHit = { kind: string; record_id: string; title: string; source_url: string; excerpt: string; document_id?: string | null; institution?: string; document_type?: string; total?: number };
 export type ArchivedAuthority = { id: string; entity: string; type: string; name: string;

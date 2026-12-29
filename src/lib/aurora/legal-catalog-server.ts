@@ -1,7 +1,7 @@
 import { getSupabaseAdmin } from "@/lib/supabase-server";
 import { archivedTemplate } from "./legal-catalog";
 
-export const DOCUMENT_COLUMNS = "id,title,jurisdiction,source_url,fetched_at,content_hash,last_amendment,effective_date,review_status,notes,media_type,ocr,published_date,institution,document_type,family_count";
+export const DOCUMENT_COLUMNS = "id,title,jurisdiction,source_url,fetched_at,content_hash,last_amendment,effective_date,review_status,notes,media_type,ocr,published_date,institution,document_type,family_count,family_key,family_title";
 export const TEMPLATE_COLUMNS = "id,name,body,jurisdiction,category,notes,source_url,source_type,format,template_key,fetched_at,content_hash,review_status";
 export async function includedTemplates() {
   const db = getSupabaseAdmin();
