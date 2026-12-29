@@ -66,7 +66,7 @@
     },
     {
       "path": "/api/cron/aurora-backup",
-      "schedule": "7,27,47 * * * *"
+      "schedule": "1-59/2 * * * *"
     },
     {
       "path": "/api/cron/aurora-legal-refresh",
