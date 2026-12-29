@@ -1,0 +1,46 @@
+{
+  "commit": "f49804dd25021e081835965ed59234023ba317e4",
+  "scope": "Summary of agent observations received before environment failure. Original local reports were not committed and could not be recovered. New acceptance must produce durable sanitized reports.",
+  "legal": {
+    "reported_summary": {
+      "pass": 21,
+      "fail": 0,
+      "blocked": 2
+    },
+    "reported_unrecovered_report_sha256": "4eff92f418edc2c9a8c7e10ec17cac60c29e57e976c95145c0ea287c2acacb87",
+    "verified": [
+      "32 entities",
+      "combined filters",
+      "available date sort",
+      "PTU/LFT snippets",
+      "page/heading API",
+      "private favorites",
+      "company-scoped assignment",
+      "viewer/foreign/stale rejection",
+      "original review/hash unchanged",
+      "two originals SHA verified, 469893 bytes",
+      "article requires session"
+    ],
+    "blocked": [
+      "No two archived versions of one source",
+      "No pending-extraction original in initial bounded sample"
+    ],
+    "browser_zip_exercised": false
+  },
+  "rh": {
+    "known_passes": [
+      "Four synthetic identities and expected roles/companies",
+      "Synthetic vacancy and candidates",
+      "Idempotent create replay",
+      "Private draft reads",
+      "Original upload and repeated upload"
+    ],
+    "known_failure": {
+      "name": "draft_privacy_recovery_and_conflict",
+      "http_status": 504,
+      "elapsed_ms": 62969,
+      "followup_pr": 184
+    },
+    "remaining_results": "Unknown; late local results lost, no final pass count claimed."
+  }
+}

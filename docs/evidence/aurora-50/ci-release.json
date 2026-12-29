@@ -1,0 +1,45 @@
+{
+  "release_pr": 183,
+  "release_commit": "f49804dd25021e081835965ed59234023ba317e4",
+  "verified_head": "96e034ae147959a9dcaba5b28e3f750317a6cc20",
+  "run_id": 52236690337,
+  "job_id": 161536517996,
+  "result": "success",
+  "vitest_tests": 915,
+  "vitest_files": 90,
+  "ui": {
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "retried": 0,
+    "duration_seconds": 41.5,
+    "mode": "compiled application with synthetic API fixtures",
+    "viewports": [
+      "desktop",
+      "mobile-simulated",
+      "tablet-simulated"
+    ],
+    "physical_device": false
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 534
+  },
+  "artifact": {
+    "id": 18027370229,
+    "bytes": 22615430,
+    "sha256": "60665e71d48b2a28703381a677157427db6d98a0957832e390544c88a2d1ea4d"
+  },
+  "followup": {
+    "pr": 184,
+    "verified_head": "22f9dfbd919f21710ecdde21ccdbadce5660d4e1",
+    "merged_commit": "f5793da71382222950c7ed77930ea7e401d382d5",
+    "run_id": 52437535369,
+    "job_id": 162212202364,
+    "result": "success",
+    "vitest_tests": 918,
+    "vitest_files": 90,
+    "ui_passed": 15,
+    "ui_seconds": 46.6
+  }
+}

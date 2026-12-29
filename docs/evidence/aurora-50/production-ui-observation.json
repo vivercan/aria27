@@ -1,0 +1,31 @@
+{
+  "commit": "f49804dd25021e081835965ed59234023ba317e4",
+  "observer": "root browser session before execution environment interruption",
+  "scope": "Observed production UI with synthetic authenticated account; observation summary, not recovered screenshot archive",
+  "health_panel": {
+    "published_commit_confirmed": true,
+    "documents_at_observation": 199,
+    "sources_at_observation": 235,
+    "backup_items": 673,
+    "restoration_visible": true
+  },
+  "pdf": {
+    "document_id": "6d16f1d2-3e1d-547e-ac7c-6cf640ab1912",
+    "page_count": 42,
+    "page_1_rendered": true,
+    "page_2_rendered": true,
+    "source_and_download_visible": true
+  },
+  "candidate_board": {
+    "synthetic_records": 2,
+    "stage_visible": "Entrevista",
+    "days_in_stage_visible": 0,
+    "assignee_loaded": "QA sintético peer"
+  },
+  "cv_import": {
+    "result": "interrupted",
+    "cause": "Browser upload helper did not complete; execution environment became unavailable",
+    "saved_cv_verified": false
+  },
+  "physical_device": false
+}

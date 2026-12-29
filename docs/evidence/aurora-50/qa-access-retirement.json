@@ -1,0 +1,22 @@
+{
+  "observed_at": "2026-12-29T02:50:16.92821Z",
+  "account_ids": [
+    "a2961364-f445-4cac-b325-99cad62d25fa",
+    "af07ddc0-389b-464a-8820-47a845e2c445",
+    "ac823b25-0229-4964-803b-60a44a7f8d4d",
+    "c8a91aa8-b67a-494a-aee1-23835b6c6cd5"
+  ],
+  "workspace_ids": [
+    "9b61b43c-7268-41cd-b9a0-2509b9104c5c",
+    "9ec93753-24bf-4ac4-b1df-a71d28fcefc0"
+  ],
+  "accounts": 4,
+  "active_accounts": 0,
+  "usable_passwords": 0,
+  "active_workspaces": 0,
+  "unrevoked_sessions": 0,
+  "unused_invites": 0,
+  "records_deleted": false,
+  "originals_deleted": false,
+  "scope": "Previous acceptance identities only; later tests must provision separate temporary access and record its retirement."
+}
