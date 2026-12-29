@@ -1,0 +1,148 @@
+{
+  "evidence_version": 1,
+  "checked_at": "2026-12-29T02:52:42.49699Z",
+  "deployment": {
+    "commit": "f49804dd25021e081835965ed59234023ba317e4",
+    "id": "dpl_8UGvPPubxUc3t94igiXuyZJwUEFq",
+    "application": "https://aurora.jjcrm27.com/aurora-rh"
+  },
+  "verification_scope": "Read-only production database and connector observations; no new browser test, byte rehash, worker invocation or mutation.",
+  "legal": {
+    "documents": 203,
+    "catalog_sources": 239,
+    "monitored_sources": 54,
+    "scheduled_runs": 62,
+    "first_scheduled_started_at": "2026-12-28T06:23:31.425147Z",
+    "latest_scheduled_finished_at": "2026-12-29T02:43:32.107424Z",
+    "scheduled_statuses": {
+      "partial": 24,
+      "success": 38
+    },
+    "schedule_minute_mismatches": 0,
+    "scheduled_imported": 4,
+    "scheduled_unchanged": 40,
+    "scheduled_retries": 11,
+    "scheduled_new_discoveries": 0,
+    "manual_initial_discoveries": 9,
+    "manual_initial_imported": 2,
+    "index_checked_events": 2,
+    "maximum_sources_processed_per_scheduled_run": 3,
+    "maximum_scheduled_duration_seconds": 16.971894,
+    "first_remaining_batch": 47,
+    "latest_remaining_batch": 0,
+    "advanced_ocr_scheduled": false,
+    "source_statuses": {
+      "imported": 6,
+      "unchanged": 40,
+      "index_checked": 2,
+      "blocked_identity_mismatch": 4,
+      "retry_transport_failure": 2
+    },
+    "overdue_sources": 0,
+    "retry_sources_maximum_consecutive_failures": 5,
+    "retry_sources_current_backoff_hours": 8,
+    "transport_recovery_observed": {
+      "source_id": "b2938a07-8c6a-5f37-81fd-de00efb86ec2",
+      "failed_at": "2026-12-28T08:03:43.493373Z",
+      "recovered_request_at": "2026-12-28T12:03:33.448505Z",
+      "subsequent_result": "blocked_document_identity_mismatch",
+      "incorrect_document_imported": false
+    },
+    "integrity": {
+      "duplicate_source_hash_groups": 0,
+      "duplicate_monitor_urls": 0,
+      "missing_original_storage_objects": 0,
+      "documents_with_64_character_content_hash": 203,
+      "documents_with_explicit_source_content_hash": 76,
+      "legacy_documents_with_null_source_content_hash": 127,
+      "all_documents_review_status": "no_revisado",
+      "scheduled_imports_with_matching_quality_hash": 4,
+      "byte_rehash_performed_in_this_observation": false
+    },
+    "scheduled_import_ids": [
+      "71895d87-2c9c-5fc2-b8b2-94d1da892f4c",
+      "3e7f3821-8ece-5626-af63-f98b3b0bf8ca",
+      "98bf2ea6-172b-5362-baae-0d425894299e",
+      "6ed47eb5-eb57-522c-baa4-3213067a1708"
+    ],
+    "daily_summary_mexico_city": [
+      {
+        "day": "2026-12-27",
+        "incorporated": 2,
+        "originals_saved": 2,
+        "unchanged": 0,
+        "retries": 0,
+        "blocked": 1
+      },
+      {
+        "day": "2026-12-28",
+        "incorporated": 4,
+        "originals_saved": 4,
+        "unchanged": 40,
+        "retries": 11,
+        "blocked": 3
+      }
+    ],
+    "version_families_with_multiple_documents": 0
+  },
+  "quality": {
+    "diagnosed_documents": 203,
+    "indexed_pages": 7816,
+    "diagnostic_hash_mismatches": 0,
+    "ocr_documents": 30,
+    "ocr_diagnosed": 30,
+    "ocr_pages": 1386,
+    "ocr_flagged_pages": 85,
+    "ocr_documents_without_text": 0,
+    "minimum_ocr_text_characters": 8843,
+    "documents_with_derived_search_cleanup": 28,
+    "actual_pending_extraction_sources": 0,
+    "pending_technical_quality_sources": 22,
+    "current_view_combines_these_categories": true,
+    "metadata_completed_fields": {
+      "published_date": 3,
+      "last_amendment": 1
+    },
+    "completed_metadata_values_matching_documents": 4
+  },
+  "backup": {
+    "current_run": {
+      "id": "bf9ad384-6512-4779-8fee-c404cb91d374",
+      "started_at": "2026-12-29T00:07:49.20125Z",
+      "status": "running",
+      "verified_items": 255,
+      "expected_items": 690,
+      "tables": 54,
+      "files": 395,
+      "coverage_errors": 0,
+      "last_error": null,
+      "verified_items_missing_integrity_fields": 0,
+      "verified_item_max_attempts": 1,
+      "verified_item_errors": 0,
+      "pending_table_chunks": 39,
+      "pending_schema_items": 1,
+      "pending_file_items": 395,
+      "most_recent_verified_batch_minutes": [
+        "2026-12-29T02:27:00Z",
+        "2026-12-29T02:28:00Z",
+        "2026-12-29T02:47:00Z",
+        "2026-12-29T02:48:00Z"
+      ],
+      "observed_items_per_recent_invocation": 30,
+      "manifest_complete": false
+    },
+    "previous_complete_run": {
+      "id": "b8aaac7e-333f-4603-af53-eb174f226943",
+      "verified_items": 673,
+      "expected_items": 673,
+      "tables": 53,
+      "files": 386,
+      "coverage_errors": 0,
+      "completed_at": "2026-12-28T05:43:16.982Z",
+      "restore_verified_at": "2026-12-28T05:46:02.774Z",
+      "manifest_sha256": "08f5875d8e58e37995de0d2081de6e2c4bad27b7ab0beb833eb43d486070ec96"
+    },
+    "scheduler_attribution_limit": "Backup rows do not record individual trigger types. Twenty-minute processing cadence and the production commit are observed; the Vercel console-log query returned no entries."
+  },
+  "production_mutations_by_this_agent": 0
+}
