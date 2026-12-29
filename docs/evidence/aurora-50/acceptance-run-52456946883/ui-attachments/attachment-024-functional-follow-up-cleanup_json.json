@@ -1,0 +1,9 @@
+{
+  "candidate_ids": [
+    "38cedc56-d3c0-4264-8225-e103b14fb398",
+    "2fe3ab28-b7b7-42f7-b2f4-debb8041ccba"
+  ],
+  "vacancy_id": "862fbb76-ecd2-454c-9025-0ddcb7bb5cee",
+  "original_id": "94ca48ab-b818-4318-8afd-21e7bed8cddd",
+  "cleanup": "Archive only run-marked candidates; close run-marked vacancy; retain original and history. Operator retires temporary accounts/workspace."
+}

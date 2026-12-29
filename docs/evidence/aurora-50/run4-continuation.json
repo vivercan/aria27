@@ -22,12 +22,12 @@
     "settings_rows_seeded": 0,
     "password_login_enabled": false
   },
-  "status": "running",
-  "access_retirement_required": true,
+  "status": "completed_with_ui_failures",
+  "access_retirement_required": false,
   "accounts": 4,
   "sessions": 12,
   "workspaces": 2,
-  "next": "Read fresh reports, actual UI evidence validation and budget. Retire all temporary access and verify zero live accounts/sessions/workspaces. Do not provision this run again.",
+  "next": "Revisar CI de PR200 (458573a...) y del resumen compacto del runner. Integrar tras aprobar; app no cambia respecto de43ed152. Repetir aceptación real con nueva identidad después de comprobar versión publicada. No reutilizar RUN4. Cerrar manual, enlaces de documento, ZIP, formato y suite sólo con sus comprobaciones efectivas.",
   "retirement_scope": {
     "account_ids": [
       "0b7f838a-c559-4ffe-a493-def74fb1068d",
@@ -41,5 +41,34 @@
     ],
     "username_prefix": "qa50_gh52456946883a1_",
     "workspace_name_prefix": "QA AURORA 50 gh52456946883a1 "
+  },
+  "api_rh": {
+    "pass": 33,
+    "fail": 0,
+    "blocked": 0
+  },
+  "api_legal": {
+    "pass": 24,
+    "fail": 0,
+    "blocked": 1
+  },
+  "ui": {
+    "passed": 15,
+    "failed": 3,
+    "skipped": 9,
+    "aggregate_accepted": false
+  },
+  "access_retirement": {
+    "run_id": 52456946883,
+    "accounts": 4,
+    "sessions": 12,
+    "retired_at": "2026-12-29T05:45:37.888756+00:00",
+    "workspaces": 2,
+    "active_accounts": 0,
+    "records_deleted": false,
+    "active_workspaces": 0,
+    "originals_deleted": false,
+    "unrevoked_sessions": 0,
+    "passwords_remaining": 0
   }
 }

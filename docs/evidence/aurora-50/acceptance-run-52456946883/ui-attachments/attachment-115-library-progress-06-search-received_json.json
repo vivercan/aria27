@@ -1,0 +1,68 @@
+{
+  "stage": "search-received",
+  "mode": "qa",
+  "viewport": "mobile-simulated",
+  "elapsed_ms": 14750,
+  "network": [
+    {
+      "event": "request",
+      "path": "/api/aurora/legal",
+      "mode": "documents",
+      "page": null
+    },
+    {
+      "event": "response",
+      "path": "/api/aurora/legal",
+      "mode": "documents",
+      "page": null,
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/api/aurora/legal/workbench",
+      "mode": "bootstrap",
+      "page": null
+    },
+    {
+      "event": "request",
+      "path": "/api/aurora/legal",
+      "mode": "documents",
+      "page": null
+    },
+    {
+      "event": "response",
+      "path": "/api/aurora/legal/workbench",
+      "mode": "bootstrap",
+      "page": null,
+      "status": 200
+    },
+    {
+      "event": "response",
+      "path": "/api/aurora/legal",
+      "mode": "documents",
+      "page": null,
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/api/aurora/legal",
+      "mode": "search",
+      "page": null,
+      "expected_search": true
+    },
+    {
+      "event": "response",
+      "path": "/api/aurora/legal",
+      "mode": "search",
+      "page": null,
+      "status": 200,
+      "expected_search": true
+    }
+  ],
+  "client_errors": [],
+  "search_input": {
+    "present": true,
+    "expected_value": true
+  },
+  "physical_device": false
+}

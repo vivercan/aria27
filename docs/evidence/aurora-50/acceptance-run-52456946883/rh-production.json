@@ -1,0 +1,303 @@
+{
+  "run_id": "gh52456946883a1",
+  "started_at": "2026-12-29T05:33:11.524997+00:00",
+  "checks": [
+    {
+      "check": "session_admin",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 2289
+    },
+    {
+      "check": "session_peer",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 1254
+    },
+    {
+      "check": "session_viewer",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 1189
+    },
+    {
+      "check": "session_foreign",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 2246
+    },
+    {
+      "check": "workspace_settings_initial_save_and_isolation",
+      "result": "pass",
+      "status": 200,
+      "initial_missing_rows": 2,
+      "first_saves_verified": 2,
+      "companies_verified": 2,
+      "nonadmin_writes_denied": 2,
+      "stale_and_duplicate_save_status": 409,
+      "check_ms": 10594
+    },
+    {
+      "check": "create_vacancy",
+      "result": "pass",
+      "status": 201,
+      "id": "928c1b57-ad74-596b-8338-47b4a650f39a",
+      "check_ms": 824
+    },
+    {
+      "check": "create_candidate",
+      "result": "pass",
+      "status": 201,
+      "id": "0052838e-be91-54d9-a64f-8e71f487ebd2",
+      "check_ms": 1551
+    },
+    {
+      "check": "create_same_company_duplicate",
+      "result": "pass",
+      "status": 201,
+      "id": "4bbb6df7-b552-56ca-b610-0f5dac5094f1",
+      "check_ms": 1401
+    },
+    {
+      "check": "create_foreign_duplicate",
+      "result": "pass",
+      "status": 201,
+      "id": "fba599f2-b4fc-5be8-889a-80baeaffaedb",
+      "check_ms": 219
+    },
+    {
+      "check": "candidate_idempotency",
+      "result": "pass",
+      "status": 200,
+      "id": "0052838e-be91-54d9-a64f-8e71f487ebd2",
+      "check_ms": 2316
+    },
+    {
+      "check": "duplicate_workspace_isolation",
+      "result": "pass",
+      "status": 200,
+      "ids": [
+        "4bbb6df7-b552-56ca-b610-0f5dac5094f1"
+      ],
+      "foreign_ids": [
+        "fba599f2-b4fc-5be8-889a-80baeaffaedb"
+      ],
+      "check_ms": 1827
+    },
+    {
+      "check": "duplicates_phone_and_email_normalization",
+      "result": "pass",
+      "statuses": [
+        200,
+        200
+      ],
+      "foreign_status": 200,
+      "check_ms": 1874
+    },
+    {
+      "check": "responsibility_stage_and_conflict",
+      "result": "pass",
+      "status": 200,
+      "foreign_status": 400,
+      "stale_status": 409,
+      "check_ms": 4838
+    },
+    {
+      "check": "vacancy_requirements",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 2437
+    },
+    {
+      "check": "agenda_create_repeat_and_list",
+      "result": "pass",
+      "status": 201,
+      "repeated_status": 200,
+      "id": "272a7ce2-bbb3-513a-95b7-cb0e1239c019",
+      "resumed_existing": false,
+      "check_ms": 4491
+    },
+    {
+      "check": "draft_privacy_recovery_and_conflict",
+      "result": "pass",
+      "status": 200,
+      "peer_status": 200,
+      "stale_status": 409,
+      "viewer_status": 403,
+      "foreign_status": 404,
+      "revision": 1,
+      "check_ms": 11799
+    },
+    {
+      "check": "original_upload_and_idempotency",
+      "result": "pass",
+      "status": 201,
+      "repeated_status": 200,
+      "id": "9fe6fd54-766d-5d9c-8e41-ccbba1ca8497",
+      "bytes": 38,
+      "check_ms": 2714
+    },
+    {
+      "check": "document_versions_and_expiry",
+      "result": "pass",
+      "status": 201,
+      "id": "7ac8a4cb-0850-5470-b963-992dd447190a",
+      "versions": 2,
+      "expiry_status": 200,
+      "check_ms": 6031
+    },
+    {
+      "check": "viewer_version_history_and_original_download",
+      "result": "pass",
+      "status": 200,
+      "bytes": 38,
+      "elapsed_ms": 448,
+      "versions": 2,
+      "signed_url_status": 200,
+      "check_ms": 2706
+    },
+    {
+      "check": "create_synthetic_study",
+      "result": "pass",
+      "status": 201,
+      "id": "8a423f52-861c-510d-89d6-61593ffd0894",
+      "check_ms": 255
+    },
+    {
+      "check": "study_original_in_dossier",
+      "result": "pass",
+      "status": 201,
+      "id": "6bd9f8a4-61a1-5560-8dd1-c57571ccfbe5",
+      "bytes": 51,
+      "check_ms": 2984
+    },
+    {
+      "check": "today_week_and_overdue_notices",
+      "result": "pass",
+      "status": 200,
+      "items": 3,
+      "check_ms": 1022
+    },
+    {
+      "check": "foreign_read_export_and_history_denied",
+      "result": "pass",
+      "statuses": [
+        404,
+        404,
+        404,
+        404
+      ],
+      "history_status": 200,
+      "check_ms": 4753
+    },
+    {
+      "check": "viewer_mutations_denied",
+      "result": "pass",
+      "statuses": [
+        403,
+        403,
+        403
+      ],
+      "check_ms": 3214
+    },
+    {
+      "check": "viewer_zip_report_index_hashes",
+      "result": "pass",
+      "status": 200,
+      "bytes": 8506,
+      "files": 6,
+      "originals_verified": 3,
+      "elapsed_ms": 836,
+      "check_ms": 2123
+    },
+    {
+      "check": "upload_3mb_original_1",
+      "result": "pass",
+      "status": 201,
+      "id": "9d16f831-94f9-5b48-8ebf-e057dcbbbdec",
+      "bytes": 3145728,
+      "check_ms": 1255
+    },
+    {
+      "check": "upload_3mb_original_2",
+      "result": "pass",
+      "status": 201,
+      "id": "2b408ce4-1439-543e-8e3c-16987d250eb3",
+      "bytes": 3145728,
+      "check_ms": 1587
+    },
+    {
+      "check": "streamed_zip_over_4_5mb",
+      "result": "pass",
+      "status": 200,
+      "bytes": 6301376,
+      "files": 8,
+      "originals_verified": 5,
+      "elapsed_ms": 1523,
+      "check_ms": 1532
+    },
+    {
+      "check": "health_role_privacy",
+      "result": "pass",
+      "viewer_status": 200,
+      "admin_status": 200,
+      "viewer_backup_present": false,
+      "check_ms": 742
+    },
+    {
+      "check": "logout_admin",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 806
+    },
+    {
+      "check": "logout_foreign",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 146
+    },
+    {
+      "check": "logout_peer",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 172
+    },
+    {
+      "check": "logout_viewer",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 152
+    }
+  ],
+  "ids": {
+    "workspaces": [
+      "556f4dfe-abc9-47c0-a462-56a25d901048",
+      "819cf889-4845-47fa-8b5d-a1faae6a75fa"
+    ],
+    "accounts": {
+      "admin": "0b7f838a-c559-4ffe-a493-def74fb1068d",
+      "peer": "e61364b5-e6ac-43c5-8de8-7b1880f409ca",
+      "viewer": "ae1e664a-0b05-438d-9188-0cccb478f62d",
+      "foreign": "6a18dbdb-57df-4b57-b811-293cd5374c09"
+    },
+    "vacancy": "928c1b57-ad74-596b-8338-47b4a650f39a",
+    "candidate": "0052838e-be91-54d9-a64f-8e71f487ebd2",
+    "duplicate": "4bbb6df7-b552-56ca-b610-0f5dac5094f1",
+    "foreign_candidate": "fba599f2-b4fc-5be8-889a-80baeaffaedb",
+    "agenda": "272a7ce2-bbb3-513a-95b7-cb0e1239c019",
+    "document": "9fe6fd54-766d-5d9c-8e41-ccbba1ca8497",
+    "document_version": "7ac8a4cb-0850-5470-b963-992dd447190a",
+    "study": "8a423f52-861c-510d-89d6-61593ffd0894",
+    "study_document": "6bd9f8a4-61a1-5560-8dd1-c57571ccfbe5",
+    "large_1": "9d16f831-94f9-5b48-8ebf-e057dcbbbdec",
+    "large_2": "2b408ce4-1439-543e-8e3c-16987d250eb3"
+  },
+  "synthetic_records_deleted": false,
+  "authentication_scope": "server_provisioned_temporary_sessions_not_password_login",
+  "completed_at": "2026-12-29T05:34:34.882018+00:00",
+  "summary": {
+    "pass": 33,
+    "fail": 0,
+    "blocked": 0
+  }
+}

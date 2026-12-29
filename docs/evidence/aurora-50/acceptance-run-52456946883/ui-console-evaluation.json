@@ -1,0 +1,109 @@
+{
+  "run_id": 52456946883,
+  "job_id": 162276358814,
+  "source": "Completed GitHub Actions job log",
+  "not_full_ui_summary": true,
+  "report_limit_notice": {
+    "file": "ui-summary.json",
+    "status": "not_printed_size_limit",
+    "bytes": 69759,
+    "per_file_limit": 65536,
+    "remaining_total_bytes": 1048284,
+    "full_report_preserved_in_artifact": true,
+    "summary": {
+      "startTime": "2026-12-29T05:35:47.194Z",
+      "duration": 554246.0040000001,
+      "expected": 15,
+      "skipped": 9,
+      "unexpected": 3,
+      "flaky": 0
+    }
+  },
+  "terminal_assessment": {
+    "result": "failed",
+    "results": {
+      "rh-production.json": {
+        "pass": 33,
+        "fail": 0,
+        "blocked": 0
+      },
+      "legal-production.json": {
+        "pass": 24,
+        "fail": 0,
+        "blocked": 1
+      },
+      "ui": {
+        "passed": false,
+        "reasons": [
+          "ui_step_not_successful",
+          "ui_report_has_failures",
+          "ui_test_has_failure",
+          "ui_test_not_passed"
+        ],
+        "step_outcome": "failure",
+        "executed_tests": 18,
+        "passed_tests": 15,
+        "required_projects": [
+          "desktop",
+          "mobile-simulated",
+          "tablet-simulated"
+        ],
+        "passed_projects": [
+          "desktop",
+          "mobile-simulated",
+          "tablet-simulated"
+        ],
+        "missing_projects": []
+      }
+    }
+  },
+  "passed_test_lines": [
+    "2026-12-29T05:36:06.8329196Z   ✓   1 [desktop] › tests/e2e/aurora-cv.spec.ts:10:3 › Aurora CV queue › compara dos CV sintéticos, exige revisión, guarda uno y omite el otro (19.0s)",
+    "2026-12-29T05:36:57.8073607Z   ✓   4 [desktop] › tests/e2e/aurora-follow-up.spec.ts:18:3 › Aurora functional follow-up evidence › vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención (50.8s)",
+    "2026-12-29T05:37:18.7372189Z   ✓   5 [desktop] › tests/e2e/aurora-legal-family.spec.ts:42:2 › Aurora real archived documentary family › Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos (20.9s)",
+    "2026-12-29T05:37:56.5645420Z   ✓   6 [desktop] › tests/e2e/aurora-ui.spec.ts:12:2 › Aurora authenticated UI › login y todas las secciones disponibles, sin errores ni desbordamiento (37.8s)",
+    "2026-12-29T05:38:25.2975652Z   ✓   7 [desktop] › tests/e2e/aurora-ui.spec.ts:26:2 › Aurora authenticated UI › candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda (28.7s)",
+    "2026-12-29T05:39:12.2529664Z   ✓  10 [mobile-simulated] › tests/e2e/aurora-cv.spec.ts:10:3 › Aurora CV queue › compara dos CV sintéticos, exige revisión, guarda uno y omite el otro (18.2s)",
+    "2026-12-29T05:40:03.2705574Z   ✓  13 [mobile-simulated] › tests/e2e/aurora-follow-up.spec.ts:18:3 › Aurora functional follow-up evidence › vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención (50.9s)",
+    "2026-12-29T05:40:23.0137333Z   ✓  14 [mobile-simulated] › tests/e2e/aurora-legal-family.spec.ts:42:2 › Aurora real archived documentary family › Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos (19.7s)",
+    "2026-12-29T05:41:00.8391678Z   ✓  15 [mobile-simulated] › tests/e2e/aurora-ui.spec.ts:12:2 › Aurora authenticated UI › login y todas las secciones disponibles, sin errores ni desbordamiento (37.8s)",
+    "2026-12-29T05:41:28.9748488Z   ✓  16 [mobile-simulated] › tests/e2e/aurora-ui.spec.ts:26:2 › Aurora authenticated UI › candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda (28.1s)",
+    "2026-12-29T05:42:15.6749541Z   ✓  19 [tablet-simulated] › tests/e2e/aurora-cv.spec.ts:10:3 › Aurora CV queue › compara dos CV sintéticos, exige revisión, guarda uno y omite el otro (18.3s)",
+    "2026-12-29T05:43:06.3880370Z   ✓  22 [tablet-simulated] › tests/e2e/aurora-follow-up.spec.ts:18:3 › Aurora functional follow-up evidence › vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención (50.6s)",
+    "2026-12-29T05:43:25.5464651Z   ✓  23 [tablet-simulated] › tests/e2e/aurora-legal-family.spec.ts:42:2 › Aurora real archived documentary family › Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos (19.1s)",
+    "2026-12-29T05:44:03.7354670Z   ✓  24 [tablet-simulated] › tests/e2e/aurora-ui.spec.ts:12:2 › Aurora authenticated UI › login y todas las secciones disponibles, sin errores ni desbordamiento (38.2s)",
+    "2026-12-29T05:44:32.3833263Z   ✓  25 [tablet-simulated] › tests/e2e/aurora-ui.spec.ts:26:2 › Aurora authenticated UI › candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda (28.6s)"
+  ],
+  "artifact": {
+    "id": 18118366975,
+    "name": "aurora-real-qa-acceptance-52456946883",
+    "size_in_bytes": 14528133,
+    "url": "https://api.github.com/repos/vivercan/aria27/actions/artifacts/18118366975",
+    "archive_download_url": "https://api.github.com/repos/vivercan/aria27/actions/artifacts/18118366975/zip",
+    "expired": false,
+    "created_at": "2026-12-29T05:45:24Z",
+    "expires_at": "2027-01-12T05:45:21Z",
+    "updated_at": "2026-12-29T05:45:24Z",
+    "digest": "sha256:25148fc0fabab2abc10bdba9c13f0cc75867a5a62a3746790c6cba9933e0ce16",
+    "workflow_run": {
+      "id": 52456946883,
+      "repository_id": 1112107232,
+      "head_repository_id": 1112107232,
+      "head_branch": "codex/aurora-50-run4-43ed152",
+      "head_sha": "647679c2309e59d7f539a58797bcc3ebe5d13d16"
+    }
+  },
+  "access_retirement": {
+    "run_id": 52456946883,
+    "accounts": 4,
+    "sessions": 12,
+    "retired_at": "2026-12-29T05:45:37.888756+00:00",
+    "workspaces": 2,
+    "active_accounts": 0,
+    "records_deleted": false,
+    "active_workspaces": 0,
+    "originals_deleted": false,
+    "unrevoked_sessions": 0,
+    "passwords_remaining": 0
+  }
+}

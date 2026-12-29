@@ -422,22 +422,25 @@
       "initial": "Búsqueda literal sin expansión controlada de siglas.",
       "change": "Expansión controlada de siglas/variantes RH y prefiltro indexado.",
       "tests": [
+        "RUN4: PTU y LFT vacaciones devolvieron fragmentos coincidentes por API. La búsqueda desde el campo de la interfaz recibió 200 y completó las aserciones posteriores de artículo en tres tamaños, sin errores del cliente.",
         "RUN3 detectó un fallo de transición de estado del buscador: al escribir, no se emitió la consulta. Las pruebas API previas siguen siendo válidas, pero la funcionalidad de interfaz queda reabierta hasta corregir y repetir.",
         "Búsquedas PTU y LFT vacaciones comprobadas contra documentos reales.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
-      "status": "en curso",
+      "status": "terminada",
       "evidence": {
         "code_prepared": true,
         "published": true,
-        "production_verified": false,
+        "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
+        "production_commit": "43ed15224c9d3c52426e9a64885eef4883e53a35",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "API comprobada. Interfaz afectada por el fallo documents→search detectado en RUN3; corrección y aceptación real pendientes."
+        "scope": "RUN4: PTU y LFT vacaciones devolvieron fragmentos coincidentes por API. La búsqueda desde el campo de la interfaz recibió 200 y completó las aserciones posteriores de artículo en tres tamaños, sin errores del cliente.",
+        "real_run": "https://github.com/vivercan/aria27/actions/runs/52456946883",
+        "report": "docs/evidence/aurora-50/acceptance-run-52456946883/ui-console-evaluation.json"
       },
       "dependencies": [],
-      "next_step": "Integrar corrección de identidad de respuesta del buscador (PR197), aprobar regresión y repetir búsqueda desde interfaz publicada."
+      "next_step": "Criterio comprobado con el alcance indicado; conservar la regresión automatizada."
     },
     {
       "id": 19,
@@ -446,22 +449,25 @@
       "initial": "Fragmentos no centrados sistemáticamente en coincidencia.",
       "change": "Fragmento alrededor de coincidencias, limitado a resultados de página.",
       "tests": [
+        "RUN4: fragmentos coincidentes y acotados comprobados por API; resaltado visible en resultados antes de alcanzar el checkpoint de artículo en los tres tamaños. SQL aislado verifica que se muestra la coincidencia tras una introducción larga.",
         "RUN3 detectó un fallo de transición de estado del buscador: al escribir, no se emitió la consulta. Las pruebas API previas siguen siendo válidas, pero la funcionalidad de interfaz queda reabierta hasta corregir y repetir.",
         "Resultados reales incluyen fragmentos con coincidencias, acotados y marcados.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
-      "status": "en curso",
+      "status": "terminada",
       "evidence": {
         "code_prepared": true,
         "published": true,
-        "production_verified": false,
+        "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
+        "production_commit": "43ed15224c9d3c52426e9a64885eef4883e53a35",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "API comprobada. Interfaz afectada por el fallo documents→search detectado en RUN3; corrección y aceptación real pendientes."
+        "scope": "RUN4: fragmentos coincidentes y acotados comprobados por API; resaltado visible en resultados antes de alcanzar el checkpoint de artículo en los tres tamaños. SQL aislado verifica que se muestra la coincidencia tras una introducción larga.",
+        "real_run": "https://github.com/vivercan/aria27/actions/runs/52456946883",
+        "report": "docs/evidence/aurora-50/acceptance-run-52456946883/ui-console-evaluation.json"
       },
       "dependencies": [],
-      "next_step": "Integrar corrección de identidad de respuesta del buscador (PR197), aprobar regresión y repetir búsqueda desde interfaz publicada."
+      "next_step": "Criterio comprobado con el alcance indicado; conservar la regresión automatizada."
     },
     {
       "id": 20,
@@ -470,21 +476,24 @@
       "initial": "Sin resaltado consistente de coincidencias.",
       "change": "Marcadores seguros renderizados como texto resaltado, sin HTML de documentos.",
       "tests": [
+        "RUN4: el artículo abierto mostró resaltado dentro de su texto en tres tamaños. El checkpoint posterior sólo se emite después de esa aserción; prueba unitaria conserva HTML del documento como texto.",
         "Marcadores reales y renderizado seguro probados en CI; comprobación visual autenticada completa pendiente.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
-      "status": "en curso",
+      "status": "terminada",
       "evidence": {
         "code_prepared": true,
         "published": true,
-        "production_verified": false,
+        "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
+        "production_commit": "43ed15224c9d3c52426e9a64885eef4883e53a35",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "Marcadores reales y renderizado seguro probados en CI; comprobación visual autenticada completa pendiente."
+        "scope": "RUN4: el artículo abierto mostró resaltado dentro de su texto en tres tamaños. El checkpoint posterior sólo se emite después de esa aserción; prueba unitaria conserva HTML del documento como texto.",
+        "real_run": "https://github.com/vivercan/aria27/actions/runs/52456946883",
+        "report": "docs/evidence/aurora-50/acceptance-run-52456946883/ui-console-evaluation.json"
       },
       "dependencies": [],
-      "next_step": "Marcadores reales y renderizado seguro probados en CI; comprobación visual autenticada completa pendiente."
+      "next_step": "Criterio comprobado con el alcance indicado; conservar la regresión automatizada."
     },
     {
       "id": 21,
@@ -684,22 +693,25 @@
       "initial": "Tabla filtrable de candidatos.",
       "change": "Tablero por etapa/vacante con movimientos manuales, revisión optimista y número de registros cargados visible.",
       "tests": [
+        "RUN4: tablero filtró todos, con vacante y sin vacante; movimiento de etapa guardado y releído. Tres recorridos reales de seguimiento aprobados; permisos y conflicto 409 comprobados por API.",
         "API de movimiento, responsable y conflicto 409 aprobada; el recorrido visual llegó al tablero pero falló por configuración inicial de empresa, ya corregida en PR190.",
         "Tablero publicado y visualizado con candidato sintético. Se repite aceptación completa de movimientos/filtros.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
-      "status": "en curso",
+      "status": "terminada",
       "evidence": {
         "code_prepared": true,
         "published": true,
-        "production_verified": false,
+        "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
+        "production_commit": "43ed15224c9d3c52426e9a64885eef4883e53a35",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "Tablero publicado y visualizado con candidato sintético. Se repite aceptación completa de movimientos/filtros."
+        "scope": "RUN4: tablero filtró todos, con vacante y sin vacante; movimiento de etapa guardado y releído. Tres recorridos reales de seguimiento aprobados; permisos y conflicto 409 comprobados por API.",
+        "real_run": "https://github.com/vivercan/aria27/actions/runs/52456946883",
+        "report": "docs/evidence/aurora-50/acceptance-run-52456946883/ui-console-evaluation.json"
       },
       "dependencies": [],
-      "next_step": "Tablero publicado y visualizado con candidato sintético. Se repite aceptación completa de movimientos/filtros."
+      "next_step": "Criterio comprobado con el alcance indicado; conservar la regresión automatizada."
     },
     {
       "id": 30,
@@ -708,22 +720,25 @@
       "initial": "Sin fecha observada de entrada en etapa.",
       "change": "Trigger registra entrada en altas/cambios futuros; muestra días naturales en México y próximo seguimiento.",
       "tests": [
+        "RUN4: días naturales de etapa calculados independientemente y fecha de seguimiento visibles y persistidas en tres tamaños. Antigüedad histórica desconocida permanece explícita; no se inventa.",
         "Etapa y seguimiento guardados en producción con datos sintéticos; límites y antigüedad cubiertos. Se repite interfaz tras PR190.",
         "Etapa, días y próximo seguimiento visibles en producción; se repiten cambios/límites con datos sintéticos.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
-      "status": "en curso",
+      "status": "terminada",
       "evidence": {
         "code_prepared": true,
         "published": true,
-        "production_verified": false,
+        "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
+        "production_commit": "43ed15224c9d3c52426e9a64885eef4883e53a35",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "Etapa, días y próximo seguimiento visibles en producción; se repiten cambios/límites con datos sintéticos."
+        "scope": "RUN4: días naturales de etapa calculados independientemente y fecha de seguimiento visibles y persistidas en tres tamaños. Antigüedad histórica desconocida permanece explícita; no se inventa.",
+        "real_run": "https://github.com/vivercan/aria27/actions/runs/52456946883",
+        "report": "docs/evidence/aurora-50/acceptance-run-52456946883/ui-console-evaluation.json"
       },
       "dependencies": [],
-      "next_step": "Etapa, días y próximo seguimiento visibles en producción; se repiten cambios/límites con datos sintéticos."
+      "next_step": "Criterio comprobado con el alcance indicado; conservar la regresión automatizada."
     },
     {
       "id": 31,
@@ -732,22 +747,25 @@
       "initial": "Inicio sin lista de asuntos.",
       "change": "Lista compacta de hoy y vencidos; abre registros autorizados.",
       "tests": [
+        "RUN4: Inicio mostró al candidato con seguimiento, excluyó al que no lo tenía y abrió su detalle correcto en tres tamaños. API y SQL acreditan la separación entre empresas.",
         "API real de asuntos de hoy, próximos siete días y vencidos aprobada; se repite recorrido visual tras corregir configuración inicial.",
         "Inicio y avisos pasan CI; aceptación completa con backend publicado pendiente.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
-      "status": "en curso",
+      "status": "terminada",
       "evidence": {
         "code_prepared": true,
         "published": true,
-        "production_verified": false,
+        "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
+        "production_commit": "43ed15224c9d3c52426e9a64885eef4883e53a35",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "Inicio y avisos pasan CI; aceptación completa con backend publicado pendiente."
+        "scope": "RUN4: Inicio mostró al candidato con seguimiento, excluyó al que no lo tenía y abrió su detalle correcto en tres tamaños. API y SQL acreditan la separación entre empresas.",
+        "real_run": "https://github.com/vivercan/aria27/actions/runs/52456946883",
+        "report": "docs/evidence/aurora-50/acceptance-run-52456946883/ui-console-evaluation.json"
       },
       "dependencies": [],
-      "next_step": "Inicio y avisos pasan CI; aceptación completa con backend publicado pendiente."
+      "next_step": "Criterio comprobado con el alcance indicado; conservar la regresión automatizada."
     },
     {
       "id": 32,
@@ -756,22 +774,25 @@
       "initial": "Fechas repartidas entre pantallas.",
       "change": "Atención reúne vencidos, hoy y próximos siete días de candidatos, casos, evaluaciones, documentos y agenda.",
       "tests": [
+        "RUN4: horizonte de siete días y etiqueta del período comprobados en seguimiento; API de atención aprobada. Los límites de fecha, medianoche mexicana y cambio de año se verifican con SQL aislado.",
         "Consulta real de próximos siete días aprobada con registros sintéticos; límites de fecha y zona horaria comprobados.",
         "Límites de siete días y zona horaria cubiertos por pruebas; aceptación publicada pendiente.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
-      "status": "en curso",
+      "status": "terminada",
       "evidence": {
         "code_prepared": true,
         "published": true,
-        "production_verified": false,
+        "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
+        "production_commit": "43ed15224c9d3c52426e9a64885eef4883e53a35",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "Límites de siete días y zona horaria cubiertos por pruebas; aceptación publicada pendiente."
+        "scope": "RUN4: horizonte de siete días y etiqueta del período comprobados en seguimiento; API de atención aprobada. Los límites de fecha, medianoche mexicana y cambio de año se verifican con SQL aislado.",
+        "real_run": "https://github.com/vivercan/aria27/actions/runs/52456946883",
+        "report": "docs/evidence/aurora-50/acceptance-run-52456946883/ui-console-evaluation.json"
       },
       "dependencies": [],
-      "next_step": "Límites de siete días y zona horaria cubiertos por pruebas; aceptación publicada pendiente."
+      "next_step": "Criterio comprobado con el alcance indicado; conservar la regresión automatizada."
     },
     {
       "id": 33,
@@ -806,22 +827,25 @@
       "initial": "Sin responsable por cuenta en candidato/vacante.",
       "change": "Asignación a cuentas activas de la misma empresa.",
       "tests": [
+        "RUN4: responsable de vacante guardado y releído en tres tamaños. API asignó candidato y rechazó responsable ajeno y revisión obsoleta; SQL valida también la vacante.",
         "Asignación real y movimientos aprobados; responsable ajeno rechazado y revisión obsoleta 409. Próxima ronda verifica la interfaz sin el error de configuración.",
         "Asignación a cuentas de empresa publicada; aceptación real de candidato/vacante pendiente.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
-      "status": "en curso",
+      "status": "terminada",
       "evidence": {
         "code_prepared": true,
         "published": true,
-        "production_verified": false,
+        "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
+        "production_commit": "43ed15224c9d3c52426e9a64885eef4883e53a35",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "Asignación a cuentas de empresa publicada; aceptación real de candidato/vacante pendiente."
+        "scope": "RUN4: responsable de vacante guardado y releído en tres tamaños. API asignó candidato y rechazó responsable ajeno y revisión obsoleta; SQL valida también la vacante.",
+        "real_run": "https://github.com/vivercan/aria27/actions/runs/52456946883",
+        "report": "docs/evidence/aurora-50/acceptance-run-52456946883/ui-console-evaluation.json"
       },
       "dependencies": [],
-      "next_step": "Asignación a cuentas de empresa publicada; aceptación real de candidato/vacante pendiente."
+      "next_step": "Criterio comprobado con el alcance indicado; conservar la regresión automatizada."
     },
     {
       "id": 35,
@@ -856,22 +880,25 @@
       "initial": "Sin lista estructurada por vacante.",
       "change": "Hasta 40 requisitos de documento, sin duplicados; presencia comparada con tipos de los archivos cargados del candidato.",
       "tests": [
+        "RUN4: lista CV/Autorización guardada y releída; CV presente y autorización pendiente en tres tamaños. Original cargado descargado de nuevo con tamaño y SHA-256 coincidentes. Comprueba presencia documental, no validez de su contenido.",
         "Requisitos de vacante y faltantes comprobados con expediente sintético mediante API publicada.",
         "Checklist publicado; pendiente repetir presencia/faltantes con originales sintéticos.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
-      "status": "en curso",
+      "status": "terminada",
       "evidence": {
         "code_prepared": true,
         "published": true,
-        "production_verified": false,
+        "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
+        "production_commit": "43ed15224c9d3c52426e9a64885eef4883e53a35",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "Checklist publicado; pendiente repetir presencia/faltantes con originales sintéticos."
+        "scope": "RUN4: lista CV/Autorización guardada y releída; CV presente y autorización pendiente en tres tamaños. Original cargado descargado de nuevo con tamaño y SHA-256 coincidentes. Comprueba presencia documental, no validez de su contenido.",
+        "real_run": "https://github.com/vivercan/aria27/actions/runs/52456946883",
+        "report": "docs/evidence/aurora-50/acceptance-run-52456946883/ui-console-evaluation.json"
       },
       "dependencies": [],
-      "next_step": "Checklist publicado; pendiente repetir presencia/faltantes con originales sintéticos."
+      "next_step": "Criterio comprobado con el alcance indicado; conservar la regresión automatizada."
     },
     {
       "id": 37,
@@ -880,22 +907,25 @@
       "initial": "Sin vencimiento de archivo.",
       "change": "Fecha por versión y aviso en Atención; se excluyen originales que ya tienen sucesor.",
       "tests": [
+        "RUN4: vencimiento de versión nueva y aviso documental comprobados por API real, excluyendo la versión sustituida. SQL aislado distingue vencido, próximo y sin fecha, con separación por empresa. No se atribuye una interacción UI específica de alerta vencida.",
         "Vencimientos de documentos y avisos aprobados en la API real con versiones sintéticas conservadas.",
         "Vencimientos por versión publicados; pendiente aceptación real completa.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
-      "status": "en curso",
+      "status": "terminada",
       "evidence": {
         "code_prepared": true,
         "published": true,
-        "production_verified": false,
+        "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
+        "production_commit": "43ed15224c9d3c52426e9a64885eef4883e53a35",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "Vencimientos por versión publicados; pendiente aceptación real completa."
+        "scope": "RUN4: vencimiento de versión nueva y aviso documental comprobados por API real, excluyendo la versión sustituida. SQL aislado distingue vencido, próximo y sin fecha, con separación por empresa. No se atribuye una interacción UI específica de alerta vencida.",
+        "real_run": "https://github.com/vivercan/aria27/actions/runs/52456946883",
+        "report": "docs/evidence/aurora-50/acceptance-run-52456946883/ui-console-evaluation.json"
       },
       "dependencies": [],
-      "next_step": "Vencimientos por versión publicados; pendiente aceptación real completa."
+      "next_step": "Criterio comprobado con el alcance indicado; conservar la regresión automatizada."
     },
     {
       "id": 38,
@@ -956,7 +986,7 @@
       "initial": "Vista de texto antes de descargar formato.",
       "change": "Vista previa PDF con páginas usando el mismo generador; se invalida al cambiar campos.",
       "tests": [
-        "Vista previa paginada pasó CI con el mismo generador; comparación publicada de bytes pendiente.",
+        "Vista previa paginada pasó CI con el mismo generador; comprobación publicada de datos, cantidad y tamaños de página pendiente.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
       "status": "en curso",
@@ -967,10 +997,10 @@
         "physical_device_verified": false,
         "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "Vista previa paginada pasó CI con el mismo generador; comparación publicada de bytes pendiente."
+        "scope": "Generador y paginación probados en fixture; RUN4 no llegó a esta etapa porque falló la selección paginada del manual. Pendiente comparar mismos datos de generación, cantidad y tamaños de página en producción; no se exige identidad binaria."
       },
       "dependencies": [],
-      "next_step": "Vista previa paginada pasó CI con el mismo generador; comparación publicada de bytes pendiente."
+      "next_step": "Completar el recorrido real después de corregir discovery del manual; declarar si el formato elegido sólo tiene una página."
     },
     {
       "id": 41,
@@ -1183,6 +1213,7 @@
       "initial": "Sin recorridos completos de Aurora automatizados.",
       "change": "Cinco recorridos por tamaño de pantalla: todas las secciones, candidato/agenda, biblioteca/PDF, cola CV y respuesta perdida. La interrupción sólo se induce en fixture local; modo QA con cuentas sintéticas y alcance explícito.",
       "tests": [
+        "RUN4:15 recorridos reales aprobados,3 fallos de selección del manual y9 omisiones deliberadas. Informe íntegro conserva69,759bytes en artifact18118366975; consola registra límite y evaluación estricta fallida. Todos los accesos retirados.",
         "RUN3: informe fresco y validación estricta rechazaron seis fallos reales de prueba;12recorridos pasaron,6fallaron y9se omitieron deliberadamente.57comprobaciones API aprobadas y1sin dato elegible. Accesos retirados.",
         "Runner real publicado. Primera ronda: RH32 aprobadas, biblioteca23 aprobadas y2 pendientes; interfaz12 fallos por configuración inicial y9 omisiones deliberadas. Sesiones y cuentas temporales retiradas; se repite tras PR190.",
         "15 recorridos automatizados CI aprobados. Aceptación real está en preparación; cuatro accesos anteriores retirados.",
@@ -1246,7 +1277,6 @@
     "ocr_text_available": 30,
     "originals_waiting_for_extractor": 0,
     "technical_quality_pending": 22,
-    "scheduled_refresh_runs": 62,
     "scheduled_imports": 4,
     "qa_previous_active_accounts": 0,
     "ocr_oidc": {
@@ -1378,8 +1408,8 @@
         "settings_rows_seeded": 0,
         "password_login_enabled": false
       },
-      "status": "running",
-      "access_retirement_required": true,
+      "status": "completed_with_ui_failures",
+      "access_retirement_required": false,
       "accounts": 4,
       "sessions": 12,
       "workspaces": 2,
@@ -1397,10 +1427,40 @@
         ],
         "username_prefix": "qa50_gh52456946883a1_",
         "workspace_name_prefix": "QA AURORA 50 gh52456946883a1 "
+      },
+      "api_rh": {
+        "pass": 33,
+        "fail": 0,
+        "blocked": 0
+      },
+      "api_legal": {
+        "pass": 24,
+        "fail": 0,
+        "blocked": 1
+      },
+      "ui": {
+        "passed": 15,
+        "failed": 3,
+        "skipped": 9,
+        "aggregate_accepted": false
+      },
+      "access_retirement": {
+        "run_id": 52456946883,
+        "accounts": 4,
+        "sessions": 12,
+        "retired_at": "2026-12-29T05:45:37.888756+00:00",
+        "workspaces": 2,
+        "active_accounts": 0,
+        "records_deleted": false,
+        "active_workspaces": 0,
+        "originals_deleted": false,
+        "unrevoked_sessions": 0,
+        "passwords_remaining": 0
       }
-    }
+    },
+    "scheduled_refresh_runs_previous_observation": 62
   },
-  "continuation": "RUN4 GitHub 52456946883 / job162276358814 activo. No volver a aprovisionar. Esperar informes frescos, revisar guardia de vigencia, recorridos y archivos. Al terminar, revocar/desactivar el alcance de run4-continuation.json y comprobar cero cuentas/sesiones/empresas activas. El disparador temporal ya está retirado. No modificar main durante esta aceptación.",
-  "checkpoint_utc": "2026-12-29T05:32:56.451084+00:00",
-  "checkpoint_note": "La corrección del buscador ya está publicada y su alias exacto verificado. RUN4 está activo con dos empresas, cuatro cuentas y doce sesiones nuevas; requiere retiro al terminar. Se mantienen 35 mejoras aceptadas hasta obtener evidencia real de las pendientes."
+  "continuation": "Revisar CI de PR200 (458573a...) y del resumen compacto del runner. Integrar tras aprobar; app no cambia respecto de43ed152. Repetir aceptación real con nueva identidad después de comprobar versión publicada. No reutilizar RUN4. Cerrar manual, enlaces de documento, ZIP, formato y suite sólo con sus comprobaciones efectivas.",
+  "checkpoint_utc": "2026-12-29T05:45:37.888756+00:00",
+  "checkpoint_note": "45 mejoras aceptadas. Quedan 22, 24, 25, 40 y 49: la búsqueda y el seguimiento ya pasaron; el recorrido de biblioteca falló al buscar el manual sólo en la primera página del catálogo. PR200 corrige el discovery; se añade un resumen compacto de evidencia. RUN4 tiene todos los accesos retirados."
 }
