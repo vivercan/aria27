@@ -1,3 +1,5 @@
+import {createHash} from "node:crypto";
+import {unzipSync,strFromU8} from "fflate";
 import {test,expect,type Request} from "@playwright/test";
 import {api,archiveOwnCandidate,cancelOwnAgenda,evidence,execution,login,navigate,noApplicationAlerts,noHorizontalOverflow,prepare,sections,syntheticRun,type Row} from "./aurora-ui-helpers";
 
@@ -17,7 +19,7 @@ test.describe("Aurora authenticated UI",()=>{
   });}
   await testInfo.attach("section-coverage.json",{body:Buffer.from(JSON.stringify({mode:run.config.mode,viewport,physical_device:false,sections:available},null,2)),contentType:"application/json"});
   await navigate(page,"home");await run.settle();await page.locator("summary").filter({hasText:"Salud de Aurora"}).click();await expect(page.getByText("Aplicación",{exact:true})).toBeVisible();
-  await navigate(page,"settings");await run.settle();await page.getByRole("main").getByRole("button",{name:"Cerrar sesión",exact:true}).click();await expect(page.getByLabel("Usuario",{exact:true})).toBeVisible();await run.verify();
+  if(run.config.sessionOnly){testInfo.annotations.push({type:"coverage-limit",description:"This temporary session is reused for the QA suite. Final cleanup performs real logout and verifies 401; password login not exercised."});}else{await navigate(page,"settings");await run.settle();await page.getByRole("main").getByRole("button",{name:"Cerrar sesión",exact:true}).click();await expect(page.getByLabel("Usuario",{exact:true})).toBeVisible();}await run.verify();
  });
  test("candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",async({page},testInfo)=>{
   const viewport={name:testInfo.project.name,...(page.viewportSize()||{width:0,height:0})};
@@ -66,6 +68,20 @@ test.describe("Aurora authenticated UI",()=>{
    const catalog=await api<{items:Row[]}>(page,"/api/aurora/legal?mode=documents");expect(catalog.status).toBe(200);
    const target=catalog.body.items.find(item=>item.media_type==="application/pdf");expect(target,"QA needs at least one archived PDF").toBeTruthy();documentId=String(target!.id);
    await navigate(page,"library");await page.getByRole("button",{name:"Archivo, NOM y autoridades",exact:true}).click();await run.settle();
+
+   if(run.config.mode==="qa"){
+    const expected=catalog.body.items.filter(item=>item.media_type==="application/pdf").slice(0,2);expect(expected).toHaveLength(2);
+    for(const original of expected){const archiveCard=page.locator("article.aur-law-card").filter({has:page.locator('a[href="/api/aurora/legal/download?kind=document&id='+String(original.id)+'"]')});await archiveCard.getByRole("checkbox",{name:/Seleccionar .* para ZIP/}).check();}
+    const downloadPromise=page.waitForEvent("download");await page.getByRole("button",{name:"Descargar selección ZIP",exact:true}).click();const download=await downloadPromise;
+    expect(await download.failure()).toBeNull();const stream=await download.createReadStream();expect(stream).not.toBeNull();const chunks:Buffer[]=[];for await(const chunk of stream!)chunks.push(Buffer.from(chunk));
+    const zip=Buffer.concat(chunks);expect(zip.length).toBeGreaterThan(100);expect(zip.length).toBeLessThan(100*1024*1024);
+    const files=unzipSync(zip);expect(Object.keys(files)).toHaveLength(4);
+    const index=JSON.parse(strFromU8(files["INDICE.json"])) as {files:{id:string;filename:string;content_hash:string;source_url:string;review_status:string}[]};
+    expect(index.files.map(item=>item.id)).toEqual(expected.map(item=>item.id));expect(files["LEEME.txt"]).toBeTruthy();
+    let bytes=0;for(const item of index.files){const original=expected.find(row=>row.id===item.id)!;expect(item.filename).toMatch(/^originales\/\d\d_[a-zA-Z0-9_]+\.pdf$/);expect(item.source_url).toBe(original.source_url);expect(item.review_status).toBe(original.review_status);expect(item.content_hash).toBe(original.content_hash);expect(createHash("sha256").update(files[item.filename]).digest("hex")).toBe(original.content_hash);bytes+=files[item.filename].length;}
+    await testInfo.attach("real-library-zip.json",{body:Buffer.from(JSON.stringify({scope:"real_browser_generated_zip",documents:index.files.map(item=>({id:item.id,sha256:item.content_hash})),zip_bytes:zip.length,original_bytes:bytes,index_verified:true,original_hashes_verified:true,physical_device:false},null,2)),contentType:"application/json"});
+    await page.getByRole("button",{name:"Limpiar selección",exact:true}).click();
+   }
    // Wrapped select labels include their option text in Playwright's label matching.
    await page.getByLabel(/^Institución/).selectOption(String(target!.institution));await page.getByLabel(/^Tipo de documento/).selectOption(String(target!.document_type));
    const jurisdiction=String(target!.jurisdiction),scope=page.getByLabel("Ámbito del archivo",{exact:true});const choices=await scope.locator("option").evaluateAll(nodes=>nodes.map(n=>({value:(n as HTMLOptionElement).value,label:n.textContent||""})));

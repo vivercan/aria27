@@ -84,6 +84,8 @@ class LegalSmoke(Smoke):
   self.report["scope"]="real_authenticated_QA_API_not_browser_or_physical_device"
   self.report["official_documents_created"]=0
   self.favorite_restore=[];self.review_restore=None;self.catalog=[];self.overview={}
+  self.scheduled_original_ids=config.get("scheduled_original_ids",[])
+  require(isinstance(self.scheduled_original_ids,list) and len(self.scheduled_original_ids)<=4 and all(re.fullmatch(r"[a-f0-9-]{36}",v) for v in self.scheduled_original_ids),"scheduled_original_ids_invalid")
  def login(self,role):
   result=super().login(role)
   if role in ("admin","foreign"):
@@ -110,7 +112,7 @@ class LegalSmoke(Smoke):
   require(result.status==200,"favorite_write_http_status")
   return result
  def run(self):
-  for role in common.ROLES:self.check("login_"+role,lambda r=role:self.login(r))
+  for role in common.ROLES:self.check(("session_" if self.session_mode else "login_")+role,lambda r=role:self.login(r))
   admin=self.clients["admin"]
   def overview():
    self.overview=self.get("admin",query("overview"));bootstrap=self.get("admin",query("bootstrap"));health=self.get("admin","/api/aurora/health")
@@ -122,6 +124,16 @@ class LegalSmoke(Smoke):
    for row in self.overview["daily"]:require(all(int(row[k])>=0 for k in ("incorporated","originals_saved","unchanged","retries","blocked")),"daily_counts_invalid")
    return {"status":200,"archived_documents":bootstrap.get("documents"),"registered_sources":health.get("library",{}).get("sources"),"ocr_documents":bootstrap.get("ocr"),"monitored_sources":self.overview.get("total"),"daily_rows":len(self.overview["daily"]),"scheduled_observed":bool(health.get("library",{}).get("scheduled_observed"))}
   self.check("overview_daily_and_distinct_counts",overview,("admin",))
+  def source_categories():
+   counts={}
+   for category,flag in (("extraction","pending_extraction"),("quality","pending_quality")):
+    body=self.get("admin",query("overview",source_filter=category));rows=body.get("sources",[])
+    require(all(row.get(flag) is True for row in rows),"source_filter_mixes_categories")
+    require(isinstance(body.get("total"),int) and body["total"]>=len(rows),"source_filter_count_invalid")
+    counts[category]=body["total"]
+   return {"status":200,"counts":counts}
+  self.check("source_extraction_and_quality_are_separate",source_categories,("admin",))
+
   def coverage():
    body=self.get("admin",query("coverage"));rows=body.get("items",[]);require(len(rows)==32 and len({r["code"] for r in rows})==32,"coverage_must_have_32_entities")
    require(all(all(int(r[k])>=0 for k in ("documents","ocr","registered_sources")) for r in rows),"coverage_counts_invalid")
@@ -226,8 +238,19 @@ class LegalSmoke(Smoke):
    duplicate=admin.request("POST","/api/aurora/legal/bundle",{"ids":[ids[0],ids[0]]});require(duplicate.status==400,"duplicate_bundle_ids_accepted")
    return {"status":200,"ids":ids,"originals_hash_verified":len(rows),"bytes":total,"duplicate_status":duplicate.status,"browser_zip_not_exercised":True}
   self.check("bundle_manifest_and_authorized_original_hashes",bundle,("admin","viewer","document"))
+  def scheduled_originals():
+   if not self.scheduled_original_ids:return {"result":"blocked","dependencies":["scheduled_original_ids_not_provided"]}
+   rows=[]
+   for identifier in self.scheduled_original_ids:
+    document=self.get("viewer",legal(mode="document",id=identifier))["document"]
+    original=download_original(self.clients["viewer"],"/api/aurora/legal/download?kind=document&id="+identifier,document["content_hash"])
+    rows.append({"id":identifier,"bytes":len(original.body),"expected_sha256":document["content_hash"],"actual_sha256":hashlib.sha256(original.body).hexdigest(),"status":original.status})
+   return {"status":200,"originals":rows,"bytes_rehashed":True}
+  self.check("scheduled_originals_download_and_rehash",scheduled_originals,("viewer",))
+
   def pending_original():
-   source=next((s for s in self.overview.get("sources",[]) if s.get("last_original_hash") and s.get("pending_extraction")),None)
+   extraction=self.get("admin",query("overview",source_filter="extraction"))
+   source=next((s for s in extraction.get("sources",[]) if s.get("last_original_hash") and s.get("pending_extraction")),None)
    if source is None:return {"result":"blocked","dependencies":["source_with_conserved_original_and_pending_extraction"]}
    result=download_original(self.clients["viewer"],"/api/aurora/legal/download?kind=source&id="+source["id"],source["last_original_hash"])
    return {"status":result.status,"id":source["id"],"bytes":len(result.body),"hash_verified":True}
@@ -253,8 +276,9 @@ class LegalSmoke(Smoke):
   return not self.report["summary"]["fail"] and not self.report["summary"]["blocked"]
 
 def main():
- parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--credentials-file",required=True,type=Path);parser.add_argument("--report",type=Path,default=Path("_local/legal-50-smoke-report.json"));args=parser.parse_args()
+ parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--credentials-file",required=True,type=Path);parser.add_argument("--report",type=Path,default=Path("_local/legal-50-smoke-report.json"));parser.add_argument("--allow-temporary-sessions",action="store_true");args=parser.parse_args()
  try:
-  config=json.loads(args.credentials_file.read_text(encoding="utf-8"));smoke=LegalSmoke(config,args.report);complete=smoke.run();print(json.dumps({"result":"pass" if complete else "incomplete","summary":smoke.report["summary"]}));return 0 if complete else 1
+  require(args.credentials_file.stat().st_mode & 0o077 == 0,"private_credentials_file_required")
+  config=json.loads(args.credentials_file.read_text(encoding="utf-8"));config["allow_temporary_sessions"]=args.allow_temporary_sessions;smoke=LegalSmoke(config,args.report);complete=smoke.run();print(json.dumps({"result":"pass" if complete else "incomplete","summary":smoke.report["summary"]}));return 0 if complete else 1
  except Exception as error:print(json.dumps({"result":"blocked","error_type":type(error).__name__}),file=sys.stderr);return 2
 if __name__=="__main__":sys.exit(main())

@@ -1,7 +1,17 @@
+import {readFileSync,statSync} from "node:fs";
 import {expect,type Page,type TestInfo,type Request} from "@playwright/test";
 import {fixtureCredentials,installAuroraFixture,type AuroraFixtureOptions} from "./aurora-fixture";
 import {fields} from "../../src/lib/aurora/fields";
 export type E2EMode="fixture"|"qa";
+type TemporaryQaConfig={auth_mode:string;base_url:string;expires_at:string;users:{admin:{username:string;session_token:string;id:string;workspace_id:string}}};
+function temporaryQa(){
+ const path=process.env.AURORA_E2E_SESSION_FILE;if(!path)return null;
+ if(process.env.AURORA_E2E_MODE!=="qa"||(statSync(path).mode&0o077)!==0)throw new Error("Temporary QA session requires QA mode and a private file");
+ const value=JSON.parse(readFileSync(path,"utf8")) as TemporaryQaConfig;
+ const remaining=Date.parse(value.expires_at)-Date.now();
+ if(value.auth_mode!=="temporary_sessions"||value.base_url!=="https://aurora.jjcrm27.com"||!Number.isFinite(remaining)||remaining<=0||remaining>1800000||!/^qa50_[a-z0-9._-]+$/i.test(value.users.admin.username)||!/^[a-f0-9]{64}$/.test(value.users.admin.session_token))throw new Error("Invalid or expired temporary QA configuration");
+ return value;
+}
 export function execution(){
  const mode=process.env.AURORA_E2E_MODE;if(mode!=="fixture"&&mode!=="qa")throw new Error("Set AURORA_E2E_MODE=fixture (local simulated APIs) or qa (dedicated synthetic workspace). No implicit production mode.");
  const base=new URL(process.env.AURORA_E2E_URL||"http://127.0.0.1:3100");
@@ -9,10 +19,12 @@ export function execution(){
  const local=["localhost","127.0.0.1","[::1]"].includes(base.hostname);
  if(mode==="fixture"&&(!local||base.protocol!=="http:"))throw new Error("Fixture requires local HTTP loopback.");
  if(mode==="qa"&&!local&&base.protocol!=="https:")throw new Error("QA requires HTTPS outside loopback.");
- const username=mode==="fixture"?fixtureCredentials.username:process.env.AURORA_E2E_USERNAME||"";
+ const temporary=mode==="qa"?temporaryQa():null;
+ if(temporary&&base.origin!==temporary.base_url)throw new Error("Temporary sessions cannot be sent to another origin");
+ const username=mode==="fixture"?fixtureCredentials.username:temporary?.users.admin.username||process.env.AURORA_E2E_USERNAME||"";
  const password=mode==="fixture"?fixtureCredentials.password:process.env.AURORA_E2E_PASSWORD||"";
- if(mode==="qa"&&(!/^qa50_[a-z0-9._-]+$/i.test(username)||!password))throw new Error("QA requires a qa50_* synthetic username and AURORA_E2E_PASSWORD.");
- return {mode:mode as E2EMode,origin:base.origin,url:new URL("/aurora-rh",base).href,username,password};
+ if(mode==="qa"&&(!/^qa50_[a-z0-9._-]+$/i.test(username)||(!password&&!temporary)))throw new Error("QA requires a qa50_* synthetic username and AURORA_E2E_PASSWORD.");
+ return {mode:mode as E2EMode,origin:base.origin,url:new URL("/aurora-rh",base).href,username,password,sessionOnly:!!temporary,temporary};
 }
 export type Row=Record<string,unknown>;
 export async function api<T>(page:Page,path:string,method="GET",body?:unknown):Promise<{status:number;body:T}>{
@@ -33,6 +45,7 @@ export async function prepare(page:Page,testInfo:TestInfo,fixtureOptions:AuroraF
  page.on("request",request=>{if(new URL(request.url()).origin===config.origin&&request.url().includes("/api/"))pending.add(request);});
  page.on("requestfinished",request=>pending.delete(request));page.on("requestfailed",request=>pending.delete(request));
  page.on("response",response=>{const path=new URL(response.url()).pathname;if(path.startsWith("/api/")&&response.status()>=400&&!(path==="/api/aurora/session"&&response.status()===401))apiErrors.push(`${response.status()} ${path}`);});
+ testInfo.annotations.push({type:"authentication-scope",description:config.sessionOnly?"SERVER-PROVISIONED TEMPORARY SESSION — password login not exercised":"PASSWORD LOGIN"});
  testInfo.annotations.push({type:"evidence-scope",description:config.mode==="fixture"?"LOCAL FIXTURE UI — intercepted synthetic APIs; not production E2E or physical hardware":"REAL QA WORKSPACE — qa50_* synthetic account; simulated viewport, not physical hardware"});
  const settle=async()=>{await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));await expect.poll(()=>pending.size,{timeout:30000,message:"Aurora API requests should settle"}).toBe(0);};
  return {config,fixture,settle,async verify(){await settle();await noApplicationAlerts(page);expect(fixture?.unexpected||[],"Every fixture route must be explicit").toEqual([]);expect(errors,"Uncaught browser errors").toEqual([]);expect(apiErrors,"Unexpected API errors").toEqual([]);}};
@@ -46,12 +59,24 @@ export async function noApplicationAlerts(page:Page){
  }).map(node=>({id:node.id,text:(node.textContent||"").slice(0,400)}))),{message:"Aurora should not contain application error alerts"}).toEqual([]);
 }
 export async function login(page:Page){
- const config=execution();await page.goto(config.url);await expect(page.getByLabel("Usuario",{exact:true})).toBeVisible();
- await page.getByLabel("Usuario",{exact:true}).fill(config.username);await page.getByPlaceholder("Tu contraseña",{exact:true}).fill(config.password);
- await page.getByRole("button",{name:"Entrar a Aurora",exact:true}).click();await expect(page.getByLabel("Secciones",{exact:true})).toBeAttached();await expect(page.getByRole("main").getByRole("heading",{level:1})).toBeVisible();
+ const config=execution();
+ if(config.temporary){
+  await page.context().addCookies([{name:"__Host-aurora_session",value:config.temporary.users.admin.session_token,url:config.origin,httpOnly:true,secure:true,sameSite:"Strict"}]);
+  await page.goto(config.url);
+ }else{
+  await page.goto(config.url);await expect(page.getByLabel("Usuario",{exact:true})).toBeVisible();
+  await page.getByLabel("Usuario",{exact:true}).fill(config.username);await page.getByPlaceholder("Tu contraseña",{exact:true}).fill(config.password);
+  await page.getByRole("button",{name:"Entrar a Aurora",exact:true}).click();
+ }
+ await expect(page.getByLabel("Secciones",{exact:true})).toBeAttached();await expect(page.getByRole("main").getByRole("heading",{level:1})).toBeVisible();
  if(config.mode==="qa"){
   const result=await api<{workspace_id:string;workspaces:{id:string;name:string}[]}>(page,"/api/aurora/accounts");
   expect(result.status,"QA must use a synthetic administrator account").toBe(200);
+  if(config.temporary){
+   expect(result.body.workspace_id,"Server must confirm the exact provisioned QA workspace").toBe(config.temporary.users.admin.workspace_id);
+   const session=await api<{user:{email:string;role:string;individual:boolean}}>(page,"/api/aurora/session");
+   expect(session.status).toBe(200);expect(session.body.user).toMatchObject({email:config.username,role:"admin",individual:true});
+  }
   expect(result.body.workspaces.find(w=>w.id===result.body.workspace_id)?.name,"Refuse writes outside the dedicated synthetic workspace").toMatch(/^QA AURORA 50(?: |$)/);
  }
 }
