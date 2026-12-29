@@ -10,6 +10,7 @@ import { createLegalTestDb } from '../aurora/legal-test-database.mjs';
 const db = await createLegalTestDb();
 await db.exec(await readFile(new URL('../../supabase/migrations/20261228050339_aurora_legal_ocr_backoff.sql', import.meta.url), 'utf8'));
 await db.exec(await readFile(new URL('../../supabase/migrations/20261229033914_aurora_legal_ocr_oidc.sql', import.meta.url), 'utf8'));
+await db.exec(await readFile(new URL('../../supabase/migrations/20261229042959_aurora_legal_ocr_schedule_summary.sql', import.meta.url), 'utf8'));
 const owner = '00000000-0000-4000-8000-000000000010';
 const ids = ['00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000003'];
 const originals = [0,1,2].map(i => new TextEncoder().encode('%PDF-synthetic-archived-' + i));
@@ -84,7 +85,10 @@ try {
   assert.equal(document.published_date,null);
   assert.equal(document.effective_date,null);
   assert.equal((await call('next')).source,null);
-  assert.equal((await call('finish')).summary.imported,1);
+  const manualSummary = (await call('finish')).summary;
+  assert.equal(manualSummary.imported,1);
+  assert.equal(manualSummary.trigger,'manual');
+  assert.equal(manualSummary.advanced_ocr_scheduled,false);
   assert.equal((await call('begin')).reason,'finished');
 
   // Same bytes from a mirror preserve an existing reviewed original and text.
@@ -130,6 +134,31 @@ try {
   assert.equal((await call('finish',{ failed:true })).summary.worker_failed,true);
   assert.deepEqual((await db.query('select status,error_code from legal_refresh_runs where run_key=$1',[runKey])).rows[0],
     { status:'failed',error_code:'ocr_worker_interrupted' });
+
+  // A confirmed busy response is immutable; a fresh request in the same GitHub
+  // run can acquire after the digital worker finishes without touching its lease.
+  const digitalOwner = '00000000-0000-4000-8000-000000000099';
+  const digital = (await db.query('select aurora_legal_refresh_begin($1,$2,$3) result',
+    ['synthetic-digital',digitalOwner,'schedule'])).rows[0].result;
+  runKey = 'github-ocr-1400-1';
+  const busy = make('begin'); busy[6] = 'schedule';
+  assert.equal((await send(busy)).reason,'busy');
+  assert.equal((await db.query('select owner from legal_refresh_control')).rows[0].owner,digitalOwner);
+  assert.equal((await db.query('select count(*)::int n from legal_refresh_runs where run_key=$1',[runKey])).rows[0].n,0);
+  assert.equal((await db.query('select aurora_legal_refresh_finish($1,$2,$3,$4) finished',
+    [digital.run_id,digitalOwner,'success',{}])).rows[0].finished,true);
+  assert.equal((await send(busy)).reason,'busy');
+  const scheduledBegin = make('begin'); scheduledBegin[6] = 'schedule';
+  assert.equal((await send(scheduledBegin)).claimed,true);
+  const scheduledNext = make('next'); scheduledNext[6] = 'schedule';
+  assert.equal((await send(scheduledNext)).source,null);
+  const scheduledFinish = make('finish'); scheduledFinish[6] = 'schedule';
+  const scheduledSummary = (await send(scheduledFinish)).summary;
+  assert.equal(scheduledSummary.trigger,'schedule');
+  assert.equal(scheduledSummary.advanced_ocr_scheduled,true);
+  assert.equal(scheduledSummary.processed,0);
+  assert.equal((await db.query('select owner from legal_refresh_control')).rows[0].owner,null);
+  assert.equal(await count('legal_documents'),2);
 
   // Exercise the existing automatic backup inventory and real isolated restore.
   await db.exec(`create table storage.objects(id uuid,bucket_id text,name text,version text,updated_at timestamptz,metadata jsonb,is_delete_marker boolean,archived_at timestamptz);
@@ -179,6 +208,6 @@ try {
   } finally { await rm(directory,{recursive:true,force:true}); }
 
   console.log(JSON.stringify({ status:'passed', environment:'isolated PostgreSQL/PGlite; synthetic originals only',
-    verified:['permissions','RLS','single-use token/retry idempotence','transaction rollback','immutable original metadata','reviewed mirror deduplication','expired lease','recovery','three-attempt limit','automatic OCR table backup','OCR dependency restoration','original byte restoration','interrupted worker failure status'],
+    verified:['permissions','RLS','single-use token/retry idempotence','transaction rollback','immutable original metadata','reviewed mirror deduplication','expired lease','recovery','three-attempt limit','automatic OCR table backup','OCR dependency restoration','original byte restoration','interrupted worker failure status','busy reacquisition without lease interference','verified schedule summary with empty queue'],
     production_writes:0 }));
 } finally { await db.close(); }

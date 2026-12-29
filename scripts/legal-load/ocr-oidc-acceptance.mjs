@@ -1,4 +1,4 @@
-/** Manual-run evidence only. CI imports pure helpers and uses synthetic fixtures. */
+/** Sanitized execution evidence. CI imports helpers and uses synthetic fixtures. */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { decodeJwt } from 'jose';
@@ -72,6 +72,12 @@ export function sanitizeWorkerReport(input) {
   const output = { ...base('worker'), status: input.status, worker_report_present: true };
   const run = identifier(input.run_id);
   if (run) output.run_id = run;
+  if (Number.isSafeInteger(input.claim_attempts) && input.claim_attempts >= 1 && input.claim_attempts <= 3) {
+    output.claim_attempts = input.claim_attempts;
+  }
+  if (input.status === 'skipped' && input.reason === 'busy') {
+    output.busy_retry_exhausted = input.busy_retry_exhausted === true && output.claim_attempts === 3;
+  }
   if (input.status === 'skipped') output.reason = ['busy','finished'].includes(input.reason) ? input.reason : 'unspecified';
   if (input.status === 'failed') output.error_code = 'worker_failed';
   if (input.summary && typeof input.summary === 'object') {
@@ -82,8 +88,9 @@ export function sanitizeWorkerReport(input) {
     }
     if (typeof input.summary.worker_failed === 'boolean') summary.worker_failed = input.summary.worker_failed;
     if (input.summary.runtime === 'github-oidc-ocr') summary.runtime = 'github-oidc-ocr';
-    // This workflow is still manual; schedule acceptance is never inferred.
-    summary.advanced_ocr_scheduled = false;
+    // The server derives the run trigger from verified GitHub identity.
+    if (['manual','schedule'].includes(input.summary.trigger)) summary.trigger = input.summary.trigger;
+    summary.advanced_ocr_scheduled = summary.trigger === 'schedule' && input.summary.advanced_ocr_scheduled === true;
     output.summary = summary;
   }
   output.results = [];

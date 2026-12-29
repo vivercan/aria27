@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from archive import sha, write_json
-from ocr_oidc import Worker, WorkerError, download_original, process, run
+from ocr_oidc import Worker, WorkerError, download_original, main, process, run
 
 
 class Response:
@@ -65,6 +65,67 @@ class OcrWorkerTests(unittest.TestCase):
         with self.assertRaisesRegex(WorkerError, 'worker_request_rejected'):
             Worker(lambda: 'synthetic', session).command('next')
         self.assertEqual(len(session.calls), 1)
+
+    @patch('ocr_oidc.time.sleep')
+    def test_busy_reacquires_with_new_command_but_transport_retry_stays_exact(self, sleep):
+        session = Session([
+            Response(data={'claimed': False, 'reason': 'busy'}),
+            Response(503),
+            Response(data={'claimed': True, 'run_id': 'synthetic'}),
+            Response(data={'source': None}),
+            Response(data={'summary': {'processed': 0, 'trigger': 'schedule', 'advanced_ocr_scheduled': True}}),
+        ])
+        tokens = []
+        worker = Worker(lambda: tokens.append('synthetic-' + str(len(tokens))) or tokens[-1], session)
+        report = run(worker=worker)
+        self.assertEqual(report['status'], 'finished')
+        self.assertEqual(report['claim_attempts'], 2)
+        self.assertFalse(report['operational_acceptance'])
+        self.assertEqual(report['summary']['processed'], 0)
+        first, second, retry = [item[1] for item in session.calls[:3]]
+        self.assertNotEqual(first['data'], second['data'])
+        self.assertNotEqual(first['headers'], second['headers'])
+        self.assertEqual(second['data'], retry['data'])
+        self.assertEqual(second['headers'], retry['headers'])
+        self.assertEqual(len(tokens), 4)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [30, 1])
+
+    @patch('ocr_oidc.time.sleep')
+    def test_busy_attempts_are_bounded_without_inspecting_or_finishing_another_lease(self, sleep):
+        session = Session([Response(data={'claimed': False, 'reason': 'busy'}) for _ in range(3)])
+        report = run(worker=Worker(lambda: 'synthetic', session))
+        self.assertEqual(report, {'status': 'skipped', 'reason': 'busy', 'claim_attempts': 3,
+                                 'busy_retry_exhausted': True, 'operational_acceptance': False})
+        self.assertEqual([json.loads(call[1]['data'])['command'] for call in session.calls], ['begin'] * 3)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [30, 60])
+
+    @patch('ocr_oidc.time.sleep')
+    def test_finished_run_does_not_attempt_reacquisition(self, sleep):
+        session = Session([Response(data={'claimed': False, 'reason': 'finished'})])
+        report = run(worker=Worker(lambda: 'synthetic', session))
+        self.assertEqual(report['reason'], 'finished')
+        self.assertEqual(report['claim_attempts'], 1)
+        self.assertFalse(report['busy_retry_exhausted'])
+        sleep.assert_not_called()
+
+    @patch('ocr_oidc.run')
+    def test_exhausted_busy_returns_failure_after_preserving_report(self, mocked_run):
+        report = {'status': 'skipped', 'reason': 'busy', 'claim_attempts': 3,
+                  'busy_retry_exhausted': True, 'operational_acceptance': False}
+        mocked_run.return_value = report
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'report.json'
+            self.assertEqual(main(['--apply', '--limit', '3', '--report', str(path)]), 1)
+            self.assertEqual(json.loads(path.read_text()), report)
+        mocked_run.assert_called_once_with(3, 2100)
+
+    @patch('ocr_oidc.run')
+    def test_limits_remain_bounded_before_any_worker_call(self, mocked_run):
+        for limit in ['0', '21', '', 'not-a-number']:
+            with self.subTest(limit=limit), self.assertRaises(SystemExit) as error:
+                main(['--apply', '--limit', limit])
+            self.assertEqual(error.exception.code, 2)
+        mocked_run.assert_not_called()
 
     def test_download_checks_exact_storage_origin_path_and_hash(self):
         data = b'%PDF-synthetic-original'

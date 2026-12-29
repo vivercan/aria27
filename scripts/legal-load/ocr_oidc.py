@@ -16,6 +16,7 @@ from quality import saved_ocr_flags
 ENDPOINT = 'https://aurora.jjcrm27.com/api/aurora/legal/ocr-worker'
 MAX_ORIGINAL = 16 * 1024 * 1024
 MAX_BODY = 3_750_000
+BEGIN_BUSY_DELAYS = (30, 60)
 
 
 class WorkerError(RuntimeError):
@@ -128,10 +129,23 @@ def process(source, directory, budget, downloader=download_original, extractor=e
 
 def run(limit=3, max_seconds=2100, worker=None):
     worker = worker or Worker()
-    claim = worker.command('begin')
+    for attempt in range(len(BEGIN_BUSY_DELAYS) + 1):
+        # A confirmed busy response is a new acquisition attempt, so it needs a
+        # fresh command UUID/token. Transport retries within command stay exact.
+        claim = worker.command('begin')
+        claim_attempts = attempt + 1
+        if claim.get('claimed') or claim.get('reason') != 'busy':
+            break
+        if attempt == len(BEGIN_BUSY_DELAYS):
+            break
+        time.sleep(BEGIN_BUSY_DELAYS[attempt])
     if not claim.get('claimed'):
-        return {'status': 'skipped', 'reason': claim.get('reason'), 'operational_acceptance': False}
-    report = {'status': 'running', 'run_id': claim['run_id'], 'results': [], 'operational_acceptance': False}
+        return {'status': 'skipped', 'reason': claim.get('reason'),
+                'claim_attempts': claim_attempts,
+                'busy_retry_exhausted': claim.get('reason') == 'busy',
+                'operational_acceptance': False}
+    report = {'status': 'running', 'run_id': claim['run_id'], 'results': [],
+              'claim_attempts': claim_attempts, 'operational_acceptance': False}
     deadline = time.monotonic() + max_seconds
     interrupted = True
     try:
@@ -172,13 +186,13 @@ def run(limit=3, max_seconds=2100, worker=None):
     return report
 
 
-if __name__ == '__main__':
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--limit', type=int, default=3)
     parser.add_argument('--max-seconds', type=int, default=2100)
     parser.add_argument('--apply', action='store_true')
     parser.add_argument('--report', type=Path, default=Path('_local/legal-ocr-oidc/report.json'))
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if not 1 <= args.limit <= 20 or not 200 <= args.max_seconds <= 2100:
         parser.error('limit must be 1..20 and max-seconds 200..2100')
     if not args.apply:
@@ -188,6 +202,16 @@ if __name__ == '__main__':
             result = run(args.limit, args.max_seconds)
         except Exception:
             write_json(args.report, {'status': 'failed', 'error_code': 'worker_failed', 'raw_error_recorded': False})
-            raise SystemExit('OCR worker failed; inspect server queue status. Credentials and URLs omitted.') from None
+            print('OCR worker failed; inspect server queue status. Credentials and URLs omitted.')
+            return 1
         write_json(args.report, result)
         print(json.dumps({'status': result['status'], 'processed': len(result.get('results', []))}))
+        if result.get('busy_retry_exhausted'):
+            # The queue was not inspected. Preserve the sanitized report and
+            # fail this execution instead of reporting a successful daily poll.
+            return 1
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
