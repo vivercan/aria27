@@ -6,7 +6,7 @@ import {jurisdictions} from "../../src/lib/aurora/jurisdictions";
 
 export const fixtureCredentials={username:"qa50_fixture",password:"fixture-local-only"};
 export const fixtureIds={workspace:"90000000-0000-4000-8000-000000000051",account:"80000000-0000-4000-8000-000000000051",document:"10000000-0000-4000-8000-000000000051",vacancy:"20000000-0000-4000-8000-000000000051"};
-export type AuroraFixtureOptions={dropFirstCandidateSaveResponse?:boolean};
+export type AuroraFixtureOptions={dropFirstCandidateSaveResponse?:boolean;failFirstDraftClear?:boolean;dropFirstDraftClearResponse?:boolean};
 type Row=Record<string,unknown>;
 const now=()=>new Date().toISOString();
 const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -17,7 +17,7 @@ export async function installAuroraFixture(page:Page,baseUrl:string,options:Auro
  const pdfBytes=Buffer.from(await pdf.save()),hash=createHash("sha256").update(pdfBytes).digest("hex");
  let authenticated=false;
  const unexpected:string[]=[],favorites=new Set<string>(),drafts=new Map<string,Row>();
- const faults={candidateSaveResponsesDropped:0};
+ const faults={candidateSaveResponsesDropped:0,draftClearsRejected:0,draftClearResponsesDropped:0};
  const document={id:fixtureIds.document,title:"Manual sintético de Recursos Humanos",jurisdiction:"MX",institution:"Institución sintética",document_type:"manual",family_count:1,source_url:"https://example.gob.mx/synthetic.pdf",fetched_at:now(),published_date:"2026-01-01",content_hash:hash,last_amendment:null,effective_date:null,review_status:"no_revisado",notes:"SYNTHETIC FIXTURE. No es un documento jurídico ni un registro de producción.",media_type:"application/pdf",ocr:false};
  const tables:Record<string,Row[]>={
   vacancies:[{id:fixtureIds.vacancy,title:"Vacante sintética QA",department:"Pruebas",location:"Entorno simulado",description:"Fixture",requirements:"Fixture",status:"abierta",document_checklist:["CV"],created_at:now(),updated_at:now()}],
@@ -53,7 +53,14 @@ export async function installAuroraFixture(page:Page,baseUrl:string,options:Auro
   if(path==="drafts"){
    if(method==="GET")return reply(route,{item:drafts.get(`${url.searchParams.get("resource")}:${url.searchParams.get("record_id")||"new"}`)||null});
    const input=body(),key=`${input.resource}:${input.record_id||"new"}`,old=drafts.get(key);if(Number(input.revision)!==Number(old?.revision||0))return reply(route,{error:"El borrador cambió"},409);
-   const item={...input,id:old?.id||randomUUID(),revision:Number(input.revision)+1,saved_at:now(),cleared_at:input.action==="clear"?now():null};drafts.set(key,item);return reply(route,{item});
+   if(input.action==="clear"&&options.failFirstDraftClear&&!faults.draftClearsRejected){
+    faults.draftClearsRejected++;return route.abort("connectionreset");
+   }
+   const item={...input,id:old?.id||randomUUID(),revision:Number(input.revision)+1,saved_at:now(),cleared_at:input.action==="clear"?now():null};drafts.set(key,item);
+   if(input.action==="clear"&&options.dropFirstDraftClearResponse&&!faults.draftClearResponsesDropped){
+    faults.draftClearResponsesDropped++;return route.abort("connectionreset");
+   }
+   return reply(route,{item});
   }
   if(path==="duplicates")return reply(route,{items:[],total:0});
   if(path==="history")return reply(route,{items:[]});

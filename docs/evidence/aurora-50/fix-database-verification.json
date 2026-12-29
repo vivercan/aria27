@@ -1,0 +1,18 @@
+{
+  "observed_at": "2026-12-29T03:05:32.145053Z",
+  "migrations": [
+    "20261229025318_aurora_draft_conflict_http.sql",
+    "20261229025558_aurora_source_quality_status.sql"
+  ],
+  "checks": {
+    "stale_existing_synthetic_draft": "PT409 within five seconds; payload, saved_at and revision unchanged",
+    "pending_extraction": 0,
+    "pending_quality": 22,
+    "anon_source_view": false,
+    "authenticated_source_view": false,
+    "anon_save_draft": false,
+    "service_save_draft": true
+  },
+  "http_acceptance": "pending deployed followup",
+  "production_records_deleted": false
+}

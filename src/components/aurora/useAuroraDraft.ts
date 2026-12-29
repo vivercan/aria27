@@ -68,12 +68,31 @@ export function useAuroraDraft(resource: Resource, row: { id: string; updated_at
   }, [values, dirty, ready, recovery, readOnly]);
   const clear = async () => {
     suspended.current = true;
-    if (writing.current) await writing.current;
-    if (revision.current) {
-      const result = await auroraRequest<{ item: { revision: number } }>("/api/aurora/drafts", { method: "POST", body: JSON.stringify(envelope("clear", {})) });
-      if (result.item) revision.current = result.item.revision;
+    try {
+      if (writing.current) await writing.current;
+      if (revision.current) {
+        const clearingRevision = revision.current;
+        try {
+          const result = await auroraRequest<{ item: { revision: number } }>("/api/aurora/drafts", { method: "POST", body: JSON.stringify(envelope("clear", {})) });
+          if (result.item) revision.current = result.item.revision;
+        } catch (error) {
+          // A lost response may still have cleared the private draft. Confirm
+          // that exact revision before allowing the editor to discard it.
+          let confirmed: PrivateDraft | null = null;
+          try {
+            const checked = await auroraRequest<{ item: PrivateDraft | null }>(`/api/aurora/drafts?resource=${resource}${recordId ? "&record_id=" + recordId : ""}`);
+            confirmed = checked.item;
+          } catch { /* Keep the status uncertain when readback also fails. */ }
+          if (!confirmed?.cleared_at || confirmed.revision !== clearingRevision + 1 || Object.keys(confirmed.payload).length) throw error;
+          revision.current = confirmed.revision;
+        }
+      }
+      initial.current = JSON.stringify(latest.current); setRecovery(null); setMessage("");
+    } catch (error) {
+      // A failed discard must not disable later recovery and autosaving.
+      suspended.current = false;
+      throw error;
     }
-    initial.current = JSON.stringify(latest.current); setRecovery(null); setMessage("");
   };
   const recover = () => {
     if (!recovery) return;
