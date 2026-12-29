@@ -1,0 +1,1603 @@
+{
+  "pr": 197,
+  "head": "761affd294de08c4b542687f1ef11c9847924ca3",
+  "merged_as": "43ed15224c9d3c52426e9a64885eef4883e53a35",
+  "tree": "e97eb2eaf14323a7609f5f8c531b655f78494762",
+  "ci_run": 52455980923,
+  "ci_job": 162273185149,
+  "ci_pass": true,
+  "tests": {
+    "vitest": 979,
+    "vitest_files": 94,
+    "python": 53,
+    "faceid": 11,
+    "ui_passed": 24,
+    "ui_skipped": 3,
+    "ui_failed": 0
+  },
+  "checkpoints": [
+    {
+      "stage": "search-received",
+      "mode": "fixture",
+      "viewport": "desktop",
+      "elapsed_ms": 1489,
+      "network": [
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": true
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": true
+        }
+      ],
+      "client_errors": [],
+      "search_input": {
+        "present": true,
+        "expected_value": true
+      },
+      "physical_device": false
+    },
+    {
+      "stage": "search-refinement-received",
+      "mode": "fixture",
+      "viewport": "desktop",
+      "elapsed_ms": 1963,
+      "network": [
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": true
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": true
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": false
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": false
+        }
+      ],
+      "client_errors": [],
+      "search_input": {
+        "present": true,
+        "expected_value": false
+      },
+      "physical_device": false
+    },
+    {
+      "stage": "search-returned-to-catalog",
+      "mode": "fixture",
+      "viewport": "desktop",
+      "elapsed_ms": 2063,
+      "network": [
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": true
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": true
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": false
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": false
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        }
+      ],
+      "client_errors": [],
+      "search_input": {
+        "present": true,
+        "expected_value": false
+      },
+      "physical_device": false
+    },
+    {
+      "stage": "library-complete",
+      "mode": "fixture",
+      "viewport": "desktop",
+      "elapsed_ms": 4567,
+      "network": [
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": true
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": true
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": false
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": false
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/favorites",
+          "mode": null,
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/favorites",
+          "mode": null,
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/favorites",
+          "mode": null,
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/favorites",
+          "mode": null,
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "document",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "document",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "pages",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "pages",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "quality",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "quality",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "versions",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "versions",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/download",
+          "mode": null,
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/download",
+          "mode": null,
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/templates/export",
+          "mode": null,
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/templates/export",
+          "mode": null,
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/templates/export",
+          "mode": null,
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/templates/export",
+          "mode": null,
+          "page": null,
+          "status": 200
+        }
+      ],
+      "client_errors": [],
+      "search_input": {
+        "present": false,
+        "expected_value": false
+      },
+      "physical_device": false
+    },
+    {
+      "stage": "search-received",
+      "mode": "fixture",
+      "viewport": "mobile-simulated",
+      "elapsed_ms": 1191,
+      "network": [
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": true
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": true
+        }
+      ],
+      "client_errors": [],
+      "search_input": {
+        "present": true,
+        "expected_value": true
+      },
+      "physical_device": false
+    },
+    {
+      "stage": "search-refinement-received",
+      "mode": "fixture",
+      "viewport": "mobile-simulated",
+      "elapsed_ms": 1632,
+      "network": [
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": true
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": true
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": false
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": false
+        }
+      ],
+      "client_errors": [],
+      "search_input": {
+        "present": true,
+        "expected_value": false
+      },
+      "physical_device": false
+    },
+    {
+      "stage": "search-returned-to-catalog",
+      "mode": "fixture",
+      "viewport": "mobile-simulated",
+      "elapsed_ms": 1734,
+      "network": [
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": true
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": true
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": false
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": false
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        }
+      ],
+      "client_errors": [],
+      "search_input": {
+        "present": true,
+        "expected_value": false
+      },
+      "physical_device": false
+    },
+    {
+      "stage": "library-complete",
+      "mode": "fixture",
+      "viewport": "mobile-simulated",
+      "elapsed_ms": 3954,
+      "network": [
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": true
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": true
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": false
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": false
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/favorites",
+          "mode": null,
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/favorites",
+          "mode": null,
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/favorites",
+          "mode": null,
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/favorites",
+          "mode": null,
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "document",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "document",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "pages",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "pages",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "quality",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "quality",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "versions",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "versions",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/download",
+          "mode": null,
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/download",
+          "mode": null,
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/templates/export",
+          "mode": null,
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/templates/export",
+          "mode": null,
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/templates/export",
+          "mode": null,
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/templates/export",
+          "mode": null,
+          "page": null,
+          "status": 200
+        }
+      ],
+      "client_errors": [],
+      "search_input": {
+        "present": false,
+        "expected_value": false
+      },
+      "physical_device": false
+    },
+    {
+      "stage": "search-received",
+      "mode": "fixture",
+      "viewport": "tablet-simulated",
+      "elapsed_ms": 1216,
+      "network": [
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": true
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": true
+        }
+      ],
+      "client_errors": [],
+      "search_input": {
+        "present": true,
+        "expected_value": true
+      },
+      "physical_device": false
+    },
+    {
+      "stage": "search-refinement-received",
+      "mode": "fixture",
+      "viewport": "tablet-simulated",
+      "elapsed_ms": 1675,
+      "network": [
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": true
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": true
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": false
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": false
+        }
+      ],
+      "client_errors": [],
+      "search_input": {
+        "present": true,
+        "expected_value": false
+      },
+      "physical_device": false
+    },
+    {
+      "stage": "search-returned-to-catalog",
+      "mode": "fixture",
+      "viewport": "tablet-simulated",
+      "elapsed_ms": 1763,
+      "network": [
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": true
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": true
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": false
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": false
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        }
+      ],
+      "client_errors": [],
+      "search_input": {
+        "present": true,
+        "expected_value": false
+      },
+      "physical_device": false
+    },
+    {
+      "stage": "library-complete",
+      "mode": "fixture",
+      "viewport": "tablet-simulated",
+      "elapsed_ms": 3854,
+      "network": [
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": true
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": true
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "expected_search": false
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "search",
+          "page": null,
+          "status": 200,
+          "expected_search": false
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/favorites",
+          "mode": null,
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/favorites",
+          "mode": null,
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/favorites",
+          "mode": null,
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/favorites",
+          "mode": null,
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "document",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "document",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "pages",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "pages",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "quality",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "quality",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "versions",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "versions",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/download",
+          "mode": null,
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/download",
+          "mode": null,
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/templates/export",
+          "mode": null,
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/templates/export",
+          "mode": null,
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/templates/export",
+          "mode": null,
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/templates/export",
+          "mode": null,
+          "page": null,
+          "status": 200
+        }
+      ],
+      "client_errors": [],
+      "search_input": {
+        "present": false,
+        "expected_value": false
+      },
+      "physical_device": false
+    }
+  ],
+  "production_deployment": {
+    "id": "dpl_BBdTKpv2aaRDEU3T19vo32qxMoUN",
+    "sha": "43ed15224c9d3c52426e9a64885eef4883e53a35",
+    "state": "READY",
+    "alias": "aurora.jjcrm27.com"
+  },
+  "production_acceptance_run": 52456946883,
+  "production_acceptance_completed": false
+}

@@ -1335,8 +1335,13 @@
       "active_workspaces": 0
     },
     "release_candidates": {
-      "main": "334e575330c34f9878446c23f423f221ac447def",
-      "main_tree": "c339b812da942039b9cac96429585d740f7cf919",
+      "main": "43ed15224c9d3c52426e9a64885eef4883e53a35",
+      "main_tree": "e97eb2eaf14323a7609f5f8c531b655f78494762",
+      "pr197": {
+        "sha": "43ed15224c9d3c52426e9a64885eef4883e53a35",
+        "merged": true,
+        "message": "Pull Request successfully merged"
+      },
       "pr198": {
         "sha": "334e575330c34f9878446c23f423f221ac447def",
         "merged": true,
@@ -1347,15 +1352,55 @@
         "merged": true,
         "message": "Pull Request successfully merged"
       },
-      "pr197": {
-        "head": "761affd294de08c4b542687f1ef11c9847924ca3",
+      "ci": 52455980923
+    },
+    "run4": {
+      "run_id": 52456946883,
+      "job_id": 162276358814,
+      "production_commit": "43ed15224c9d3c52426e9a64885eef4883e53a35",
+      "execution_commit": "647679c2309e59d7f539a58797bcc3ebe5d13d16",
+      "production_deployment": "dpl_BBdTKpv2aaRDEU3T19vo32qxMoUN",
+      "exact_production_ready": true,
+      "trigger_retirement": {
+        "commit": "8db4ed42d5d7315609b691e179ff83666fca07a1",
         "tree": "e97eb2eaf14323a7609f5f8c531b655f78494762",
-        "ci": 52455980923,
-        "status": "in_progress"
+        "run_id": 52456946883,
+        "push_trigger_retired": true
+      },
+      "provisioning": {
+        "run_id": "gh52456946883a1",
+        "accounts": 4,
+        "sessions": 12,
+        "expires_at": "2026-12-29T06:01:59.727640+00:00",
+        "workspaces": 2,
+        "provisioned_at": "2026-12-29T05:32:56.451084+00:00",
+        "raw_tokens_received": 0,
+        "settings_rows_seeded": 0,
+        "password_login_enabled": false
+      },
+      "status": "running",
+      "access_retirement_required": true,
+      "accounts": 4,
+      "sessions": 12,
+      "workspaces": 2,
+      "next": "Read fresh reports, actual UI evidence validation and budget. Retire all temporary access and verify zero live accounts/sessions/workspaces. Do not provision this run again.",
+      "retirement_scope": {
+        "account_ids": [
+          "0b7f838a-c559-4ffe-a493-def74fb1068d",
+          "e61364b5-e6ac-43c5-8de8-7b1880f409ca",
+          "ae1e664a-0b05-438d-9188-0cccb478f62d",
+          "6a18dbdb-57df-4b57-b811-293cd5374c09"
+        ],
+        "workspace_ids": [
+          "556f4dfe-abc9-47c0-a462-56a25d901048",
+          "819cf889-4845-47fa-8b5d-a1faae6a75fa"
+        ],
+        "username_prefix": "qa50_gh52456946883a1_",
+        "workspace_name_prefix": "QA AURORA 50 gh52456946883a1 "
       }
     }
   },
-  "continuation": "Esperar CI 52455980923 del head 761affd294de08c4b542687f1ef11c9847924ca3 (PR197) y revisar sus resultados. Tras aprobar, fusionar y verificar deployment/alias exactos. Crear RUN4 con workflow temporal, cuentas nuevas y guardia TTL; conservar informes y retirar accesos. No reutilizar RUN3.",
-  "checkpoint_utc": "2026-12-29T05:10:04.086313+00:00",
-  "checkpoint_note": "35 mejoras aceptadas; 18 y 19 reabiertas por el fallo real de búsqueda. RUN3 terminó con 12 recorridos aprobados, 6 fallidos y 9 omisiones deliberadas. Todos sus accesos están retirados. PR198 y PR199 integradas; PR197 está en la comprobación conjunta."
+  "continuation": "RUN4 GitHub 52456946883 / job162276358814 activo. No volver a aprovisionar. Esperar informes frescos, revisar guardia de vigencia, recorridos y archivos. Al terminar, revocar/desactivar el alcance de run4-continuation.json y comprobar cero cuentas/sesiones/empresas activas. El disparador temporal ya está retirado. No modificar main durante esta aceptación.",
+  "checkpoint_utc": "2026-12-29T05:32:56.451084+00:00",
+  "checkpoint_note": "La corrección del buscador ya está publicada y su alias exacto verificado. RUN4 está activo con dos empresas, cuatro cuentas y doce sesiones nuevas; requiere retiro al terminar. Se mantienen 35 mejoras aceptadas hasta obtener evidencia real de las pendientes."
 }
