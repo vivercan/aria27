@@ -1,4 +1,5 @@
 import {createHash} from "node:crypto";
+import {PDFDocument} from "pdf-lib";
 import {unzipSync,strFromU8} from "fflate";
 import {test,expect,type Request} from "@playwright/test";
 import {api,archiveOwnCandidate,cancelOwnAgenda,evidence,execution,login,navigate,noApplicationAlerts,noHorizontalOverflow,prepare,sections,syntheticRun,type Row} from "./aurora-ui-helpers";
@@ -54,7 +55,15 @@ test.describe("Aurora authenticated UI",()=>{
    await navigate(page,"operations");await run.settle();await page.getByRole("button",{name:"Agendar entrevista o evaluación",exact:true}).click();
    const agenda=page.locator("form").filter({has:page.getByRole("heading",{name:"Nueva cita",exact:true})});await agenda.getByLabel("Asunto",{exact:true}).fill(tag+" Entrevista");await agenda.getByLabel("Inicio · Ciudad de México",{exact:true}).fill(tomorrow+"T12:00");await agenda.getByLabel(/^Candidato/).selectOption(candidateId);await agenda.getByLabel("Notas internas",{exact:true}).fill(tag);
    const scheduled=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/aurora/operations"&&response.request().method()==="POST"&&response.request().postDataJSON().action==="agenda");await agenda.getByRole("button",{name:"Guardar cita",exact:true}).click();const scheduledResponse=await scheduled;expect(scheduledResponse.status()).toBe(201);appointment=(await scheduledResponse.json()).item;
-   await expect(agenda).not.toBeVisible();const agendaSection=page.locator("section").filter({has:page.getByRole("heading",{name:"Agenda interna",exact:true})});await expect(agendaSection.getByText(tag+" Entrevista",{exact:true})).toBeVisible();await run.settle();await noHorizontalOverflow(page,"agenda y tablero");await evidence(page,testInfo,viewport.name+"-agenda");await run.verify();
+   await expect(agenda).not.toBeVisible();const agendaSection=page.locator("section").filter({has:page.getByRole("heading",{name:"Agenda interna",exact:true})});await expect(agendaSection.getByText(tag+" Entrevista",{exact:true})).toBeVisible();await run.settle();
+   await agendaSection.locator("li").filter({has:page.getByText(tag+" Entrevista",{exact:true})}).getByRole("button",{name:"Editar",exact:true}).click();
+   const agendaEdit=page.locator("form").filter({has:page.getByRole("heading",{name:"Detalle de cita",exact:true})});
+   await agendaEdit.getByLabel("Tipo",{exact:true}).selectOption("evaluacion");await agendaEdit.getByLabel("Inicio · Ciudad de México",{exact:true}).fill(tomorrow+"T13:00");
+   const rescheduled=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/aurora/operations"&&response.request().method()==="POST"&&response.request().postDataJSON().action==="agenda");
+   await agendaEdit.getByRole("button",{name:"Guardar cita",exact:true}).click();const rescheduledResponse=await rescheduled;expect(rescheduledResponse.status()).toBe(200);appointment=(await rescheduledResponse.json()).item;
+   expect(appointment).toMatchObject({kind:"evaluacion",candidate_id:candidateId,notes:tag});expect(Date.parse(String(appointment!.starts_at))).toBe(Date.parse(tomorrow+"T13:00:00-06:00"));
+   await expect(agendaEdit).not.toBeVisible();await expect(agendaSection.locator("li").filter({has:page.getByText(tag+" Entrevista",{exact:true})})).toContainText("evaluacion");
+   await run.settle();await noHorizontalOverflow(page,"agenda y tablero");await evidence(page,testInfo,viewport.name+"-agenda");await run.verify();
   }finally{
    await testInfo.attach("synthetic-records.json",{body:Buffer.from(JSON.stringify({mode:execution().mode,tag,candidate_id:candidateId||null,appointment_id:appointment?.id||null,cleanup:"archive candidate; cancel appointment; no DELETE; workspace/account retirement belongs to operator"},null,2)),contentType:"application/json"});
    if(appointment)await cancelOwnAgenda(page,appointment,tag);if(candidateId)await archiveOwnCandidate(page,candidateId,tag);
@@ -123,7 +132,20 @@ test.describe("Aurora authenticated UI",()=>{
    const label=await canvas.getAttribute("aria-label"),pages=Number(label?.match(/de (\d+)/)?.[1]||0);expect(pages).toBeGreaterThan(0);
    if(pages>1){await page.getByRole("button",{name:"Página siguiente",exact:true}).click();await expect(canvas).toHaveAttribute("aria-label",`Página 2 de ${pages}`);}else testInfo.annotations.push({type:"coverage-limit",description:"Chosen real PDF has one page; next-page navigation covered by the two-page fixture only."});
    await noHorizontalOverflow(page,"visor PDF de biblioteca");await evidence(page,testInfo,viewport.name+"-library-pdf");
-   await navigate(page,"templates");await run.settle();await page.getByRole("button",{name:"Usar machote",exact:true}).first().click();await page.getByRole("button",{name:"Vista previa PDF paginada",exact:true}).click();await expect(page.locator('canvas[role="img"]')).toBeVisible({timeout:45000});await noHorizontalOverflow(page,"vista previa de formato");await evidence(page,testInfo,viewport.name+"-format-pdf");await run.verify();
+   await navigate(page,"templates");await run.settle();await page.getByRole("button",{name:"Usar machote",exact:true}).first().click();
+   const previewResponse=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/aurora/templates/export"&&response.request().method()==="POST");
+   await page.getByRole("button",{name:"Vista previa PDF paginada",exact:true}).click();const previewResult=await previewResponse;expect(previewResult.status()).toBe(200);
+   const previewInput=previewResult.request().postDataJSON(),previewPdf=await PDFDocument.load(await previewResult.body()),previewPages=previewPdf.getPageCount();
+   const previewCanvas=page.locator('canvas[role="img"]');await expect(previewCanvas).toBeVisible({timeout:45000});await expect(previewCanvas).toHaveAttribute("aria-label",`Página 1 de ${previewPages}`);
+   if(previewPages>1){await page.getByRole("button",{name:"Página siguiente",exact:true}).click();await expect(previewCanvas).toHaveAttribute("aria-label",`Página 2 de ${previewPages}`);}
+   const generatedResponse=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/aurora/templates/export"&&response.request().method()==="POST"),formatDownload=page.waitForEvent("download");
+   await page.getByRole("button",{name:"Descargar PDF",exact:true}).click();const [generatedResult,downloadedFormat]=await Promise.all([generatedResponse,formatDownload]);
+   expect(generatedResult.status()).toBe(200);expect(generatedResult.request().postDataJSON()).toEqual(previewInput);expect(await downloadedFormat.failure()).toBeNull();
+   const formatStream=await downloadedFormat.createReadStream();expect(formatStream).not.toBeNull();const formatChunks:Buffer[]=[];for await(const chunk of formatStream!)formatChunks.push(Buffer.from(chunk));
+   const downloadedPdf=await PDFDocument.load(Buffer.concat(formatChunks));expect(downloadedPdf.getPageCount()).toBe(previewPages);
+   expect(downloadedPdf.getPages().map(sheet=>sheet.getSize())).toEqual(previewPdf.getPages().map(sheet=>sheet.getSize()));
+   await testInfo.attach("format-preview-download.json",{body:Buffer.from(JSON.stringify({same_generation_input:true,preview_pages:previewPages,downloaded_pages:downloadedPdf.getPageCount(),same_page_sizes:true,second_page_navigated:previewPages>1,byte_identity_required:false,physical_device:false},null,2)),contentType:"application/json"});
+   await noHorizontalOverflow(page,"vista previa de formato");await evidence(page,testInfo,viewport.name+"-format-pdf");await run.verify();
   }finally{
    if(restoreFavorite&&documentId){const result=await api(page,"/api/aurora/legal/favorites","POST",{document_id:documentId,favorite:false});expect(result.status,"Restore the QA account's original preference").toBe(200);}
   }
