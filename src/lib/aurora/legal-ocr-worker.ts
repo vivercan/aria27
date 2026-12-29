@@ -10,7 +10,7 @@ const target = { source_id: z.uuid(), content_hash: z.string().regex(/^[a-f0-9]{
 export const ocrCommand = z.discriminatedUnion("command", [
   z.object({ ...common, command: z.literal("begin") }).strict(),
   z.object({ ...common, command: z.literal("next") }).strict(),
-  z.object({ ...common, command: z.literal("finish") }).strict(),
+  z.object({ ...common, command: z.literal("finish"), failed: z.boolean().optional() }).strict(),
   z.object({ ...common, ...target, command: z.literal("fail"),
     error_code: z.enum(["extraction_timeout", "extraction_failed", "original_integrity_failed", "result_too_large", "identity_mismatch"]),
   }).strict(),
@@ -39,6 +39,7 @@ export function validOcrSource(source: QueuedSource): boolean {
 export async function executeOcrCommand(db: SupabaseClient, identity: OcrIdentity, rawBody: string) {
   const command = ocrCommand.parse(JSON.parse(rawBody));
   const data: Row = {};
+  if (command.command === "finish") data.failed = command.failed ?? false;
   if (command.command === "complete" || command.command === "fail") {
     data.source_id = command.source_id; data.content_hash = command.content_hash;
     if (command.command === "fail") data.error_code = command.error_code;

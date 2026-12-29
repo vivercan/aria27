@@ -72,12 +72,16 @@ begin
    order by s.last_original_archived_at,s.id limit 1;
    outcome_result:=jsonb_build_object('run_id',run.id,'source',case when found then to_jsonb(source) else null end);
   elsif p_command='finish' then
-   select jsonb_build_object('imported',count(*) filter(where e.outcome='imported'),
+   if p_data ? 'failed' and jsonb_typeof(p_data->'failed') is distinct from 'boolean' then raise exception 'Invalid OCR finish'; end if;
+   select jsonb_build_object('worker_failed',coalesce((p_data->>'failed')::boolean,false),'imported',count(*) filter(where e.outcome='imported'),
      'unchanged',count(*) filter(where e.outcome='unchanged'),'retry',count(*) filter(where e.outcome='retry'),
      'blocked',count(*) filter(where e.outcome='blocked'),'processed',count(*),
      'runtime','github-oidc-ocr','advanced_ocr_scheduled',false) into summary
      from legal_refresh_events e where e.run_id=run.id;
-   if not aurora_legal_refresh_finish(run.id,p_owner,case when (summary->>'retry')::integer+(summary->>'blocked')::integer>0 then 'partial' else 'success' end,summary) then
+   if not aurora_legal_refresh_finish(run.id,p_owner,
+     case when summary->>'worker_failed'='true' and (summary->>'processed')::integer=0 then 'failed'
+       when summary->>'worker_failed'='true' or (summary->>'retry')::integer+(summary->>'blocked')::integer>0 then 'partial' else 'success' end,
+     summary,case when summary->>'worker_failed'='true' then 'ocr_worker_interrupted' else null end) then
     raise exception 'OCR lease lost';
    end if;
    outcome_result:=jsonb_build_object('finished',true,'run_id',run.id,'summary',summary);

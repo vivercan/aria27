@@ -133,6 +133,7 @@ def run(limit=3, max_seconds=2100, worker=None):
         return {'status': 'skipped', 'reason': claim.get('reason'), 'operational_acceptance': False}
     report = {'status': 'running', 'run_id': claim['run_id'], 'results': [], 'operational_acceptance': False}
     deadline = time.monotonic() + max_seconds
+    interrupted = True
     try:
         with tempfile.TemporaryDirectory(prefix='aurora-legal-ocr-') as directory:
             for _ in range(limit):
@@ -157,13 +158,15 @@ def run(limit=3, max_seconds=2100, worker=None):
                     try:
                         result = worker.command('complete', **payload)
                     except WorkerError as error:
-                        if str(error) != 'result_too_large':
-                            raise
-                        result = worker.command('fail', source_id=source['id'], content_hash=source['content_hash'], error_code='result_too_large')
+                        code = 'result_too_large' if str(error) == 'result_too_large' else 'extraction_failed'
+                        # If the commit actually succeeded, the durable checkpoint
+                        # returns that result and never overwrites it with a failure.
+                        result = worker.command('fail', source_id=source['id'], content_hash=source['content_hash'], error_code=code)
                 report['results'].append({'source_id': source['id'], 'content_hash': source['content_hash'], **result})
+        interrupted = False
     finally:
         # Durable server counts are authoritative even after an uncertain response.
-        finished = worker.command('finish')
+        finished = worker.command('finish', failed=interrupted)
         report['summary'] = finished.get('summary')
     report['status'] = 'finished'
     return report

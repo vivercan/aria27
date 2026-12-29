@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from archive import sha, write_json
-from ocr_oidc import Worker, WorkerError, download_original, process
+from ocr_oidc import Worker, WorkerError, download_original, process, run
 
 
 class Response:
@@ -90,6 +90,20 @@ class OcrWorkerTests(unittest.TestCase):
         worker = Worker(lambda: self.fail('Oversized output must not request a token'), Session([]))
         with self.assertRaisesRegex(WorkerError, 'result_too_large'):
             worker.command('complete', full_text='X' * 3_750_001)
+
+    def test_interrupted_run_does_not_report_successful_finish(self):
+        class FailingWorker:
+            def __init__(self): self.calls = []
+            def command(self, name, **data):
+                self.calls.append((name, data))
+                if name == 'begin': return {'claimed': True, 'run_id': 'synthetic'}
+                if name == 'next': raise WorkerError('worker_transport_failure')
+                if name == 'finish': return {'summary': {'worker_failed': True}}
+                raise AssertionError(name)
+        worker = FailingWorker()
+        with self.assertRaisesRegex(WorkerError, 'worker_transport_failure'):
+            run(worker=worker)
+        self.assertEqual(worker.calls[-1], ('finish', {'failed': True}))
 
     @unittest.skipUnless(os.environ.get('AURORA_OCR_REAL_FIXTURE') == '1', 'Synthetic native OCR integration enabled in dedicated CI')
     def test_real_spanish_ocr_of_synthetic_scanned_pdf(self):

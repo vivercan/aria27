@@ -121,6 +121,12 @@ try {
   assert.equal((await db.query('select last_original_hash,last_original_storage_path,status from legal_refresh_sources where id=$1',[ids[2]])).rows[0].last_original_hash,hashes[2]);
   assert.equal(await count('legal_documents'),2);
 
+  runKey = 'github-ocr-1300-1';
+  await call('begin');
+  assert.equal((await call('finish',{ failed:true })).summary.worker_failed,true);
+  assert.deepEqual((await db.query('select status,error_code from legal_refresh_runs where run_key=$1',[runKey])).rows[0],
+    { status:'failed',error_code:'ocr_worker_interrupted' });
+
   // Exercise the existing automatic backup inventory and real isolated restore.
   await db.exec(`create table storage.objects(id uuid,bucket_id text,name text,version text,updated_at timestamptz,metadata jsonb,is_delete_marker boolean,archived_at timestamptz);
     create table aurora_documents(id uuid,storage_path text,content_sha256 text);`);
@@ -169,6 +175,6 @@ try {
   } finally { await rm(directory,{recursive:true,force:true}); }
 
   console.log(JSON.stringify({ status:'passed', environment:'isolated PostgreSQL/PGlite; synthetic originals only',
-    verified:['permissions','RLS','single-use token/retry idempotence','transaction rollback','immutable original metadata','reviewed mirror deduplication','expired lease','recovery','three-attempt limit','automatic OCR table backup','OCR dependency restoration','original byte restoration'],
+    verified:['permissions','RLS','single-use token/retry idempotence','transaction rollback','immutable original metadata','reviewed mirror deduplication','expired lease','recovery','three-attempt limit','automatic OCR table backup','OCR dependency restoration','original byte restoration','interrupted worker failure status'],
     production_writes:0 }));
 } finally { await db.close(); }
