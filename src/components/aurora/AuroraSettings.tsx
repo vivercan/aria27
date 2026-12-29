@@ -3,7 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Building2, Contact, FilePenLine, Layers, Save } from "lucide-react";
 import { emptyWorkspace, type WorkspaceSettings } from "@/lib/aurora/workspace";
 import { auroraRequest } from "@/lib/aurora/client";
-export type WorkspaceResponse = { settings: WorkspaceSettings; updated_at: string };
+export type WorkspaceResponse = { settings: WorkspaceSettings; updated_at: string | null };
 export default function AuroraSettings({ value, onSaved, onReload, onTemplates, onInstall, onLogout }: { value: WorkspaceResponse | null; onSaved: (value: WorkspaceResponse) => void; onReload: () => void; onTemplates: () => void; onInstall: () => void; onLogout: () => void }) {
   const [draft, setDraft] = useState(emptyWorkspace);
   const [departments, setDepartments] = useState("");
