@@ -1,0 +1,20 @@
+{
+  "ci_run": 52460178120,
+  "ci_job": 162286911803,
+  "head": "c8c0578e993a035934437559aed7be226b78f0c5",
+  "scope": "CI fixture uses a two-page PDF for templates/export; spec checks next-page label. Fault injections execute only in fixture.",
+  "passed_log_lines": [
+    "2026-12-29T05:58:41.6667106Z   ✓   2 [desktop] › tests/e2e/aurora-draft-clear.spec.ts:24:2 › Private draft discard interruption — local fixtures only › failed discard permits recovery, editing and another server save (5.1s)",
+    "2026-12-29T05:58:48.7697838Z   ✓   3 [desktop] › tests/e2e/aurora-draft-clear.spec.ts:44:2 › Private draft discard interruption — local fixtures only › lost clear response is confirmed without restoring the discarded payload (7.1s)",
+    "2026-12-29T05:59:04.5487425Z   ✓   8 [desktop] › tests/e2e/aurora-ui.spec.ts:74:2 › Aurora authenticated UI › biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF (4.0s)",
+    "2026-12-29T05:59:05.8130502Z   ✓   9 [desktop] › tests/e2e/aurora-ui.spec.ts:221:2 › Aurora authenticated UI › interrupción local: confirma el guardado sin crear otro candidato (1.3s)",
+    "2026-12-29T05:59:12.4796201Z   ✓  11 [mobile-simulated] › tests/e2e/aurora-draft-clear.spec.ts:24:2 › Private draft discard interruption — local fixtures only › failed discard permits recovery, editing and another server save (4.7s)",
+    "2026-12-29T05:59:19.2860340Z   ✓  12 [mobile-simulated] › tests/e2e/aurora-draft-clear.spec.ts:44:2 › Private draft discard interruption — local fixtures only › lost clear response is confirmed without restoring the discarded payload (6.8s)",
+    "2026-12-29T05:59:32.2751812Z   ✓  17 [mobile-simulated] › tests/e2e/aurora-ui.spec.ts:74:2 › Aurora authenticated UI › biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF (3.5s)",
+    "2026-12-29T05:59:33.1950389Z   ✓  18 [mobile-simulated] › tests/e2e/aurora-ui.spec.ts:221:2 › Aurora authenticated UI › interrupción local: confirma el guardado sin crear otro candidato (914ms)",
+    "2026-12-29T05:59:40.3098245Z   ✓  20 [tablet-simulated] › tests/e2e/aurora-draft-clear.spec.ts:24:2 › Private draft discard interruption — local fixtures only › failed discard permits recovery, editing and another server save (4.9s)",
+    "2026-12-29T05:59:47.1889275Z   ✓  21 [tablet-simulated] › tests/e2e/aurora-draft-clear.spec.ts:44:2 › Private draft discard interruption — local fixtures only › lost clear response is confirmed without restoring the discarded payload (6.9s)",
+    "2026-12-29T06:00:01.6288275Z   ✓  26 [tablet-simulated] › tests/e2e/aurora-ui.spec.ts:74:2 › Aurora authenticated UI › biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF (3.4s)",
+    "2026-12-29T06:00:02.6992904Z   ✓  27 [tablet-simulated] › tests/e2e/aurora-ui.spec.ts:221:2 › Aurora authenticated UI › interrupción local: confirma el guardado sin crear otro candidato (1.1s)"
+  ]
+}

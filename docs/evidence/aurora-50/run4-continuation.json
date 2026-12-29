@@ -1,0 +1,74 @@
+{
+  "run_id": 52456946883,
+  "job_id": 162276358814,
+  "production_commit": "43ed15224c9d3c52426e9a64885eef4883e53a35",
+  "execution_commit": "647679c2309e59d7f539a58797bcc3ebe5d13d16",
+  "production_deployment": "dpl_BBdTKpv2aaRDEU3T19vo32qxMoUN",
+  "exact_production_ready": true,
+  "trigger_retirement": {
+    "commit": "8db4ed42d5d7315609b691e179ff83666fca07a1",
+    "tree": "e97eb2eaf14323a7609f5f8c531b655f78494762",
+    "run_id": 52456946883,
+    "push_trigger_retired": true
+  },
+  "provisioning": {
+    "run_id": "gh52456946883a1",
+    "accounts": 4,
+    "sessions": 12,
+    "expires_at": "2026-12-29T06:01:59.727640+00:00",
+    "workspaces": 2,
+    "provisioned_at": "2026-12-29T05:32:56.451084+00:00",
+    "raw_tokens_received": 0,
+    "settings_rows_seeded": 0,
+    "password_login_enabled": false
+  },
+  "status": "completed_with_ui_failures",
+  "access_retirement_required": false,
+  "accounts": 4,
+  "sessions": 12,
+  "workspaces": 2,
+  "next": "Revisar CI de PR200 (458573a...) y del resumen compacto del runner. Integrar tras aprobar; app no cambia respecto de43ed152. Repetir aceptación real con nueva identidad después de comprobar versión publicada. No reutilizar RUN4. Cerrar manual, enlaces de documento, ZIP, formato y suite sólo con sus comprobaciones efectivas.",
+  "retirement_scope": {
+    "account_ids": [
+      "0b7f838a-c559-4ffe-a493-def74fb1068d",
+      "e61364b5-e6ac-43c5-8de8-7b1880f409ca",
+      "ae1e664a-0b05-438d-9188-0cccb478f62d",
+      "6a18dbdb-57df-4b57-b811-293cd5374c09"
+    ],
+    "workspace_ids": [
+      "556f4dfe-abc9-47c0-a462-56a25d901048",
+      "819cf889-4845-47fa-8b5d-a1faae6a75fa"
+    ],
+    "username_prefix": "qa50_gh52456946883a1_",
+    "workspace_name_prefix": "QA AURORA 50 gh52456946883a1 "
+  },
+  "api_rh": {
+    "pass": 33,
+    "fail": 0,
+    "blocked": 0
+  },
+  "api_legal": {
+    "pass": 24,
+    "fail": 0,
+    "blocked": 1
+  },
+  "ui": {
+    "passed": 15,
+    "failed": 3,
+    "skipped": 9,
+    "aggregate_accepted": false
+  },
+  "access_retirement": {
+    "run_id": 52456946883,
+    "accounts": 4,
+    "sessions": 12,
+    "retired_at": "2026-12-29T05:45:37.888756+00:00",
+    "workspaces": 2,
+    "active_accounts": 0,
+    "records_deleted": false,
+    "active_workspaces": 0,
+    "originals_deleted": false,
+    "unrevoked_sessions": 0,
+    "passwords_remaining": 0
+  }
+}

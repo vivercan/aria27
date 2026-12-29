@@ -1,0 +1,159 @@
+{
+  "scope": "real_production_QA_sessions_simulated_viewports_no_physical_device",
+  "password_login_tested": false,
+  "stats": {
+    "startTime": "2026-12-29T04:23:32.945Z",
+    "duration": 419.26399999999995,
+    "expected": 0,
+    "skipped": 24,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "desktop",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only failed discard permits recovery, editing and another server save",
+      "project": "desktop",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only failed discard permits recovery, editing and another server save",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only failed discard permits recovery, editing and another server save",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only lost clear response is confirmed without restoring the discarded payload",
+      "project": "desktop",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only lost clear response is confirmed without restoring the discarded payload",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only lost clear response is confirmed without restoring the discarded payload",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "desktop",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "desktop",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "desktop",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI interrupción local: confirma el guardado sin crear otro candidato",
+      "project": "desktop",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI interrupción local: confirma el guardado sin crear otro candidato",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": []
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI interrupción local: confirma el guardado sin crear otro candidato",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": []
+    }
+  ],
+  "attachments": []
+}

@@ -1,0 +1,216 @@
+{
+  "run_id": 52452457667,
+  "job_id": 162261634535,
+  "production_commit": "c4a10f7d25d5a56034b405a655970cd4be8b0e25",
+  "production_deployment": "dpl_HZJcLY62WtSezF7MtvyY6FK9kT9H",
+  "execution_commit": "7b09bd82ba28bd11772a2e163e519dd5c774ea7c",
+  "evidence_report_is_fresh": true,
+  "aggregate_ui_accepted": false,
+  "validator": {
+    "passed": false,
+    "reasons": [
+      "ui_step_not_successful",
+      "ui_report_has_failures",
+      "ui_test_has_failure",
+      "ui_test_not_passed"
+    ],
+    "step_outcome": "failure",
+    "executed_tests": 18,
+    "passed_tests": 12,
+    "required_projects": [
+      "desktop",
+      "mobile-simulated",
+      "tablet-simulated"
+    ],
+    "passed_projects": [
+      "desktop",
+      "mobile-simulated",
+      "tablet-simulated"
+    ],
+    "missing_projects": []
+  },
+  "actual_ui_stats": {
+    "startTime": "2026-12-29T05:01:10.022Z",
+    "duration": 498833.457,
+    "expected": 12,
+    "skipped": 9,
+    "unexpected": 6,
+    "flaky": 0
+  },
+  "api": {
+    "rh": {
+      "pass": 33,
+      "fail": 0,
+      "blocked": 0
+    },
+    "legal": {
+      "pass": 24,
+      "fail": 0,
+      "blocked": 1,
+      "blocker": "No official archived original is eligible for pending extraction."
+    }
+  },
+  "failed_tests": [
+    {
+      "title": "aurora-follow-up.spec.ts / Aurora functional follow-up evidence vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención",
+      "project": "desktop",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 13502,
+          "started_at": "2026-12-29T05:01:30.718Z",
+          "worker_index": 0,
+          "errors": [
+            {
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"candidate_id\": \"50dfa43a-e272-47b4-ac88-fe882383323f\",\u001b[39m\n\u001b[32m-   \"category\": \"CV\",\u001b[39m\n\u001b[32m-   \"content_sha256\": \"6444ebd208309e70c147d14ed0a547f698f935fc92ed219233b1981e5229724f\",\u001b[39m\n\u001b[2m    \"id\": \"a4d1c505-8163-4976-a604-479194c46160\",\u001b[22m\n\u001b[2m  }\u001b[22m\n\n  46 |       }, { candidateId, original, originalId, fileName });\n  47 |       expect(upload.status).toBe(201); documentId = String(upload.body.item.id);\n> 48 |       expect(upload.body.item).toMatchObject({ id: originalId, candidate_id: candidateId, category: \"CV\", content_sha256: createHash(\"sha256\").update(original).digest(\"hex\") });\n     |                                ^\n  49 |       const lookups = await api<{ accounts: Row[] }>(page, \"/api/aurora/operations?mode=lookups\");\n  50 |       expect(lookups.status).toBe(200); expect(lookups.body.accounts.length).toBeGreaterThan(0);\n  51 |       const assignee = lookups.body.accounts[0];\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-follow-up.spec.ts:48:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-follow-up.spec.ts / Aurora functional follow-up evidence vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención",
+      "project": "mobile-simulated",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 13186,
+          "started_at": "2026-12-29T05:04:15.511Z",
+          "worker_index": 3,
+          "errors": [
+            {
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"candidate_id\": \"355f50ab-becd-4011-9072-6b45cedfbd81\",\u001b[39m\n\u001b[32m-   \"category\": \"CV\",\u001b[39m\n\u001b[32m-   \"content_sha256\": \"4415ad28e6f940215b1c27563bc60a40da939dd4381fad79b4e5fbd3727e986f\",\u001b[39m\n\u001b[2m    \"id\": \"87b1427a-8cd4-45f4-8612-cebff299b179\",\u001b[22m\n\u001b[2m  }\u001b[22m\n\n  46 |       }, { candidateId, original, originalId, fileName });\n  47 |       expect(upload.status).toBe(201); documentId = String(upload.body.item.id);\n> 48 |       expect(upload.body.item).toMatchObject({ id: originalId, candidate_id: candidateId, category: \"CV\", content_sha256: createHash(\"sha256\").update(original).digest(\"hex\") });\n     |                                ^\n  49 |       const lookups = await api<{ accounts: Row[] }>(page, \"/api/aurora/operations?mode=lookups\");\n  50 |       expect(lookups.status).toBe(200); expect(lookups.body.accounts.length).toBeGreaterThan(0);\n  51 |       const assignee = lookups.body.accounts[0];\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-follow-up.spec.ts:48:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-follow-up.spec.ts / Aurora functional follow-up evidence vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención",
+      "project": "tablet-simulated",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 13409,
+          "started_at": "2026-12-29T05:06:58.603Z",
+          "worker_index": 6,
+          "errors": [
+            {
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"candidate_id\": \"2145b6ef-2c26-4fcf-b8d0-609c099203f6\",\u001b[39m\n\u001b[32m-   \"category\": \"CV\",\u001b[39m\n\u001b[32m-   \"content_sha256\": \"67534bec1a7f1b8acfbd684afe10bb45e455e0c5b4b3428aa697f0b887ad53c1\",\u001b[39m\n\u001b[2m    \"id\": \"c73c5e66-4a0e-4ff4-93a7-441f05f9852b\",\u001b[22m\n\u001b[2m  }\u001b[22m\n\n  46 |       }, { candidateId, original, originalId, fileName });\n  47 |       expect(upload.status).toBe(201); documentId = String(upload.body.item.id);\n> 48 |       expect(upload.body.item).toMatchObject({ id: originalId, candidate_id: candidateId, category: \"CV\", content_sha256: createHash(\"sha256\").update(original).digest(\"hex\") });\n     |                                ^\n  49 |       const lookups = await api<{ accounts: Row[] }>(page, \"/api/aurora/operations?mode=lookups\");\n  50 |       expect(lookups.status).toBe(200); expect(lookups.body.accounts.length).toBeGreaterThan(0);\n  51 |       const assignee = lookups.body.accounts[0];\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-follow-up.spec.ts:48:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "desktop",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 43954,
+          "started_at": "2026-12-29T05:03:11.843Z",
+          "worker_index": 1,
+          "errors": [
+            {
+              "message": "TimeoutError: page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"\n\n  102 |      await checkpoint(\"search-before-fill\");\n  103 |      const search=page.getByLabel(\"Buscar ley o reglamento\",{exact:true});\n> 104 |      const searchResponse=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname===\"/api/aurora/legal\"&&url.searchParams.get(\"mode\")===\"search\"&&url.searchParams.get(\"q\")===\"LFT vacaciones\";},{timeout:30000});\n      |                                ^\n  105 |      await search.fill(\"LFT vacaciones\");await checkpoint(\"search-before-response\");\n  106 |      const found=await searchResponse;expect(found.status()).toBe(200);const hits=(await found.json()).items as Row[];\n  107 |      await checkpoint(\"search-received\");await run.settle();await expect(page.locator(\"article.aur-law-card mark\").first()).toBeVisible();\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:104:32\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:101:5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "mobile-simulated",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 44066,
+          "started_at": "2026-12-29T05:05:54.535Z",
+          "worker_index": 4,
+          "errors": [
+            {
+              "message": "TimeoutError: page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"\n\n  102 |      await checkpoint(\"search-before-fill\");\n  103 |      const search=page.getByLabel(\"Buscar ley o reglamento\",{exact:true});\n> 104 |      const searchResponse=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname===\"/api/aurora/legal\"&&url.searchParams.get(\"mode\")===\"search\"&&url.searchParams.get(\"q\")===\"LFT vacaciones\";},{timeout:30000});\n      |                                ^\n  105 |      await search.fill(\"LFT vacaciones\");await checkpoint(\"search-before-response\");\n  106 |      const found=await searchResponse;expect(found.status()).toBe(200);const hits=(await found.json()).items as Row[];\n  107 |      await checkpoint(\"search-received\");await run.settle();await expect(page.locator(\"article.aur-law-card mark\").first()).toBeVisible();\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:104:32\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:101:5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "tablet-simulated",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 43993,
+          "started_at": "2026-12-29T05:08:44.117Z",
+          "worker_index": 7,
+          "errors": [
+            {
+              "message": "TimeoutError: page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"\n\n  102 |      await checkpoint(\"search-before-fill\");\n  103 |      const search=page.getByLabel(\"Buscar ley o reglamento\",{exact:true});\n> 104 |      const searchResponse=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname===\"/api/aurora/legal\"&&url.searchParams.get(\"mode\")===\"search\"&&url.searchParams.get(\"q\")===\"LFT vacaciones\";},{timeout:30000});\n      |                                ^\n  105 |      await search.fill(\"LFT vacaciones\");await checkpoint(\"search-before-response\");\n  106 |      const found=await searchResponse;expect(found.status()).toBe(200);const hits=(await found.json()).items as Row[];\n  107 |      await checkpoint(\"search-received\");await run.settle();await expect(page.locator(\"article.aur-law-card mark\").first()).toBeVisible();\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:104:32\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:101:5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "observed_failures": [
+    {
+      "area": "follow-up",
+      "projects": 3,
+      "observed": "Upload returned201 with item.id. The new test expected candidate_id/category/content_sha256 directly in that response; contract/readback verification is being corrected."
+    },
+    {
+      "area": "library",
+      "projects": 3,
+      "observed": "Search input filled, but no mode=search request observed before30s timeout. Recent bootstrap/documents requests returned200. Cause under investigation; no confirmed server error."
+    }
+  ],
+  "passed_scopes": [
+    "CV import/review/skip on synthetic TXT in three viewport sizes",
+    "Hidalgo family literal comparison in three viewport sizes",
+    "All17authenticatedsections in three viewport sizes",
+    "Candidate draft recovery, keyboard/focus, unsaved warning, edit, board move and agenda create/edit in three viewport sizes"
+  ],
+  "accesses": {
+    "run_id": 52452457667,
+    "accounts": 4,
+    "sessions": 12,
+    "retired_at": "2026-12-29T05:10:04.086313+00:00",
+    "workspaces": 2,
+    "active_accounts": 0,
+    "records_deleted": false,
+    "active_workspaces": 0,
+    "originals_deleted": false,
+    "unrevoked_sessions": 0,
+    "passwords_remaining": 0
+  },
+  "trigger_retirement": {
+    "commit": "d75652c94fc2191199e7d676cf63dc97e9fffe8a",
+    "tree": "03fb76ab5557fa0e1ec5c903f25f396d00aa253b",
+    "push_trigger_retired": true,
+    "run_id": 52452457667
+  },
+  "artifact": {
+    "id": 18117336464,
+    "name": "aurora-real-qa-acceptance-52452457667",
+    "size_in_bytes": 14061322,
+    "url": "https://api.github.com/repos/vivercan/aria27/actions/artifacts/18117336464",
+    "archive_download_url": "https://api.github.com/repos/vivercan/aria27/actions/artifacts/18117336464/zip",
+    "expired": false,
+    "created_at": "2026-12-29T05:09:51Z",
+    "expires_at": "2027-01-12T05:09:49Z",
+    "updated_at": "2026-12-29T05:09:51Z",
+    "digest": "sha256:04c3f6e983968c6ce9f3321bd21ee802b83fd41f916dbd4df170b25e26213fdd",
+    "workflow_run": {
+      "id": 52452457667,
+      "repository_id": 1112107232,
+      "head_repository_id": 1112107232,
+      "head_branch": "codex/aurora-50-run3-20261228",
+      "head_sha": "7b09bd82ba28bd11772a2e163e519dd5c774ea7c"
+    }
+  },
+  "physical_device_tested": false,
+  "temporary_access_remains": false,
+  "production_data_deleted": false
+}

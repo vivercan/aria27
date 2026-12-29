@@ -1,0 +1,425 @@
+{
+  "format": "aurora-ui-summary-compact-v1",
+  "scope": "real_production_QA_sessions_simulated_viewports_no_physical_device",
+  "execution": {
+    "run_id": "gh52461795018a1",
+    "started_at": "2026-12-29T06:13:04.755499+00:00",
+    "step_outcome": "success",
+    "report_present": true,
+    "report_modified_at": "2026-12-29T06:24:06.760500+00:00",
+    "report_error": null,
+    "exported_at": "2026-12-29T06:24:26.416400+00:00"
+  },
+  "stats": {
+    "startTime": "2026-12-29T06:13:05.356Z",
+    "duration": 661086.566,
+    "expected": 18,
+    "skipped": 9,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "evidence_validation": {
+    "passed": true,
+    "reasons": [],
+    "step_outcome": "success",
+    "executed_tests": 18,
+    "passed_tests": 18,
+    "required_projects": [
+      "desktop",
+      "mobile-simulated",
+      "tablet-simulated"
+    ],
+    "passed_projects": [
+      "desktop",
+      "mobile-simulated",
+      "tablet-simulated"
+    ],
+    "missing_projects": []
+  },
+  "tests": [
+    {
+      "title": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 19252,
+          "started_at": "2026-12-29T06:13:06.028Z",
+          "worker_index": 0,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "mobile-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 17896,
+          "started_at": "2026-12-29T06:16:48.747Z",
+          "worker_index": 1,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "tablet-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 18033,
+          "started_at": "2026-12-29T06:20:28.442Z",
+          "worker_index": 2,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only failed discard permits recovery, editing and another server save",
+      "project": "desktop",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 83,
+          "started_at": "2026-12-29T06:13:25.390Z",
+          "worker_index": 0,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only failed discard permits recovery, editing and another server save",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 69,
+          "started_at": "2026-12-29T06:17:06.733Z",
+          "worker_index": 1,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only failed discard permits recovery, editing and another server save",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 76,
+          "started_at": "2026-12-29T06:20:46.561Z",
+          "worker_index": 2,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only lost clear response is confirmed without restoring the discarded payload",
+      "project": "desktop",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 80,
+          "started_at": "2026-12-29T06:13:25.477Z",
+          "worker_index": 0,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only lost clear response is confirmed without restoring the discarded payload",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 62,
+          "started_at": "2026-12-29T06:17:06.805Z",
+          "worker_index": 1,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only lost clear response is confirmed without restoring the discarded payload",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 79,
+          "started_at": "2026-12-29T06:20:46.641Z",
+          "worker_index": 2,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-follow-up.spec.ts / Aurora functional follow-up evidence vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 50143,
+          "started_at": "2026-12-29T06:13:25.569Z",
+          "worker_index": 0,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-follow-up.spec.ts / Aurora functional follow-up evidence vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención",
+      "project": "mobile-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 50577,
+          "started_at": "2026-12-29T06:17:06.877Z",
+          "worker_index": 1,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-follow-up.spec.ts / Aurora functional follow-up evidence vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención",
+      "project": "tablet-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 50037,
+          "started_at": "2026-12-29T06:20:46.731Z",
+          "worker_index": 2,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 19929,
+          "started_at": "2026-12-29T06:14:15.722Z",
+          "worker_index": 0,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "mobile-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 19072,
+          "started_at": "2026-12-29T06:17:57.467Z",
+          "worker_index": 1,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "tablet-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 19088,
+          "started_at": "2026-12-29T06:21:36.778Z",
+          "worker_index": 2,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 38030,
+          "started_at": "2026-12-29T06:14:35.691Z",
+          "worker_index": 0,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 37345,
+          "started_at": "2026-12-29T06:18:16.576Z",
+          "worker_index": 1,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 37439,
+          "started_at": "2026-12-29T06:21:55.910Z",
+          "worker_index": 2,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 29316,
+          "started_at": "2026-12-29T06:15:13.733Z",
+          "worker_index": 0,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "mobile-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 27182,
+          "started_at": "2026-12-29T06:18:53.925Z",
+          "worker_index": 1,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "tablet-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 28060,
+          "started_at": "2026-12-29T06:22:33.352Z",
+          "worker_index": 2,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 65062,
+          "started_at": "2026-12-29T06:15:43.056Z",
+          "worker_index": 0,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "mobile-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 66727,
+          "started_at": "2026-12-29T06:19:21.115Z",
+          "worker_index": 1,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "tablet-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 64868,
+          "started_at": "2026-12-29T06:23:01.418Z",
+          "worker_index": 2,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI interrupción local: confirma el guardado sin crear otro candidato",
+      "project": "desktop",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 93,
+          "started_at": "2026-12-29T06:16:48.123Z",
+          "worker_index": 0,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI interrupción local: confirma el guardado sin crear otro candidato",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 55,
+          "started_at": "2026-12-29T06:20:27.872Z",
+          "worker_index": 1,
+          "errors_count": 0
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI interrupción local: confirma el guardado sin crear otro candidato",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 104,
+          "started_at": "2026-12-29T06:24:06.292Z",
+          "worker_index": 2,
+          "errors_count": 0
+        }
+      ]
+    }
+  ],
+  "global_error_count": 0,
+  "full_report": {
+    "file": "ui-summary.json",
+    "sha256": "22bb758fca70990f13742ae0b00b274039d0db10855230a0aa7c3114c598cc68",
+    "bytes": 116211
+  }
+}

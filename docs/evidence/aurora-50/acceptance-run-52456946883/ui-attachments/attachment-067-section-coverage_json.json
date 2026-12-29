@@ -1,0 +1,75 @@
+{
+  "mode": "qa",
+  "viewport": {
+    "name": "mobile-simulated",
+    "width": 390,
+    "height": 844
+  },
+  "physical_device": false,
+  "sections": [
+    {
+      "id": "home",
+      "label": "Inicio"
+    },
+    {
+      "id": "candidates",
+      "label": "Candidatos"
+    },
+    {
+      "id": "sourcing",
+      "label": "Búsqueda externa"
+    },
+    {
+      "id": "operations",
+      "label": "Agenda y seguimiento"
+    },
+    {
+      "id": "vacancies",
+      "label": "Vacantes"
+    },
+    {
+      "id": "evaluations",
+      "label": "Evaluaciones"
+    },
+    {
+      "id": "people",
+      "label": "Personas"
+    },
+    {
+      "id": "time_entries",
+      "label": "Jornadas"
+    },
+    {
+      "id": "cases",
+      "label": "Casos"
+    },
+    {
+      "id": "documents",
+      "label": "Documentos"
+    },
+    {
+      "id": "templates",
+      "label": "Machotes y formatos"
+    },
+    {
+      "id": "library",
+      "label": "Biblioteca legal"
+    },
+    {
+      "id": "updates",
+      "label": "Consejo y novedades"
+    },
+    {
+      "id": "calculator",
+      "label": "Calculadora"
+    },
+    {
+      "id": "chat",
+      "label": "Aurora"
+    },
+    {
+      "id": "settings",
+      "label": "Configuración"
+    }
+  ]
+}

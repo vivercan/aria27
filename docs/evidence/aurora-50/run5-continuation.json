@@ -1,0 +1,81 @@
+{
+  "run_id": 52461795018,
+  "job_id": 162292212007,
+  "production_commit": "5b02d5c3583dc21bb72248cdda66d5f76a983b8a",
+  "execution_commit": "ba47578dc56348cde2faa76fc334c6c6e1f96287",
+  "production_deployment": "dpl_dLD9Wm6GNVVPnpXMHk71fymo8Fqi",
+  "exact_production_ready": true,
+  "trigger_retirement": {
+    "commit": "2cba17232038c27cd176f1eb56fe5ab11636fb4f",
+    "tree": "f2d5da654e1c5a5f753cf9ea048f3e0b6e9dcd2e",
+    "run_id": 52461795018,
+    "push_trigger_retired": true
+  },
+  "provisioning": {
+    "run_id": "gh52461795018a1",
+    "accounts": 4,
+    "sessions": 12,
+    "expires_at": "2026-12-29T06:39:11.533865+00:00",
+    "workspaces": 2,
+    "provisioned_at": "2026-12-29T06:10:14.421661+00:00",
+    "raw_tokens_received": 0,
+    "settings_rows_seeded": 0,
+    "password_login_enabled": false
+  },
+  "status": "completed_passed_with_explicit_coverage_limits",
+  "access_retirement_required": false,
+  "accounts": 4,
+  "sessions": 12,
+  "workspaces": 2,
+  "next": "Verificar en el siguiente corte diario la primera copia real de legal_document_families, legal_document_family_sources, legal_ocr_attempts y legal_ocr_requests. Cuando exista un nuevo original elegible, comprobar su extracción OCR avanzada sin alterar la cola para fabricar evidencia. Mantener revisión de calidad y fuentes bloqueadas dentro de Aurora; prueba física requiere dispositivo real. Ningún trabajo de agente permanece ejecutándose tras el cierre.",
+  "retirement_scope": {
+    "account_ids": [
+      "505fb1bd-fdc9-4cb6-854c-d5038e0b02ef",
+      "e793f862-f322-4390-850e-d491a8bd8ddb",
+      "93e3296d-1d60-4bc1-a2fa-c7d1d9f557ae",
+      "e65716b7-14f4-4732-947b-79fc5ac2eda6"
+    ],
+    "workspace_ids": [
+      "13dce578-19bd-49db-beae-9c7dc95eba50",
+      "2748fc4c-23a4-4c7c-8ecf-cca775b443a3"
+    ],
+    "username_prefix": "qa50_gh52461795018a1_",
+    "workspace_name_prefix": "QA AURORA 50 gh52461795018a1 "
+  },
+  "access_retirement": {
+    "run_id": 52461795018,
+    "accounts": 4,
+    "sessions": 12,
+    "retired_at": "2026-12-29T06:25:34.837151+00:00",
+    "workspaces": 2,
+    "active_accounts": 0,
+    "records_deleted": false,
+    "active_workspaces": 0,
+    "originals_deleted": false,
+    "unrevoked_sessions": 0,
+    "passwords_remaining": 0
+  },
+  "api_rh": {
+    "pass": 33,
+    "fail": 0,
+    "blocked": 0
+  },
+  "api_legal": {
+    "pass": 24,
+    "fail": 0,
+    "blocked": 1
+  },
+  "ui": {
+    "passed": 18,
+    "failed": 0,
+    "skipped": 9,
+    "full_report": {
+      "file": "ui-summary.json",
+      "sha256": "22bb758fca70990f13742ae0b00b274039d0db10855230a0aa7c3114c598cc68",
+      "bytes": 116211
+    },
+    "artifact_id": 18120871235
+  },
+  "acceptance_review_completed": true,
+  "accepted_improvements": 50
+}

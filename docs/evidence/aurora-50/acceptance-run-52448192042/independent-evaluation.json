@@ -1,0 +1,82 @@
+{
+  "run_id": 52448192042,
+  "job_id": 162247508098,
+  "execution_commit": "a29345d5b2a5b1017379b736e41d0a6900202218",
+  "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
+  "github_conclusion": "success",
+  "accepted": false,
+  "reason": "The UI step timed out, but a JSON listing from preflight --list remained. Its 0 expected/24 skipped was not execution evidence. Independent review rejected the aggregate success.",
+  "api": {
+    "rh": {
+      "pass": 33,
+      "fail": 0,
+      "blocked": 0
+    },
+    "legal": {
+      "pass": 24,
+      "fail": 0,
+      "blocked": 1
+    }
+  },
+  "ui": {
+    "report_valid": false,
+    "stale_report_start": "2026-12-29T04:23:32.945Z",
+    "actual_ui_start": "2026-12-29T04:27:27.0379548Z",
+    "timeout_at": "2026-12-29T04:39:39.5435116Z",
+    "console_passed_tests": 10,
+    "console_failed_tests": 2,
+    "unfinished_normal_journeys": 3,
+    "physical_device": false,
+    "log_evidence": [
+      "2026-12-29T04:27:46.9565252Z   ✓   1 [desktop] › tests/e2e/aurora-cv.spec.ts:10:3 › Aurora CV queue › compara dos CV sintéticos, exige revisión, guarda uno y omite el otro (18.8s)",
+      "2026-12-29T04:28:06.9960858Z   ✓   4 [desktop] › tests/e2e/aurora-legal-family.spec.ts:42:2 › Aurora real archived documentary family › Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos (19.9s)",
+      "2026-12-29T04:28:45.0462768Z   ✓   5 [desktop] › tests/e2e/aurora-ui.spec.ts:10:2 › Aurora authenticated UI › login y todas las secciones disponibles, sin errores ni desbordamiento (38.0s)",
+      "2026-12-29T04:29:12.2743622Z   ✓   6 [desktop] › tests/e2e/aurora-ui.spec.ts:24:2 › Aurora authenticated UI › candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda (27.2s)",
+      "2026-12-29T04:33:12.4171767Z   ✘   7 [desktop] › tests/e2e/aurora-ui.spec.ts:63:2 › Aurora authenticated UI › biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF (4.0m)",
+      "2026-12-29T04:33:31.6385801Z   ✓   9 [mobile-simulated] › tests/e2e/aurora-cv.spec.ts:10:3 › Aurora CV queue › compara dos CV sintéticos, exige revisión, guarda uno y omite el otro (18.2s)",
+      "2026-12-29T04:33:51.6938010Z   ✓  12 [mobile-simulated] › tests/e2e/aurora-legal-family.spec.ts:42:2 › Aurora real archived documentary family › Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos (19.9s)",
+      "2026-12-29T04:34:29.0179833Z   ✓  13 [mobile-simulated] › tests/e2e/aurora-ui.spec.ts:10:2 › Aurora authenticated UI › login y todas las secciones disponibles, sin errores ni desbordamiento (37.3s)",
+      "2026-12-29T04:34:55.8183158Z   ✓  14 [mobile-simulated] › tests/e2e/aurora-ui.spec.ts:24:2 › Aurora authenticated UI › candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda (26.8s)",
+      "2026-12-29T04:38:55.9825867Z   ✘  15 [mobile-simulated] › tests/e2e/aurora-ui.spec.ts:63:2 › Aurora authenticated UI › biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF (4.0m)",
+      "2026-12-29T04:39:15.5505913Z   ✓  17 [tablet-simulated] › tests/e2e/aurora-cv.spec.ts:10:3 › Aurora CV queue › compara dos CV sintéticos, exige revisión, guarda uno y omite el otro (18.5s)",
+      "2026-12-29T04:39:34.7254507Z   ✓  20 [tablet-simulated] › tests/e2e/aurora-legal-family.spec.ts:42:2 › Aurora real archived documentary family › Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos (19.0s)",
+      "2026-12-29T04:39:39.5435116Z ##[error]The action 'Real browser QA (desktop, simulated mobile and tablet; no fault injection)' has timed out after 12 minutes."
+    ]
+  },
+  "temporary_access_retired": {
+    "retired_at": "2026-12-29 04:40:31.319516+00",
+    "active_accounts": 0,
+    "passwords": 0,
+    "unrevoked_sessions": 0,
+    "active_workspaces": 0,
+    "records_deleted": false,
+    "originals_deleted": false
+  },
+  "artifacts": [
+    {
+      "id": 18114209929,
+      "name": "aurora-real-qa-acceptance-52448192042",
+      "size_in_bytes": 30734,
+      "url": "https://api.github.com/repos/vivercan/aria27/actions/artifacts/18114209929",
+      "archive_download_url": "https://api.github.com/repos/vivercan/aria27/actions/artifacts/18114209929/zip",
+      "expired": false,
+      "created_at": "2026-12-29T04:40:00Z",
+      "expires_at": "2027-01-12T04:39:59Z",
+      "updated_at": "2026-12-29T04:40:00Z",
+      "digest": "sha256:ba93b7cab6273ffc25d435ae97760d64d621af05748e4d7354140c03438c5469",
+      "workflow_run": {
+        "id": 52448192042,
+        "repository_id": 1112107232,
+        "head_repository_id": 1112107232,
+        "head_branch": "codex/aurora-50-run2-20261228",
+        "head_sha": "a29345d5b2a5b1017379b736e41d0a6900202218"
+      }
+    }
+  ],
+  "trigger_retirement": {
+    "head": "73c006727f587ff65135c1ff72206cdc2443f20b",
+    "tree": "b9efbc973316bf6bdb5745604edb29e1981edacd",
+    "success": true
+  },
+  "next": "Fix stale/all-skipped acceptance gate and diagnose library waits with bounded actions and durable non-sensitive checkpoints; rerun with fresh synthetic accounts."
+}

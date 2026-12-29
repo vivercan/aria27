@@ -1,0 +1,48 @@
+{
+  "stage": "search-before-fill",
+  "mode": "qa",
+  "viewport": "tablet-simulated",
+  "elapsed_ms": 13867,
+  "network": [
+    {
+      "event": "request",
+      "path": "/api/aurora/legal",
+      "mode": "documents",
+      "page": null
+    },
+    {
+      "event": "response",
+      "path": "/api/aurora/legal",
+      "mode": "documents",
+      "page": null,
+      "status": 200
+    },
+    {
+      "event": "request",
+      "path": "/api/aurora/legal/workbench",
+      "mode": "bootstrap",
+      "page": null
+    },
+    {
+      "event": "request",
+      "path": "/api/aurora/legal",
+      "mode": "documents",
+      "page": null
+    },
+    {
+      "event": "response",
+      "path": "/api/aurora/legal/workbench",
+      "mode": "bootstrap",
+      "page": null,
+      "status": 200
+    },
+    {
+      "event": "response",
+      "path": "/api/aurora/legal",
+      "mode": "documents",
+      "page": null,
+      "status": 200
+    }
+  ],
+  "physical_device": false
+}

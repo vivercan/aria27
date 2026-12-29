@@ -1,0 +1,1531 @@
+{
+  "scope": "real_production_QA_sessions_simulated_viewports_no_physical_device",
+  "password_login_tested": false,
+  "stats": {
+    "startTime": "2026-12-29T05:01:10.022Z",
+    "duration": 498833.457,
+    "expected": 12,
+    "skipped": 9,
+    "unexpected": 6,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 19614,
+          "started_at": "2026-12-29T05:01:10.700Z",
+          "worker_index": 0,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "mobile-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 18284,
+          "started_at": "2026-12-29T05:03:56.992Z",
+          "worker_index": 3,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "tablet-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 18531,
+          "started_at": "2026-12-29T05:06:39.793Z",
+          "worker_index": 6,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only failed discard permits recovery, editing and another server save",
+      "project": "desktop",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 80,
+          "started_at": "2026-12-29T05:01:30.545Z",
+          "worker_index": 0,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only failed discard permits recovery, editing and another server save",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 70,
+          "started_at": "2026-12-29T05:04:15.364Z",
+          "worker_index": 3,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only failed discard permits recovery, editing and another server save",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 95,
+          "started_at": "2026-12-29T05:06:58.413Z",
+          "worker_index": 6,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only lost clear response is confirmed without restoring the discarded payload",
+      "project": "desktop",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 79,
+          "started_at": "2026-12-29T05:01:30.628Z",
+          "worker_index": 0,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only lost clear response is confirmed without restoring the discarded payload",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 62,
+          "started_at": "2026-12-29T05:04:15.439Z",
+          "worker_index": 3,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only lost clear response is confirmed without restoring the discarded payload",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 80,
+          "started_at": "2026-12-29T05:06:58.512Z",
+          "worker_index": 6,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-follow-up.spec.ts / Aurora functional follow-up evidence vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención",
+      "project": "desktop",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 13502,
+          "started_at": "2026-12-29T05:01:30.718Z",
+          "worker_index": 0,
+          "errors": [
+            {
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"candidate_id\": \"50dfa43a-e272-47b4-ac88-fe882383323f\",\u001b[39m\n\u001b[32m-   \"category\": \"CV\",\u001b[39m\n\u001b[32m-   \"content_sha256\": \"6444ebd208309e70c147d14ed0a547f698f935fc92ed219233b1981e5229724f\",\u001b[39m\n\u001b[2m    \"id\": \"a4d1c505-8163-4976-a604-479194c46160\",\u001b[22m\n\u001b[2m  }\u001b[22m\n\n  46 |       }, { candidateId, original, originalId, fileName });\n  47 |       expect(upload.status).toBe(201); documentId = String(upload.body.item.id);\n> 48 |       expect(upload.body.item).toMatchObject({ id: originalId, candidate_id: candidateId, category: \"CV\", content_sha256: createHash(\"sha256\").update(original).digest(\"hex\") });\n     |                                ^\n  49 |       const lookups = await api<{ accounts: Row[] }>(page, \"/api/aurora/operations?mode=lookups\");\n  50 |       expect(lookups.status).toBe(200); expect(lookups.body.accounts.length).toBeGreaterThan(0);\n  51 |       const assignee = lookups.body.accounts[0];\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-follow-up.spec.ts:48:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-follow-up.spec.ts / Aurora functional follow-up evidence vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención",
+      "project": "mobile-simulated",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 13186,
+          "started_at": "2026-12-29T05:04:15.511Z",
+          "worker_index": 3,
+          "errors": [
+            {
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"candidate_id\": \"355f50ab-becd-4011-9072-6b45cedfbd81\",\u001b[39m\n\u001b[32m-   \"category\": \"CV\",\u001b[39m\n\u001b[32m-   \"content_sha256\": \"4415ad28e6f940215b1c27563bc60a40da939dd4381fad79b4e5fbd3727e986f\",\u001b[39m\n\u001b[2m    \"id\": \"87b1427a-8cd4-45f4-8612-cebff299b179\",\u001b[22m\n\u001b[2m  }\u001b[22m\n\n  46 |       }, { candidateId, original, originalId, fileName });\n  47 |       expect(upload.status).toBe(201); documentId = String(upload.body.item.id);\n> 48 |       expect(upload.body.item).toMatchObject({ id: originalId, candidate_id: candidateId, category: \"CV\", content_sha256: createHash(\"sha256\").update(original).digest(\"hex\") });\n     |                                ^\n  49 |       const lookups = await api<{ accounts: Row[] }>(page, \"/api/aurora/operations?mode=lookups\");\n  50 |       expect(lookups.status).toBe(200); expect(lookups.body.accounts.length).toBeGreaterThan(0);\n  51 |       const assignee = lookups.body.accounts[0];\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-follow-up.spec.ts:48:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-follow-up.spec.ts / Aurora functional follow-up evidence vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención",
+      "project": "tablet-simulated",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 13409,
+          "started_at": "2026-12-29T05:06:58.603Z",
+          "worker_index": 6,
+          "errors": [
+            {
+              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatchObject\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"candidate_id\": \"2145b6ef-2c26-4fcf-b8d0-609c099203f6\",\u001b[39m\n\u001b[32m-   \"category\": \"CV\",\u001b[39m\n\u001b[32m-   \"content_sha256\": \"67534bec1a7f1b8acfbd684afe10bb45e455e0c5b4b3428aa697f0b887ad53c1\",\u001b[39m\n\u001b[2m    \"id\": \"c73c5e66-4a0e-4ff4-93a7-441f05f9852b\",\u001b[22m\n\u001b[2m  }\u001b[22m\n\n  46 |       }, { candidateId, original, originalId, fileName });\n  47 |       expect(upload.status).toBe(201); documentId = String(upload.body.item.id);\n> 48 |       expect(upload.body.item).toMatchObject({ id: originalId, candidate_id: candidateId, category: \"CV\", content_sha256: createHash(\"sha256\").update(original).digest(\"hex\") });\n     |                                ^\n  49 |       const lookups = await api<{ accounts: Row[] }>(page, \"/api/aurora/operations?mode=lookups\");\n  50 |       expect(lookups.status).toBe(200); expect(lookups.body.accounts.length).toBeGreaterThan(0);\n  51 |       const assignee = lookups.body.accounts[0];\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-follow-up.spec.ts:48:32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 19931,
+          "started_at": "2026-12-29T05:01:44.746Z",
+          "worker_index": 1,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "mobile-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 19002,
+          "started_at": "2026-12-29T05:04:29.221Z",
+          "worker_index": 4,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "tablet-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 19106,
+          "started_at": "2026-12-29T05:07:12.540Z",
+          "worker_index": 7,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 38116,
+          "started_at": "2026-12-29T05:02:04.778Z",
+          "worker_index": 1,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 37907,
+          "started_at": "2026-12-29T05:04:48.332Z",
+          "worker_index": 4,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 43981,
+          "started_at": "2026-12-29T05:07:31.751Z",
+          "worker_index": 7,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 28936,
+          "started_at": "2026-12-29T05:02:42.902Z",
+          "worker_index": 1,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "mobile-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 28288,
+          "started_at": "2026-12-29T05:05:26.243Z",
+          "worker_index": 4,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "tablet-simulated",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 28375,
+          "started_at": "2026-12-29T05:08:15.738Z",
+          "worker_index": 7,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "desktop",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 43954,
+          "started_at": "2026-12-29T05:03:11.843Z",
+          "worker_index": 1,
+          "errors": [
+            {
+              "message": "TimeoutError: page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"\n\n  102 |      await checkpoint(\"search-before-fill\");\n  103 |      const search=page.getByLabel(\"Buscar ley o reglamento\",{exact:true});\n> 104 |      const searchResponse=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname===\"/api/aurora/legal\"&&url.searchParams.get(\"mode\")===\"search\"&&url.searchParams.get(\"q\")===\"LFT vacaciones\";},{timeout:30000});\n      |                                ^\n  105 |      await search.fill(\"LFT vacaciones\");await checkpoint(\"search-before-response\");\n  106 |      const found=await searchResponse;expect(found.status()).toBe(200);const hits=(await found.json()).items as Row[];\n  107 |      await checkpoint(\"search-received\");await run.settle();await expect(page.locator(\"article.aur-law-card mark\").first()).toBeVisible();\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:104:32\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:101:5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "mobile-simulated",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 44066,
+          "started_at": "2026-12-29T05:05:54.535Z",
+          "worker_index": 4,
+          "errors": [
+            {
+              "message": "TimeoutError: page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"\n\n  102 |      await checkpoint(\"search-before-fill\");\n  103 |      const search=page.getByLabel(\"Buscar ley o reglamento\",{exact:true});\n> 104 |      const searchResponse=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname===\"/api/aurora/legal\"&&url.searchParams.get(\"mode\")===\"search\"&&url.searchParams.get(\"q\")===\"LFT vacaciones\";},{timeout:30000});\n      |                                ^\n  105 |      await search.fill(\"LFT vacaciones\");await checkpoint(\"search-before-response\");\n  106 |      const found=await searchResponse;expect(found.status()).toBe(200);const hits=(await found.json()).items as Row[];\n  107 |      await checkpoint(\"search-received\");await run.settle();await expect(page.locator(\"article.aur-law-card mark\").first()).toBeVisible();\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:104:32\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:101:5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "tablet-simulated",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 43993,
+          "started_at": "2026-12-29T05:08:44.117Z",
+          "worker_index": 7,
+          "errors": [
+            {
+              "message": "TimeoutError: page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"\n\n  102 |      await checkpoint(\"search-before-fill\");\n  103 |      const search=page.getByLabel(\"Buscar ley o reglamento\",{exact:true});\n> 104 |      const searchResponse=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname===\"/api/aurora/legal\"&&url.searchParams.get(\"mode\")===\"search\"&&url.searchParams.get(\"q\")===\"LFT vacaciones\";},{timeout:30000});\n      |                                ^\n  105 |      await search.fill(\"LFT vacaciones\");await checkpoint(\"search-before-response\");\n  106 |      const found=await searchResponse;expect(found.status()).toBe(200);const hits=(await found.json()).items as Row[];\n  107 |      await checkpoint(\"search-received\");await run.settle();await expect(page.locator(\"article.aur-law-card mark\").first()).toBeVisible();\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:104:32\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:101:5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI interrupción local: confirma el guardado sin crear otro candidato",
+      "project": "desktop",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 93,
+          "started_at": "2026-12-29T05:03:56.324Z",
+          "worker_index": 2,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI interrupción local: confirma el guardado sin crear otro candidato",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 75,
+          "started_at": "2026-12-29T05:06:39.127Z",
+          "worker_index": 5,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI interrupción local: confirma el guardado sin crear otro candidato",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 104,
+          "started_at": "2026-12-29T05:09:28.642Z",
+          "worker_index": 8,
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "attachments": [
+    {
+      "file": "ui-attachments/attachment-001-qa-desktop-cv-review_png.png",
+      "name": "qa-desktop-cv-review.png",
+      "test": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 269877,
+      "sha256": "95267f9c7328efda5143e1654828978bc40e68ac0e1aa0d110d3c0bd431ea25e"
+    },
+    {
+      "file": "ui-attachments/attachment-002-qa-desktop-cv-queue-complete_png.png",
+      "name": "qa-desktop-cv-queue-complete.png",
+      "test": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 205726,
+      "sha256": "ab6f3ab01ec54d81f24a32b7a12052bcc1239977dbed1cf07e0f0f2ee9a823b7"
+    },
+    {
+      "file": "ui-attachments/attachment-003-synthetic-cv-records_json.json",
+      "name": "synthetic-cv-records.json",
+      "test": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "application/json",
+      "bytes": 483,
+      "sha256": "cfd83c321a5540a29dbe4fe2e6cc066b545b1d5d25174025b33b910001f8f29e"
+    },
+    {
+      "file": "ui-attachments/attachment-004-qa-mobile-simulated-cv-review_png.png",
+      "name": "qa-mobile-simulated-cv-review.png",
+      "test": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 69933,
+      "sha256": "e5fbd01366debaa57003ed41ad9cdcb8837f8e25a6a9afc740bf3e590a58b9a9"
+    },
+    {
+      "file": "ui-attachments/attachment-005-qa-mobile-simulated-cv-queue-complete_png.png",
+      "name": "qa-mobile-simulated-cv-queue-complete.png",
+      "test": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 80838,
+      "sha256": "fd790cd92dc027dcdeac246bbc19312a0d39bf7b85c39c3f0eb662faa32b8d78"
+    },
+    {
+      "file": "ui-attachments/attachment-006-synthetic-cv-records_json.json",
+      "name": "synthetic-cv-records.json",
+      "test": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "application/json",
+      "bytes": 492,
+      "sha256": "8cd58e19faf1a5b438584621a423d7188aa90ac2431b8c3e39b094c02bff8d07"
+    },
+    {
+      "file": "ui-attachments/attachment-007-qa-tablet-simulated-cv-review_png.png",
+      "name": "qa-tablet-simulated-cv-review.png",
+      "test": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 193213,
+      "sha256": "c14e14408e7fadf7dd80d5cb7f5ce3f8adbb407139a60c4ce2d653aa3606818d"
+    },
+    {
+      "file": "ui-attachments/attachment-008-qa-tablet-simulated-cv-queue-complete_png.png",
+      "name": "qa-tablet-simulated-cv-queue-complete.png",
+      "test": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 160957,
+      "sha256": "b0778950ded01d26c6df85ad494166cdcb321c2c8caa427ef391a0638b45b154"
+    },
+    {
+      "file": "ui-attachments/attachment-009-synthetic-cv-records_json.json",
+      "name": "synthetic-cv-records.json",
+      "test": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "application/json",
+      "bytes": 492,
+      "sha256": "1c27673170e39e4430f83d72424cc9d00585b73907854473390fe4fb0e07656d"
+    },
+    {
+      "file": "ui-attachments/attachment-010-functional-follow-up-cleanup_json.json",
+      "name": "functional-follow-up-cleanup.json",
+      "test": "aurora-follow-up.spec.ts / Aurora functional follow-up evidence vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención",
+      "project": "desktop",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 382,
+      "sha256": "79fb972bb814eda91dfc2c6158f8b457044ac18be836f46567b15c854356b9fe"
+    },
+    {
+      "file": "ui-attachments/attachment-011-screenshot.png",
+      "name": "screenshot",
+      "test": "aurora-follow-up.spec.ts / Aurora functional follow-up evidence vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención",
+      "project": "desktop",
+      "result": "failed",
+      "content_type": "image/png",
+      "bytes": 876806,
+      "sha256": "5964e71b652943058d718bdf29a8a3260d0124c6f906b3ecd1c911d56534c445"
+    },
+    {
+      "file": "ui-attachments/attachment-012-functional-follow-up-cleanup_json.json",
+      "name": "functional-follow-up-cleanup.json",
+      "test": "aurora-follow-up.spec.ts / Aurora functional follow-up evidence vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención",
+      "project": "mobile-simulated",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 382,
+      "sha256": "82d356c713f0eaabf8e1533347726eef0fc37b0fae8d588c052dd46e59f7f4e8"
+    },
+    {
+      "file": "ui-attachments/attachment-013-screenshot.png",
+      "name": "screenshot",
+      "test": "aurora-follow-up.spec.ts / Aurora functional follow-up evidence vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención",
+      "project": "mobile-simulated",
+      "result": "failed",
+      "content_type": "image/png",
+      "bytes": 215548,
+      "sha256": "2ab7a207c41f12800908cbee61e88b44307e94efd27af2ba5553818eba46f79e"
+    },
+    {
+      "file": "ui-attachments/attachment-014-functional-follow-up-cleanup_json.json",
+      "name": "functional-follow-up-cleanup.json",
+      "test": "aurora-follow-up.spec.ts / Aurora functional follow-up evidence vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención",
+      "project": "tablet-simulated",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 382,
+      "sha256": "392ed4087fdb657a48c5469920c89ce10ef080513d445fd76497800bd6fc140f"
+    },
+    {
+      "file": "ui-attachments/attachment-015-screenshot.png",
+      "name": "screenshot",
+      "test": "aurora-follow-up.spec.ts / Aurora functional follow-up evidence vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención",
+      "project": "tablet-simulated",
+      "result": "failed",
+      "content_type": "image/png",
+      "bytes": 425017,
+      "sha256": "bd0a2e386c71e523af2379988a49cf54c2114359ddbac2cd1836c697ec6dcab9"
+    },
+    {
+      "file": "ui-attachments/attachment-016-qa-desktop-hidalgo-literal-changes_png.png",
+      "name": "qa-desktop-hidalgo-literal-changes.png",
+      "test": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 179731,
+      "sha256": "22ef895d4601af8e58d216b137b20199d42b6c0bb35acd20a75e27ddac0b5593"
+    },
+    {
+      "file": "ui-attachments/attachment-017-qa-desktop-hidalgo-second-fragment_png.png",
+      "name": "qa-desktop-hidalgo-second-fragment.png",
+      "test": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 252277,
+      "sha256": "7f3b65f3bc902685856fa9b59eb720a59ffe28e7032dd17936d20a19215b40d4"
+    },
+    {
+      "file": "ui-attachments/attachment-018-real-hidalgo-family-comparison_json.json",
+      "name": "real-hidalgo-family-comparison.json",
+      "test": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "application/json",
+      "bytes": 9236,
+      "sha256": "d73e1569f1d466033caf7e9dc5200c99651ddf486b524178a63ec442ab5556d8"
+    },
+    {
+      "file": "ui-attachments/attachment-019-qa-mobile-simulated-hidalgo-literal-changes_png.png",
+      "name": "qa-mobile-simulated-hidalgo-literal-changes.png",
+      "test": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 62047,
+      "sha256": "05e7fa98ae7d78004153c3637f7645beaeaf6e9145128e39c72e1751bc1756eb"
+    },
+    {
+      "file": "ui-attachments/attachment-020-qa-mobile-simulated-hidalgo-second-fragment_png.png",
+      "name": "qa-mobile-simulated-hidalgo-second-fragment.png",
+      "test": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 83101,
+      "sha256": "09550d4d66f511dc6febf2b550a63bb860b7a3337fd54d1415e3baa50a22f8a2"
+    },
+    {
+      "file": "ui-attachments/attachment-021-real-hidalgo-family-comparison_json.json",
+      "name": "real-hidalgo-family-comparison.json",
+      "test": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "application/json",
+      "bytes": 9243,
+      "sha256": "ee8687f711014e213e88446b177303082677d04f0ea949b7f45991ad36367acb"
+    },
+    {
+      "file": "ui-attachments/attachment-022-qa-tablet-simulated-hidalgo-literal-changes_png.png",
+      "name": "qa-tablet-simulated-hidalgo-literal-changes.png",
+      "test": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 162774,
+      "sha256": "aabc8ca96e8198c147fc2c7f52e89929f34d8c91c7f84a184d00a837ece81807"
+    },
+    {
+      "file": "ui-attachments/attachment-023-qa-tablet-simulated-hidalgo-second-fragment_png.png",
+      "name": "qa-tablet-simulated-hidalgo-second-fragment.png",
+      "test": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 220202,
+      "sha256": "4f3ab6b39140c4ab8eecdc8e18a4f46afbabaf97eab5d686f72ce5495726b3e6"
+    },
+    {
+      "file": "ui-attachments/attachment-024-real-hidalgo-family-comparison_json.json",
+      "name": "real-hidalgo-family-comparison.json",
+      "test": "aurora-legal-family.spec.ts / Aurora real archived documentary family Hidalgo: dos fuentes oficiales, cambios literales y navegación de fragmentos",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "application/json",
+      "bytes": 9244,
+      "sha256": "71e842750d83de5d90bc9733b33216dd0d0c9afd215af07bf7262034160174f7"
+    },
+    {
+      "file": "ui-attachments/attachment-025-qa-desktop-home_png.png",
+      "name": "qa-desktop-home.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 886149,
+      "sha256": "7c54d1cccd4f9424d0bb3b22e9c92bf72a03d2eff0b2b08354a174ce497a9abb"
+    },
+    {
+      "file": "ui-attachments/attachment-026-qa-desktop-candidates_png.png",
+      "name": "qa-desktop-candidates.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 237172,
+      "sha256": "c27f8b01c1538150c62c336dbfecb30062218676cf9af01fb3605652186aeea9"
+    },
+    {
+      "file": "ui-attachments/attachment-027-qa-desktop-sourcing_png.png",
+      "name": "qa-desktop-sourcing.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 134945,
+      "sha256": "d8a683f2f4e229901aef376186d9c0076c606732307552bc08b8f70e78ef3d20"
+    },
+    {
+      "file": "ui-attachments/attachment-028-qa-desktop-operations_png.png",
+      "name": "qa-desktop-operations.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 183602,
+      "sha256": "dfe4885484701d34801819ed94abddadf5354d0552aa5dd7f72bed38c0131885"
+    },
+    {
+      "file": "ui-attachments/attachment-029-qa-desktop-vacancies_png.png",
+      "name": "qa-desktop-vacancies.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 145129,
+      "sha256": "fb6c94b49c59f393a0ffdc6f1a18b44ae2eccafbfbb9fe9704eb819901477591"
+    },
+    {
+      "file": "ui-attachments/attachment-030-qa-desktop-evaluations_png.png",
+      "name": "qa-desktop-evaluations.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 150103,
+      "sha256": "5ca00c550c03a4f25944df64b6b182a1b12176ee8b8696360586886f5d53fa94"
+    },
+    {
+      "file": "ui-attachments/attachment-031-qa-desktop-people_png.png",
+      "name": "qa-desktop-people.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 130399,
+      "sha256": "cfc216bd32fce6e5b7e920fce8560904ba288f0b200075ecc73f9df375755aaf"
+    },
+    {
+      "file": "ui-attachments/attachment-032-qa-desktop-time_entries_png.png",
+      "name": "qa-desktop-time_entries.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 145094,
+      "sha256": "55189ff725d2e7e2f6b912b16a80692344c83c5584445feee9c4816b3b7476c3"
+    },
+    {
+      "file": "ui-attachments/attachment-033-qa-desktop-cases_png.png",
+      "name": "qa-desktop-cases.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 129149,
+      "sha256": "f543353343bb743ab46faf04e7410e1cf558525f0b139525e9302bb21b198557"
+    },
+    {
+      "file": "ui-attachments/attachment-034-qa-desktop-documents_png.png",
+      "name": "qa-desktop-documents.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 235966,
+      "sha256": "e5656f6f1e3c6258f843c32c0018d1254800355215464d65d7a358c53cffc3ea"
+    },
+    {
+      "file": "ui-attachments/attachment-035-qa-desktop-templates_png.png",
+      "name": "qa-desktop-templates.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 296917,
+      "sha256": "ff1bef558ddb1f6f05da45f6fa55c2d719937aa042dbac7fde651af29f554c77"
+    },
+    {
+      "file": "ui-attachments/attachment-036-qa-desktop-library_png.png",
+      "name": "qa-desktop-library.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 468001,
+      "sha256": "591e499559ab4a8ded23c3ec3adae68ffb1df836c6459dc96650e7a901936e9a"
+    },
+    {
+      "file": "ui-attachments/attachment-037-qa-desktop-updates_png.png",
+      "name": "qa-desktop-updates.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 324492,
+      "sha256": "e5a32a9502e39f338c9b879dc6dca08f4ef27b508bdc451f4ad6212ab0e9edc7"
+    },
+    {
+      "file": "ui-attachments/attachment-038-qa-desktop-calculator_png.png",
+      "name": "qa-desktop-calculator.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 142374,
+      "sha256": "d6fdd1628d4d3cca65b04ddca940648920a4ecfa23f850928b71032c5e1dbfff"
+    },
+    {
+      "file": "ui-attachments/attachment-039-qa-desktop-chat_png.png",
+      "name": "qa-desktop-chat.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 146839,
+      "sha256": "529199e471e91408d60c65a7361c50bded69d8871770ec94a70c16779c332280"
+    },
+    {
+      "file": "ui-attachments/attachment-040-qa-desktop-settings_png.png",
+      "name": "qa-desktop-settings.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 159940,
+      "sha256": "c1f19fe0806f9bf104a3bdbdee7e9d67380390962091930f36170f963c6975da"
+    },
+    {
+      "file": "ui-attachments/attachment-041-section-coverage_json.json",
+      "name": "section-coverage.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "application/json",
+      "bytes": 1218,
+      "sha256": "199e5222a76176c6c033526f3cb6ca3596e2bcce45db3833421078cba0602d81"
+    },
+    {
+      "file": "ui-attachments/attachment-042-qa-mobile-simulated-home_png.png",
+      "name": "qa-mobile-simulated-home.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 219778,
+      "sha256": "21589cee14a4470e09f7f9a2650c223214d09b16c07bfbe9e47d93d1245b20e3"
+    },
+    {
+      "file": "ui-attachments/attachment-043-qa-mobile-simulated-candidates_png.png",
+      "name": "qa-mobile-simulated-candidates.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 74544,
+      "sha256": "afb58ff3ec3c9795fb0ee37e946cf8ec67942b078b033df5d38d1586e735013b"
+    },
+    {
+      "file": "ui-attachments/attachment-044-qa-mobile-simulated-sourcing_png.png",
+      "name": "qa-mobile-simulated-sourcing.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 65175,
+      "sha256": "d5e624ad79b16f5f3d52d7fd8241d1eab7ea4e11156502a7dfebc8cac4ba5dd1"
+    },
+    {
+      "file": "ui-attachments/attachment-045-qa-mobile-simulated-operations_png.png",
+      "name": "qa-mobile-simulated-operations.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 77107,
+      "sha256": "8fcdcb41bf2394e430f1b879511a484c4ebfd40b4821b65995395b9d84f08143"
+    },
+    {
+      "file": "ui-attachments/attachment-046-qa-mobile-simulated-vacancies_png.png",
+      "name": "qa-mobile-simulated-vacancies.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 72486,
+      "sha256": "147549e49d8f607557749341ba53c36c26bb657c268e078f6943abfb2b5b8bcf"
+    },
+    {
+      "file": "ui-attachments/attachment-047-qa-mobile-simulated-evaluations_png.png",
+      "name": "qa-mobile-simulated-evaluations.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 75503,
+      "sha256": "9a02b576d8d23d3da979a12f73dfd3af3c503bbbf3bb4ddd2cbf50ff4116b642"
+    },
+    {
+      "file": "ui-attachments/attachment-048-qa-mobile-simulated-people_png.png",
+      "name": "qa-mobile-simulated-people.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 61827,
+      "sha256": "0992aeb770f2038a97f2a4d5995eb0d70d10b027d04fb1318f7f6a16b2866a01"
+    },
+    {
+      "file": "ui-attachments/attachment-049-qa-mobile-simulated-time_entries_png.png",
+      "name": "qa-mobile-simulated-time_entries.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 78156,
+      "sha256": "e1ce63d03f018aeefb0a8981b78e6dc147a1fb5552415e97fbef8bf18977c955"
+    },
+    {
+      "file": "ui-attachments/attachment-050-qa-mobile-simulated-cases_png.png",
+      "name": "qa-mobile-simulated-cases.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 60405,
+      "sha256": "3ce0bae3f6d84b2d010af24803d4bbc5d63b1966c6a9a2046a3bef80b680ee30"
+    },
+    {
+      "file": "ui-attachments/attachment-051-qa-mobile-simulated-documents_png.png",
+      "name": "qa-mobile-simulated-documents.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 44606,
+      "sha256": "e5c55044002ca7e6f89782bdafb88186f5595f2b15f9521a4c9b45394b9e6e3b"
+    },
+    {
+      "file": "ui-attachments/attachment-052-qa-mobile-simulated-templates_png.png",
+      "name": "qa-mobile-simulated-templates.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 108133,
+      "sha256": "0a4126cd7192d46d7dd437282e312cd3294a1d48121d439239c5ca03d3a9ae16"
+    },
+    {
+      "file": "ui-attachments/attachment-053-qa-mobile-simulated-library_png.png",
+      "name": "qa-mobile-simulated-library.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 132060,
+      "sha256": "be31b76e16a353be8a33489601199bdaac9aa6db20ef62bbb3a4e06be0a26529"
+    },
+    {
+      "file": "ui-attachments/attachment-054-qa-mobile-simulated-updates_png.png",
+      "name": "qa-mobile-simulated-updates.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 144587,
+      "sha256": "3a652512a4daff45e4cc9cd972553898aca7c15b5c89821cc932fb2446af6a3b"
+    },
+    {
+      "file": "ui-attachments/attachment-055-qa-mobile-simulated-calculator_png.png",
+      "name": "qa-mobile-simulated-calculator.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 54645,
+      "sha256": "ebc9ae7dbaafb7386e7005752c3ae39b87d9cb80dec3ef14058aa0168370578f"
+    },
+    {
+      "file": "ui-attachments/attachment-056-qa-mobile-simulated-chat_png.png",
+      "name": "qa-mobile-simulated-chat.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 77887,
+      "sha256": "478ce23d4562e96cb853cf2575f428feddeb641490f205a8352e0733a88cdfcb"
+    },
+    {
+      "file": "ui-attachments/attachment-057-qa-mobile-simulated-settings_png.png",
+      "name": "qa-mobile-simulated-settings.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 58957,
+      "sha256": "8f402a0af04bbc302edca43e413db4e4b4888b2f5ee12c8ceebaa971358d48e5"
+    },
+    {
+      "file": "ui-attachments/attachment-058-section-coverage_json.json",
+      "name": "section-coverage.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "application/json",
+      "bytes": 1225,
+      "sha256": "4468b5df862869f5df24b455bb504acaba6c12a5e40e861c2ffd4a4b9186e824"
+    },
+    {
+      "file": "ui-attachments/attachment-059-qa-tablet-simulated-home_png.png",
+      "name": "qa-tablet-simulated-home.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 422035,
+      "sha256": "021532631ab074523edfedb4f15dcc1a0d80c861a45d4ef6381b8dcbbce1a481"
+    },
+    {
+      "file": "ui-attachments/attachment-060-qa-tablet-simulated-candidates_png.png",
+      "name": "qa-tablet-simulated-candidates.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 189855,
+      "sha256": "a1ae8dc5ff6e7e0b52aee3801a6c33af42634f1401131ca56417328ef6806a11"
+    },
+    {
+      "file": "ui-attachments/attachment-061-qa-tablet-simulated-sourcing_png.png",
+      "name": "qa-tablet-simulated-sourcing.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 124045,
+      "sha256": "21b26d09a7a3df406b6e41547b83fe0466af471f5271288b6580da94f5ae216f"
+    },
+    {
+      "file": "ui-attachments/attachment-062-qa-tablet-simulated-operations_png.png",
+      "name": "qa-tablet-simulated-operations.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 183414,
+      "sha256": "c281cf03bb787913c1bd3e95d42aec1a90a2ff0a009c234f2019c2a5d62270ab"
+    },
+    {
+      "file": "ui-attachments/attachment-063-qa-tablet-simulated-vacancies_png.png",
+      "name": "qa-tablet-simulated-vacancies.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 145884,
+      "sha256": "c0fd8167be47d5f5e92cb1afcfb47bcfaf894f71e6f647d50197930059599250"
+    },
+    {
+      "file": "ui-attachments/attachment-064-qa-tablet-simulated-evaluations_png.png",
+      "name": "qa-tablet-simulated-evaluations.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 130146,
+      "sha256": "3f584fa54c305d4fbc83305aaa7e2257c1c2a01562b17864718178ea823b6352"
+    },
+    {
+      "file": "ui-attachments/attachment-065-qa-tablet-simulated-people_png.png",
+      "name": "qa-tablet-simulated-people.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 111466,
+      "sha256": "85e9f0ce1177be6ae66d78ee147cd3a9f1eb02e10eda5d339bfce08119537f1d"
+    },
+    {
+      "file": "ui-attachments/attachment-066-qa-tablet-simulated-time_entries_png.png",
+      "name": "qa-tablet-simulated-time_entries.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 129400,
+      "sha256": "b0770e7c044180376d25c705d94bc262810532bc6aea473371f25cdcbe8e1959"
+    },
+    {
+      "file": "ui-attachments/attachment-067-qa-tablet-simulated-cases_png.png",
+      "name": "qa-tablet-simulated-cases.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 111257,
+      "sha256": "178757fcf93aaf501238c394e4c99cda33b8a77e84fa919d131f937a1c76842b"
+    },
+    {
+      "file": "ui-attachments/attachment-068-qa-tablet-simulated-documents_png.png",
+      "name": "qa-tablet-simulated-documents.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 174330,
+      "sha256": "59400a1351e4e2bb9e99b855c558e778360f32fe6e21c25bf89d80cb6b779600"
+    },
+    {
+      "file": "ui-attachments/attachment-069-qa-tablet-simulated-templates_png.png",
+      "name": "qa-tablet-simulated-templates.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 233309,
+      "sha256": "8ae80278e0cdc40c7540f54de9e5dca30e0e9842b78c2ead6f3864aa1f12cfd7"
+    },
+    {
+      "file": "ui-attachments/attachment-070-qa-tablet-simulated-library_png.png",
+      "name": "qa-tablet-simulated-library.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 386853,
+      "sha256": "2f07996d31a6bd25b7b29a10b62a952937d2a936c4be7e7c8ad99a723e1c506f"
+    },
+    {
+      "file": "ui-attachments/attachment-071-qa-tablet-simulated-updates_png.png",
+      "name": "qa-tablet-simulated-updates.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 272030,
+      "sha256": "ba164a931734ccdf66c6ec13e5f1606f9feaf9829626de409225eec6f3af9a00"
+    },
+    {
+      "file": "ui-attachments/attachment-072-qa-tablet-simulated-calculator_png.png",
+      "name": "qa-tablet-simulated-calculator.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 124558,
+      "sha256": "2ba1d0c9d54965f160e7a01c0c106f269170ddaa31029dc275b0d83c21ab7012"
+    },
+    {
+      "file": "ui-attachments/attachment-073-qa-tablet-simulated-chat_png.png",
+      "name": "qa-tablet-simulated-chat.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 127568,
+      "sha256": "6014a28186feaacd6d8f448c3bbea563a1caa665781edacb8bf8baf8445b1044"
+    },
+    {
+      "file": "ui-attachments/attachment-074-qa-tablet-simulated-settings_png.png",
+      "name": "qa-tablet-simulated-settings.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 120032,
+      "sha256": "b2db6e70e2140e945b9062e1562b4c652d0990b92791d6a2eb02bf28600ec6a8"
+    },
+    {
+      "file": "ui-attachments/attachment-075-section-coverage_json.json",
+      "name": "section-coverage.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "application/json",
+      "bytes": 1226,
+      "sha256": "8c5b2c1cac02d02bb318a8f45aca0b95fedea98a7290514590e96901732ef6b1"
+    },
+    {
+      "file": "ui-attachments/attachment-076-qa-desktop-candidate-dialog_png.png",
+      "name": "qa-desktop-candidate-dialog.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 165003,
+      "sha256": "0dbde306c9135b88862b40caf6cdacc1eb34223a2c9ccdd87a3282ed0ba24bb9"
+    },
+    {
+      "file": "ui-attachments/attachment-077-qa-desktop-draft-recovered_png.png",
+      "name": "qa-desktop-draft-recovered.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 172725,
+      "sha256": "39907fad5f7a3b17f825a8e10c10f4dcf69e232c93f6ba682f52ab739e6fbf0e"
+    },
+    {
+      "file": "ui-attachments/attachment-078-qa-desktop-agenda_png.png",
+      "name": "qa-desktop-agenda.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 197885,
+      "sha256": "02366d30be03a667128163aa8f31a0562aa619b8b4bc6f4a62f0c11530e182e4"
+    },
+    {
+      "file": "ui-attachments/attachment-079-synthetic-records_json.json",
+      "name": "synthetic-records.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "desktop",
+      "result": "passed",
+      "content_type": "application/json",
+      "bytes": 299,
+      "sha256": "3d8cac0f4de3c38e8032f16287e9d41ac5974230e8cfc83c9aa42ceb21b54a3f"
+    },
+    {
+      "file": "ui-attachments/attachment-080-qa-mobile-simulated-candidate-dialog_png.png",
+      "name": "qa-mobile-simulated-candidate-dialog.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 48024,
+      "sha256": "d9c47fdbb6435eec05855f8354171e7379e886a237ada2fbd9cd51f5a3132e7e"
+    },
+    {
+      "file": "ui-attachments/attachment-081-qa-mobile-simulated-draft-recovered_png.png",
+      "name": "qa-mobile-simulated-draft-recovered.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 46863,
+      "sha256": "c18f6fa2a464a7aa3a49f416e8f5ce2334b148c3b7e0e13cd6cf00f64f6b9224"
+    },
+    {
+      "file": "ui-attachments/attachment-082-qa-mobile-simulated-agenda_png.png",
+      "name": "qa-mobile-simulated-agenda.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 80489,
+      "sha256": "ab2db6cbd7a1f74cc36d5c314fe384391f3f128389ced102a920de158bd0b11f"
+    },
+    {
+      "file": "ui-attachments/attachment-083-synthetic-records_json.json",
+      "name": "synthetic-records.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "mobile-simulated",
+      "result": "passed",
+      "content_type": "application/json",
+      "bytes": 299,
+      "sha256": "8d02728b2a23ed8c2dcc4547152fa50701bc50c4f85233c80759c750471881d3"
+    },
+    {
+      "file": "ui-attachments/attachment-084-qa-tablet-simulated-candidate-dialog_png.png",
+      "name": "qa-tablet-simulated-candidate-dialog.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 92412,
+      "sha256": "ecf26ae980eec602f8e01b881a775d10cdcb8f2870c237dc3aaf07f931500030"
+    },
+    {
+      "file": "ui-attachments/attachment-085-qa-tablet-simulated-draft-recovered_png.png",
+      "name": "qa-tablet-simulated-draft-recovered.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 85456,
+      "sha256": "0f1ccae5a1ab326d236127255b18bac391abb921c3a71d94a2e8a5f6d7f128e6"
+    },
+    {
+      "file": "ui-attachments/attachment-086-qa-tablet-simulated-agenda_png.png",
+      "name": "qa-tablet-simulated-agenda.png",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "image/png",
+      "bytes": 183259,
+      "sha256": "3d3339011b0e7b9a86bb70b4f3d7deda025658f0d229fccebe87a24f9be8d6a3"
+    },
+    {
+      "file": "ui-attachments/attachment-087-synthetic-records_json.json",
+      "name": "synthetic-records.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "tablet-simulated",
+      "result": "passed",
+      "content_type": "application/json",
+      "bytes": 299,
+      "sha256": "c2dab8af39745580fefb0c97714937deb872ded59e7c44fc072191cd2776e7e4"
+    },
+    {
+      "file": "ui-attachments/attachment-088-library-progress-01-library-before-login_json.json",
+      "name": "library-progress-01-library-before-login.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "desktop",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 143,
+      "sha256": "6eefb171be10b15ce5b96552b7911d29a13db9d6ec895b467806d42dcd0bc16a"
+    },
+    {
+      "file": "ui-attachments/attachment-089-library-progress-02-library-before-catalog_json.json",
+      "name": "library-progress-02-library-before-catalog.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "desktop",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 149,
+      "sha256": "2b77f2b339fec2902cabe4380a3bf766385485689b2552a6e7b5f81faab0ab11"
+    },
+    {
+      "file": "ui-attachments/attachment-090-library-progress-03-library-before-archive_json.json",
+      "name": "library-progress-03-library-before-archive.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "desktop",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 413,
+      "sha256": "95b92577e4ab29bfcfec806a574e4063cede974c97653c62c8d48ab950f97fd0"
+    },
+    {
+      "file": "ui-attachments/attachment-091-library-progress-04-search-before-fill_json.json",
+      "name": "library-progress-04-search-before-fill.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "desktop",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 953,
+      "sha256": "ecd957e25b080a007d26655eec98b805e5085f707338e16633cee21bb4a28336"
+    },
+    {
+      "file": "ui-attachments/attachment-092-library-progress-05-search-before-response_json.json",
+      "name": "library-progress-05-search-before-response.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "desktop",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 957,
+      "sha256": "69133a0ecf875d54ebf36f4db7b39363c24ca6321280d2ec411e802abd3aa39e"
+    },
+    {
+      "file": "ui-attachments/attachment-093-library-progress-06-failed-at-search-before-response_json.json",
+      "name": "library-progress-06-failed-at-search-before-response.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "desktop",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 967,
+      "sha256": "07ac632ad132b572950c766607aa2b248e2e25172267b31c3a83757f4405e6b5"
+    },
+    {
+      "file": "ui-attachments/attachment-094-screenshot.png",
+      "name": "screenshot",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "desktop",
+      "result": "failed",
+      "content_type": "image/png",
+      "bytes": 17807,
+      "sha256": "4c6a2670a1867e169f59f8d939efaf9b230aad8a7e63c500099fe0ffe289ad99"
+    },
+    {
+      "file": "ui-attachments/attachment-095-library-progress-01-library-before-login_json.json",
+      "name": "library-progress-01-library-before-login.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "mobile-simulated",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 152,
+      "sha256": "9dfc66e24c53a2bd02f92f4cebcea5a0ccd5b1f3e8e7fad5fb1d03757697628f"
+    },
+    {
+      "file": "ui-attachments/attachment-096-library-progress-02-library-before-catalog_json.json",
+      "name": "library-progress-02-library-before-catalog.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "mobile-simulated",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 158,
+      "sha256": "26d38f10f81fa1e9979bdd6ed80038acd05527b40d5623678d7c15e80b2a6447"
+    },
+    {
+      "file": "ui-attachments/attachment-097-library-progress-03-library-before-archive_json.json",
+      "name": "library-progress-03-library-before-archive.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "mobile-simulated",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 422,
+      "sha256": "5e41f7d62433cdfe9cf6a19e74a2a4d0bce179c2b0b1bbbba4651435b6cd3366"
+    },
+    {
+      "file": "ui-attachments/attachment-098-library-progress-04-search-before-fill_json.json",
+      "name": "library-progress-04-search-before-fill.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "mobile-simulated",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 962,
+      "sha256": "52ee4dd434fb77c4911f976c7f86c17a6bd2da69bde071b9759287e8221743ed"
+    },
+    {
+      "file": "ui-attachments/attachment-099-library-progress-05-search-before-response_json.json",
+      "name": "library-progress-05-search-before-response.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "mobile-simulated",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 966,
+      "sha256": "8b4e2c60af867f8c260547bcd5c716ace60645316d8cfe600514963fb22bf7de"
+    },
+    {
+      "file": "ui-attachments/attachment-100-library-progress-06-failed-at-search-before-response_json.json",
+      "name": "library-progress-06-failed-at-search-before-response.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "mobile-simulated",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 976,
+      "sha256": "b79168ef17997e5c56cd884f248270e1caa496805696a48a78f07c364beded24"
+    },
+    {
+      "file": "ui-attachments/attachment-101-screenshot.png",
+      "name": "screenshot",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "mobile-simulated",
+      "result": "failed",
+      "content_type": "image/png",
+      "bytes": 13588,
+      "sha256": "e5976a8f0b7881dc7248c51496fcc1dbb0a0eb416f7098387b8d905fa5fcde29"
+    },
+    {
+      "file": "ui-attachments/attachment-102-library-progress-01-library-before-login_json.json",
+      "name": "library-progress-01-library-before-login.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "tablet-simulated",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 152,
+      "sha256": "05bf6f4fa2bc91b29c373d2eb825844b3832943274a75e67c7401cb1b70c2a51"
+    },
+    {
+      "file": "ui-attachments/attachment-103-library-progress-02-library-before-catalog_json.json",
+      "name": "library-progress-02-library-before-catalog.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "tablet-simulated",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 158,
+      "sha256": "e4ce9c4dd069257f9be55fd01173c83ce0a40635d9457d35dc73a080f966903b"
+    },
+    {
+      "file": "ui-attachments/attachment-104-library-progress-03-library-before-archive_json.json",
+      "name": "library-progress-03-library-before-archive.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "tablet-simulated",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 422,
+      "sha256": "6b7da6673ffb38c10e8affd2fe346ee7d2a31d696604b0f8a30216fe66fa2cae"
+    },
+    {
+      "file": "ui-attachments/attachment-105-library-progress-04-search-before-fill_json.json",
+      "name": "library-progress-04-search-before-fill.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "tablet-simulated",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 962,
+      "sha256": "888342170bfdae9fe4312e83ef54f4f47d34f7ad5f47f6ca30b1462afbc36ad8"
+    },
+    {
+      "file": "ui-attachments/attachment-106-library-progress-05-search-before-response_json.json",
+      "name": "library-progress-05-search-before-response.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "tablet-simulated",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 966,
+      "sha256": "0cf62afbff32ad815bcc24034d5ee49843bc74fea99ca7affd219fddde7a1435"
+    },
+    {
+      "file": "ui-attachments/attachment-107-library-progress-06-failed-at-search-before-response_json.json",
+      "name": "library-progress-06-failed-at-search-before-response.json",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "tablet-simulated",
+      "result": "failed",
+      "content_type": "application/json",
+      "bytes": 976,
+      "sha256": "b0ca2bc08778d705307c993eb5a00fca2158dd2e45d7752a95e3db6233771caf"
+    },
+    {
+      "file": "ui-attachments/attachment-108-screenshot.png",
+      "name": "screenshot",
+      "test": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "tablet-simulated",
+      "result": "failed",
+      "content_type": "image/png",
+      "bytes": 16696,
+      "sha256": "3bfbce51cf7339b4e27fbbaf5fe3c384a64f548f5409dda24f4b4aff1e3753db"
+    }
+  ],
+  "global_errors": 0,
+  "execution": {
+    "run_id": "gh52452457667a1",
+    "started_at": "2026-12-29T05:01:09.434813+00:00",
+    "step_outcome": "failure",
+    "report_present": true,
+    "report_modified_at": "2026-12-29T05:09:29.108500+00:00",
+    "report_error": null,
+    "exported_at": "2026-12-29T05:09:48.870221+00:00"
+  },
+  "evidence_validation": {
+    "passed": false,
+    "reasons": [
+      "ui_step_not_successful",
+      "ui_report_has_failures",
+      "ui_test_has_failure",
+      "ui_test_not_passed"
+    ],
+    "step_outcome": "failure",
+    "executed_tests": 18,
+    "passed_tests": 12,
+    "required_projects": [
+      "desktop",
+      "mobile-simulated",
+      "tablet-simulated"
+    ],
+    "passed_projects": [
+      "desktop",
+      "mobile-simulated",
+      "tablet-simulated"
+    ],
+    "missing_projects": []
+  }
+}

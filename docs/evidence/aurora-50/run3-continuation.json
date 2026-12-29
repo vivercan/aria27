@@ -1,0 +1,23 @@
+{
+  "run_id": 52452457667,
+  "production_commit": "c4a10f7d25d5a56034b405a655970cd4be8b0e25",
+  "status": "completed_with_ui_failures",
+  "rh_pass": 33,
+  "legal_pass": 24,
+  "legal_blocked": 1,
+  "ui_passed": 12,
+  "ui_failed": 6,
+  "ui_skipped": 9,
+  "aggregate_ui_accepted": false,
+  "access_retirement_required": false,
+  "active_accounts": 0,
+  "unrevoked_sessions": 0,
+  "active_workspaces": 0,
+  "trigger_retirement": {
+    "commit": "d75652c94fc2191199e7d676cf63dc97e9fffe8a",
+    "tree": "03fb76ab5557fa0e1ec5c903f25f396d00aa253b",
+    "push_trigger_retired": true,
+    "run_id": 52452457667
+  },
+  "next": "Esperar CI 52455980923 del head 761affd294de08c4b542687f1ef11c9847924ca3 (PR197) y revisar sus resultados. Tras aprobar, fusionar y verificar deployment/alias exactos. Crear RUN4 con workflow temporal, cuentas nuevas y guardia TTL; conservar informes y retirar accesos. No reutilizar RUN3."
+}

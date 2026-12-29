@@ -1,0 +1,22 @@
+{
+  "stage": "library-before-archive",
+  "mode": "qa",
+  "viewport": "tablet-simulated",
+  "elapsed_ms": 10894,
+  "network": [
+    {
+      "event": "request",
+      "path": "/api/aurora/legal",
+      "mode": "documents",
+      "page": null
+    },
+    {
+      "event": "response",
+      "path": "/api/aurora/legal",
+      "mode": "documents",
+      "page": null,
+      "status": 200
+    }
+  ],
+  "physical_device": false
+}

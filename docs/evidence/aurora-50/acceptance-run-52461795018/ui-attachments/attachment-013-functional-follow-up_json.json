@@ -1,0 +1,31 @@
+{
+  "mode": "qa",
+  "viewport": "desktop",
+  "physical_device": false,
+  "vacancy_id": "c8d9eb59-030d-4f81-8036-0e981ef8b515",
+  "candidate_ids": [
+    "509b85ee-87d6-469a-b24a-6bf7e2bb99f6",
+    "a01dcd7c-9a6e-4a82-a9e4-6f2e262dffb4"
+  ],
+  "original_id": "f8fbdd59-be41-410e-8941-e55347657a11",
+  "original_verification": {
+    "metadata_status": 200,
+    "download_status": 200,
+    "bytes": 63,
+    "expected_sha256": "d2808a5122a088429309612be5a0a1a19d4c20b61080ae8138e3b968e65c0c53",
+    "actual_sha256": "d2808a5122a088429309612be5a0a1a19d4c20b61080ae8138e3b968e65c0c53"
+  },
+  "vacancy_filter": [
+    "all",
+    "linked",
+    "unassigned"
+  ],
+  "persisted_assignee": "505fb1bd-fdc9-4cb6-854c-d5038e0b02ef",
+  "current_stage_days": 0,
+  "follow_up_on": "2026-12-29",
+  "checklist": {
+    "CV": "presente",
+    "Autorización": "pendiente"
+  },
+  "attention_opens_own_detail": true
+}

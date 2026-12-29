@@ -1,0 +1,13 @@
+{
+  "mode": "qa",
+  "viewport": "tablet-simulated",
+  "physical_device": false,
+  "tag": "AURORA QA E2E 6-1798520799930-2ed52",
+  "candidate_id": "1fd3413f-bd20-4355-a5a1-ca7a6b7c2014",
+  "document_id": "fc82b2e3-399a-4647-b04e-1d1ea0f2f3d6",
+  "candidate_archived": true,
+  "file_count": 2,
+  "retained_originals": 1,
+  "skipped_files": 1,
+  "cleanup": "Archive only this run's marked candidate; retain its authorized synthetic original; no DELETE. Operator retires QA accounts/workspace."
+}

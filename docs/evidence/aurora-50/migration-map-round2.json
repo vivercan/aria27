@@ -1,0 +1,26 @@
+{
+  "production_commit": "c4a10f7d25d5a56034b405a655970cd4be8b0e25",
+  "migrations": [
+    {
+      "name": "aurora_legal_ocr_oidc",
+      "version": "20261229040349",
+      "repository_version": "20261229033914"
+    },
+    {
+      "name": "aurora_explicit_document_families",
+      "version": "20261229041046",
+      "repository_version": "20261229034012"
+    },
+    {
+      "name": "aurora_backup_retry_backoff",
+      "version": "20261229042004",
+      "repository_version": "20261229040308"
+    },
+    {
+      "name": "aurora_legal_ocr_schedule_summary",
+      "version": "20261229044246",
+      "repository_version": "20261229042959"
+    }
+  ],
+  "instruction": "Applied via connector after CLI-generated repository filenames. Do not reapply due to differing timestamp."
+}

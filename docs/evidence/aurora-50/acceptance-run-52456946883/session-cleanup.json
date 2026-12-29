@@ -1,0 +1,92 @@
+{
+  "checked_at": "2026-12-29T05:45:21.451815+00:00",
+  "checks": [
+    {
+      "phase": "rh",
+      "role": "admin",
+      "logout_status": 200,
+      "subsequent_session_status": 401,
+      "result": "pass"
+    },
+    {
+      "phase": "rh",
+      "role": "peer",
+      "logout_status": 200,
+      "subsequent_session_status": 401,
+      "result": "pass"
+    },
+    {
+      "phase": "rh",
+      "role": "viewer",
+      "logout_status": 200,
+      "subsequent_session_status": 401,
+      "result": "pass"
+    },
+    {
+      "phase": "rh",
+      "role": "foreign",
+      "logout_status": 200,
+      "subsequent_session_status": 401,
+      "result": "pass"
+    },
+    {
+      "phase": "legal",
+      "role": "admin",
+      "logout_status": 200,
+      "subsequent_session_status": 401,
+      "result": "pass"
+    },
+    {
+      "phase": "legal",
+      "role": "peer",
+      "logout_status": 200,
+      "subsequent_session_status": 401,
+      "result": "pass"
+    },
+    {
+      "phase": "legal",
+      "role": "viewer",
+      "logout_status": 200,
+      "subsequent_session_status": 401,
+      "result": "pass"
+    },
+    {
+      "phase": "legal",
+      "role": "foreign",
+      "logout_status": 200,
+      "subsequent_session_status": 401,
+      "result": "pass"
+    },
+    {
+      "phase": "ui",
+      "role": "admin",
+      "logout_status": 200,
+      "subsequent_session_status": 401,
+      "result": "pass"
+    },
+    {
+      "phase": "ui",
+      "role": "peer",
+      "logout_status": 200,
+      "subsequent_session_status": 401,
+      "result": "pass"
+    },
+    {
+      "phase": "ui",
+      "role": "viewer",
+      "logout_status": 200,
+      "subsequent_session_status": 401,
+      "result": "pass"
+    },
+    {
+      "phase": "ui",
+      "role": "foreign",
+      "logout_status": 200,
+      "subsequent_session_status": 401,
+      "result": "pass"
+    }
+  ],
+  "all_sessions_rejected": true,
+  "account_retirement_required_by_operator": true,
+  "records_deleted": false
+}

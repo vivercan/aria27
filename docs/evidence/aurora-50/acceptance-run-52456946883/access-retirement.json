@@ -1,0 +1,13 @@
+{
+  "run_id": 52456946883,
+  "accounts": 4,
+  "sessions": 12,
+  "retired_at": "2026-12-29T05:45:37.888756+00:00",
+  "workspaces": 2,
+  "active_accounts": 0,
+  "records_deleted": false,
+  "active_workspaces": 0,
+  "originals_deleted": false,
+  "unrevoked_sessions": 0,
+  "passwords_remaining": 0
+}

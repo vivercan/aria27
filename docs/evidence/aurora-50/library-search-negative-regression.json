@@ -1,0 +1,200 @@
+{
+  "pr": 197,
+  "before_head": "2240c1ba0a32c96f037c234cbfc1b8317e804181",
+  "before_run": 52454877798,
+  "before_job": 162269536509,
+  "negative_regression_reproduced": true,
+  "failed_checkpoints": [
+    {
+      "stage": "failed-at-search-before-response",
+      "mode": "fixture",
+      "viewport": "desktop",
+      "elapsed_ms": 30930,
+      "network": [
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        }
+      ],
+      "client_errors": [
+        "undefined_text_includes"
+      ],
+      "search_input": {
+        "present": false,
+        "expected_value": false
+      },
+      "physical_device": false
+    },
+    {
+      "stage": "failed-at-search-before-response",
+      "mode": "fixture",
+      "viewport": "mobile-simulated",
+      "elapsed_ms": 30836,
+      "network": [
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        }
+      ],
+      "client_errors": [
+        "undefined_text_includes"
+      ],
+      "search_input": {
+        "present": false,
+        "expected_value": false
+      },
+      "physical_device": false
+    },
+    {
+      "stage": "failed-at-search-before-response",
+      "mode": "fixture",
+      "viewport": "tablet-simulated",
+      "elapsed_ms": 30877,
+      "network": [
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null
+        },
+        {
+          "event": "request",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal/workbench",
+          "mode": "bootstrap",
+          "page": null,
+          "status": 200
+        },
+        {
+          "event": "response",
+          "path": "/api/aurora/legal",
+          "mode": "documents",
+          "page": null,
+          "status": 200
+        }
+      ],
+      "client_errors": [
+        "undefined_text_includes"
+      ],
+      "search_input": {
+        "present": false,
+        "expected_value": false
+      },
+      "physical_device": false
+    }
+  ],
+  "ci_counts": [
+    "2026-12-29T05:21:10.6394933Z   3 failed",
+    "2026-12-29T05:21:10.6398423Z   3 skipped",
+    "2026-12-29T05:21:10.6398626Z   21 passed (3.1m)"
+  ],
+  "artifacts": [
+    {
+      "id": 18117566162,
+      "name": "aurora-interface-synthetic",
+      "size_in_bytes": 37891183,
+      "url": "https://api.github.com/repos/vivercan/aria27/actions/artifacts/18117566162",
+      "archive_download_url": "https://api.github.com/repos/vivercan/aria27/actions/artifacts/18117566162/zip",
+      "expired": false,
+      "created_at": "2026-12-29T05:21:13Z",
+      "expires_at": "2027-01-12T05:21:11Z",
+      "updated_at": "2026-12-29T05:21:13Z",
+      "digest": "sha256:037705fc2206254621e11e1d263ef6dddda8057572c15d5d0fd0fa25402fc9bf",
+      "workflow_run": {
+        "id": 52454877798,
+        "repository_id": 1112107232,
+        "head_repository_id": 1112107232,
+        "head_branch": "codex/aurora-library-search-transition-20261229",
+        "head_sha": "2240c1ba0a32c96f037c234cbfc1b8317e804181"
+      }
+    }
+  ]
+}

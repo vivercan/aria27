@@ -1,0 +1,11 @@
+{
+  "scope": "qa_ui_session_budget",
+  "run_id": "gh52456946883a1",
+  "checked_at": "2026-12-29T05:35:46.743556+00:00",
+  "status": "ready",
+  "error_code": null,
+  "remaining_seconds": 1572,
+  "required_remaining_seconds": 1200,
+  "ui_timeout_seconds": 1080,
+  "cleanup_reserve_seconds": 120
+}
