@@ -28,10 +28,10 @@ jobs:
           npx --no-install supabase migration new --help
       - name: Generate additive migration filename
         run: |
-          npx --no-install supabase migration new aurora_draft_conflict_http
+          npx --no-install supabase migration new aurora_source_quality_status
           git ls-files --others --exclude-standard supabase/migrations
       - uses: actions/upload-artifact@v4
         with:
           name: aurora-generated-migration
-          path: supabase/migrations/*_aurora_draft_conflict_http.sql
+          path: supabase/migrations/*_aurora_source_quality_status.sql
           retention-days: 3
