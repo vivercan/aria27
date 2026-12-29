@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { PGlite } from '@electric-sql/pglite';
+import { restoreLogicalCut } from '../aurora/restore-backup-isolated.mjs';
 import { createLegalTestDb } from '../aurora/legal-test-database.mjs';
 
 const db = await createLegalTestDb();
@@ -8,7 +12,9 @@ await db.exec(await readFile(new URL('../../supabase/migrations/20261228050339_a
 await db.exec(await readFile(new URL('../../supabase/migrations/20261229033914_aurora_legal_ocr_oidc.sql', import.meta.url), 'utf8'));
 const owner = '00000000-0000-4000-8000-000000000010';
 const ids = ['00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002','00000000-0000-4000-8000-000000000003'];
-const hashes = ['a'.repeat(64), 'b'.repeat(64), 'c'.repeat(64)];
+const originals = [0,1,2].map(i => new TextEncoder().encode('%PDF-synthetic-archived-' + i));
+const digest = data => createHash('sha256').update(data).digest('hex');
+const hashes = originals.map(digest);
 let runKey = 'github-ocr-1234-1', sequence = 0;
 const make = (command, data = {}) => {
   const request = randomUUID(), jti = 'synthetic-' + (++sequence);
@@ -84,7 +90,7 @@ try {
     ['00000000-0000-4000-8000-000000000090',hashes[1]]);
   await db.query(`insert into legal_documents(id,source_id,source_url,fetched_at,content_hash,jurisdiction,title,version,storage_path,full_text,ocr,media_type,review_status)
     values($1,$2,'https://www.imss.gob.mx/reviewed.pdf',now(),$3,'MX','Reviewed','1',$4,'Seguro social revisado: conservar literalmente',true,'application/pdf','revisado_abogado')`,
-    ['00000000-0000-4000-8000-000000000091','00000000-0000-4000-8000-000000000090',hashes[1],'legal-raw/originals/bb/'+hashes[1]+'.pdf']);
+    ['00000000-0000-4000-8000-000000000091','00000000-0000-4000-8000-000000000090',hashes[1],'legal-raw/originals/'+hashes[1].slice(0,2)+'/'+hashes[1]+'.pdf']);
   runKey = 'github-ocr-1235-1';
   await call('begin'); await call('next');
   assert.equal((await call('complete',extraction(1))).outcome,'unchanged');
@@ -114,7 +120,55 @@ try {
   assert.equal((await db.query('select attempts from legal_ocr_attempts')).rows[0].attempts,3);
   assert.equal((await db.query('select last_original_hash,last_original_storage_path,status from legal_refresh_sources where id=$1',[ids[2]])).rows[0].last_original_hash,hashes[2]);
   assert.equal(await count('legal_documents'),2);
+
+  // Exercise the existing automatic backup inventory and real isolated restore.
+  await db.exec(`create table storage.objects(id uuid,bucket_id text,name text,version text,updated_at timestamptz,metadata jsonb,is_delete_marker boolean,archived_at timestamptz);
+    create table aurora_documents(id uuid,storage_path text,content_sha256 text);`);
+  const originalByPath = new Map();
+  for (let i = 0; i < hashes.length; i++) {
+    const path = 'originals/' + hashes[i].slice(0,2) + '/' + hashes[i] + '.pdf';
+    originalByPath.set(path,originals[i]);
+    await db.query("insert into storage.objects values($1,'legal-raw',$2,'synthetic-v1',now(),'{}',false,null)",[randomUUID(),path]);
+  }
+  for (const migration of ['20261228044141_aurora_operational_health.sql','20261228050056_aurora_backup_catalog_paths.sql']) {
+    await db.exec(await readFile(new URL('../../supabase/migrations/'+migration,import.meta.url),'utf8'));
+  }
+  const backup = (await db.query('select aurora_backup_begin($1,$2) result',[owner,'synthetic-ocr-oidc'])).rows[0].result;
+  const items = (await db.query('select * from aurora_backup_items where run_id=$1 order by id',[backup.id])).rows;
+  const schema = items.find(item => item.kind === 'schema').payload;
+  assert.equal((await db.query('select coverage_errors from aurora_backup_runs where id=$1',[backup.id])).rows[0].coverage_errors,0);
+  for (const table of ['legal_ocr_requests','legal_ocr_attempts']) {
+    assert.ok(schema.tables.some(item => item.table === table));
+    const rows = items.filter(item => item.kind === 'table' && item.payload.table === table).flatMap(item => item.payload.rows);
+    assert.equal(rows.length,await count(table));
+  }
+  const attemptSchema = schema.tables.find(item => item.table === 'legal_ocr_attempts');
+  assert.ok(attemptSchema.constraints.some(item => item.type === 'f' && item.reference_table.replace(/^public\\./,'') === 'legal_refresh_sources'));
+  const copies = new Map();
+  const entries = items.map(item => {
+    const bytes = item.kind === 'file' ? originalByPath.get(item.source_path) : new TextEncoder().encode(JSON.stringify(item.payload));
+    assert.ok(bytes);
+    copies.set(item.id,bytes);
+    return { id:item.id,kind:item.kind,status:'verified',source_bucket:item.source_bucket,source_path:item.source_path,
+      sha256:digest(bytes),size_bytes:bytes.length };
+  });
+  const directory = await mkdtemp(join(tmpdir(),'aurora-ocr-restore-'));
+  try {
+    const report = await restoreLogicalCut({ format:'aurora-backup-v1',status:'complete',run_id:backup.id,item_count:entries.length,entries },
+      async entry => copies.get(entry.id),join(directory,'restored'));
+    assert.equal(report.production_writes,0);
+    assert.equal(report.counts.legal_ocr_requests,await count('legal_ocr_requests'));
+    assert.equal(report.counts.legal_ocr_attempts,1);
+    assert.equal(report.files,3);
+    assert.ok(!report.external_dependencies.some(item => item.table.startsWith('legal_ocr_')));
+    const restored = new PGlite(join(directory,'restored','postgres'));
+    try {
+      assert.equal((await restored.query('select attempts from legal_ocr_attempts')).rows[0].attempts,3);
+      assert.equal((await restored.query('select count(*)::int n from legal_ocr_requests')).rows[0].n,await count('legal_ocr_requests'));
+    } finally { await restored.close(); }
+  } finally { await rm(directory,{recursive:true,force:true}); }
+
   console.log(JSON.stringify({ status:'passed', environment:'isolated PostgreSQL/PGlite; synthetic originals only',
-    verified:['permissions','RLS','single-use token/retry idempotence','transaction rollback','immutable original metadata','reviewed mirror deduplication','expired lease','recovery','three-attempt limit'],
+    verified:['permissions','RLS','single-use token/retry idempotence','transaction rollback','immutable original metadata','reviewed mirror deduplication','expired lease','recovery','three-attempt limit','automatic OCR table backup','OCR dependency restoration','original byte restoration'],
     production_writes:0 }));
 } finally { await db.close(); }

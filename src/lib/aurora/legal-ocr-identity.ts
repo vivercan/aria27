@@ -18,7 +18,7 @@ export async function verifyOcrIdentity(token: string, resolver: JWTVerifyGetKey
     requiredClaims: ["sub", "exp", "iat", "nbf", "jti"],
     maxTokenAge: "5 minutes", clockTolerance: 5,
   });
-  if (!subjects.has(payload.sub!) || payload.repository !== "vivercan/aria27" ||
+  if (payload.aud !== OCR_WORKER_AUDIENCE || !subjects.has(payload.sub!) || payload.repository !== "vivercan/aria27" ||
       payload.repository_id !== "1112107232" || payload.repository_owner_id !== "223209888" ||
       payload.repository_owner !== "vivercan" || payload.ref !== "refs/heads/main" ||
       payload.ref_type !== "branch" || payload.workflow_ref !== OCR_WORKFLOW_REF ||

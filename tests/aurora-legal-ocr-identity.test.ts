@@ -28,7 +28,7 @@ describe("official OCR GitHub identity", () => {
     await expect(verifyOcrIdentity(await signed({ sub: "repo:vivercan@223209888/aria27@1112107232:ref:refs/heads/main" }), resolver)).resolves.toMatchObject({ runKey: "github-ocr-1234-1" });
   });
   it.each([
-    { iss: "https://example.invalid" }, { aud: "other-service" }, { repository_id: "1112107233" },
+    { iss: "https://example.invalid" }, { aud: "other-service" }, { aud: [OCR_WORKER_AUDIENCE, "other-service"] }, { repository_id: "1112107233" },
     { repository_owner_id: "7" }, { repository: "attacker/aria27" }, { ref: "refs/heads/feature" },
     { sub: "repo:vivercan/aria27:pull_request" }, { workflow_ref: "vivercan/aria27/.github/workflows/ci.yml@refs/heads/main" },
     { event_name: "pull_request" }, { runner_environment: "self-hosted" }, { run_id: "1/../../2" },

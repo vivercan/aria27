@@ -37,7 +37,9 @@ La lease del coordinador existente dura 30 minutos, se renueva por comando y se 
 - node scripts/legal-load/test-ocr-oidc-database.mjs.
 - AURORA_OCR_REAL_FIXTURE=1 python -m unittest discover -s scripts/legal-load -p test_ocr_oidc.py -v, con Poppler, Tesseract español y fuente DejaVu instalados.
 
-La prueba PostgreSQL utiliza las migraciones reales con datos sintéticos y comprueba permisos, RLS, replay, rollback completo, deduplicación de un original revisado desde un espejo, lease vencida, recuperación y bloqueo después de tres fallos. La prueba nativa crea un PDF de imagen sintético y lo procesa con las mismas herramientas existentes. Estas pruebas no equivalen a una ejecución real de GitHub contra producción.
+La prueba PostgreSQL utiliza las migraciones reales con datos sintéticos y comprueba permisos, RLS, replay, rollback completo, deduplicación de un original revisado desde un espejo, lease vencida, recuperación y bloqueo después de tres fallos. El inventario automático de respaldo incluye legal_ocr_requests y legal_ocr_attempts mediante el criterio legal_*. La prueba toma un corte real del inventario en PostgreSQL aislado, comprueba la FK hacia legal_refresh_sources y restaura tablas, reintentos, registros de replay y bytes originales con restoreLogicalCut. La restauración lógica declara que funciones, triggers, RLS y servicios de Supabase requieren el despliegue de migraciones/plataforma; no se confunde con recuperación completa de infraestructura.
+
+La prueba nativa crea un PDF de imagen sintético y lo procesa con las mismas herramientas existentes. Estas pruebas no equivalen a una ejecución real de GitHub contra producción.
 
 El nombre de la migración lo generó Supabase CLI 2.89.1 en el runner de comprobación 52442556318. El runner previo 52442458150 resolvió versión e integridad de JOSE desde npm. Las tareas temporales de preparación fueron sustituidas por comprobaciones sintéticas; no quedan jobs que generen migraciones o modifiquen dependencias.
 
