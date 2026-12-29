@@ -6,9 +6,11 @@ import base64
 import hashlib
 import importlib.util
 import json
+import math
 import os
 import re
 import secrets
+import stat
 import sys
 import time
 import uuid
@@ -20,6 +22,143 @@ assert SPEC and SPEC.loader
 smoke = importlib.util.module_from_spec(SPEC); sys.modules[SPEC.name] = smoke; SPEC.loader.exec_module(smoke)
 PHASES = ("rh", "legal", "ui")
 ORIGIN = "https://aurora.jjcrm27.com"
+
+UI_PROJECTS = frozenset(("desktop", "mobile-simulated", "tablet-simulated"))
+
+def github_run_identity():
+    run = os.environ.get("GITHUB_RUN_ID", "")
+    attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+    return "gh" + run + "a" + attempt if re.fullmatch(r"\d+", run) and re.fullmatch(r"\d+", attempt) else ""
+
+def ui_step_outcome():
+    value = os.environ.get("AURORA_UI_STEP_OUTCOME", "")
+    return value if value in ("success", "failure", "cancelled", "skipped") else "unknown"
+
+def owned_playwright_report(require_workspace=False):
+    root = Path.cwd().resolve()
+    if require_workspace and (not os.environ.get("GITHUB_WORKSPACE") or Path(os.environ["GITHUB_WORKSPACE"]).resolve() != root):
+        raise ValueError("runner_workspace_required")
+    path = Path("_local/playwright-results.json")
+    if path.parent.is_symlink() or path.parent.resolve().parent != root or path.is_symlink():
+        raise ValueError("unsafe_playwright_report_path")
+    if path.exists():
+        info = path.stat()
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid():
+            raise ValueError("playwright_report_not_runner_owned")
+    return path
+
+def start_ui(folder):
+    config = read_private(folder / "ui.json")
+    run_id = github_run_identity()
+    if not run_id or config.get("run_id") != run_id:
+        raise ValueError("ui_run_identity_mismatch")
+    # Reset only the fixed, regular runner-owned JSON report. Never remove
+    # attachments, directories, another checkout or an arbitrary supplied path.
+    report = owned_playwright_report(require_workspace=True)
+    removed = report.exists()
+    if removed:
+        report.unlink()
+    marker = {"format": "aurora-ui-execution-v1", "base_url": ORIGIN, "auth_mode": "temporary_sessions",
+              "run_id": run_id, "started_at": datetime.now(timezone.utc).isoformat()}
+    write_private(folder / "ui-start.json", marker)
+    print(json.dumps({"result": "ui_started", "run_id": run_id, "started_at": marker["started_at"],
+                      "previous_report_removed": removed}))
+
+def parse_time(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed.astimezone(timezone.utc) if parsed.tzinfo is not None else None
+    except (ValueError, OverflowError):
+        return None
+
+def finite_number(value):
+    return type(value) in (int, float) and math.isfinite(value)
+
+def validate_ui_evidence(data, expected_run_id, step_outcome):
+    """Fail closed on listing, stale, incomplete or failed UI execution evidence."""
+    reasons = []
+    def reject(reason):
+        if reason not in reasons:
+            reasons.append(reason)
+    execution = data.get("execution") if isinstance(data.get("execution"), dict) else {}
+    stats = data.get("stats") if isinstance(data.get("stats"), dict) else {}
+    tests = data.get("tests") if isinstance(data.get("tests"), list) else []
+    if not expected_run_id or execution.get("run_id") != expected_run_id:
+        reject("ui_run_identity_mismatch")
+    if step_outcome != "success" or execution.get("step_outcome") != step_outcome:
+        reject("ui_step_not_successful")
+    if execution.get("report_present") is not True:
+        reject("ui_report_missing")
+    if execution.get("report_error"):
+        reject("ui_report_invalid")
+    started = parse_time(execution.get("started_at"))
+    exported = parse_time(execution.get("exported_at"))
+    modified = parse_time(execution.get("report_modified_at"))
+    reported = parse_time(stats.get("startTime"))
+    if started is None or exported is None or started > exported:
+        reject("ui_start_marker_missing_or_invalid")
+    if started is None or exported is None or modified is None or not started <= modified <= exported + timedelta(seconds=1):
+        reject("ui_report_file_not_fresh")
+    if started is None or exported is None or reported is None or not started <= reported <= exported:
+        reject("ui_report_start_not_fresh")
+    duration = stats.get("duration")
+    if not finite_number(duration) or duration <= 0:
+        reject("ui_listing_or_no_execution")
+    elif reported is not None and exported is not None and (exported - reported).total_seconds() * 1000 + 1000 < duration:
+        reject("ui_report_duration_invalid")
+    for key in ("expected", "unexpected", "flaky", "skipped"):
+        if type(stats.get(key)) is not int or stats[key] < 0:
+            reject("ui_stats_invalid")
+    if stats.get("unexpected") or stats.get("flaky"):
+        reject("ui_report_has_failures")
+    if data.get("global_errors"):
+        reject("ui_report_has_global_errors")
+    executed = passed = 0
+    projects = set()
+    for test in tests:
+        if not isinstance(test, dict):
+            reject("ui_test_invalid"); continue
+        results = test.get("results") if isinstance(test.get("results"), list) else []
+        active = [r for r in results if isinstance(r, dict) and r.get("status") != "skipped"]
+        if not active:
+            if test.get("status") != "skipped":
+                reject("ui_test_not_executed")
+            continue
+        executed += 1
+        passed_test = test.get("status") == "expected"
+        for result in active:
+            if result.get("status") != "passed" or result.get("errors"):
+                reject("ui_test_has_failure"); passed_test = False
+            when = parse_time(result.get("started_at"))
+            elapsed = result.get("duration_ms")
+            worker = result.get("worker_index")
+            if started is None or exported is None or reported is None or when is None or not max(started, reported) <= when <= exported:
+                reject("ui_test_result_not_fresh"); passed_test = False
+            if not finite_number(elapsed) or elapsed < 0 or type(worker) is not int or worker < 0:
+                reject("ui_test_execution_missing"); passed_test = False
+            elif when is not None and exported is not None and (exported - when).total_seconds() * 1000 + 1000 < elapsed:
+                reject("ui_test_duration_invalid"); passed_test = False
+        if not isinstance(test.get("project"), str):
+            reject("ui_project_invalid"); passed_test = False
+        if passed_test:
+            passed += 1
+            projects.add(test["project"])
+        else:
+            reject("ui_test_not_passed")
+    if not tests or not executed or not passed:
+        reject("ui_no_executed_passing_tests")
+    if stats.get("expected") != passed:
+        reject("ui_pass_count_mismatch")
+    missing = sorted(UI_PROJECTS - projects)
+    if missing:
+        reject("ui_viewport_coverage_incomplete")
+    return {"passed": not reasons, "reasons": reasons, "step_outcome": step_outcome,
+            "executed_tests": executed, "passed_tests": passed,
+            "required_projects": sorted(UI_PROJECTS), "passed_projects": sorted(p for p in projects if isinstance(p, str)),
+            "missing_projects": missing}
+
 
 def read_private(path):
     if path.stat().st_mode & 0o077:
@@ -182,26 +321,49 @@ def prepare_artifact(folder, reports):
         if path.exists():
             tokens.extend(u["session_token"].encode() for u in read_private(path)["users"].values())
     # Only selected JSON results and PNG images are exported; never HTML traces, cookies or originals.
-    playwright = Path("_local/playwright-results.json")
     output = Path("_local/playwright-output")
-    attachments = []
-    if playwright.exists():
-        data = json.loads(playwright.read_text())
+    attachments, attachment_index, tests = [], [], []
+    data, report_error, modified, present = {}, None, None, False
+    try:
+        playwright = owned_playwright_report()
+        present = playwright.exists()
+        if present:
+            modified = datetime.fromtimestamp(playwright.stat().st_mtime, timezone.utc).isoformat()
+            data = json.loads(playwright.read_text())
+            if not isinstance(data, dict):
+                data = {}; report_error = "invalid_report"
+    except (OSError, ValueError):
+        data = {}; report_error = "unreadable_or_invalid_report"
+    if data:
         attachments, attachment_index = collect_playwright_attachments(data, reports, output)
-        tests = []
         def visit(suite, prefix=""):
             name = prefix + str(suite.get("title", ""))
             for spec in suite.get("specs", []):
                 for test in spec.get("tests", []):
                     tests.append({"title": name + " " + str(spec.get("title", "")), "project": test.get("projectName"),
-                                  "status": test.get("status"), "results": [{"status": r.get("status"), "duration_ms": r.get("duration"), "errors": [{"message": str(e.get("message", ""))[:3000]} for e in r.get("errors", [])]} for r in test.get("results", [])]})
+                                  "status": test.get("status"), "results": [{"status": r.get("status"), "duration_ms": r.get("duration"),
+                                  "started_at": r.get("startTime"), "worker_index": r.get("workerIndex"),
+                                  "errors": [{"message": str(e.get("message", ""))[:3000]} for e in r.get("errors", [])]} for r in test.get("results", [])]})
             for child in suite.get("suites", []):
                 visit(child, name + " / ")
         for suite in data.get("suites", []):
             visit(suite)
-        reports.mkdir(parents=True, exist_ok=True)
-        (reports / "ui-summary.json").write_text(json.dumps({"scope": "real_production_QA_sessions_simulated_viewports_no_physical_device",
-             "password_login_tested": False, "stats": data.get("stats"), "tests": tests, "attachments": attachment_index}, ensure_ascii=False, indent=2) + "\n")
+    marker = {}
+    try:
+        marker = read_private(folder / "ui-start.json")
+    except (OSError, ValueError):
+        pass
+    summary = {"scope": "real_production_QA_sessions_simulated_viewports_no_physical_device",
+               "password_login_tested": False, "stats": data.get("stats"), "tests": tests, "attachments": attachment_index,
+               "global_errors": len(data.get("errors", [])),
+               "execution": {"run_id": marker.get("run_id"), "started_at": marker.get("started_at"),
+                             "step_outcome": ui_step_outcome(), "report_present": present,
+                             "report_modified_at": modified, "report_error": report_error,
+                             "exported_at": datetime.now(timezone.utc).isoformat()}}
+    summary["evidence_validation"] = validate_ui_evidence(summary, github_run_identity(), ui_step_outcome())
+    # Even a timeout that never wrote JSON must leave an explicit diagnostic.
+    reports.mkdir(parents=True, exist_ok=True)
+    (reports / "ui-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
     files = list(reports.glob("*.json")) + attachments
     if output.exists():
         # Copy only screenshots and structured non-secret attachments. Raw request/trace material is excluded.
@@ -257,8 +419,9 @@ def assess(reports):
     if not path.exists():
         facts["ui"] = {"missing": True}; failed = True
     else:
-        data = json.loads(path.read_text()); stats = data.get("stats", {})
-        facts["ui"] = stats; failed = failed or bool(stats.get("unexpected")) or not data.get("tests")
+        data = json.loads(path.read_text())
+        validation = validate_ui_evidence(data, github_run_identity(), ui_step_outcome())
+        facts["ui"] = validation; failed = failed or not validation["passed"]
     path = reports / "session-cleanup.json"
     if not path.exists() or not json.loads(path.read_text()).get("all_sessions_rejected"):
         failed = True; facts["session_cleanup"] = "incomplete"
@@ -267,13 +430,14 @@ def assess(reports):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("prepare", "wait", "close", "artifact", "assess"))
+    parser.add_argument("command", choices=("prepare", "wait", "ui-start", "close", "artifact", "assess"))
     parser.add_argument("--private-dir", type=Path, required=True)
     parser.add_argument("--reports", type=Path, default=Path("_local/aurora-acceptance"))
     args = parser.parse_args()
     try:
         if args.command == "prepare": prepare(args.private_dir)
         elif args.command == "wait": wait_ready(args.private_dir)
+        elif args.command == "ui-start": start_ui(args.private_dir)
         elif args.command == "close": return close(args.private_dir, args.reports / "session-cleanup.json")
         elif args.command == "artifact": prepare_artifact(args.private_dir, args.reports)
         else: return assess(args.reports)
