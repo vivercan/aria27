@@ -1,7 +1,7 @@
 name: Aurora archived legal OCR (OIDC, daily queue)
 on:
   schedule:
-    - cron: '17 12 * * *'
+    - cron: '53 4 * * *'
   workflow_dispatch:
     inputs:
       limit:

@@ -97,7 +97,7 @@ test('daily queue has one schedule, bounded fallback, main identity and sanitize
   assert.match(workflow,/if: github\.ref == 'refs\/heads\/main'\s*\n/);
   assert.ok(!workflow.includes('vars.AURORA_LEGAL_OCR_OIDC_ENABLED'));
   assert.ok(!/^\s+(push|pull_request):/m.test(workflow));
-  assert.match(workflow,/schedule:\s*\n\s*- cron: '17 12 \* \* \*'/);
+  assert.match(workflow,/schedule:\s*\n\s*- cron: '53 4 \* \* \*'/);
   assert.match(workflow,/OCR_LIMIT: \$\{\{ inputs\.limit \|\| '3' \}\}/);
   assert.match(workflow,/default: '1'/);
   const legacy=await readFile(new URL('../../.github/workflows/aurora-legal-refresh.yml',import.meta.url),'utf8');
