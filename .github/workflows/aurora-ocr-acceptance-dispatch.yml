@@ -1,0 +1,29 @@
+name: Aurora OCR disabled boundary verification
+on:
+  push:
+    branches: [codex/aurora-ocr-acceptance-dispatch-20261228]
+permissions:
+  contents: read
+jobs:
+  disabled-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify published OCR is disabled before activation
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.error, uuid
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  raise ValueError("Unexpected redirect")
+          endpoint = "https://aurora.jjcrm27.com/api/aurora/legal/ocr-worker"
+          request = urllib.request.Request(endpoint, data=json.dumps({"command":"begin","request_id":str(uuid.uuid4())}).encode(), headers={"Content-Type":"application/json"}, method="POST")
+          opener = urllib.request.build_opener(NoRedirect())
+          try:
+              response = opener.open(request, timeout=20)
+              status, body = response.status, response.read(4096)
+          except urllib.error.HTTPError as response:
+              status, body = response.code, response.read(4096)
+          assert status == 503 and json.loads(body).get("error") == "worker_disabled", "Disabled boundary not confirmed"
+          print(json.dumps({"check":"published_ocr_disabled","status":status,"result":"pass","authentication_supplied":False,"production_mutations":0}))
+          PY
