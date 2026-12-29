@@ -11,7 +11,7 @@ import { GET as duplicates } from "../app/api/aurora/duplicates/route";
 import { GET as getRecord, POST as saveRecord } from "../app/api/aurora/[resource]/route";
 const req = (path: string, method = "GET", body?: unknown, origin = "https://aurora.jjcrm27.com", headers = {}) => new NextRequest("https://aurora.jjcrm27.com/api/aurora/" + path, { method, headers: { origin, "content-type": "application/json", ...headers }, ...(body ? { body: JSON.stringify(body) } : {}) });
 beforeEach(() => {
-  vi.clearAllMocks(); mocks.authorized = true; mocks.role = "editor"; mocks.filters = []; mocks.writes = []; mocks.rows = {}; mocks.rpcData = {};
+  vi.restoreAllMocks(); vi.clearAllMocks(); mocks.authorized = true; mocks.role = "editor"; mocks.filters = []; mocks.writes = []; mocks.rows = {}; mocks.rpcData = {};
   mocks.from.mockImplementation((table: string) => {
     const result = () => Promise.resolve({ data: mocks.rows[table] ?? null, error: null, count: Array.isArray(mocks.rows[table]) ? (mocks.rows[table] as unknown[]).length : 0 });
     const query = { select: () => query, eq: (column: string, value: unknown) => { mocks.filters.push([table, column, value]); return query; },
@@ -20,7 +20,7 @@ beforeEach(() => {
       maybeSingle: result, single: result, then: (resolve: (value: unknown) => unknown) => result().then(resolve) };
     return query;
   });
-  mocks.rpc.mockImplementation(() => { const value = { data: mocks.rpcData, error: null, count: 0 }; return { limit: async () => value, then: (resolve: (v: unknown) => unknown) => Promise.resolve(value).then(resolve) }; });
+  mocks.rpc.mockImplementation(() => { const value = { data: mocks.rpcData, error: null, count: 0 }; return { abortSignal: () => Promise.resolve(value), limit: async () => value, then: (resolve: (v: unknown) => unknown) => Promise.resolve(value).then(resolve) }; });
 });
 describe("RH API authentication, isolation and actor ownership", () => {
   it("rejects unauthenticated requests and foreign write origins before DB access", async () => {
@@ -54,6 +54,33 @@ describe("RH API authentication, isolation and actor ownership", () => {
     const body = { action: "save", resource: "candidates", record_id: null, record_version: null, request_id: id, revision: 0, payload: { full_name: "" } };
     expect((await saveDraft(req("drafts", "POST", body))).status).toBe(200);
     expect(mocks.rpc).toHaveBeenCalledWith("aurora_save_draft", expect.objectContaining({ p_workspace: workspace, p_principal: "account:" + mocks.account, p_revision: 0, p_request: id }));
+  });
+  it("returns a private 409 for domain draft conflicts without replaying the write", async () => {
+    const body = { action: "save", resource: "candidates", record_id: null, record_version: null, request_id: id, revision: 0, payload: { full_name: "Synthetic" } };
+    for (const code of ["PT409", "40001"]) {
+      mocks.rpc.mockReturnValueOnce({ abortSignal: async () => ({ data: null, error: { code } }) });
+      const response = await saveDraft(req("drafts", "POST", body));
+      expect(response.status).toBe(409);
+      expect(response.headers.get("cache-control")).toBe("private, no-store");
+      expect((await response.json()).error).toContain("otra ventana");
+    }
+    expect(mocks.rpc).toHaveBeenCalledTimes(2);
+    expect(mocks.writes).toEqual([]);
+  });
+  it("bounds the RPC and never reports an unconfirmed draft as saved", async () => {
+    const body = { action: "save", resource: "candidates", record_id: null, record_version: null, request_id: id, revision: 0, payload: { full_name: "Synthetic" } };
+    const deadline = vi.spyOn(AbortSignal, "timeout").mockReturnValue(AbortSignal.abort());
+    const response = await saveDraft(req("drafts", "POST", body));
+    expect(deadline).toHaveBeenCalledWith(12_000);
+    expect(response.status).toBe(503);
+    expect((await response.json()).error).toContain("comprobar");
+    expect(mocks.rpc).toHaveBeenCalledTimes(1);
+  });
+  it("contains an RPC transport failure and asks for read-back", async () => {
+    mocks.rpc.mockReturnValueOnce({ abortSignal: async () => { throw new Error("synthetic network interruption"); } });
+    const response = await saveDraft(req("drafts", "POST", { action: "save", resource: "candidates", record_id: null, record_version: null, request_id: id, revision: 0, payload: {} }));
+    expect(response.status).toBe(503);
+    expect(mocks.rpc).toHaveBeenCalledTimes(1);
   });
   it("normalizes duplicate contacts and never performs a write", async () => {
     mocks.rpcData = [{ id, full_name: "Synthetic" }];

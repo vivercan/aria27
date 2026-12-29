@@ -14,6 +14,7 @@ beforeAll(async () => {
   for (const name of ["20261221031148_aurora_rh_workspace", "20261221044000_aurora_settings_templates", "20261221052235_aurora_candidate_communications", "20261227170326_aurora_workspace_accounts"]) await db.exec(migration(name));
   await db.exec(`insert into aurora_workspaces(id,name) values('${wb}','Synthetic B'); insert into aurora_accounts(id,workspace_id,username,name,role) values('${aa}','${wa}','synthetic.a','A','editor'),('${ab}','${wb}','synthetic.b','B','editor'); insert into aurora_candidates(id,workspace_id,full_name,email,phone,created_by,updated_by) values('${ca}','${wa}','Synthetic A','same@example.invalid','55 1234-5678','qa','qa'),('${cb}','${wb}','Synthetic B','same@example.invalid','5512345678','qa','qa');`);
   await db.exec(migration("20261228044128_aurora_operations"));
+  await db.exec(migration("20261229025318_aurora_draft_conflict_http"));
   await db.exec("set role service_role;");
 }, 30000);
 afterAll(async () => { await db?.close(); });
@@ -45,9 +46,9 @@ describe("Actual additive RH migration in isolated PostgreSQL", () => {
   it("saves private drafts separately and rejects a stale retry", async () => {
     const save = (principal: string, revision: number) => db.query(`select * from aurora_save_draft($1,$2,'candidates:new','candidates',null,null,$3,'{"full_name":"Synthetic unfinished"}',$4)`, [wa, principal, req, revision]);
     await save("account:" + aa, 0); await save("owner:synthetic", 0);
-    await expect(save("account:" + aa, 0)).rejects.toMatchObject({ code: "40001" });
+    await expect(save("account:" + aa, 0)).rejects.toMatchObject({ code: "PT409" });
     await save("account:" + aa, 1);
-    await expect(save("account:" + aa, 1)).rejects.toMatchObject({ code: "40001" });
+    await expect(save("account:" + aa, 1)).rejects.toMatchObject({ code: "PT409" });
     const rows = (await db.query<{ principal_key: string; revision: number }>(`select principal_key,revision from aurora_drafts where workspace_id='${wa}' order by principal_key`)).rows;
     expect(rows).toHaveLength(2); expect(rows.find(r => r.principal_key === "account:" + aa)?.revision).toBe(2);
   });
