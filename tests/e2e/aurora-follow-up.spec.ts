@@ -58,15 +58,23 @@ test.describe("Aurora functional follow-up evidence", () => {
       });
       const download = await api<{ url: string }>(page, "/api/aurora/documents?id=" + documentId);
       expect(download.status).toBe(200); expect(typeof download.body.url).toBe("string");
-      const readback = await page.evaluate(async url => {
+      let readback: { status: number; bytes: number[] };
+      if (run.config.mode === "fixture") {
+        // The loopback fixture intercepts browser requests and returns its uploaded bytes.
+        readback = await page.evaluate(async url => {
+          try {
+            const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(30000) });
+            return { status: response.status, bytes: response.ok ? Array.from(new Uint8Array(await response.arrayBuffer())) : [] };
+          } catch { return { status: 0, bytes: [] }; }
+        }, download.body.url);
+      } else {
+        // An authorized signed download does not require cross-origin browser fetch/CORS.
+        // Never expose its temporary URL through an assertion or network exception.
         try {
-          const response = await fetch(url, { credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(30000) });
-          return { status: response.status, bytes: response.ok ? Array.from(new Uint8Array(await response.arrayBuffer())) : [] };
-        } catch {
-          // Do not include the temporary signed URL in logs or evidence.
-          return { status: 0, bytes: [] };
-        }
-      }, download.body.url);
+          const response = await page.request.get(download.body.url, { timeout: 30000, failOnStatusCode: false });
+          readback = { status: response.status(), bytes: response.ok() ? Array.from(await response.body()) : [] };
+        } catch { readback = { status: 0, bytes: [] }; }
+      }
       expect(readback.status, "Read the authorized synthetic original").toBe(200);
       expect(readback.bytes.length).toBe(Buffer.byteLength(original));
       const actualOriginalHash = createHash("sha256").update(Buffer.from(readback.bytes)).digest("hex");
