@@ -17,6 +17,7 @@ test.describe("Aurora functional follow-up evidence", () => {
   test.setTimeout(240000);
   test("vacante filtra candidatos, conserva responsable y muestra días, requisitos y atención", async ({ page }, testInfo) => {
     const run = await prepare(page, testInfo), tag = syntheticRun(testInfo);
+    page.setDefaultTimeout(30000); page.setDefaultNavigationTimeout(30000);
     const name = tag + " Vinculado", otherName = tag + " Sin vacante";
     const candidates: string[] = [];
     let vacancyId = "", documentId = "", observedDays: number | null = null;
@@ -54,12 +55,12 @@ test.describe("Aurora functional follow-up evidence", () => {
       expect(overview.body.until).toBe(lastDay.toISOString().slice(0, 10));
 
       // Reload after API setup so the rendered app reads the real persisted rows.
-      await page.reload(); await run.settle(); await navigate(page, "operations"); await run.settle();
+      await page.reload(); await expect(page.getByLabel("Secciones", { exact: true })).toBeAttached(); await run.settle(); await navigate(page, "operations"); await run.settle();
       const lastDayLabel = new Intl.DateTimeFormat("es-MX", { dateStyle: "medium", timeZone: "America/Mexico_City" }).format(lastDay);
       await expect(page.getByText("Vencidos y próximos siete días · hasta " + lastDayLabel, { exact: false })).toBeVisible();
       const requirements = page.locator("section").filter({ has: page.getByRole("heading", { name: "Responsables y requisitos de vacantes", exact: true }) });
-      await requirements.getByLabel("Vacante", { exact: true }).selectOption(vacancyId);
-      await requirements.getByLabel("Responsable", { exact: true }).selectOption(String(assignee.id));
+      await requirements.getByLabel(/^Vacante/).selectOption(vacancyId);
+      await requirements.getByLabel(/^Responsable/).selectOption(String(assignee.id));
       await requirements.getByLabel(/^Documentos requeridos · uno por línea/).fill("CV\nAutorización");
       const saved = page.waitForResponse(response => new URL(response.url()).pathname === "/api/aurora/operations" && response.request().method() === "POST" && response.request().postDataJSON().action === "vacancy");
       await requirements.getByRole("button", { name: "Guardar requisitos y responsable", exact: true }).click();
@@ -67,7 +68,7 @@ test.describe("Aurora functional follow-up evidence", () => {
       const persistedVacancy = await api<{ item: Row }>(page, "/api/aurora/vacancies?id=" + vacancyId);
       expect(persistedVacancy.status).toBe(200);
       expect(persistedVacancy.body.item).toMatchObject({ assigned_account_id: assignee.id, document_checklist: ["CV", "Autorización"] });
-      await expect(requirements.getByLabel("Responsable", { exact: true })).toHaveValue(String(assignee.id));
+      await expect(requirements.getByLabel(/^Responsable/)).toHaveValue(String(assignee.id));
       await expect(requirements.getByLabel(/^Documentos requeridos · uno por línea/)).toHaveValue("CV\nAutorización");
 
       await navigate(page, "candidates"); await run.settle();
@@ -76,17 +77,17 @@ test.describe("Aurora functional follow-up evidence", () => {
       const selectedCard = board.locator("article").filter({ has: page.getByText(name, { exact: true }) });
       const otherCard = board.locator("article").filter({ has: page.getByText(otherName, { exact: true }) });
       await expect(selectedCard).toBeVisible(); await expect(otherCard).toBeVisible();
-      await board.getByLabel("Vacante", { exact: true }).selectOption(vacancyId);
+      await board.getByLabel(/^Vacante/).selectOption(vacancyId);
       await expect(selectedCard).toBeVisible(); await expect(otherCard).toHaveCount(0);
-      await board.getByLabel("Vacante", { exact: true }).selectOption("none");
+      await board.getByLabel(/^Vacante/).selectOption("none");
       await expect(selectedCard).toHaveCount(0); await expect(otherCard).toBeVisible();
-      await board.getByLabel("Vacante", { exact: true }).selectOption(vacancyId);
+      await board.getByLabel(/^Vacante/).selectOption(vacancyId);
       await selectedCard.getByRole("button", { name: "Mover / seguimiento", exact: true }).click();
       const follow = page.locator("form").filter({ has: page.getByRole("heading", { name: "Seguimiento · " + name, exact: true }) });
       await expect(follow.getByText("Presente: CV", { exact: true })).toBeVisible();
       await expect(follow.getByText("Pendiente: Autorización", { exact: true })).toBeVisible();
       await expect(follow.getByText("Comprobación de presencia en archivos cargados, según su tipo; no valida su contenido.", { exact: true })).toBeVisible();
-      await follow.getByLabel("Etapa", { exact: true }).selectOption("entrevista");
+      await follow.getByLabel(/^Etapa/).selectOption("entrevista");
       await follow.getByLabel("Próximo seguimiento", { exact: true }).fill(overview.body.today);
       await follow.getByRole("button", { name: "Guardar seguimiento", exact: true }).click();
       await expect(follow).not.toBeVisible(); await run.settle();

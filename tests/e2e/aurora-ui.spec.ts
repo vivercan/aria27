@@ -1,4 +1,5 @@
 import {createHash} from "node:crypto";
+import {writeFile} from "node:fs/promises";
 import {PDFDocument} from "pdf-lib";
 import {unzipSync,strFromU8} from "fflate";
 import {test,expect,type Request} from "@playwright/test";
@@ -58,7 +59,7 @@ test.describe("Aurora authenticated UI",()=>{
    await expect(agenda).not.toBeVisible();const agendaSection=page.locator("section").filter({has:page.getByRole("heading",{name:"Agenda interna",exact:true})});await expect(agendaSection.getByText(tag+" Entrevista",{exact:true})).toBeVisible();await run.settle();
    await agendaSection.locator("li").filter({has:page.getByText(tag+" Entrevista",{exact:true})}).getByRole("button",{name:"Editar",exact:true}).click();
    const agendaEdit=page.locator("form").filter({has:page.getByRole("heading",{name:"Detalle de cita",exact:true})});
-   await agendaEdit.getByLabel("Tipo",{exact:true}).selectOption("evaluacion");await agendaEdit.getByLabel("Inicio · Ciudad de México",{exact:true}).fill(tomorrow+"T13:00");
+   await agendaEdit.getByLabel(/^Tipo/).selectOption("evaluacion");await agendaEdit.getByLabel("Inicio · Ciudad de México",{exact:true}).fill(tomorrow+"T13:00");
    const rescheduled=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/aurora/operations"&&response.request().method()==="POST"&&response.request().postDataJSON().action==="agenda");
    await agendaEdit.getByRole("button",{name:"Guardar cita",exact:true}).click();const rescheduledResponse=await rescheduled;expect(rescheduledResponse.status()).toBe(200);appointment=(await rescheduledResponse.json()).item;
    expect(appointment).toMatchObject({kind:"evaluacion",candidate_id:candidateId,notes:tag});expect(Date.parse(String(appointment!.starts_at))).toBe(Date.parse(tomorrow+"T13:00:00-06:00"));
@@ -72,81 +73,121 @@ test.describe("Aurora authenticated UI",()=>{
  test("biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",async({page},testInfo)=>{
   const viewport={name:testInfo.project.name,...(page.viewportSize()||{width:0,height:0})};
   const run=await prepare(page,testInfo);let documentId="",restoreFavorite=false;
+  page.setDefaultTimeout(30000);page.setDefaultNavigationTimeout(30000);
+  type LibraryEvent={event:string;path:string;mode:string|null;page:string|null;status?:number;expected_search?:boolean};
+  const recent:LibraryEvent[]=[];let progress=0,lastStage="start";const started=Date.now();
+  const record=(event:string,urlString:string,status?:number)=>{
+   const url=new URL(urlString);if(url.origin!==run.config.origin||!["/api/aurora/legal","/api/aurora/legal/workbench","/api/aurora/legal/favorites","/api/aurora/legal/bundle","/api/aurora/legal/download","/api/aurora/templates/export"].includes(url.pathname))return;
+   const value=url.searchParams.get("mode"),mode=value&&["search","document","article","documents","pages","quality","versions","compare","bootstrap","overview","coverage","reviews"].includes(value)?value:null;
+   const pageNumber=url.searchParams.get("page");recent.push({event,path:url.pathname,mode,page:pageNumber&&/^\d{1,6}$/.test(pageNumber)?pageNumber:null,...(status===undefined?{}:{status}),...(mode==="search"?{expected_search:url.searchParams.get("q")==="LFT vacaciones"}:{})});if(recent.length>40)recent.shift();
+  };
+  const trackRequest=(request:Request)=>record("request",request.url());
+  const trackResponse=(response:import("@playwright/test").Response)=>record("response",response.url(),response.status());
+  page.on("request",trackRequest);page.on("response",trackResponse);
+  const checkpoint=async(stage:string)=>{
+   lastStage=stage;const report={stage,mode:run.config.mode,viewport:viewport.name,elapsed_ms:Date.now()-started,network:recent.slice(),physical_device:false};
+   console.info("AURORA_LIBRARY_PROGRESS "+JSON.stringify(report));
+   const name="library-progress-"+String(++progress).padStart(2,"0")+"-"+stage+".json",path=testInfo.outputPath(name);
+   await writeFile(path,JSON.stringify(report,null,2)+"\n");await testInfo.attach(name,{path,contentType:"application/json"});
+  };
   try{
-   await login(page);await run.settle();
+   await checkpoint("library-before-login");await login(page);await run.settle();await checkpoint("library-before-catalog");
    const catalog=await api<{items:Row[]}>(page,"/api/aurora/legal?mode=documents");expect(catalog.status).toBe(200);
    const target=catalog.body.items.find(item=>item.media_type==="application/pdf");expect(target,"QA needs at least one archived PDF").toBeTruthy();documentId=String(target!.id);
-   await navigate(page,"library");await page.getByRole("button",{name:"Archivo, NOM y autoridades",exact:true}).click();await run.settle();
+   await checkpoint("library-before-archive");await navigate(page,"library");await page.getByRole("button",{name:"Archivo, NOM y autoridades",exact:true}).click();await run.settle();
 
    if(run.config.mode==="qa"){
-    const search=page.getByLabel("Buscar ley o reglamento",{exact:true});
-    const searchResponse=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname==="/api/aurora/legal"&&url.searchParams.get("mode")==="search"&&url.searchParams.get("q")==="LFT vacaciones";});
-    await search.fill("LFT vacaciones");const found=await searchResponse;expect(found.status()).toBe(200);const hits=(await found.json()).items as Row[];
-    await run.settle();await expect(page.locator("article.aur-law-card mark").first()).toBeVisible();
-    const articleHit=hits.find(item=>item.kind==="articulo");expect(articleHit,"Search should expose a real archived article").toBeTruthy();
-    const articleCard=page.locator("article.aur-law-card").filter({has:page.getByRole("heading",{name:String(articleHit!.title),exact:true})}).first();
-    await articleCard.getByRole("button",{name:"Leer texto archivado",exact:true}).click();await run.settle();await expect(page.locator("pre mark").first()).toBeVisible();
-    const articleLink=run.config.url+"?legal=article&id="+String(articleHit!.record_id);await page.goto(articleLink);await run.settle();
-    await expect(page.getByRole("button",{name:"Ver documento y otras versiones del artículo",exact:true})).toBeVisible();
-    const anonymous=await page.context().browser()!.newContext();
-    try{const guest=await anonymous.newPage();await guest.goto(articleLink);await expect(guest.getByLabel("Usuario",{exact:true})).toBeVisible();}finally{await anonymous.close();}
-    const manual=catalog.body.items.find(item=>/Manual de usuario/i.test(String(item.title)));expect(manual,"QA needs an archived manual").toBeTruthy();
-    await page.goto(run.config.url+"?legal=document&id="+String(manual!.id));await run.settle();
-    const navigation=page.getByRole("navigation",{name:"Páginas y apartados del documento",exact:true});await expect(navigation).toBeVisible();
-    const pageResponse=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname==="/api/aurora/legal/workbench"&&url.searchParams.get("mode")==="pages"&&url.searchParams.get("id")===String(manual!.id)&&url.searchParams.get("page")==="2";});
-    await navigation.getByRole("button",{name:/^Página 2(?:\s|$)/}).click();const pageResult=await pageResponse;expect(pageResult.status()).toBe(200);
-    const extracted=(await pageResult.json()).items[0] as {page_number:number;text:string};expect(extracted.page_number).toBe(2);
-    await expect(page.getByRole("heading",{name:"Página 2",exact:true})).toBeVisible();await expect(page.locator("pre")).toContainText(extracted.text.slice(0,80));
-    await evidence(page,testInfo,viewport.name+"-manual-page");
-    await testInfo.attach("real-search-and-navigation.json",{body:Buffer.from(JSON.stringify({query:"LFT vacaciones",search_highlight_visible:true,article_highlight_visible:true,article_id:articleHit!.record_id,authenticated_article_link:true,anonymous_link_requires_login:true,manual_id:manual!.id,manual_page:2,manual_text_verified:true,physical_device:false},null,2)),contentType:"application/json"});
-    await navigate(page,"library");await page.getByRole("button",{name:"Archivo, NOM y autoridades",exact:true}).click();await page.getByRole("button",{name:"Textos y artículos",exact:true}).click();await run.settle();
-    const expected=catalog.body.items.filter(item=>item.media_type==="application/pdf").slice(0,2);expect(expected).toHaveLength(2);
-    for(const original of expected){const archiveCard=page.locator("article.aur-law-card").filter({has:page.locator('a[href="/api/aurora/legal/download?kind=document&id='+String(original.id)+'"]')});await archiveCard.getByRole("checkbox",{name:/Seleccionar .* para ZIP/}).check();}
-    const downloadPromise=page.waitForEvent("download");await page.getByRole("button",{name:"Descargar selección ZIP",exact:true}).click();const download=await downloadPromise;
-    expect(await download.failure()).toBeNull();const stream=await download.createReadStream();expect(stream).not.toBeNull();const chunks:Buffer[]=[];for await(const chunk of stream!)chunks.push(Buffer.from(chunk));
-    const zip=Buffer.concat(chunks);expect(zip.length).toBeGreaterThan(100);expect(zip.length).toBeLessThan(100*1024*1024);
-    const files=unzipSync(zip);expect(Object.keys(files)).toHaveLength(4);
-    const index=JSON.parse(strFromU8(files["INDICE.json"])) as {files:{id:string;filename:string;content_hash:string;source_url:string;review_status:string}[]};
-    expect(index.files.map(item=>item.id)).toEqual(expected.map(item=>item.id));expect(files["LEEME.txt"]).toBeTruthy();
-    let bytes=0;for(const item of index.files){const original=expected.find(row=>row.id===item.id)!;expect(item.filename).toMatch(/^originales\/\d\d_[a-zA-Z0-9_]+\.pdf$/);expect(item.source_url).toBe(original.source_url);expect(item.review_status).toBe(original.review_status);expect(item.content_hash).toBe(original.content_hash);expect(createHash("sha256").update(files[item.filename]).digest("hex")).toBe(original.content_hash);bytes+=files[item.filename].length;}
-    await testInfo.attach("real-library-zip.json",{body:Buffer.from(JSON.stringify({scope:"real_browser_generated_zip",documents:index.files.map(item=>({id:item.id,sha256:item.content_hash})),zip_bytes:zip.length,original_bytes:bytes,index_verified:true,original_hashes_verified:true,physical_device:false},null,2)),contentType:"application/json"});
-    await page.getByRole("button",{name:"Limpiar selección",exact:true}).click();
+    let articleId="",manualId="";
+    await test.step("Biblioteca real: búsqueda resaltada y enlace de artículo",async()=>{
+     await checkpoint("search-before-fill");
+     const search=page.getByLabel("Buscar ley o reglamento",{exact:true});
+     const searchResponse=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname==="/api/aurora/legal"&&url.searchParams.get("mode")==="search"&&url.searchParams.get("q")==="LFT vacaciones";},{timeout:30000});
+     await search.fill("LFT vacaciones");await checkpoint("search-before-response");
+     const found=await searchResponse;expect(found.status()).toBe(200);const hits=(await found.json()).items as Row[];
+     await checkpoint("search-received");await run.settle();await expect(page.locator("article.aur-law-card mark").first()).toBeVisible();
+     const articleHit=hits.find(item=>item.kind==="articulo");expect(articleHit,"Search should expose a real archived article").toBeTruthy();articleId=String(articleHit!.record_id);
+     const articleCard=page.locator("article.aur-law-card").filter({has:page.getByRole("heading",{name:String(articleHit!.title),exact:true})}).first();
+     await checkpoint("article-before-open");await articleCard.getByRole("button",{name:"Leer texto archivado",exact:true}).click();await run.settle();await expect(page.locator("pre mark").first()).toBeVisible();
+     const articleLink=run.config.url+"?legal=article&id="+articleId;
+     await checkpoint("article-before-deep-link");await page.goto(articleLink);await run.settle();
+     await expect(page.getByRole("button",{name:"Ver documento y otras versiones del artículo",exact:true})).toBeVisible();
+     const anonymous=await page.context().browser()!.newContext();
+     try{await checkpoint("article-before-anonymous-link");const guest=await anonymous.newPage();guest.setDefaultTimeout(30000);guest.setDefaultNavigationTimeout(30000);await guest.goto(articleLink);await expect(guest.getByLabel("Usuario",{exact:true})).toBeVisible();}finally{await anonymous.close();}
+     await checkpoint("article-links-verified");
+    });
+    await test.step("Biblioteca real: manual sin artículos y página dos",async()=>{
+     const manual=catalog.body.items.find(item=>/Manual de usuario/i.test(String(item.title)));expect(manual,"QA needs an archived manual").toBeTruthy();manualId=String(manual!.id);
+     await checkpoint("manual-before-deep-link");
+     const manualResponse=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname==="/api/aurora/legal"&&url.searchParams.get("mode")==="document"&&url.searchParams.get("id")===manualId;},{timeout:30000});
+     await page.goto(run.config.url+"?legal=document&id="+manualId);const manualResult=await manualResponse;expect(manualResult.status()).toBe(200);
+     const manualBody=await manualResult.json();expect(manualBody.total,"The selected manual must be verified to have no indexed articles").toBe(0);
+     await run.settle();const navigation=page.getByRole("navigation",{name:"Páginas y apartados del documento",exact:true});await expect(navigation).toBeVisible();
+     const secondPage=navigation.getByRole("button").filter({has:page.getByText("Página 2",{exact:true})});
+     await checkpoint("manual-before-page-two");await expect(secondPage,"One existing page-two navigation button is required").toHaveCount(1);
+     const pageResponse=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname==="/api/aurora/legal/workbench"&&url.searchParams.get("mode")==="pages"&&url.searchParams.get("id")===manualId&&url.searchParams.get("page")==="2";},{timeout:30000});
+     await secondPage.click();await checkpoint("manual-before-page-response");const pageResult=await pageResponse;expect(pageResult.status()).toBe(200);
+     const extracted=(await pageResult.json()).items[0] as {page_number:number;text:string};expect(extracted.page_number).toBe(2);
+     await expect(page.getByRole("heading",{name:"Página 2",exact:true})).toBeVisible();await expect(page.locator("pre")).toContainText(extracted.text.slice(0,80));
+     await evidence(page,testInfo,viewport.name+"-manual-page");await checkpoint("manual-page-verified");
+     await testInfo.attach("real-search-and-navigation.json",{body:Buffer.from(JSON.stringify({query:"LFT vacaciones",search_highlight_visible:true,article_highlight_visible:true,article_id:articleId,authenticated_article_link:true,anonymous_link_requires_login:true,manual_id:manualId,manual_indexed_articles:0,manual_page:2,manual_text_verified:true,physical_device:false},null,2)),contentType:"application/json"});
+    });
+    await test.step("Biblioteca real: descarga ZIP con índice y originales verificados",async()=>{
+     await checkpoint("zip-before-catalog");await navigate(page,"library");await page.getByRole("button",{name:"Archivo, NOM y autoridades",exact:true}).click();await page.getByRole("button",{name:"Textos y artículos",exact:true}).click();await run.settle();
+     const expected=catalog.body.items.filter(item=>item.media_type==="application/pdf").slice(0,2);expect(expected).toHaveLength(2);
+     await checkpoint("zip-before-selection");
+     for(const original of expected){const archiveCard=page.locator("article.aur-law-card").filter({has:page.locator('a[href="/api/aurora/legal/download?kind=document&id='+String(original.id)+'"]')});await archiveCard.getByRole("checkbox",{name:/Seleccionar .* para ZIP/}).check();}
+     await checkpoint("zip-before-download");
+     const downloadPromise=page.waitForEvent("download",{timeout:30000});await page.getByRole("button",{name:"Descargar selección ZIP",exact:true}).click();const download=await downloadPromise;
+     await checkpoint("zip-download-started");expect(await download.failure()).toBeNull();const stream=await download.createReadStream();expect(stream).not.toBeNull();const chunks:Buffer[]=[];for await(const chunk of stream!)chunks.push(Buffer.from(chunk));
+     const zip=Buffer.concat(chunks);expect(zip.length).toBeGreaterThan(100);expect(zip.length).toBeLessThan(100*1024*1024);
+     const files=unzipSync(zip);expect(Object.keys(files)).toHaveLength(4);
+     const index=JSON.parse(strFromU8(files["INDICE.json"])) as {files:{id:string;filename:string;content_hash:string;source_url:string;review_status:string}[]};
+     expect(index.files.map(item=>item.id)).toEqual(expected.map(item=>item.id));expect(files["LEEME.txt"]).toBeTruthy();
+     let bytes=0;for(const item of index.files){const original=expected.find(row=>row.id===item.id)!;expect(item.filename).toMatch(/^originales\/\d\d_[a-zA-Z0-9_]+\.pdf$/);expect(item.source_url).toBe(original.source_url);expect(item.review_status).toBe(original.review_status);expect(item.content_hash).toBe(original.content_hash);expect(createHash("sha256").update(files[item.filename]).digest("hex")).toBe(original.content_hash);bytes+=files[item.filename].length;}
+     await testInfo.attach("real-library-zip.json",{body:Buffer.from(JSON.stringify({scope:"real_browser_generated_zip",documents:index.files.map(item=>({id:item.id,sha256:item.content_hash})),zip_bytes:zip.length,original_bytes:bytes,index_verified:true,original_hashes_verified:true,physical_device:false},null,2)),contentType:"application/json"});
+     await page.getByRole("button",{name:"Limpiar selección",exact:true}).click();await checkpoint("zip-verified");
+    });
    }
+   await checkpoint("filters-before-selection");
    // Wrapped select labels include their option text in Playwright's label matching.
    await page.getByLabel(/^Institución/).selectOption(String(target!.institution));await page.getByLabel(/^Tipo de documento/).selectOption(String(target!.document_type));
    const jurisdiction=String(target!.jurisdiction),scope=page.getByLabel("Ámbito del archivo",{exact:true});const choices=await scope.locator("option").evaluateAll(nodes=>nodes.map(n=>({value:(n as HTMLOptionElement).value,label:n.textContent||""})));
    const chosen=choices.find(c=>c.value===(jurisdiction==="MX"?"MX":jurisdiction.replace(/^MX-/,""))||c.label===jurisdiction.replace(/^MX-/,"")||(c.value==="MEX"&&jurisdiction==="MX-México"));expect(chosen,"Jurisdiction should have a matching UI option").toBeTruthy();await scope.selectOption(chosen!.value);await run.settle();
    const queryJurisdiction=chosen!.value==="MX"?"MX":"MX-"+chosen!.value;
-   const sorted=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname==="/api/aurora/legal"&&url.searchParams.get("mode")==="documents"&&url.searchParams.get("sort")==="publication"&&url.searchParams.get("institution")===target!.institution&&url.searchParams.get("document_type")===target!.document_type&&url.searchParams.get("jurisdiction")===queryJurisdiction;});
-   await page.getByLabel(/^Orden/).selectOption("publication");const sortedResponse=await sorted;expect(sortedResponse.status()).toBe(200);const sortedItems=(await sortedResponse.json()).items as Row[];
+   const sorted=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname==="/api/aurora/legal"&&url.searchParams.get("mode")==="documents"&&url.searchParams.get("sort")==="publication"&&url.searchParams.get("institution")===target!.institution&&url.searchParams.get("document_type")===target!.document_type&&url.searchParams.get("jurisdiction")===queryJurisdiction;},{timeout:30000});
+   await checkpoint("filters-before-publication-response");await page.getByLabel(/^Orden/).selectOption("publication");const sortedResponse=await sorted;expect(sortedResponse.status()).toBe(200);const sortedItems=(await sortedResponse.json()).items as Row[];
    const dates=sortedItems.map(item=>item.published_date).filter((value):value is string=>typeof value==="string");expect(dates).toEqual([...dates].sort().reverse());
    // The first PDF from title order need not remain on page one after reordering.
    await page.getByLabel(/^Orden/).selectOption("title");await run.settle();
    const card=page.locator("article.aur-law-card").filter({has:page.locator(`a[href="/api/aurora/legal/download?kind=document&id=${documentId}"]`)});await expect(card).toBeVisible();
+   await checkpoint("favorite-before-toggle");
    const favorite=card.getByRole("button",{name:/Guardar favorito|Quitar favorito/});const already=await favorite.getAttribute("aria-pressed")==="true";
    if(!already){restoreFavorite=true;await favorite.click();await expect(favorite).toHaveAttribute("aria-pressed","true");}
    await page.getByRole("button",{name:"Mis favoritos",exact:true}).click();await run.settle();await expect(page.locator("article.aur-law-card").filter({has:page.locator(`a[href="/api/aurora/legal/download?kind=document&id=${documentId}"]`)})).toBeVisible();
-   await page.goto(run.config.url+"?legal=document&id="+documentId);await run.settle();await expect(page.getByRole("button",{name:"Ver PDF",exact:true})).toBeVisible();
+   await checkpoint("pdf-before-document-link");await page.goto(run.config.url+"?legal=document&id="+documentId);await run.settle();await expect(page.getByRole("button",{name:"Ver PDF",exact:true})).toBeVisible();
    await page.getByRole("button",{name:"Calidad de extracción",exact:true}).click();await run.settle();await page.getByRole("button",{name:"Versiones",exact:true}).click();await run.settle();
-   await page.getByRole("button",{name:"Ver PDF",exact:true}).click();const canvas=page.locator('canvas[role="img"]');await expect(canvas).toBeVisible({timeout:45000});await expect.poll(()=>canvas.evaluate(c=>(c as HTMLCanvasElement).width),{timeout:45000}).toBeGreaterThan(0);
+   await checkpoint("pdf-before-render");await page.getByRole("button",{name:"Ver PDF",exact:true}).click();const canvas=page.locator('canvas[role="img"]');await expect(canvas).toBeVisible({timeout:45000});await expect.poll(()=>canvas.evaluate(c=>(c as HTMLCanvasElement).width),{timeout:45000}).toBeGreaterThan(0);
    const label=await canvas.getAttribute("aria-label"),pages=Number(label?.match(/de (\d+)/)?.[1]||0);expect(pages).toBeGreaterThan(0);
    if(pages>1){await page.getByRole("button",{name:"Página siguiente",exact:true}).click();await expect(canvas).toHaveAttribute("aria-label",`Página 2 de ${pages}`);}else testInfo.annotations.push({type:"coverage-limit",description:"Chosen real PDF has one page; next-page navigation covered by the two-page fixture only."});
    await noHorizontalOverflow(page,"visor PDF de biblioteca");await evidence(page,testInfo,viewport.name+"-library-pdf");
-   await navigate(page,"templates");await run.settle();await page.getByRole("button",{name:"Usar machote",exact:true}).first().click();
-   const previewResponse=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/aurora/templates/export"&&response.request().method()==="POST");
-   await page.getByRole("button",{name:"Vista previa PDF paginada",exact:true}).click();const previewResult=await previewResponse;expect(previewResult.status()).toBe(200);
+   await checkpoint("format-before-open");await navigate(page,"templates");await run.settle();await page.getByRole("button",{name:"Usar machote",exact:true}).first().click();
+   const previewResponse=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/aurora/templates/export"&&response.request().method()==="POST",{timeout:30000});
+   await checkpoint("format-before-preview-response");await page.getByRole("button",{name:"Vista previa PDF paginada",exact:true}).click();const previewResult=await previewResponse;expect(previewResult.status()).toBe(200);
    const previewInput=previewResult.request().postDataJSON(),previewPdf=await PDFDocument.load(await previewResult.body()),previewPages=previewPdf.getPageCount();
    const previewCanvas=page.locator('canvas[role="img"]');await expect(previewCanvas).toBeVisible({timeout:45000});await expect(previewCanvas).toHaveAttribute("aria-label",`Página 1 de ${previewPages}`);
    if(previewPages>1){await page.getByRole("button",{name:"Página siguiente",exact:true}).click();await expect(previewCanvas).toHaveAttribute("aria-label",`Página 2 de ${previewPages}`);}
-   const generatedResponse=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/aurora/templates/export"&&response.request().method()==="POST"),formatDownload=page.waitForEvent("download");
+   await checkpoint("format-before-download");const generatedResponse=page.waitForResponse(response=>new URL(response.url()).pathname==="/api/aurora/templates/export"&&response.request().method()==="POST",{timeout:30000}),formatDownload=page.waitForEvent("download",{timeout:30000});
    await page.getByRole("button",{name:"Descargar PDF",exact:true}).click();const [generatedResult,downloadedFormat]=await Promise.all([generatedResponse,formatDownload]);
    expect(generatedResult.status()).toBe(200);expect(generatedResult.request().postDataJSON()).toEqual(previewInput);expect(await downloadedFormat.failure()).toBeNull();
    const formatStream=await downloadedFormat.createReadStream();expect(formatStream).not.toBeNull();const formatChunks:Buffer[]=[];for await(const chunk of formatStream!)formatChunks.push(Buffer.from(chunk));
    const downloadedPdf=await PDFDocument.load(Buffer.concat(formatChunks));expect(downloadedPdf.getPageCount()).toBe(previewPages);
    expect(downloadedPdf.getPages().map(sheet=>sheet.getSize())).toEqual(previewPdf.getPages().map(sheet=>sheet.getSize()));
    await testInfo.attach("format-preview-download.json",{body:Buffer.from(JSON.stringify({same_generation_input:true,preview_pages:previewPages,downloaded_pages:downloadedPdf.getPageCount(),same_page_sizes:true,second_page_navigated:previewPages>1,byte_identity_required:false,physical_device:false},null,2)),contentType:"application/json"});
-   await noHorizontalOverflow(page,"vista previa de formato");await evidence(page,testInfo,viewport.name+"-format-pdf");await run.verify();
+   await noHorizontalOverflow(page,"vista previa de formato");await evidence(page,testInfo,viewport.name+"-format-pdf");await run.verify();await checkpoint("library-complete");
+  }catch(error){
+   await checkpoint("failed-at-"+lastStage);throw error;
   }finally{
+   page.off("request",trackRequest);page.off("response",trackResponse);
    if(restoreFavorite&&documentId){const result=await api(page,"/api/aurora/legal/favorites","POST",{document_id:documentId,favorite:false});expect(result.status,"Restore the QA account's original preference").toBe(200);}
   }
  });
