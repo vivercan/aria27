@@ -232,6 +232,67 @@ class SmokeTests(unittest.TestCase):
             self.assertEqual(runner.ident("candidate"), runner.ident("candidate"))
             self.assertNotEqual(runner.ident("candidate"), runner.ident("document"))
 
+    def test_settings_roundtrip_first_save_isolation_and_safe_resume(self):
+        with tempfile.TemporaryDirectory() as folder:
+            runner = smoke.Smoke(fake_config(), Path(folder) / "report.json")
+            state = {role: {"settings": {"company_name": "", "departments": [], "phone": ""}, "updated_at": None} for role in ("admin", "foreign")}
+            writes = []
+            class Settings:
+                def __init__(self, role):
+                    self.role = role
+                def request(self, method, path, body=None):
+                    self_scope = "foreign" if self.role == "foreign" else "admin"
+                    status = 200
+                    if method == "PATCH":
+                        if self.role in ("peer", "viewer"):
+                            status = 403
+                        elif body["updated_at"] != state[self_scope]["updated_at"]:
+                            status = 409
+                        else:
+                            writes.append(self_scope)
+                            state[self_scope] = {"settings": body["values"].copy(), "updated_at": "2026-01-01T00:00:" + str(len(writes)).zfill(2) + "+00:00"}
+                    return smoke.Result(status, json.dumps(state[self_scope]).encode(), {"cache-control": "private, no-store"}, 1)
+            runner.clients = {role: Settings(role) for role in smoke.ROLES}
+            initial = runner.settings_roundtrip()
+            self.assertEqual(initial["first_saves_verified"], 2)
+            self.assertEqual(writes, ["admin", "foreign", "admin"])
+            self.assertEqual(state["admin"]["settings"]["company_name"], runner.marker + " principal")
+            self.assertEqual(state["foreign"]["settings"]["company_name"], runner.marker + " externa")
+            resumed = runner.settings_roundtrip()
+            self.assertEqual(resumed["first_saves_verified"], 0)
+            self.assertEqual(resumed["nonadmin_writes_denied"], 2)
+            self.assertEqual(writes, ["admin", "foreign", "admin"] * 2)
+
+    def test_settings_preflights_both_companies_before_writing_and_refuses_unrelated_values(self):
+        with tempfile.TemporaryDirectory() as folder:
+            runner = smoke.Smoke(fake_config(), Path(folder) / "report.json")
+            calls = []
+            class Unrelated:
+                def __init__(self, role):
+                    self.role = role
+                def request(self, method, path, body=None):
+                    calls.append((self.role, method))
+                    company = "Existing unrelated company" if self.role == "foreign" else ""
+                    data = {"settings": {"company_name": company, "departments": []}, "updated_at": "2026-01-01T00:00:00+00:00" if company else None}
+                    return smoke.Result(200, json.dumps(data).encode(), {"cache-control": "private, no-store"}, 1)
+            runner.clients = {role: Unrelated(role) for role in smoke.ROLES}
+            with self.assertRaisesRegex(smoke.CheckFailure, "settings_workspace_not_blank_or_owned_by_run"):
+                runner.settings_roundtrip()
+            self.assertEqual(calls, [("admin", "GET"), ("foreign", "GET")])
+
+    def test_settings_database_failure_remains_a_failed_check_without_saving_defaults(self):
+        with tempfile.TemporaryDirectory() as folder:
+            runner = smoke.Smoke(fake_config(), Path(folder) / "report.json")
+            calls = []
+            class Failed:
+                def request(self, method, path, body=None):
+                    calls.append(method)
+                    return smoke.Result(500, b'{"error":"Database failure"}', {"cache-control": "private, no-store"}, 1)
+            runner.clients["admin"] = Failed()
+            with self.assertRaisesRegex(smoke.CheckFailure, "settings_initial_read_failed"):
+                runner.settings_roundtrip()
+            self.assertEqual(calls, ["GET"])
+
     def test_rejects_misconfigured_workspace_accounts_before_any_request(self):
         with tempfile.TemporaryDirectory() as folder:
             config = fake_config()
