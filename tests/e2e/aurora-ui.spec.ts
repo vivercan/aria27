@@ -73,19 +73,22 @@ test.describe("Aurora authenticated UI",()=>{
  test("biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",async({page},testInfo)=>{
   const viewport={name:testInfo.project.name,...(page.viewportSize()||{width:0,height:0})};
   const run=await prepare(page,testInfo);let documentId="",restoreFavorite=false;
+  const searchQuery=run.config.mode==="qa"?"LFT vacaciones":"Recursos Humanos";let searchHits:Row[]=[];
   page.setDefaultTimeout(30000);page.setDefaultNavigationTimeout(30000);
   type LibraryEvent={event:string;path:string;mode:string|null;page:string|null;status?:number;expected_search?:boolean};
-  const recent:LibraryEvent[]=[];let progress=0,lastStage="start";const started=Date.now();
+  const recent:LibraryEvent[]=[],clientErrors:string[]=[];let progress=0,lastStage="start";const started=Date.now();
   const record=(event:string,urlString:string,status?:number)=>{
    const url=new URL(urlString);if(url.origin!==run.config.origin||!["/api/aurora/legal","/api/aurora/legal/workbench","/api/aurora/legal/favorites","/api/aurora/legal/bundle","/api/aurora/legal/download","/api/aurora/templates/export"].includes(url.pathname))return;
    const value=url.searchParams.get("mode"),mode=value&&["search","document","article","documents","pages","quality","versions","compare","bootstrap","overview","coverage","reviews"].includes(value)?value:null;
-   const pageNumber=url.searchParams.get("page");recent.push({event,path:url.pathname,mode,page:pageNumber&&/^\d{1,6}$/.test(pageNumber)?pageNumber:null,...(status===undefined?{}:{status}),...(mode==="search"?{expected_search:url.searchParams.get("q")==="LFT vacaciones"}:{})});if(recent.length>40)recent.shift();
+   const pageNumber=url.searchParams.get("page");recent.push({event,path:url.pathname,mode,page:pageNumber&&/^\d{1,6}$/.test(pageNumber)?pageNumber:null,...(status===undefined?{}:{status}),...(mode==="search"?{expected_search:url.searchParams.get("q")===searchQuery}:{})});if(recent.length>40)recent.shift();
   };
   const trackRequest=(request:Request)=>record("request",request.url());
   const trackResponse=(response:import("@playwright/test").Response)=>record("response",response.url(),response.status());
-  page.on("request",trackRequest);page.on("response",trackResponse);
+  const trackError=(error:Error)=>clientErrors.push(error.name==="TypeError"&&error.message==="Cannot read properties of undefined (reading 'includes')"?"undefined_text_includes":"client_error");
+  page.on("request",trackRequest);page.on("response",trackResponse);page.on("pageerror",trackError);
   const checkpoint=async(stage:string)=>{
-   lastStage=stage;const report={stage,mode:run.config.mode,viewport:viewport.name,elapsed_ms:Date.now()-started,network:recent.slice(),physical_device:false};
+   lastStage=stage;const searchInput=await page.locator('input[aria-label="Buscar ley o reglamento"]').evaluateAll((inputs,expected)=>({present:inputs.length===1,expected_value:inputs.length===1&&(inputs[0] as HTMLInputElement).value===expected}),searchQuery);
+   const report={stage,mode:run.config.mode,viewport:viewport.name,elapsed_ms:Date.now()-started,network:recent.slice(),client_errors:clientErrors.slice(),search_input:searchInput,physical_device:false};
    console.info("AURORA_LIBRARY_PROGRESS "+JSON.stringify(report));
    const name="library-progress-"+String(++progress).padStart(2,"0")+"-"+stage+".json",path=testInfo.outputPath(name);
    await writeFile(path,JSON.stringify(report,null,2)+"\n");await testInfo.attach(name,{path,contentType:"application/json"});
@@ -96,16 +99,19 @@ test.describe("Aurora authenticated UI",()=>{
    const target=catalog.body.items.find(item=>item.media_type==="application/pdf");expect(target,"QA needs at least one archived PDF").toBeTruthy();documentId=String(target!.id);
    await checkpoint("library-before-archive");await navigate(page,"library");await page.getByRole("button",{name:"Archivo, NOM y autoridades",exact:true}).click();await run.settle();
 
+   await test.step("Biblioteca: cambiar del catálogo a búsqueda mediante el campo",async()=>{
+    await expect(page.locator("article.aur-law-card").filter({has:page.locator('a[href="/api/aurora/legal/download?kind=document&id='+documentId+'"]')})).toBeVisible();
+    await checkpoint("search-before-fill");const search=page.getByLabel("Buscar ley o reglamento",{exact:true});
+    const searchResponse=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname==="/api/aurora/legal"&&url.searchParams.get("mode")==="search"&&url.searchParams.get("q")===searchQuery;},{timeout:30000});
+    await search.fill(searchQuery);await checkpoint("search-before-response");
+    const found=await searchResponse;expect(found.status()).toBe(200);searchHits=(await found.json()).items as Row[];
+    await checkpoint("search-received");await run.settle();await expect(search).toHaveValue(searchQuery);
+    await expect(page.locator("article.aur-law-card mark").first()).toBeVisible();
+   });
    if(run.config.mode==="qa"){
     let articleId="",manualId="";
-    await test.step("Biblioteca real: búsqueda resaltada y enlace de artículo",async()=>{
-     await checkpoint("search-before-fill");
-     const search=page.getByLabel("Buscar ley o reglamento",{exact:true});
-     const searchResponse=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname==="/api/aurora/legal"&&url.searchParams.get("mode")==="search"&&url.searchParams.get("q")==="LFT vacaciones";},{timeout:30000});
-     await search.fill("LFT vacaciones");await checkpoint("search-before-response");
-     const found=await searchResponse;expect(found.status()).toBe(200);const hits=(await found.json()).items as Row[];
-     await checkpoint("search-received");await run.settle();await expect(page.locator("article.aur-law-card mark").first()).toBeVisible();
-     const articleHit=hits.find(item=>item.kind==="articulo");expect(articleHit,"Search should expose a real archived article").toBeTruthy();articleId=String(articleHit!.record_id);
+    await test.step("Biblioteca real: artículo resaltado y enlace autenticado",async()=>{
+     const articleHit=searchHits.find(item=>item.kind==="articulo");expect(articleHit,"Search should expose a real archived article").toBeTruthy();articleId=String(articleHit!.record_id);
      const articleCard=page.locator("article.aur-law-card").filter({has:page.getByRole("heading",{name:String(articleHit!.title),exact:true})}).first();
      await checkpoint("article-before-open");await articleCard.getByRole("button",{name:"Leer texto archivado",exact:true}).click();await run.settle();await expect(page.locator("pre mark").first()).toBeVisible();
      const articleLink=run.config.url+"?legal=article&id="+articleId;
@@ -147,6 +153,8 @@ test.describe("Aurora authenticated UI",()=>{
      await testInfo.attach("real-library-zip.json",{body:Buffer.from(JSON.stringify({scope:"real_browser_generated_zip",documents:index.files.map(item=>({id:item.id,sha256:item.content_hash})),zip_bytes:zip.length,original_bytes:bytes,index_verified:true,original_hashes_verified:true,physical_device:false},null,2)),contentType:"application/json"});
      await page.getByRole("button",{name:"Limpiar selección",exact:true}).click();await checkpoint("zip-verified");
     });
+   }else{
+    await page.getByRole("button",{name:"Textos y artículos",exact:true}).click();await run.settle();
    }
    await checkpoint("filters-before-selection");
    // Wrapped select labels include their option text in Playwright's label matching.
@@ -187,7 +195,7 @@ test.describe("Aurora authenticated UI",()=>{
   }catch(error){
    await checkpoint("failed-at-"+lastStage);throw error;
   }finally{
-   page.off("request",trackRequest);page.off("response",trackResponse);
+   page.off("request",trackRequest);page.off("response",trackResponse);page.off("pageerror",trackError);
    if(restoreFavorite&&documentId){const result=await api(page,"/api/aurora/legal/favorites","POST",{document_id:documentId,favorite:false});expect(result.status,"Restore the QA account's original preference").toBe(200);}
   }
  });
