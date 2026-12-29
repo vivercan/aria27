@@ -1,0 +1,294 @@
+{
+  "scope": "real authenticated QA browser; existing official originals; literal comparison only",
+  "mode": "qa",
+  "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 1000
+  },
+  "physical_device": false,
+  "family_key": "family:mx-hid-trabajadores-servicio-decreto-45-1987",
+  "family_count": 2,
+  "documents": [
+    {
+      "id": "4a97e432-f897-5f86-890c-3221e418888a",
+      "source_url": "https://www.aseh.gob.mx/consulta/leyes/33",
+      "content_hash": "ee8ec59c112b942ebf1673ef4847529b29c629cc78e021d7785de888a864ad2e",
+      "review_status": "no_revisado"
+    },
+    {
+      "id": "e264fd52-5559-5506-9520-7dd5b47f06ef",
+      "source_url": "https://transparenciadocs.hidalgo.gob.mx/dependencias/salud/articulo69/fracc1/2do-t-22-fraccion01/15-LTSGEMOD.pdf",
+      "content_hash": "2f2ba9e37df1eebac0dceda4f782342fb01a45df615baa29b556285e99a081b0",
+      "review_status": "no_revisado"
+    }
+  ],
+  "official_source_links_verified": true,
+  "rendered_parts_match_api": true,
+  "original_metadata_unchanged": true,
+  "fragments": [
+    {
+      "block": 0,
+      "blocks": 2,
+      "parts": 783,
+      "added": 261,
+      "removed": 261,
+      "changed": [
+        {
+          "part": 1,
+          "kind": "removed",
+          "characters": 91,
+          "sha256": "bc007b23d6a0077ae5fda76ae58610a6415c48aef4027c9a11b0eafe855ed5cd"
+        },
+        {
+          "part": 2,
+          "kind": "added",
+          "characters": 86,
+          "sha256": "16a75c518d615bdbe1b6d775234184912bc08559d8e813089af3549079b899f1"
+        },
+        {
+          "part": 4,
+          "kind": "removed",
+          "characters": 4,
+          "sha256": "402da4330a8ac77d0b250fe35c43a98b76c7876cbc00bba8df95832cefac1c4d"
+        },
+        {
+          "part": 5,
+          "kind": "added",
+          "characters": 4,
+          "sha256": "402da4330a8ac77d0b250fe35c43a98b76c7876cbc00bba8df95832cefac1c4d"
+        },
+        {
+          "part": 7,
+          "kind": "removed",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 8,
+          "kind": "added",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 10,
+          "kind": "removed",
+          "characters": 4,
+          "sha256": "402da4330a8ac77d0b250fe35c43a98b76c7876cbc00bba8df95832cefac1c4d"
+        },
+        {
+          "part": 11,
+          "kind": "added",
+          "characters": 4,
+          "sha256": "402da4330a8ac77d0b250fe35c43a98b76c7876cbc00bba8df95832cefac1c4d"
+        },
+        {
+          "part": 13,
+          "kind": "removed",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 14,
+          "kind": "added",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 16,
+          "kind": "removed",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 17,
+          "kind": "added",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 19,
+          "kind": "removed",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 20,
+          "kind": "added",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 22,
+          "kind": "removed",
+          "characters": 4,
+          "sha256": "402da4330a8ac77d0b250fe35c43a98b76c7876cbc00bba8df95832cefac1c4d"
+        },
+        {
+          "part": 23,
+          "kind": "added",
+          "characters": 4,
+          "sha256": "402da4330a8ac77d0b250fe35c43a98b76c7876cbc00bba8df95832cefac1c4d"
+        },
+        {
+          "part": 25,
+          "kind": "removed",
+          "characters": 22,
+          "sha256": "5df04b0bbd8863aff90f0bee1cbeabd3e360c6855ae09b284593857f83f8d57b"
+        },
+        {
+          "part": 26,
+          "kind": "added",
+          "characters": 22,
+          "sha256": "5df04b0bbd8863aff90f0bee1cbeabd3e360c6855ae09b284593857f83f8d57b"
+        },
+        {
+          "part": 28,
+          "kind": "removed",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 29,
+          "kind": "added",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        }
+      ],
+      "left_text_sha256": "20eea0d2f6e27c52b41d2735daea8ad2deb80ff22b1af41e63955c039534b4e3",
+      "right_text_sha256": "c296d79ac59f64bfedb4728ca93c25769384be8be13883f65322022ba2bf659d"
+    },
+    {
+      "block": 1,
+      "blocks": 2,
+      "parts": 624,
+      "added": 208,
+      "removed": 207,
+      "changed": [
+        {
+          "part": 0,
+          "kind": "removed",
+          "characters": 63,
+          "sha256": "0decfe91fa90391766631bfbd653c7f288ef04dfb2fa6569a36dac8600ffa7c7"
+        },
+        {
+          "part": 1,
+          "kind": "added",
+          "characters": 9223,
+          "sha256": "7d206c94ca5771c80b70d7cfa93a78cc8feff3ef4ce1ead145ee562f6c25a3b5"
+        },
+        {
+          "part": 3,
+          "kind": "removed",
+          "characters": 112,
+          "sha256": "63f62f15fb8a111f583ecb9c6d8da231384fc58ad602e1da2b52ef32391b8ebb"
+        },
+        {
+          "part": 4,
+          "kind": "added",
+          "characters": 111,
+          "sha256": "0e4141852eda2e0063f18b338a47e9d532594c4883df9f70a638bdfd838e1775"
+        },
+        {
+          "part": 6,
+          "kind": "removed",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 7,
+          "kind": "added",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 9,
+          "kind": "removed",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 10,
+          "kind": "added",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 12,
+          "kind": "added",
+          "characters": 193,
+          "sha256": "87de6a85d40a92e6678a9072bf20e0b89dc46bceef9480f9f3f81297757d0b8f"
+        },
+        {
+          "part": 14,
+          "kind": "removed",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 15,
+          "kind": "added",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 17,
+          "kind": "removed",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 18,
+          "kind": "added",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 20,
+          "kind": "removed",
+          "characters": 93,
+          "sha256": "295ea5f482d813238c844e86194e0bdf654011c3f7dc164861d7d60c063b7aa6"
+        },
+        {
+          "part": 21,
+          "kind": "added",
+          "characters": 92,
+          "sha256": "4f869bc9f456851dd13d6ec32f3d7e138254185af2631404445fe60f57ad8ed7"
+        },
+        {
+          "part": 23,
+          "kind": "removed",
+          "characters": 107,
+          "sha256": "ab901ac92e721cdaf4b63c827b31e5d6fe024f57106f19dd614649d2cf543150"
+        },
+        {
+          "part": 24,
+          "kind": "added",
+          "characters": 106,
+          "sha256": "5eec61c762cd78c9a1fc4160a761609540be3b90b5162c87ee36ea0ae72312bd"
+        },
+        {
+          "part": 26,
+          "kind": "removed",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 27,
+          "kind": "added",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        },
+        {
+          "part": 29,
+          "kind": "removed",
+          "characters": 2,
+          "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+        }
+      ],
+      "left_text_sha256": "59f32def764d881ecf20d87448fadc0125b98f3e2ff3add22a623b044853db97",
+      "right_text_sha256": "9b948402036c769cb0aca7125db4dd04825d50414d28b172f1d71fedf4e56d2d"
+    }
+  ],
+  "limitation": "Documentary association and literal changes do not certify legal validity or a legal reform."
+}

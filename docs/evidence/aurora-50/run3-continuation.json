@@ -1,19 +1,23 @@
 {
   "run_id": 52452457667,
-  "job_id": 162261634535,
   "production_commit": "c4a10f7d25d5a56034b405a655970cd4be8b0e25",
-  "execution_commit": "7b09bd82ba28bd11772a2e163e519dd5c774ea7c",
+  "status": "completed_with_ui_failures",
+  "rh_pass": 33,
+  "legal_pass": 24,
+  "legal_blocked": 1,
+  "ui_passed": 12,
+  "ui_failed": 6,
+  "ui_skipped": 9,
+  "aggregate_ui_accepted": false,
+  "access_retirement_required": false,
+  "active_accounts": 0,
+  "unrevoked_sessions": 0,
+  "active_workspaces": 0,
   "trigger_retirement": {
     "commit": "d75652c94fc2191199e7d676cf63dc97e9fffe8a",
     "tree": "03fb76ab5557fa0e1ec5c903f25f396d00aa253b",
     "push_trigger_retired": true,
     "run_id": 52452457667
   },
-  "status": "ui_running",
-  "access_retirement_required": true,
-  "accounts": 4,
-  "sessions": 12,
-  "workspaces": 2,
-  "temporary_access_expires_at": "2026-12-29T05:27:33.314622Z",
-  "next": "Read fresh reports and strict evidence validation, then retire all accounts/workspaces. Never re-provision this run."
+  "next": "Integrar tras CI las correcciones de biblioteca, contrato/lectura de archivo en follow-up y guardia TTL del runner. Repetir aceptación real con nuevas empresas/cuentas después de publicación verificada. RUN3retirado; nunca reutilizar sesiones. Pendientes20,22,24,25,29,30,31,32,34,36,37,40,49."
 }

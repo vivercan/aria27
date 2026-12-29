@@ -1,0 +1,615 @@
+{
+  "run_id": "gh52452457667a1",
+  "started_at": "2026-12-29T04:59:57.080128+00:00",
+  "checks": [
+    {
+      "check": "session_admin",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 3282
+    },
+    {
+      "check": "session_peer",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 1291
+    },
+    {
+      "check": "session_viewer",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 1225
+    },
+    {
+      "check": "session_foreign",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 3356
+    },
+    {
+      "check": "overview_daily_and_distinct_counts",
+      "result": "pass",
+      "status": 200,
+      "archived_documents": 203,
+      "registered_sources": 239,
+      "ocr_documents": 30,
+      "monitored_sources": 54,
+      "daily_rows": 2,
+      "scheduled_observed": true,
+      "check_ms": 2351
+    },
+    {
+      "check": "source_extraction_and_quality_are_separate",
+      "result": "pass",
+      "status": 200,
+      "counts": {
+        "extraction": 0,
+        "quality": 22
+      },
+      "check_ms": 1970
+    },
+    {
+      "check": "coverage_32_entities",
+      "result": "pass",
+      "status": 200,
+      "entities": 32,
+      "entities_with_originals": 32,
+      "entities_with_registered_sources": 32,
+      "check_ms": 980
+    },
+    {
+      "check": "catalog_select_existing_original",
+      "result": "pass",
+      "status": 200,
+      "catalog_sample": 203,
+      "id": "917904b9-541a-5c6f-972f-7837bf267ad3",
+      "check_ms": 5981
+    },
+    {
+      "check": "combined_filters_and_available_date_order",
+      "result": "pass",
+      "status": 200,
+      "filtered_count": 6,
+      "publication_known_dates": 21,
+      "incorporation_known_dates": 36,
+      "check_ms": 3063
+    },
+    {
+      "check": "search_ptu_snippet_markers",
+      "result": "pass",
+      "status": 200,
+      "items": 19,
+      "matching_fragments": 19,
+      "total": 19,
+      "check_ms": 2812
+    },
+    {
+      "check": "search_lft_and_vacations_snippet_markers",
+      "result": "pass",
+      "status": 200,
+      "items": 36,
+      "matching_fragments": 30,
+      "total": 82,
+      "check_ms": 1824
+    },
+    {
+      "check": "quality_pages_and_headings",
+      "result": "pass",
+      "status": 200,
+      "id": "90b7dd41-6cc5-5686-87cf-45d7252c66ce",
+      "pages": 23,
+      "flagged": 0,
+      "missing_metadata": 2,
+      "navigation_items": 23,
+      "check_ms": 2317
+    },
+    {
+      "check": "comparison_rejects_same_id_and_different_family",
+      "result": "pass",
+      "same_id_status": 400,
+      "different_family_status": 400,
+      "check_ms": 1975
+    },
+    {
+      "check": "versions_and_existing_literal_comparison",
+      "result": "pass",
+      "status": 200,
+      "family_key": "family:mx-hid-trabajadores-servicio-decreto-45-1987",
+      "ids": [
+        "4a97e432-f897-5f86-890c-3221e418888a",
+        "e264fd52-5559-5506-9520-7dd5b47f06ef"
+      ],
+      "family_count": 2,
+      "different_source_urls": true,
+      "blocks": 2,
+      "blocks_checked": 2,
+      "changed_parts": 212,
+      "fragments": [
+        {
+          "block": 0,
+          "parts": 286,
+          "changed_parts": 190,
+          "changed_characters": 97168,
+          "recorded_changed_fragments": [
+            {
+              "block": 0,
+              "part": 1,
+              "kind": "removed",
+              "characters": 86,
+              "sha256": "16a75c518d615bdbe1b6d775234184912bc08559d8e813089af3549079b899f1"
+            },
+            {
+              "block": 0,
+              "part": 2,
+              "kind": "added",
+              "characters": 91,
+              "sha256": "bc007b23d6a0077ae5fda76ae58610a6415c48aef4027c9a11b0eafe855ed5cd"
+            },
+            {
+              "block": 0,
+              "part": 4,
+              "kind": "removed",
+              "characters": 4,
+              "sha256": "402da4330a8ac77d0b250fe35c43a98b76c7876cbc00bba8df95832cefac1c4d"
+            },
+            {
+              "block": 0,
+              "part": 5,
+              "kind": "added",
+              "characters": 4,
+              "sha256": "402da4330a8ac77d0b250fe35c43a98b76c7876cbc00bba8df95832cefac1c4d"
+            },
+            {
+              "block": 0,
+              "part": 7,
+              "kind": "removed",
+              "characters": 2,
+              "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+            },
+            {
+              "block": 0,
+              "part": 8,
+              "kind": "added",
+              "characters": 2,
+              "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+            },
+            {
+              "block": 0,
+              "part": 10,
+              "kind": "removed",
+              "characters": 4,
+              "sha256": "402da4330a8ac77d0b250fe35c43a98b76c7876cbc00bba8df95832cefac1c4d"
+            },
+            {
+              "block": 0,
+              "part": 11,
+              "kind": "added",
+              "characters": 4,
+              "sha256": "402da4330a8ac77d0b250fe35c43a98b76c7876cbc00bba8df95832cefac1c4d"
+            },
+            {
+              "block": 0,
+              "part": 13,
+              "kind": "removed",
+              "characters": 2,
+              "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+            },
+            {
+              "block": 0,
+              "part": 14,
+              "kind": "added",
+              "characters": 2,
+              "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+            },
+            {
+              "block": 0,
+              "part": 16,
+              "kind": "removed",
+              "characters": 2,
+              "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+            },
+            {
+              "block": 0,
+              "part": 17,
+              "kind": "added",
+              "characters": 2,
+              "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+            },
+            {
+              "block": 0,
+              "part": 19,
+              "kind": "removed",
+              "characters": 2,
+              "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+            },
+            {
+              "block": 0,
+              "part": 20,
+              "kind": "added",
+              "characters": 2,
+              "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+            },
+            {
+              "block": 0,
+              "part": 22,
+              "kind": "removed",
+              "characters": 4,
+              "sha256": "402da4330a8ac77d0b250fe35c43a98b76c7876cbc00bba8df95832cefac1c4d"
+            },
+            {
+              "block": 0,
+              "part": 23,
+              "kind": "added",
+              "characters": 4,
+              "sha256": "402da4330a8ac77d0b250fe35c43a98b76c7876cbc00bba8df95832cefac1c4d"
+            },
+            {
+              "block": 0,
+              "part": 25,
+              "kind": "removed",
+              "characters": 22,
+              "sha256": "5df04b0bbd8863aff90f0bee1cbeabd3e360c6855ae09b284593857f83f8d57b"
+            },
+            {
+              "block": 0,
+              "part": 26,
+              "kind": "added",
+              "characters": 22,
+              "sha256": "5df04b0bbd8863aff90f0bee1cbeabd3e360c6855ae09b284593857f83f8d57b"
+            },
+            {
+              "block": 0,
+              "part": 28,
+              "kind": "removed",
+              "characters": 2,
+              "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+            },
+            {
+              "block": 0,
+              "part": 29,
+              "kind": "added",
+              "characters": 2,
+              "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+            }
+          ],
+          "fragments_record_truncated": true,
+          "left_text_sha256": "c296d79ac59f64bfedb4728ca93c25769384be8be13883f65322022ba2bf659d",
+          "right_text_sha256": "20eea0d2f6e27c52b41d2735daea8ad2deb80ff22b1af41e63955c039534b4e3"
+        },
+        {
+          "block": 1,
+          "parts": 33,
+          "changed_parts": 22,
+          "changed_characters": 88956,
+          "recorded_changed_fragments": [
+            {
+              "block": 1,
+              "part": 0,
+              "kind": "removed",
+              "characters": 4263,
+              "sha256": "363010d761ba3e69d928fe60ae65bbe6d062439bc279c1fe9d3d30cc9067148f"
+            },
+            {
+              "block": 1,
+              "part": 1,
+              "kind": "added",
+              "characters": 3241,
+              "sha256": "9b32e92c82b8f5d43f23061e53b7595c9fc643e308bb04d73740c911d2baa829"
+            },
+            {
+              "block": 1,
+              "part": 3,
+              "kind": "removed",
+              "characters": 1101,
+              "sha256": "901f94512ceb993a213dc7b501a08123f57c2b47e51e444db3da10d0fe68bca7"
+            },
+            {
+              "block": 1,
+              "part": 4,
+              "kind": "added",
+              "characters": 9064,
+              "sha256": "f67524c9d6e601ae790b613c7624e92bceb9a01e89731ba080b8cdbda30493ce"
+            },
+            {
+              "block": 1,
+              "part": 6,
+              "kind": "removed",
+              "characters": 1760,
+              "sha256": "62f2a22cda7497b71a1aa0d48c39b280163ac05083d0fabd3d7b54e705fb119f"
+            },
+            {
+              "block": 1,
+              "part": 7,
+              "kind": "added",
+              "characters": 10935,
+              "sha256": "fcf4dec4c737ef787d84cfa2712fb0dcdf8965f4c7214979285732ab55b92f95"
+            },
+            {
+              "block": 1,
+              "part": 9,
+              "kind": "removed",
+              "characters": 18688,
+              "sha256": "c36b024ddb5e15bd2e51ca78908a208300220104d959e1fb09f0714f6a209fe1"
+            },
+            {
+              "block": 1,
+              "part": 10,
+              "kind": "added",
+              "characters": 1605,
+              "sha256": "5a5810b5816f01ff359b24a04cbc8be2775061f3999ac17a818d9d53420a0ce1"
+            },
+            {
+              "block": 1,
+              "part": 12,
+              "kind": "removed",
+              "characters": 3504,
+              "sha256": "5539322b0937e5983a839682cf49108944cb2cbbfdd9ef2725f719a0ae2ccb61"
+            },
+            {
+              "block": 1,
+              "part": 13,
+              "kind": "added",
+              "characters": 2696,
+              "sha256": "59c612b9937653270654e5dfc2e53b794a56e4988cb2fc584fc4a2a0ab37b445"
+            },
+            {
+              "block": 1,
+              "part": 15,
+              "kind": "removed",
+              "characters": 3317,
+              "sha256": "beddfdb4bedd8a91ddb3518d8127922ef58e51751a20106101f0b18433af126c"
+            },
+            {
+              "block": 1,
+              "part": 16,
+              "kind": "added",
+              "characters": 3455,
+              "sha256": "d98974a6240d69be202e282d331771ee241fb88df693ba6ed7029ebd00c8a941"
+            },
+            {
+              "block": 1,
+              "part": 18,
+              "kind": "removed",
+              "characters": 2363,
+              "sha256": "db311d4946b173f6d2341bfb593f2bc5c2332cd1cdf6f773e3938461145adc72"
+            },
+            {
+              "block": 1,
+              "part": 19,
+              "kind": "added",
+              "characters": 2812,
+              "sha256": "ad9f22b933369fbab101a7096b540a5e7de9a9ff8a9faf2b53b8f98fa735c122"
+            },
+            {
+              "block": 1,
+              "part": 21,
+              "kind": "removed",
+              "characters": 3125,
+              "sha256": "e451fda4c7a1d80f861cc91efc93ace1298b54efe14bc0934f1ea6ca45c51e07"
+            },
+            {
+              "block": 1,
+              "part": 22,
+              "kind": "added",
+              "characters": 2102,
+              "sha256": "f42b4831cd9545e7b12f457a35e208a09198ca2fc743d03718b49fca6b216278"
+            },
+            {
+              "block": 1,
+              "part": 24,
+              "kind": "removed",
+              "characters": 3760,
+              "sha256": "af1a8420af4e37e44786a150cedd31bd6481b9234f308a1846e2924e35c7f61f"
+            },
+            {
+              "block": 1,
+              "part": 25,
+              "kind": "added",
+              "characters": 2094,
+              "sha256": "54613a260c44efeb95e0589c1d2321ae1326b62468315c4837dd47a4debff92d"
+            },
+            {
+              "block": 1,
+              "part": 27,
+              "kind": "removed",
+              "characters": 5358,
+              "sha256": "4080cc6108e7d5d421582b67104cc243711c330f4fbed863478d24d6ceaefa69"
+            },
+            {
+              "block": 1,
+              "part": 28,
+              "kind": "added",
+              "characters": 2,
+              "sha256": "e16f1596201850fd4a63680b27f603cb64e67176159be3d8ed78a4403fdb1700"
+            }
+          ],
+          "fragments_record_truncated": true,
+          "left_text_sha256": "9b948402036c769cb0aca7125db4dd04825d50414d28b172f1d71fedf4e56d2d",
+          "right_text_sha256": "59f32def764d881ecf20d87448fadc0125b98f3e2ff3add22a623b044853db97"
+        }
+      ],
+      "originals": [
+        {
+          "id": "4a97e432-f897-5f86-890c-3221e418888a",
+          "source_url": "https://www.aseh.gob.mx/consulta/leyes/33",
+          "expected_sha256": "ee8ec59c112b942ebf1673ef4847529b29c629cc78e021d7785de888a864ad2e",
+          "before_sha256": "ee8ec59c112b942ebf1673ef4847529b29c629cc78e021d7785de888a864ad2e",
+          "before_bytes": 487065,
+          "metadata_before_sha256": "6c38301d2a8c998f79c43de466143bbcd3110cbedbfd12f92c47cde100287266",
+          "after_sha256": "ee8ec59c112b942ebf1673ef4847529b29c629cc78e021d7785de888a864ad2e",
+          "after_bytes": 487065,
+          "metadata_after_sha256": "6c38301d2a8c998f79c43de466143bbcd3110cbedbfd12f92c47cde100287266",
+          "review_status_unchanged": true
+        },
+        {
+          "id": "e264fd52-5559-5506-9520-7dd5b47f06ef",
+          "source_url": "https://transparenciadocs.hidalgo.gob.mx/dependencias/salud/articulo69/fracc1/2do-t-22-fraccion01/15-LTSGEMOD.pdf",
+          "expected_sha256": "2f2ba9e37df1eebac0dceda4f782342fb01a45df615baa29b556285e99a081b0",
+          "before_sha256": "2f2ba9e37df1eebac0dceda4f782342fb01a45df615baa29b556285e99a081b0",
+          "before_bytes": 250639,
+          "metadata_before_sha256": "85ec3fddc125eaf1b88e102ef66dafbd0116b8385264c6256e83e32aee38d886",
+          "after_sha256": "2f2ba9e37df1eebac0dceda4f782342fb01a45df615baa29b556285e99a081b0",
+          "after_bytes": 250639,
+          "metadata_after_sha256": "85ec3fddc125eaf1b88e102ef66dafbd0116b8385264c6256e83e32aee38d886",
+          "review_status_unchanged": true
+        }
+      ],
+      "originals_and_review_unchanged": true,
+      "literal_text_unchanged_by_comparison": true,
+      "anonymous_versions_status": 401,
+      "anonymous_comparison_status": 401,
+      "scope": "literal documentary comparison; no legal interpretation",
+      "check_ms": 10277
+    },
+    {
+      "check": "private_favorites_and_idempotent_retry",
+      "result": "pass",
+      "status": 200,
+      "id": "917904b9-541a-5c6f-972f-7837bf267ad3",
+      "isolated_principals": 4,
+      "idempotent_retries": 2,
+      "viewer_preference_allowed": true,
+      "check_ms": 8711
+    },
+    {
+      "check": "review_assignment_tenant_role_and_original_integrity",
+      "result": "pass",
+      "status": 200,
+      "id": "917904b9-541a-5c6f-972f-7837bf267ad3",
+      "assignee_id": "65d5070f-6bab-4bfa-8a61-9830774b4dec",
+      "viewer_status": 403,
+      "foreign_assignee_status": 409,
+      "stale_status": 409,
+      "original_unchanged": true,
+      "check_ms": 6765
+    },
+    {
+      "check": "bundle_manifest_and_authorized_original_hashes",
+      "result": "pass",
+      "status": 200,
+      "ids": [
+        "6d16f1d2-3e1d-547e-ac7c-6cf640ab1912",
+        "ba8dfdfe-e0d2-5bf7-af9d-3d4adca47305"
+      ],
+      "originals_hash_verified": 2,
+      "bytes": 469893,
+      "duplicate_status": 400,
+      "browser_zip_not_exercised": true,
+      "check_ms": 3346
+    },
+    {
+      "check": "scheduled_originals_download_and_rehash",
+      "result": "pass",
+      "status": 200,
+      "originals": [
+        {
+          "id": "71895d87-2c9c-5fc2-b8b2-94d1da892f4c",
+          "bytes": 3146661,
+          "expected_sha256": "cefb525ae8dfc97a7da40597d2ee918fe254d4bfce88301ff3c9959ced9e6e65",
+          "actual_sha256": "cefb525ae8dfc97a7da40597d2ee918fe254d4bfce88301ff3c9959ced9e6e65",
+          "status": 200
+        },
+        {
+          "id": "3e7f3821-8ece-5626-af63-f98b3b0bf8ca",
+          "bytes": 442002,
+          "expected_sha256": "6276dd9d04c85de00ad9e09cb788ea36480564def0bbe515dd3c2e4030f3cb38",
+          "actual_sha256": "6276dd9d04c85de00ad9e09cb788ea36480564def0bbe515dd3c2e4030f3cb38",
+          "status": 200
+        },
+        {
+          "id": "98bf2ea6-172b-5362-baae-0d425894299e",
+          "bytes": 378200,
+          "expected_sha256": "6d5c9e9ff27df85edeab9ee3fc393658391eec816aee4b770a6c3c3c84dfd9ee",
+          "actual_sha256": "6d5c9e9ff27df85edeab9ee3fc393658391eec816aee4b770a6c3c3c84dfd9ee",
+          "status": 200
+        },
+        {
+          "id": "6ed47eb5-eb57-522c-baa4-3213067a1708",
+          "bytes": 641194,
+          "expected_sha256": "71a7c7a2e16e850658f186544229d8f2b54ca5d1d3a35c54c6042b8b28f3f23d",
+          "actual_sha256": "71a7c7a2e16e850658f186544229d8f2b54ca5d1d3a35c54c6042b8b28f3f23d",
+          "status": 200
+        }
+      ],
+      "bytes_rehashed": true,
+      "check_ms": 7811
+    },
+    {
+      "check": "conserved_original_pending_extraction_download",
+      "result": "blocked",
+      "dependencies": [
+        "source_with_conserved_original_and_pending_extraction"
+      ],
+      "check_ms": 267
+    },
+    {
+      "check": "article_id_access_requires_session",
+      "result": "pass",
+      "status": 200,
+      "id": "1c27cf0a-27f9-55fc-b916-31453ffa0f96",
+      "anonymous_status": 401,
+      "browser_deep_link_not_exercised": true,
+      "check_ms": 503
+    },
+    {
+      "check": "restore_own_QA_preferences_and_review",
+      "result": "pass",
+      "status": 200,
+      "favorite_restores": 0,
+      "review_restored": true,
+      "records_deleted": 0,
+      "check_ms": 513
+    },
+    {
+      "check": "logout_foreign",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 126
+    },
+    {
+      "check": "logout_admin",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 1225
+    },
+    {
+      "check": "logout_peer",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 134
+    },
+    {
+      "check": "logout_viewer",
+      "result": "pass",
+      "status": 200,
+      "check_ms": 122
+    }
+  ],
+  "ids": {
+    "workspaces": [
+      "0ba56d64-9fa9-47eb-b967-c1ade65c01f7",
+      "777730d2-7b21-4276-a16e-17b3a8e7518d"
+    ],
+    "accounts": {
+      "admin": "67fc26de-2215-4e32-a3d4-58c794c32bfb",
+      "peer": "65d5070f-6bab-4bfa-8a61-9830774b4dec",
+      "viewer": "89665ded-421a-4930-b976-728355baa333",
+      "foreign": "3292d60c-c383-4a5e-a09e-7f447cbc9b02"
+    },
+    "legal_document": "917904b9-541a-5c6f-972f-7837bf267ad3",
+    "comparison_documents": [
+      "4a97e432-f897-5f86-890c-3221e418888a",
+      "e264fd52-5559-5506-9520-7dd5b47f06ef"
+    ]
+  },
+  "synthetic_records_deleted": false,
+  "authentication_scope": "server_provisioned_temporary_sessions_not_password_login",
+  "scope": "real_authenticated_QA_API_not_browser_or_physical_device",
+  "official_documents_created": 0,
+  "completed_at": "2026-12-29T05:01:09.325230+00:00",
+  "summary": {
+    "pass": 24,
+    "fail": 0,
+    "blocked": 1
+  }
+}

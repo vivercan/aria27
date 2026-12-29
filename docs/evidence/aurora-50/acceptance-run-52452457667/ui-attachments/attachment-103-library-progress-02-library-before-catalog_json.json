@@ -1,0 +1,8 @@
+{
+  "stage": "library-before-catalog",
+  "mode": "qa",
+  "viewport": "tablet-simulated",
+  "elapsed_ms": 10096,
+  "network": [],
+  "physical_device": false
+}

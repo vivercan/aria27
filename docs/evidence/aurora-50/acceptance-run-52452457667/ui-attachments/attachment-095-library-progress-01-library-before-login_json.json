@@ -1,0 +1,8 @@
+{
+  "stage": "library-before-login",
+  "mode": "qa",
+  "viewport": "mobile-simulated",
+  "elapsed_ms": 1,
+  "network": [],
+  "physical_device": false
+}
