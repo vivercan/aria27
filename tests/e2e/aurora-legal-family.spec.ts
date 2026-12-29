@@ -43,6 +43,7 @@ test.describe("Aurora real archived documentary family",()=>{
   test.skip(execution().mode!=="qa","El fixture local no contiene el par real de Hidalgo. No se inventa una norma ni una segunda versión para aprobar esta prueba.");
   const run=await prepare(page,testInfo),checks:ReturnType<typeof summary>[]=[];
   await login(page);await run.settle();await navigate(page,"library");await run.settle();
+  await page.getByRole("button",{name:"Archivo, NOM y autoridades",exact:true}).click();await run.settle();
   const catalogRead=page.waitForResponse(response=>{
    const url=new URL(response.url());return url.pathname==="/api/aurora/legal"&&url.searchParams.get("mode")==="documents"&&url.searchParams.get("jurisdiction")==="MX-HID";
   });
