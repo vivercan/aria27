@@ -77,6 +77,87 @@ def query(mode:str,**values)->str:
 
 def legal(**values)->str:return "/api/aurora/legal?"+urllib.parse.urlencode(values)
 
+
+HIDALGO_FAMILY="family:mx-hid-trabajadores-servicio-decreto-45-1987"
+DOCUMENT_IDENTITY_FIELDS=("id","title","jurisdiction","source_url","content_hash","fetched_at","last_amendment","effective_date","review_status","notes","media_type","ocr","published_date","institution","document_type")
+MAX_COMPARISON_BLOCKS=4
+
+def document_family(row):
+ key=row.get("family_key")
+ return key if isinstance(key,str) and key else "source:"+str(row.get("source_url",""))
+
+def identity_snapshot(document):
+ return {field:document.get(field) for field in DOCUMENT_IDENTITY_FIELDS}
+
+def json_digest(value):
+ return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode("utf-8")).hexdigest()
+
+def comparison_summary(body,left,right,block):
+ require(body.get("block")==block and type(body.get("blocks")) is int and body["blocks"]>=1,"literal_comparison_block_contract")
+ for key,document in (("left",left),("right",right)):
+  require(all(body.get(key,{}).get(field)==document.get(field) for field in ("id","source_url","content_hash")),"literal_comparison_identity_mismatch")
+ parts=body.get("parts",[])
+ require(isinstance(parts,list) and all(p.get("kind") in ("same","added","removed") and isinstance(p.get("text"),str) for p in parts),"literal_comparison_contract")
+ require(sum(len(p["text"]) for p in parts)<=120000,"literal_comparison_not_bounded")
+ changed=[{"block":block,"part":index,"kind":part["kind"],"characters":len(part["text"]),"sha256":hashlib.sha256(part["text"].encode("utf-8")).hexdigest()} for index,part in enumerate(parts) if part["kind"]!="same"]
+ return {"block":block,"parts":len(parts),"changed_parts":len(changed),"changed_characters":sum(p["characters"] for p in changed),"recorded_changed_fragments":changed[:20],"fragments_record_truncated":len(changed)>20,
+  "left_text_sha256":hashlib.sha256("".join(p["text"] for p in parts if p["kind"]!="added").encode("utf-8")).hexdigest(),
+  "right_text_sha256":hashlib.sha256("".join(p["text"] for p in parts if p["kind"]!="removed").encode("utf-8")).hexdigest()}
+
+def verify_existing_family(smoke):
+ candidates=list(smoke.catalog)
+ if not any(document_family(row)==HIDALGO_FAMILY and int(row.get("family_count",1))>1 for row in candidates):
+  # The general catalog sample is bounded; find the known real family independently of title sort.
+  candidates.extend(smoke.get("admin",legal(mode="documents",jurisdiction="MX-HID")).get("items",[]))
+ eligible=[row for row in candidates if int(row.get("family_count",1))>1]
+ chosen=next((row for row in eligible if document_family(row)==HIDALGO_FAMILY),eligible[0] if eligible else smoke.items["document"])
+ key=document_family(chosen)
+ listing=smoke.get("admin",query("versions",id=chosen["id"]));rows=listing.get("items",[])
+ require(any(row["id"]==chosen["id"] for row in rows),"version_list_missing_original")
+ require(all(document_family(row)==key for row in rows),"version_family_key_mismatch")
+ require(document_family(listing.get("document",{}))==key,"version_document_family_mismatch")
+ require(listing.get("total")==chosen.get("family_count",1),"catalog_and_version_count_disagree")
+ if len(rows)<2:return {"result":"blocked","dependencies":["two_existing_versions_same_document_family"],"status":200,"versions":len(rows)}
+ pair=rows[:2];before=[];originals=[]
+ for row in pair:
+  document=smoke.get("admin",legal(mode="document",id=row["id"]))["document"]
+  require(document_family(document)==key,"document_family_changed_before_comparison")
+  before.append(document)
+  original=download_original(smoke.clients["viewer"],"/api/aurora/legal/download?kind=document&id="+row["id"],document["content_hash"])
+  originals.append({"id":row["id"],"source_url":document["source_url"],"expected_sha256":document["content_hash"],"before_sha256":hashlib.sha256(original.body).hexdigest(),"before_bytes":len(original.body),"metadata_before_sha256":json_digest(identity_snapshot(document))})
+ first=smoke.get("admin",query("compare",id=pair[0]["id"],other=pair[1]["id"],block=0))
+ total=first.get("blocks");require(type(total) is int and total>=1,"literal_comparison_blocks_missing")
+ summaries=[comparison_summary(first,before[0],before[1],0)]
+ for block in range(1,min(total,MAX_COMPARISON_BLOCKS)):
+  body=smoke.get("admin",query("compare",id=pair[0]["id"],other=pair[1]["id"],block=block))
+  require(body.get("blocks")==total,"literal_comparison_length_changed")
+  summaries.append(comparison_summary(body,before[0],before[1],block))
+ for index,document in enumerate(before):
+  fresh=smoke.get("admin",legal(mode="document",id=document["id"]))["document"]
+  require(identity_snapshot(fresh)==identity_snapshot(document),"official_document_metadata_mutated_by_comparison")
+  require(document_family(fresh)==key,"document_family_changed_after_comparison")
+  original=download_original(smoke.clients["viewer"],"/api/aurora/legal/download?kind=document&id="+document["id"],document["content_hash"])
+  after_hash=hashlib.sha256(original.body).hexdigest()
+  require(after_hash==originals[index]["before_sha256"] and len(original.body)==originals[index]["before_bytes"],"official_original_changed_during_comparison")
+  originals[index].update({"after_sha256":after_hash,"after_bytes":len(original.body),"metadata_after_sha256":json_digest(identity_snapshot(fresh)),"review_status_unchanged":fresh["review_status"]==document["review_status"]})
+ for summary in summaries:
+  again=smoke.get("admin",query("compare",id=pair[0]["id"],other=pair[1]["id"],block=summary["block"]))
+  require(again.get("blocks")==total and comparison_summary(again,before[0],before[1],summary["block"])==summary,"literal_text_changed_during_comparison")
+ anonymous=Client(smoke.origin)
+ denied_versions=anonymous.request("GET",query("versions",id=pair[0]["id"]))
+ denied_compare=anonymous.request("GET",query("compare",id=pair[0]["id"],other=pair[1]["id"]))
+ require(denied_versions.status==401 and denied_compare.status==401,"anonymous_family_accessible")
+ changed=sum(summary["changed_parts"] for summary in summaries)
+ if key==HIDALGO_FAMILY:
+  require(len({row["source_url"] for row in pair})==2,"hidalgo_family_distinct_sources_missing")
+  require(changed>0,"hidalgo_literal_changes_not_detected")
+ smoke.report["ids"]["comparison_documents"]=[row["id"] for row in pair]
+ result={"status":200,"family_key":key,"ids":[row["id"] for row in pair],"family_count":listing["total"],"different_source_urls":len({row["source_url"] for row in pair})>1,
+  "blocks":total,"blocks_checked":len(summaries),"changed_parts":changed,"fragments":summaries,"originals":originals,"originals_and_review_unchanged":True,"literal_text_unchanged_by_comparison":True,
+  "anonymous_versions_status":denied_versions.status,"anonymous_comparison_status":denied_compare.status,"scope":"literal documentary comparison; no legal interpretation"}
+ if total>MAX_COMPARISON_BLOCKS:result.update({"result":"blocked","dependencies":["family_above_bounded_comparison_limit"]})
+ return result
+
 class LegalSmoke(Smoke):
  def __init__(self,config,report_path):
   super().__init__(config,report_path)
@@ -183,21 +264,12 @@ class LegalSmoke(Smoke):
   def invalid_comparison():
    identifier=self.items["document"]["id"]
    same=admin.request("GET",query("compare",id=identifier,other=identifier));require(same.status==400,"comparison_accepted_same_version")
-   different=next((d for d in self.catalog if d["source_url"]!=self.items["document"]["source_url"]),None)
-   require(bool(different),"different_source_sample_required")
-   other=admin.request("GET",query("compare",id=identifier,other=different["id"]));require(other.status==400,"comparison_accepted_different_sources")
-   return {"same_id_status":same.status,"different_source_status":other.status}
-  self.check("comparison_rejects_same_id_and_different_source",invalid_comparison,("admin","document"))
-  def versions():
-   chosen=next((r for r in self.catalog if int(r.get("family_count",1))>1),self.items["document"])
-   body=self.get("admin",query("versions",id=chosen["id"]));rows=body.get("items",[]);require(any(r["id"]==chosen["id"] for r in rows),"version_list_missing_original")
-   require(all(r["source_url"]==chosen["source_url"] for r in rows),"version_family_mixes_sources")
-   if len(rows)<2:return {"result":"blocked","dependencies":["two_existing_versions_same_source"],"status":200,"versions":len(rows)}
-   result=self.get("admin",query("compare",id=rows[0]["id"],other=rows[1]["id"]));parts=result.get("parts",[])
-   require(all(p.get("kind") in ("same","added","removed") and isinstance(p.get("text"),str) for p in parts),"literal_comparison_contract")
-   require(sum(len(p["text"]) for p in parts)<=120000 and result.get("blocks",0)>=1,"literal_comparison_not_bounded")
-   return {"status":200,"ids":[rows[0]["id"],rows[1]["id"]],"parts":len(parts),"blocks":result["blocks"]}
-  self.check("versions_and_existing_literal_comparison",versions,("admin","document"))
+   different=next((d for d in self.catalog if document_family(d)!=document_family(self.items["document"])),None)
+   require(bool(different),"different_family_sample_required")
+   other=admin.request("GET",query("compare",id=identifier,other=different["id"]));require(other.status==400,"comparison_accepted_different_families")
+   return {"same_id_status":same.status,"different_family_status":other.status}
+  self.check("comparison_rejects_same_id_and_different_family",invalid_comparison,("admin","document"))
+  self.check("versions_and_existing_literal_comparison",lambda:verify_existing_family(self),("admin","viewer","document"))
   def favorites():
    identifier=self.items["document"]["id"];before={r:self.favorites(r) for r in common.ROLES}
    for role in ("admin","viewer"):
