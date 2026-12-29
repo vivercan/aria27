@@ -24,6 +24,9 @@ PHASES = ("rh", "legal", "ui")
 ORIGIN = "https://aurora.jjcrm27.com"
 
 UI_PROJECTS = frozenset(("desktop", "mobile-simulated", "tablet-simulated"))
+UI_TIMEOUT_SECONDS = 18 * 60
+UI_CLEANUP_RESERVE_SECONDS = 2 * 60
+UI_MIN_REMAINING_SECONDS = UI_TIMEOUT_SECONDS + UI_CLEANUP_RESERVE_SECONDS
 
 def github_run_identity():
     run = os.environ.get("GITHUB_RUN_ID", "")
@@ -47,7 +50,22 @@ def owned_playwright_report(require_workspace=False):
             raise ValueError("playwright_report_not_runner_owned")
     return path
 
-def start_ui(folder):
+def ui_session_budget(config, now=None):
+    """Use the existing expiry; never renew, replace or extend any session."""
+    now = now or datetime.now(timezone.utc)
+    expires = parse_time(config.get("expires_at"))
+    remaining = (expires - now).total_seconds() if expires is not None else None
+    error = None
+    if remaining is None or remaining > 30 * 60:
+        error = "ui_session_expiry_invalid"
+    elif remaining < UI_MIN_REMAINING_SECONDS:
+        error = "ui_session_budget_insufficient"
+    return {"checked_at": now.isoformat(), "status": "blocked" if error else "ready",
+            "error_code": error, "remaining_seconds": math.floor(remaining) if remaining is not None else None,
+            "required_remaining_seconds": UI_MIN_REMAINING_SECONDS, "ui_timeout_seconds": UI_TIMEOUT_SECONDS,
+            "cleanup_reserve_seconds": UI_CLEANUP_RESERVE_SECONDS}
+
+def start_ui(folder, reports=Path("_local/aurora-acceptance")):
     config = read_private(folder / "ui.json")
     run_id = github_run_identity()
     if not run_id or config.get("run_id") != run_id:
@@ -55,6 +73,14 @@ def start_ui(folder):
     # Reset only the fixed, regular runner-owned JSON report. Never remove
     # attachments, directories, another checkout or an arbitrary supplied path.
     report = owned_playwright_report(require_workspace=True)
+    budget = {"scope": "qa_ui_session_budget", "run_id": run_id, **ui_session_budget(config)}
+    # This explicit allowlist contains timing/count metadata only, never config,
+    # passwords, usernames or tokens. Export also scans it with the other reports.
+    reports.mkdir(parents=True, exist_ok=True)
+    (reports / "ui-budget.json").write_text(json.dumps(budget, indent=2) + "\n")
+    print("AURORA_QA_UI_BUDGET " + json.dumps(budget, separators=(",", ":")), flush=True)
+    if budget["status"] != "ready":
+        raise ValueError(budget["error_code"])
     removed = report.exists()
     if removed:
         report.unlink()
@@ -437,7 +463,7 @@ def main():
     try:
         if args.command == "prepare": prepare(args.private_dir)
         elif args.command == "wait": wait_ready(args.private_dir)
-        elif args.command == "ui-start": start_ui(args.private_dir)
+        elif args.command == "ui-start": start_ui(args.private_dir, args.reports)
         elif args.command == "close": return close(args.private_dir, args.reports / "session-cleanup.json")
         elif args.command == "artifact": prepare_artifact(args.private_dir, args.reports)
         else: return assess(args.reports)

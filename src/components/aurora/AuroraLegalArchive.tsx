@@ -31,16 +31,19 @@ export default function AuroraLegalArchive({ query, clearQuery }: { query: strin
   useEffect(()=>{const apply=()=>{const link=parseLegalLink(location.search);if(link){setSelection({mode:link.mode,id:link.id});setInitialPage(link.page);setOffset(0);}};apply();window.addEventListener("popstate",apply);return()=>window.removeEventListener("popstate",apply);},[]);
   const [selection, setSelection] = useState<{ mode: "document" | "article"; id: string } | null>(null);
   const [article, setArticle] = useState(""), [offset, setOffset] = useState(0);
-  const [data, setData] = useState<Result>({}), [error, setError] = useState(""), [loading, setLoading] = useState(false);
+  const [response, setResponse] = useState<{ key: string; data: Result }>({ key: "", data: {} }), [error, setError] = useState(""), [loading, setLoading] = useState(false);
   const [reload, setReload] = useState(0);
   const [previousQuery, setPreviousQuery] = useState(query);
   if (previousQuery !== query) { setPreviousQuery(query); setSelection(null); setOffset(0); }
   const active = selection?.mode || (query.trim() ? "search" : mode);
+  const requestKey = JSON.stringify([active, selection?.id || "", query, article, entity, offset, reload, institution, documentType, sort]);
+  // A new view/query must never reinterpret rows returned for the previous one.
+  const data: Result = response.key === requestKey ? response.data : {};
   useEffect(() => {
     if(["overview","coverage","reviews"].includes(active))return;
     const controller = new AbortController();
     const timer = setTimeout(() => {
-      setLoading(true); setError(""); setData({});
+      setLoading(true); setError(""); setResponse({ key: requestKey, data: {} });
       const p = new URLSearchParams({ mode: active, offset: String(offset) });
       if (selection) p.set("id", selection.id);
       if (active === "search") p.set("q", query);
@@ -50,12 +53,12 @@ export default function AuroraLegalArchive({ query, clearQuery }: { query: strin
         if(entity)p.set("jurisdiction", entity === "MX" ? "MX" : "MX-" + entity);
         if(institution)p.set("institution",institution);if(documentType)p.set("document_type",documentType);p.set("sort",sort);
       }
-      auroraRequest<Result>(active==="favorites"?"/api/aurora/legal/favorites?offset="+offset:"/api/aurora/legal?" + p, { signal: controller.signal }).then(v => { if (!controller.signal.aborted) setData(v); })
+      auroraRequest<Result>(active==="favorites"?"/api/aurora/legal/favorites?offset="+offset:"/api/aurora/legal?" + p, { signal: controller.signal }).then(v => { if (!controller.signal.aborted) setResponse({ key: requestKey, data: v }); })
         .catch(e => { if (!controller.signal.aborted) setError(e.message); })
         .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     }, active === "search" || article ? 350 : 0);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [active, selection, query, article, entity, offset, reload, institution, documentType, sort]);
+  }, [active, selection, query, article, entity, offset, reload, institution, documentType, sort, requestKey]);
   const choose = (value: string) => { if(!confirmAuroraNavigation())return; setLoading(false);setError("");clearQuery(); setMode(value); setSelection(null); setOffset(0); setArticle(""); setEntity(""); setInstitution(""); setDocumentType(""); };
   const open = (value: "document" | "article", id: string) => { if(!confirmAuroraNavigation())return;setSelection({ mode: value, id }); setOffset(0); setArticle(""); setInitialPage(1); };
   const favorite=async(id:string)=>{setMessage("");try{const enabled=!meta.favorites.includes(id);await auroraRequest("/api/aurora/legal/favorites",{method:"POST",body:JSON.stringify({document_id:id,favorite:enabled})});setMeta(old=>({...old,favorites:enabled?[...new Set([...old.favorites,id])]:old.favorites.filter(x=>x!==id)}));if(active==="favorites")setReload(n=>n+1);}catch(e){setMessage((e as Error).message);}};

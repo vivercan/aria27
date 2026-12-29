@@ -154,7 +154,17 @@ test.describe("Aurora authenticated UI",()=>{
      await page.getByRole("button",{name:"Limpiar selección",exact:true}).click();await checkpoint("zip-verified");
     });
    }else{
-    await page.getByRole("button",{name:"Textos y artículos",exact:true}).click();await run.settle();
+    await test.step("Biblioteca fixture: otra consulta y regreso al catálogo",async()=>{
+     const search=page.getByLabel("Buscar ley o reglamento",{exact:true}),refinedQuery="Humanos";
+     await checkpoint("search-before-refinement");
+     const refined=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname==="/api/aurora/legal"&&url.searchParams.get("mode")==="search"&&url.searchParams.get("q")===refinedQuery;},{timeout:30000});
+     await search.fill(refinedQuery);expect((await refined).status()).toBe(200);await run.settle();await expect(search).toHaveValue(refinedQuery);
+     await expect(page.locator("article.aur-law-card mark").first()).toBeVisible();await checkpoint("search-refinement-received");
+     const restored=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname==="/api/aurora/legal"&&url.searchParams.get("mode")==="documents";},{timeout:30000});
+     await page.getByRole("button",{name:"Textos y artículos",exact:true}).click();expect((await restored).status()).toBe(200);await run.settle();
+     await expect(search).toHaveValue("");await expect(page.locator("article.aur-law-card").filter({has:page.locator('a[href="/api/aurora/legal/download?kind=document&id='+documentId+'"]')})).toBeVisible();
+     await checkpoint("search-returned-to-catalog");
+    });
    }
    await checkpoint("filters-before-selection");
    // Wrapped select labels include their option text in Playwright's label matching.
