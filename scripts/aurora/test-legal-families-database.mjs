@@ -5,6 +5,10 @@ import {createLegalTestDb} from './legal-test-database.mjs';
 
 const migration=await readFile(new URL('../../supabase/migrations/20261229034012_aurora_explicit_document_families.sql',import.meta.url),'utf8');
 const db=await createLegalTestDb();
+// Exercise coexistence with the already reviewed OCR schema; do not activate its worker.
+const ocrMigration=await readFile(new URL('../../supabase/migrations/20261229033914_aurora_legal_ocr_oidc.sql',import.meta.url),'utf8');
+await db.exec(ocrMigration);
+const ocrDefinition=(await db.query("select pg_get_functiondef('aurora_legal_ocr_command(text,uuid,uuid,text,text,text,text,jsonb)'::regprocedure) definition")).rows[0].definition;
 const title='Ley de los Trabajadores al Servicio de los Gobiernos Estatal y Municipales, así como de los Organismos Descentralizados del Estado de Hidalgo';
 const family='family:mx-hid-trabajadores-servicio-decreto-45-1987';
 const oldUrl='https://transparenciadocs.hidalgo.gob.mx/dependencias/salud/articulo69/fracc1/2do-t-22-fraccion01/15-LTSGEMOD.pdf';
@@ -54,6 +58,9 @@ await db.exec(migration);
 assert.deepEqual(await snapshot(),before,'archive source URL, byte hash, text, storage path and legal review are untouched');
 assert.equal(await count('legal_document_families'),1);
 assert.equal(await count('legal_document_family_sources'),2);
+assert.equal((await db.query("select pg_get_functiondef('aurora_legal_ocr_command(text,uuid,uuid,text,text,text,text,jsonb)'::regprocedure) definition")).rows[0].definition,ocrDefinition);
+assert.equal(await count('legal_ocr_requests'),0);
+assert.equal(await count('legal_ocr_attempts'),0);
 for(const anchor of anchors) {
  const row=await catalog(anchor.id);
  assert.equal(row.family_key,family);assert.equal(row.family_count,2);assert.equal(row.source_url,anchor.url);
@@ -121,7 +128,8 @@ assert.deepEqual(await snapshot(),beforeBackup);
 await db.close();
 // Empty development DBs are supported; no guessed association is inserted.
 const empty=await createLegalTestDb();
+await empty.exec(ocrMigration);
 await empty.exec(migration);
 assert.equal(Number((await empty.query('select count(*) n from legal_document_families')).rows[0].n),0);
 await empty.close();
-console.log(JSON.stringify({status:'passed',environment:'isolated PostgreSQL; identity metadata fixtures and synthetic records only',production_mutations:0,checks:['guarded real-family seed without hardcoded IDs','incomplete/mismatched evidence rollback','same family across URLs','same-title different-instrument rejection','future URL versions inherit family','exact-URL fallback','shared catalog/count/list key','archive text/hash/URL/storage/review preserved','anon/authenticated denial','service-role read-only registry','RLS and invoker view','existing backup includes family rows and schema under service role','empty dev archive']}));
+console.log(JSON.stringify({status:'passed',environment:'isolated PostgreSQL; identity metadata fixtures and synthetic records only',production_mutations:0,checks:['coexistence with reviewed OCR schema without activation','guarded real-family seed without hardcoded IDs','incomplete/mismatched evidence rollback','same family across URLs','same-title different-instrument rejection','future URL versions inherit family','exact-URL fallback','shared catalog/count/list key','archive text/hash/URL/storage/review preserved','anon/authenticated denial','service-role read-only registry','RLS and invoker view','existing backup includes family rows and schema under service role','empty dev archive']}));
