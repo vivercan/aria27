@@ -205,11 +205,27 @@ def validate_archive(response: Result, expected: dict[str, bytes], expected_link
         raise CheckFailure("invalid_zip_or_index") from None
 
 
+def bind_temporary_session(client: Client, token: str):
+    """Bind one opaque token only to the canonical Aurora origin; no server bypass."""
+    require(client.origin == "https://aurora.jjcrm27.com", "temporary_session_origin")
+    require(bool(re.fullmatch(r"[a-f0-9]{64}", token)), "temporary_session_token_format")
+    host = urllib.parse.urlsplit(client.origin).hostname
+    client.cookies.set_cookie(http.cookiejar.Cookie(
+        version=0, name="__Host-aurora_session", value=token, port=None, port_specified=False,
+        domain=host, domain_specified=False, domain_initial_dot=False,
+        path="/", path_specified=True, secure=True, expires=None, discard=True,
+        comment=None, comment_url=None, rest={"HttpOnly": None, "SameSite": "Strict"}, rfc2109=False))
+
+
 class Smoke:
     def __init__(self, config: dict, report_path: Path):
         self.origin = origin_of(config["base_url"])
         self.run_id = config["run_id"]
         require(isinstance(self.run_id, str) and bool(re.fullmatch(r"[A-Za-z0-9_.-]{8,100}", self.run_id)), "invalid_run_id")
+        self.session_mode = config.get("auth_mode") == "temporary_sessions"
+        if self.session_mode:
+            require(config.get("allow_temporary_sessions") is True, "temporary_sessions_need_explicit_opt_in")
+            require(self.origin == "https://aurora.jjcrm27.com", "temporary_sessions_canonical_origin_required")
         self.users = config["users"]
         for role in ROLES:
             require(all(isinstance(self.users[role].get(k), str) and self.users[role][k] for k in ("username", "password", "id", "workspace_id")), "missing_test_account")
@@ -223,6 +239,7 @@ class Smoke:
         self.links: dict[str, str] = {}
         self.report_path = report_path
         self.report = {"run_id": self.run_id, "started_at": datetime.now(timezone.utc).isoformat(), "checks": [], "ids": {"workspaces": sorted({self.users[r]["workspace_id"] for r in ROLES}), "accounts": {r: self.users[r]["id"] for r in ROLES}}, "synthetic_records_deleted": False}
+        self.report["authentication_scope"] = "server_provisioned_temporary_sessions_not_password_login" if self.session_mode else "password_login"
         self.day = datetime.now(ZoneInfo("America/Mexico_City")).date()
         self.marker = "AURORA QA " + self.run_id
 
@@ -257,8 +274,14 @@ class Smoke:
 
     def login(self, role: str):
         user = self.users[role]
-        result = self.clients[role].request("POST", "/api/aurora/auth", {"username": user["username"], "password": user["password"]})
-        require(result.status == 200, "login_http_status")
+        if self.session_mode:
+            require(bool(re.fullmatch(r"qa50_[a-z0-9._-]+", user["username"], re.I)), "qa50_session_account_required")
+            bind_temporary_session(self.clients[role], user.get("session_token", ""))
+            result = self.clients[role].request("GET", "/api/aurora/session")
+            require(result.status == 200, "temporary_session_http_status")
+        else:
+            result = self.clients[role].request("POST", "/api/aurora/auth", {"username": user["username"], "password": user["password"]})
+            require(result.status == 200, "login_http_status")
         session = self.clients[role].request("GET", "/api/aurora/session")
         require(session.status == 200, "session_http_status")
         actual = session.json().get("user", {})
@@ -314,7 +337,7 @@ class Smoke:
 
     def run(self):
         for role in ROLES:
-            self.check("login_" + role, lambda r=role: self.login(r))
+            self.check(("session_" if self.session_mode else "login_") + role, lambda r=role: self.login(r))
         admin = self.clients["admin"]; viewer = self.clients["viewer"]; peer = self.clients["peer"]; foreign = self.clients["foreign"]
         self.check("create_vacancy", lambda: self.create("vacancy", "vacancies", "admin", {"title": self.marker + " vacancy"}), ("admin",))
         contact = self.ident("contact").replace("-", "")[:18] + "@example.invalid"
@@ -568,9 +591,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--credentials-file", required=True, type=Path)
     parser.add_argument("--report", type=Path, default=Path("docs/evidence/aurora-50/smoke-rh-production.json"))
+    parser.add_argument("--allow-temporary-sessions", action="store_true")
     args = parser.parse_args()
     try:
+        require(args.credentials_file.stat().st_mode & 0o077 == 0, "private_credentials_file_required")
         config = json.loads(args.credentials_file.read_text(encoding="utf-8"))
+        config["allow_temporary_sessions"] = args.allow_temporary_sessions
         smoke = Smoke(config, args.report)
         success = smoke.run()
         print(json.dumps({"result": "pass" if success else "incomplete", "summary": smoke.report["summary"]}))

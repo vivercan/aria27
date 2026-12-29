@@ -240,5 +240,49 @@ class SmokeTests(unittest.TestCase):
                 smoke.Smoke(config, Path(folder) / "report.json")
 
 
+    def test_temporary_sessions_require_explicit_opt_in_and_canonical_origin(self):
+        with tempfile.TemporaryDirectory() as folder:
+            config = fake_config(); config["auth_mode"] = "temporary_sessions"
+            with self.assertRaisesRegex(smoke.CheckFailure, "temporary_sessions_need_explicit_opt_in"):
+                smoke.Smoke(config, Path(folder) / "report.json")
+            config["allow_temporary_sessions"] = True
+            with self.assertRaisesRegex(smoke.CheckFailure, "temporary_sessions_canonical_origin_required"):
+                smoke.Smoke(config, Path(folder) / "report.json")
+
+    def test_temporary_cookie_is_secure_host_only_and_never_forwarded(self):
+        connection = smoke.Client("https://aurora.jjcrm27.com")
+        smoke.bind_temporary_session(connection, "1" * 64)
+        cookie = list(connection.cookies)[0]
+        self.assertTrue(cookie.secure); self.assertFalse(cookie.domain_specified)
+        self.assertEqual(cookie.name, "__Host-aurora_session"); self.assertEqual(cookie.path, "/")
+        outside = urllib.request.Request("https://other.example.invalid/api/aurora/session")
+        connection.cookies.add_cookie_header(outside)
+        self.assertIsNone(outside.get_header("Cookie"))
+        with self.assertRaises(smoke.CheckFailure):
+            smoke.bind_temporary_session(smoke.Client("https://other.example.invalid"), "1" * 64)
+
+    def test_temporary_login_verifies_real_session_and_workspace_without_password_post(self):
+        with tempfile.TemporaryDirectory() as folder:
+            config = fake_config(); config.update(base_url="https://aurora.jjcrm27.com", auth_mode="temporary_sessions", allow_temporary_sessions=True)
+            for role in smoke.ROLES:
+                config["users"][role].update(username="qa50_test_" + role, session_token="1" * 64)
+            runner = smoke.Smoke(config, Path(folder) / "report.json")
+            calls = []
+            def request(method, path):
+                calls.append((method, path))
+                if path == "/api/aurora/session":
+                    data = {"user": {"email": config["users"]["admin"]["username"], "role": "admin", "individual": True}}
+                else:
+                    data = {"workspace_id": config["users"]["admin"]["workspace_id"], "items": [
+                        {"id": config["users"][r]["id"], "username": config["users"][r]["username"], "active": True} for r in ("admin", "peer", "viewer")]}
+                return smoke.Result(200, json.dumps(data).encode(), {}, 1)
+            with patch.object(runner.clients["admin"], "request", side_effect=request):
+                runner.login("admin")
+            self.assertTrue(all(method == "GET" for method, _ in calls))
+            self.assertIn("admin", runner.authenticated)
+            self.assertEqual(runner.report["authentication_scope"], "server_provisioned_temporary_sessions_not_password_login")
+            runner.flush(); self.assertNotIn("1" * 64, runner.report_path.read_text())
+
+
 if __name__ == "__main__":
     unittest.main()

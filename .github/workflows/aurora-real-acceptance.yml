@@ -1,0 +1,101 @@
+name: Aurora real QA acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aurora-real-qa-acceptance
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      DO_NOT_TRACK: '1'
+      SUPABASE_TELEMETRY_DISABLED: '1'
+      SUPABASE_NO_UPDATE_NOTIFIER: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install existing locked test dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Validate QA runner locally before creating tokens
+        run: |
+          python3 -m unittest discover -s scripts/aurora -p 'test_smoke*.py' -v
+          npm run typecheck
+          AURORA_E2E_MODE=fixture npx playwright test --list
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: Prepare ephemeral sessions (operator provisions only public hashes)
+        id: prepare
+        run: python3 scripts/aurora/temporary-session-qa.py prepare --private-dir "$RUNNER_TEMP/aurora-qa"
+      - name: QA_META ${{ steps.prepare.outputs.metadata }}
+        run: 'true'
+      - name: QA_ADMIN ${{ steps.prepare.outputs.admin }}
+        run: 'true'
+      - name: QA_PEER ${{ steps.prepare.outputs.peer }}
+        run: 'true'
+      - name: QA_VIEWER ${{ steps.prepare.outputs.viewer }}
+        run: 'true'
+      - name: QA_FOREIGN ${{ steps.prepare.outputs.foreign }}
+        run: 'true'
+      - name: Wait for operator-provisioned synthetic sessions (five minutes maximum)
+        id: ready
+        timeout-minutes: 6
+        run: python3 scripts/aurora/temporary-session-qa.py wait --private-dir "$RUNNER_TEMP/aurora-qa"
+      - name: Real HR API acceptance (synthetic records)
+        id: rh
+        if: steps.ready.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python3 scripts/aurora/smoke-50.py --allow-temporary-sessions --credentials-file "$RUNNER_TEMP/aurora-qa/rh.json" --report _local/aurora-acceptance/rh-production.json
+      - name: Real legal API and original integrity acceptance
+        id: legal
+        if: steps.ready.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 scripts/aurora/smoke-legal-50.py --allow-temporary-sessions --credentials-file "$RUNNER_TEMP/aurora-qa/legal.json" --report _local/aurora-acceptance/legal-production.json
+      - name: Real browser QA (desktop, simulated mobile and tablet; no fault injection)
+        id: ui
+        if: steps.ready.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          AURORA_E2E_MODE: qa
+          AURORA_E2E_URL: https://aurora.jjcrm27.com/aurora-rh
+          AURORA_E2E_SESSION_FILE: ${{ runner.temp }}/aurora-qa/ui.json
+        run: npm run test:ui
+      - name: Revoke every temporary session and verify rejection
+        if: always() && steps.prepare.outcome == 'success'
+        id: close
+        continue-on-error: true
+        run: python3 scripts/aurora/temporary-session-qa.py close --private-dir "$RUNNER_TEMP/aurora-qa"
+      - name: Select and check evidence for credentials
+        if: always() && steps.prepare.outcome == 'success'
+        id: export
+        run: python3 scripts/aurora/temporary-session-qa.py artifact --private-dir "$RUNNER_TEMP/aurora-qa"
+      - name: Remove runner-owned secret configuration
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          folder = Path(os.environ["RUNNER_TEMP"]) / "aurora-qa"
+          for name in ("rh.json", "legal.json", "ui.json", "manifest.json", "readiness-private.json"):
+              (folder / name).unlink(missing_ok=True)
+          PY
+      - name: Sanitized evidence only (no traces, HTTP bodies, cookies, configuration or originals)
+        if: always() && steps.export.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: aurora-real-qa-acceptance-${{ github.run_id }}
+          path: _local/aurora-acceptance/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Evaluate real failures and keep missing evidence explicit
+        if: always() && steps.prepare.outcome == 'success'
+        run: python3 scripts/aurora/temporary-session-qa.py assess --private-dir "$RUNNER_TEMP/aurora-qa"
