@@ -19,5 +19,5 @@
     "push_trigger_retired": true,
     "run_id": 52452457667
   },
-  "next": "Integrar tras CI las correcciones de biblioteca, contrato/lectura de archivo en follow-up y guardia TTL del runner. Repetir aceptación real con nuevas empresas/cuentas después de publicación verificada. RUN3retirado; nunca reutilizar sesiones. Pendientes20,22,24,25,29,30,31,32,34,36,37,40,49."
+  "next": "Esperar CI 52455980923 del head 761affd294de08c4b542687f1ef11c9847924ca3 (PR197) y revisar sus resultados. Tras aprobar, fusionar y verificar deployment/alias exactos. Crear RUN4 con workflow temporal, cuentas nuevas y guardia TTL; conservar informes y retirar accesos. No reutilizar RUN3."
 }

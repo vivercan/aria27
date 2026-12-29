@@ -63,7 +63,7 @@ jobs:
         id: ui
         if: steps.ready.outcome == 'success'
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 18
         env:
           AURORA_E2E_MODE: qa
           AURORA_E2E_URL: https://aurora.jjcrm27.com/aurora-rh

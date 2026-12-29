@@ -34,6 +34,9 @@ class TemporarySessionContracts(unittest.TestCase):
                     self.assertEqual(hashlib.sha256(token.encode()).hexdigest(), manifest["users"][role]["token_hashes"][phase])
                     self.assertEqual(user["password"], manifest["password_placeholder"])
                     self.assertEqual(user["id"], manifest["users"][role]["id"])
+            remaining = (datetime.fromisoformat(manifest["expires_at"]) - datetime.now(timezone.utc)).total_seconds()
+            self.assertGreater(remaining, 0)
+            self.assertLessEqual(remaining, 30 * 60)
             self.assertEqual(len(set(tokens)), 12)
             self.assertEqual(len({u["workspace_id"] for u in manifest["users"].values()}), 2)
             self.assertTrue(manifest["password_placeholder"].startswith("qa50-session-only:"))
@@ -316,7 +319,7 @@ class FreshUiEvidenceContracts(unittest.TestCase):
             try:
                 private = root / "private"
                 module.write_private(private / "ui.json", {"base_url": module.ORIGIN, "auth_mode": "temporary_sessions",
-                                                         "run_id": self.run_id, "users": {}})
+                                                         "run_id": self.run_id, "expires_at": (self.now + timedelta(minutes=29)).isoformat(), "users": {}})
                 local = root / "_local"; local.mkdir()
                 stale = local / "playwright-results.json"; stale.write_text('{"stale":true}')
                 sibling = local / "keep.json"; sibling.write_text('{"keep":true}')
@@ -339,7 +342,7 @@ class FreshUiEvidenceContracts(unittest.TestCase):
             try:
                 private = root / "private"
                 module.write_private(private / "ui.json", {"base_url": module.ORIGIN, "auth_mode": "temporary_sessions",
-                                                         "run_id": self.run_id, "users": {}})
+                                                         "run_id": self.run_id, "expires_at": (self.now + timedelta(minutes=29)).isoformat(), "users": {}})
                 local = root / "_local"; local.mkdir()
                 target = root / "outside.json"; target.write_text('{"keep":true}')
                 linked = local / "playwright-results.json"; linked.symlink_to(target)
@@ -360,7 +363,77 @@ class FreshUiEvidenceContracts(unittest.TestCase):
         self.assertLess(text.index("temporary-session-qa.py ui-start"), text.index("npm run test:ui"))
         self.assertEqual(text.count("AURORA_UI_STEP_OUTCOME: " + "$" + "{{ steps.ui.outcome }}"), 2)
         self.assertNotIn("steps.ui.conclusion", text)
-        self.assertIn("timeout-minutes: 12", text)
+        ui = text[text.index("        id: ui"):text.index("      - name: Revoke every temporary")]
+        self.assertIn("timeout-minutes: 18", ui)
+        self.assertEqual(module.UI_TIMEOUT_SECONDS, 18 * 60)
+        self.assertEqual(module.UI_MIN_REMAINING_SECONDS, 20 * 60)
+        cleanup = text[text.index("      - name: Revoke every temporary"):text.index("      - name: Select and check evidence")]
+        self.assertIn("if: always() && steps.prepare.outcome == 'success'", cleanup)
+        self.assertIn("temporary-session-qa.py close", cleanup)
+
+
+    def test_ui_budget_accepts_twenty_minutes_and_rejects_insufficient_or_extended_ttl(self):
+        for seconds, expected in ((1200, "ready"), (1800, "ready"), (1199.9, "blocked"),
+                                  (0, "blocked"), (-10, "blocked"), (1800.1, "blocked")):
+            with self.subTest(seconds=seconds):
+                config = {"expires_at": (self.now + timedelta(seconds=seconds)).isoformat()}
+                before = dict(config)
+                budget = module.ui_session_budget(config, now=self.now)
+                self.assertEqual(budget["status"], expected)
+                self.assertEqual(budget["required_remaining_seconds"], 1200)
+                self.assertEqual(budget["ui_timeout_seconds"], 1080)
+                self.assertEqual(budget["cleanup_reserve_seconds"], 120)
+                self.assertEqual(config, before)
+                if seconds < 1200:
+                    self.assertEqual(budget["error_code"], "ui_session_budget_insufficient")
+                elif seconds > 1800:
+                    self.assertEqual(budget["error_code"], "ui_session_expiry_invalid")
+
+    def test_ui_budget_rejects_missing_invalid_or_timezone_free_expiration(self):
+        for expiry in (None, "invalid", self.now.replace(tzinfo=None).isoformat()):
+            with self.subTest(expiry=expiry):
+                budget = module.ui_session_budget({"expires_at": expiry}, now=self.now)
+                self.assertEqual(budget["status"], "blocked")
+                self.assertEqual(budget["error_code"], "ui_session_expiry_invalid")
+                self.assertIsNone(budget["remaining_seconds"])
+
+    def test_insufficient_ttl_blocks_ui_with_safe_diagnostic_without_modifying_sessions(self):
+        previous = Path.cwd()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); os.chdir(root)
+            try:
+                private = root / "private"; reports = root / "reports"
+                secret_token, secret_password = "c" * 64, "SYNTHETIC_PASSWORD_NEVER_LOG"
+                config = {"base_url": module.ORIGIN, "auth_mode": "temporary_sessions", "run_id": self.run_id,
+                          "expires_at": (self.now + timedelta(minutes=19)).isoformat(),
+                          "users": {"admin": {"username": "SYNTHETIC_USERNAME_NEVER_LOG",
+                                              "session_token": secret_token, "password": secret_password}}}
+                module.write_private(private / "ui.json", config)
+                original = (private / "ui.json").read_bytes()
+                local = root / "_local"; local.mkdir()
+                previous_report = local / "playwright-results.json"; previous_report.write_text('{"old_report":true}')
+                stdout, stderr = io.StringIO(), io.StringIO()
+                with patch.dict(os.environ, {"GITHUB_RUN_ID": "12345", "GITHUB_RUN_ATTEMPT": "2",
+                                             "GITHUB_WORKSPACE": str(root)}), patch.object(sys, "argv", [
+                        "temporary-session-qa.py", "ui-start", "--private-dir", str(private), "--reports", str(reports)
+                    ]), contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                    self.assertEqual(module.main(), 2)
+                self.assertFalse((private / "ui-start.json").exists())
+                self.assertEqual((private / "ui.json").read_bytes(), original)
+                self.assertEqual(previous_report.read_text(), '{"old_report":true}')
+                budget = json.loads((reports / "ui-budget.json").read_text())
+                self.assertEqual(budget["status"], "blocked")
+                self.assertEqual(budget["error_code"], "ui_session_budget_insufficient")
+                self.assertEqual(budget["required_remaining_seconds"], 1200)
+                self.assertLess(budget["remaining_seconds"], 1200)
+                visible = stdout.getvalue() + stderr.getvalue() + (reports / "ui-budget.json").read_text()
+                for secret in (secret_token, secret_password, "SYNTHETIC_USERNAME_NEVER_LOG", config["expires_at"]):
+                    self.assertNotIn(secret, visible)
+                self.assertNotIn('"users"', visible)
+                self.assertIn("AURORA_QA_UI_BUDGET", stdout.getvalue())
+                self.assertIn("ui_session_budget_insufficient", stdout.getvalue())
+            finally:
+                os.chdir(previous)
 
     def test_close_still_revokes_and_checks_all_twelve_sessions(self):
         class Connection:

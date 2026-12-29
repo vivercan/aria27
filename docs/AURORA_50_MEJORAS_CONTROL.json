@@ -422,21 +422,22 @@
       "initial": "Búsqueda literal sin expansión controlada de siglas.",
       "change": "Expansión controlada de siglas/variantes RH y prefiltro indexado.",
       "tests": [
+        "RUN3 detectó un fallo de transición de estado del buscador: al escribir, no se emitió la consulta. Las pruebas API previas siguen siendo válidas, pero la funcionalidad de interfaz queda reabierta hasta corregir y repetir.",
         "Búsquedas PTU y LFT vacaciones comprobadas contra documentos reales.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
-      "status": "terminada",
+      "status": "en curso",
       "evidence": {
         "code_prepared": true,
         "published": true,
-        "production_verified": true,
+        "production_verified": false,
         "physical_device_verified": false,
         "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "Búsquedas PTU y LFT vacaciones comprobadas contra documentos reales."
+        "scope": "API comprobada. Interfaz afectada por el fallo documents→search detectado en RUN3; corrección y aceptación real pendientes."
       },
       "dependencies": [],
-      "next_step": "Mantener comprobaciones; no representa prueba en dispositivo físico."
+      "next_step": "Integrar corrección de identidad de respuesta del buscador (PR197), aprobar regresión y repetir búsqueda desde interfaz publicada."
     },
     {
       "id": 19,
@@ -445,21 +446,22 @@
       "initial": "Fragmentos no centrados sistemáticamente en coincidencia.",
       "change": "Fragmento alrededor de coincidencias, limitado a resultados de página.",
       "tests": [
+        "RUN3 detectó un fallo de transición de estado del buscador: al escribir, no se emitió la consulta. Las pruebas API previas siguen siendo válidas, pero la funcionalidad de interfaz queda reabierta hasta corregir y repetir.",
         "Resultados reales incluyen fragmentos con coincidencias, acotados y marcados.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
-      "status": "terminada",
+      "status": "en curso",
       "evidence": {
         "code_prepared": true,
         "published": true,
-        "production_verified": true,
+        "production_verified": false,
         "physical_device_verified": false,
         "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "Resultados reales incluyen fragmentos con coincidencias, acotados y marcados."
+        "scope": "API comprobada. Interfaz afectada por el fallo documents→search detectado en RUN3; corrección y aceptación real pendientes."
       },
       "dependencies": [],
-      "next_step": "Mantener comprobaciones; no representa prueba en dispositivo físico."
+      "next_step": "Integrar corrección de identidad de respuesta del buscador (PR197), aprobar regresión y repetir búsqueda desde interfaz publicada."
     },
     {
       "id": 20,
@@ -1331,9 +1333,29 @@
       "active_accounts": 0,
       "unrevoked_sessions": 0,
       "active_workspaces": 0
+    },
+    "release_candidates": {
+      "main": "334e575330c34f9878446c23f423f221ac447def",
+      "main_tree": "c339b812da942039b9cac96429585d740f7cf919",
+      "pr198": {
+        "sha": "334e575330c34f9878446c23f423f221ac447def",
+        "merged": true,
+        "message": "Pull Request successfully merged"
+      },
+      "pr199": {
+        "sha": "19a47a4a9f182a07812ad1a73bc22dce72906d80",
+        "merged": true,
+        "message": "Pull Request successfully merged"
+      },
+      "pr197": {
+        "head": "761affd294de08c4b542687f1ef11c9847924ca3",
+        "tree": "e97eb2eaf14323a7609f5f8c531b655f78494762",
+        "ci": 52455980923,
+        "status": "in_progress"
+      }
     }
   },
-  "continuation": "Integrar tras CI las correcciones de biblioteca, contrato/lectura de archivo en follow-up y guardia TTL del runner. Repetir aceptación real con nuevas empresas/cuentas después de publicación verificada. RUN3retirado; nunca reutilizar sesiones. Pendientes20,22,24,25,29,30,31,32,34,36,37,40,49.",
+  "continuation": "Esperar CI 52455980923 del head 761affd294de08c4b542687f1ef11c9847924ca3 (PR197) y revisar sus resultados. Tras aprobar, fusionar y verificar deployment/alias exactos. Crear RUN4 con workflow temporal, cuentas nuevas y guardia TTL; conservar informes y retirar accesos. No reutilizar RUN3.",
   "checkpoint_utc": "2026-12-29T05:10:04.086313+00:00",
-  "checkpoint_note": "37mejoras aceptadas. RUN3produjo evidencia fresca:12UIpasan,6fallan y9se omiten deliberadamente. Se corrigen dos causas (contrato de carga y búsqueda sin solicitud) antes de repetir. Ningún acceso temporal sigue activo."
+  "checkpoint_note": "35 mejoras aceptadas; 18 y 19 reabiertas por el fallo real de búsqueda. RUN3 terminó con 12 recorridos aprobados, 6 fallidos y 9 omisiones deliberadas. Todos sus accesos están retirados. PR198 y PR199 integradas; PR197 está en la comprobación conjunta."
 }
