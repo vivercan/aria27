@@ -43,7 +43,7 @@ Counterexample: the two catalog records titled “Decreto de reforma LFT · | DO
 - Future originals from an associated URL inherit the documentary family. They retain their own hashes, dates, originals and review status.
 - One catalog `family_key` controls the family count, version list and comparison eligibility. Unassociated documents use the existing exact-URL fallback.
 - The reader displays grouping basis, official source for each original and declared update dates. The comparison remains literal and retains its limitations notice.
-- The current backup inventory includes all `legal_*` tables, so both registries fall within its existing discovery rule.
+- The current backup inventory includes all `legal_*` tables. The new isolated contract runs the unchanged `aurora_backup_begin` under `service_role` with the actual family tables and verifies both tables' rows, anchor hashes and schema in its snapshot, with zero coverage errors. No cron or restoration code is changed.
 
 No archive documents/sources, original URLs, hashes, full text, storage objects or review statuses are updated or deleted. No external download is part of the migration.
 
@@ -63,9 +63,10 @@ Created new migration at supabase/migrations/20261229034012_aurora_explicit_docu
 Prepared verification:
 - `node scripts/aurora/test-legal-families-database.mjs`: execute actual additive migration in isolated PGlite; test evidence guards/rollback, explicit different-URL families, future originals, equal-title different instruments, URL fallback, immutable source/document metadata and review, private registry permissions, RLS and invoker view. Identity fixtures are clearly marked as metadata fixtures, not PDFs.
 - `tests/aurora-legal-private-api.test.ts`: authenticated listing/comparison use the same key, literal diff reconstruction, different-instrument rejection, viewer read access and unauthenticated denial, with existing tenant-private review/favorite tests retained.
+- `smoke-legal-50.py` now prioritizes the explicit Hidalgo family, independently of the bounded general catalog sample. It re-hashes both existing originals before/after comparison, checks unchanged identity/review metadata and literal block hashes, checks anonymous denial, and reports bounded hashes/counts of changed fragments without storing document text or interpreting legal consequences. Local mocked contracts cover selection, missing versions, distinct instruments, mutation detection and anonymous denial.
 - Existing lint, typecheck, unit tests, database contracts, build and desktop/mobile/tablet fixture journeys run in PR CI.
 
-Status: code prepared; PR checks pending when this evidence file was created. Database migration not applied by this task. Code not published by this task. Real authenticated production comparison and physical-device verification remain pending.
+Status: code prepared. The initial implementation passed [CI 52443265477](https://github.com/vivercan/aria27/actions/runs/52443265477), including the family database contract and desktop/mobile/tablet journeys. The expanded acceptance-runner and explicit backup coverage checks are submitted for a new CI run. Database migration not applied by this task. Code not published by this task. Real authenticated production comparison and physical-device verification remain pending.
 
 ## Exact continuation after CI and review
 

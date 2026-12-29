@@ -92,10 +92,36 @@ await db.exec('reset role');
 const security=(await db.query("select c.relname,c.relrowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname in ('legal_document_families','legal_document_family_sources')")).rows;
 assert.ok(security.every(row=>row.relrowsecurity));
 assert.ok((await db.query("select reloptions from pg_class where relname='legal_document_catalog'")).rows[0].reloptions.includes('security_invoker=true'));
+// Execute the existing backup inventory with the real family tables. No backup/cron
+// production code changes are required: its legal_* catalog discovery includes both.
+await db.exec("create table storage.objects(id uuid,bucket_id text,name text,version text,updated_at timestamptz,metadata jsonb,is_delete_marker boolean,archived_at timestamptz); create table aurora_documents(id uuid,storage_path text,content_sha256 text);");
+await db.exec("insert into storage.objects select gen_random_uuid(),'legal-raw',regexp_replace(storage_path,'^legal-raw/',''),'isolated-fixture',now(),'{}',false,null from legal_documents");
+for(const name of ['20261228044141_aurora_operational_health.sql','20261228050056_aurora_backup_catalog_paths.sql','20261228052023_aurora_backup_leases.sql','20261228052531_aurora_backup_verified_fields.sql']) {
+ await db.exec(await readFile(new URL('../../supabase/migrations/'+name,import.meta.url),'utf8'));
+}
+await db.exec("grant usage on schema storage to service_role; grant select on storage.objects,aurora_workspaces,aurora_accounts,aurora_documents to service_role");
+const beforeBackup=await snapshot();
+await db.exec('set role service_role');
+const backupRun=(await db.query('select aurora_backup_begin($1,$2) result',[randomUUID(),'isolated-family-backup-contract'])).rows[0].result;
+assert.equal(backupRun.claimed,true);
+const backupItems=(await db.query('select kind,item_key,payload from aurora_backup_items where run_id=$1',[backupRun.id])).rows;
+for(const [table,rows] of [['legal_document_families',1],['legal_document_family_sources',2]]) {
+ const copied=backupItems.filter(item=>item.kind==='table'&&item.payload.table===table).flatMap(item=>item.payload.rows);
+ assert.equal(copied.length,rows,table+' rows are covered by the existing inventory');
+ assert.ok(copied.every(row=>row.family_key===family.slice(7)));
+ const schema=backupItems.find(item=>item.kind==='schema').payload.tables.find(item=>item.table===table);
+ assert.ok(schema&&schema.columns.some(column=>column.name==='family_key'));
+ assert.ok(schema.constraints.some(constraint=>constraint.type==='p'));
+}
+const copiedSources=backupItems.find(item=>item.kind==='table'&&item.payload.table==='legal_document_family_sources').payload.rows;
+assert.deepEqual(copiedSources.map(row=>row.anchor_content_hash).sort(),anchors.map(row=>row.hash).sort());
+assert.equal((await db.query('select coverage_errors from aurora_backup_runs where id=$1',[backupRun.id])).rows[0].coverage_errors,0);
+await db.exec('reset role');
+assert.deepEqual(await snapshot(),beforeBackup);
 await db.close();
 // Empty development DBs are supported; no guessed association is inserted.
 const empty=await createLegalTestDb();
 await empty.exec(migration);
 assert.equal(Number((await empty.query('select count(*) n from legal_document_families')).rows[0].n),0);
 await empty.close();
-console.log(JSON.stringify({status:'passed',environment:'isolated PostgreSQL; identity metadata fixtures and synthetic records only',production_mutations:0,checks:['guarded real-family seed without hardcoded IDs','incomplete/mismatched evidence rollback','same family across URLs','same-title different-instrument rejection','future URL versions inherit family','exact-URL fallback','shared catalog/count/list key','archive text/hash/URL/storage/review preserved','anon/authenticated denial','service-role read-only registry','RLS and invoker view','empty dev archive']}));
+console.log(JSON.stringify({status:'passed',environment:'isolated PostgreSQL; identity metadata fixtures and synthetic records only',production_mutations:0,checks:['guarded real-family seed without hardcoded IDs','incomplete/mismatched evidence rollback','same family across URLs','same-title different-instrument rejection','future URL versions inherit family','exact-URL fallback','shared catalog/count/list key','archive text/hash/URL/storage/review preserved','anon/authenticated denial','service-role read-only registry','RLS and invoker view','existing backup includes family rows and schema under service role','empty dev archive']}));
