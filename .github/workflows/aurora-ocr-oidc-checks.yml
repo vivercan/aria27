@@ -1,0 +1,20 @@
+name: Aurora OCR OIDC checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/aurora-ocr-oidc-checks.yml'
+permissions:
+  contents: read
+jobs:
+  dependency-metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Resolve maintained JOSE 6 package metadata without scripts
+        run: |
+          npm install jose@6 --package-lock-only --ignore-scripts --no-audit --no-fund
+          node -e 'const j=require("./package-lock.json"); console.log(JSON.stringify({dependency:require("./package.json").dependencies.jose,entry:j.packages["node_modules/jose"]}));'
