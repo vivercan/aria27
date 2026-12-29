@@ -1,0 +1,18 @@
+{
+  "scope": "real_browser_generated_zip",
+  "documents": [
+    {
+      "id": "6d16f1d2-3e1d-547e-ac7c-6cf640ab1912",
+      "sha256": "933f532647a3c2a96c75f80b4294c19dbe25f8fd8d0c5dd12647e2f67c9e0d15"
+    },
+    {
+      "id": "ba8dfdfe-e0d2-5bf7-af9d-3d4adca47305",
+      "sha256": "ea47311dc84616313e8e75b868a5bf82ef0fe4d79b3a3fd2803d3700dc6e010d"
+    }
+  ],
+  "zip_bytes": 472578,
+  "original_bytes": 469893,
+  "index_verified": true,
+  "original_hashes_verified": true,
+  "physical_device": false
+}

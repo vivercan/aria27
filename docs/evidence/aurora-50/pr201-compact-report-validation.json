@@ -30,5 +30,7 @@
     "exact_ready": true
   },
   "real_acceptance_run": 52461795018,
-  "real_acceptance_completed": false
+  "real_acceptance_completed": true,
+  "production_acceptance_completed": true,
+  "production_acceptance_scope": "RUN5 completed:18 real UI journeys passed,0 failed,9 deliberate fault-injection omissions covered in CI fixture. All temporary access retired."
 }

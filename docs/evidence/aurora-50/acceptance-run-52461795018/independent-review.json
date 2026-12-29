@@ -1,0 +1,56 @@
+{
+  "reviewer": "review_release_isolation",
+  "accepted_items": [
+    22,
+    24,
+    25,
+    40,
+    49
+  ],
+  "run_id": 52461795018,
+  "job_id": 162292212007,
+  "review_basis": "Complete job logs, compact case matrix, canonical attachments in all three viewports, CI201 fixture evidence; root SQL retirement supplied separately.",
+  "findings": {
+    "22": "RUN5: manual real de ELSSA encontrado en la segunda página del catálogo (72 filas inspeccionadas de 203), cero artículos indexados, página 2 abierta y texto contrastado con API en los tres tamaños.",
+    "24": "RUN5: enlaces directos de artículo y documento abren con sesión en los tres tamaños; navegador anónimo exige acceso. API de artículo autenticada 200 y anónima 401.",
+    "25": "RUN5: ZIP descargado desde navegador en los tres tamaños, 472,578 bytes; contiene dos originales (469,893 bytes), INDICE.json y LEEME.txt. IDs, procedencia y estado de revisión coinciden; SHA-256 recalculados de ambos originales coinciden.",
+    "40": "RUN5: vista previa visible y descarga de un formato real de una página, con mismos datos de generación y cantidad/tamaño de páginas en los tres tamaños. Navegación a página 2 probada en fixture de dos páginas por CI201. No se afirma multipágina publicada, identidad binaria ni comparación semántica del PDF.",
+    "49": "RUN5: 18 recorridos reales aprobados (seis por tamaño), cero fallos, flaky o errores globales. Nueve escenarios de fallos inducidos se omitieron deliberadamente en producción y aprobaron en CI201. Informe fresco evaluado íntegramente; compacto conserva todos los resultados. Doce sesiones rechazadas tras cierre; cuatro cuentas y dos empresas desactivadas sin borrar originales."
+  },
+  "full_report": {
+    "file": "ui-summary.json",
+    "sha256": "22bb758fca70990f13742ae0b00b274039d0db10855230a0aa7c3114c598cc68",
+    "bytes": 116211
+  },
+  "full_report_hash_independently_recalculated": false,
+  "full_report_console_serialized_bytes": 97273,
+  "ci_fixture_run": 52460178120,
+  "ci_fixture_job": 162286911803,
+  "retirement": {
+    "run_id": 52461795018,
+    "accounts": 4,
+    "sessions": 12,
+    "retired_at": "2026-12-29T06:25:34.837151+00:00",
+    "workspaces": 2,
+    "active_accounts": 0,
+    "records_deleted": false,
+    "active_workspaces": 0,
+    "originals_deleted": false,
+    "unrevoked_sessions": 0,
+    "passwords_remaining": 0
+  },
+  "limits": {
+    "physical_device": false,
+    "password_login_tested_in_run5": false,
+    "advanced_ocr_new_original": false,
+    "format_production_pages": 1,
+    "format_multipage_fixture": true,
+    "newer_tables_first_backup_pending": [
+      "legal_document_families",
+      "legal_document_family_sources",
+      "legal_ocr_attempts",
+      "legal_ocr_requests"
+    ],
+    "legal_professional_review": false
+  }
+}

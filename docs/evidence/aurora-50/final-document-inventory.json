@@ -1,0 +1,118 @@
+{
+  "imports": {
+    "total": 6,
+    "manual": 2,
+    "latest_at": "2026-12-28T09:43:34.621228+00:00",
+    "scheduled": 4,
+    "all_still_unreviewed": true
+  },
+  "quality": {
+    "pages": 7816,
+    "ocr_pages": 1386,
+    "empty_pages": 4,
+    "flagged_pages": 155,
+    "flagged_documents": 41,
+    "flagged_ocr_pages": 85,
+    "diagnosed_documents": 203,
+    "flagged_ocr_documents": 27,
+    "sources_pending_quality": 22,
+    "sources_pending_extraction": 0,
+    "unknown_ocr_provenance_pages": 584
+  },
+  "documents": 203,
+  "originals": {
+    "ocr_marked": 30,
+    "without_text": 0,
+    "without_pages": 0,
+    "without_quality": 0,
+    "missing_storage_objects": 0
+  },
+  "selection": {
+    "retry": 2,
+    "blocked": 8,
+    "due_now": 0,
+    "enabled": 58,
+    "overdue_36h": 0,
+    "ever_checked": 58,
+    "index_sources": 2,
+    "document_sources": 56,
+    "pending_advanced_ocr": 0,
+    "eligible_before_due_filter": 50
+  },
+  "duplicates": {
+    "hash_groups": 0,
+    "url_hash_groups": 0
+  },
+  "latest_refresh": {
+    "id": "97c5add8-33a8-4dcf-a99c-d8e69b93d04e",
+    "status": "success",
+    "summary": {
+      "retry": 0,
+      "blocked": 0,
+      "runtime": "vercel-digital",
+      "imported": 0,
+      "processed": 0,
+      "unchanged": 0,
+      "discovered": 0,
+      "index_checked": 0,
+      "quality_analyzed": 0,
+      "remaining_in_batch": 0,
+      "advanced_ocr_scheduled": false
+    },
+    "trigger": "schedule",
+    "started_at": "2026-12-29T06:03:31.455139+00:00",
+    "finished_at": "2026-12-29T06:03:31.803698+00:00"
+  },
+  "observed_at_utc": "2026-12-29T06:22:09.498455+00:00",
+  "latest_discovery": {
+    "run_id": "85da3bba-8fa9-497f-ba73-749135fe4795",
+    "sources": [
+      {
+        "id": "1fdc7699-50b0-57d4-824e-c83e86d8513a",
+        "status": "blocked",
+        "error_code": "document_identity_mismatch",
+        "origin_url": "https://elssa.imss.gob.mx/",
+        "source_url": "https://elssa.imss.gob.mx/files/Tr%C3%ADptico%20para%20Lactancia%20UNICEF.pdf",
+        "discovered_at": "2026-12-29T05:03:33.004666+00:00"
+      },
+      {
+        "id": "25c54738-9a71-5ec7-b8b4-b04018bdc513",
+        "status": "blocked",
+        "error_code": "document_identity_mismatch",
+        "origin_url": "https://elssa.imss.gob.mx/",
+        "source_url": "https://elssa.imss.gob.mx/files/Lactancia%20pap%C3%A1s%20UNICEF.pdf",
+        "discovered_at": "2026-12-29T05:03:33.004666+00:00"
+      },
+      {
+        "id": "3c9dfabe-2526-570f-9ad0-5dffe1be3965",
+        "status": "blocked",
+        "error_code": "document_identity_mismatch",
+        "origin_url": "https://elssa.imss.gob.mx/",
+        "source_url": "https://elssa.imss.gob.mx/files/Salas%20de%20lactancia%20UNICEF.pdf",
+        "discovered_at": "2026-12-29T05:03:33.004666+00:00"
+      },
+      {
+        "id": "cc0160ab-01ea-58d4-8b36-ffee9060fd97",
+        "status": "blocked",
+        "error_code": "document_identity_mismatch",
+        "origin_url": "https://elssa.imss.gob.mx/",
+        "source_url": "https://elssa.imss.gob.mx/files/2.Actividades%20de%20empuje%20o%20arrastre%20manual%20de%20cargas.pdf",
+        "discovered_at": "2026-12-29T05:03:33.004666+00:00"
+      }
+    ],
+    "checked_at": "2026-12-29T05:03:33.062979+00:00",
+    "source_url": "https://elssa.imss.gob.mx/",
+    "reported_discovered": 4
+  },
+  "registered_sources": 239,
+  "scope": "Read-only database/storage metadata inventory. This snapshot does not re-download original bytes; real acceptance separately verifies selected originals. Enabled includes blocked sources; registered sources is not automatic coverage. Four newly discovered sources were blocked and did not increase archived documents.",
+  "seed_inventory_review": {
+    "manifest_commit": "5b02d5c3583dc21bb72248cdda66d5f76a983b8a",
+    "seeds": 45,
+    "document_seeds": 43,
+    "index_seeds": 2,
+    "discovered_extra": 13,
+    "extras_with_index_provenance": 13,
+    "scope": "Independent reviewer matched manifest URLs against selected source rows."
+  }
+}

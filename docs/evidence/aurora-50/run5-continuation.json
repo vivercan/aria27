@@ -22,12 +22,12 @@
     "settings_rows_seeded": 0,
     "password_login_enabled": false
   },
-  "status": "running",
-  "access_retirement_required": true,
+  "status": "completed_passed_with_explicit_coverage_limits",
+  "access_retirement_required": false,
   "accounts": 4,
   "sessions": 12,
   "workspaces": 2,
-  "next": "Read fresh full/compact reports and individual UI evidence. Retire all temporary sessions, accounts and workspaces; verify zero active access. Do not provision this run again.",
+  "next": "Verificar en el siguiente corte diario la primera copia real de legal_document_families, legal_document_family_sources, legal_ocr_attempts y legal_ocr_requests. Cuando exista un nuevo original elegible, comprobar su extracción OCR avanzada sin alterar la cola para fabricar evidencia. Mantener revisión de calidad y fuentes bloqueadas dentro de Aurora; prueba física requiere dispositivo real. Ningún trabajo de agente permanece ejecutándose tras el cierre.",
   "retirement_scope": {
     "account_ids": [
       "505fb1bd-fdc9-4cb6-854c-d5038e0b02ef",
@@ -41,5 +41,41 @@
     ],
     "username_prefix": "qa50_gh52461795018a1_",
     "workspace_name_prefix": "QA AURORA 50 gh52461795018a1 "
-  }
+  },
+  "access_retirement": {
+    "run_id": 52461795018,
+    "accounts": 4,
+    "sessions": 12,
+    "retired_at": "2026-12-29T06:25:34.837151+00:00",
+    "workspaces": 2,
+    "active_accounts": 0,
+    "records_deleted": false,
+    "active_workspaces": 0,
+    "originals_deleted": false,
+    "unrevoked_sessions": 0,
+    "passwords_remaining": 0
+  },
+  "api_rh": {
+    "pass": 33,
+    "fail": 0,
+    "blocked": 0
+  },
+  "api_legal": {
+    "pass": 24,
+    "fail": 0,
+    "blocked": 1
+  },
+  "ui": {
+    "passed": 18,
+    "failed": 0,
+    "skipped": 9,
+    "full_report": {
+      "file": "ui-summary.json",
+      "sha256": "22bb758fca70990f13742ae0b00b274039d0db10855230a0aa7c3114c598cc68",
+      "bytes": 116211
+    },
+    "artifact_id": 18120871235
+  },
+  "acceptance_review_completed": true,
+  "accepted_improvements": 50
 }

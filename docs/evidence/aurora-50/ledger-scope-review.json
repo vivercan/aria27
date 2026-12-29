@@ -1,0 +1,16 @@
+{
+  "result": "45 accepted scopes coherent; textual corrections only",
+  "reviewer": "review_release_isolation",
+  "corrected_items": [
+    1,
+    8,
+    9,
+    28,
+    30,
+    45,
+    46
+  ],
+  "physical_device_verified": false,
+  "advanced_ocr_new_original_processed": false,
+  "latest_backup_restored": false
+}

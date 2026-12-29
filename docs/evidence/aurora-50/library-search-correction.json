@@ -1599,5 +1599,22 @@
     "alias": "aurora.jjcrm27.com"
   },
   "production_acceptance_run": 52456946883,
-  "production_acceptance_completed": false
+  "production_acceptance_completed": true,
+  "production_search_verified": {
+    "run_id": 52456946883,
+    "viewports": [
+      "desktop",
+      "mobile-simulated",
+      "tablet-simulated"
+    ],
+    "search_response_status": 200,
+    "matching_snippet_highlight": true,
+    "article_text_highlight": true,
+    "article_links_verified": true,
+    "anonymous_access_blocked": true,
+    "evidence": "RUN4 article-links-verified checkpoints follow all relevant assertions. Later manual discovery failed; full library journey remained incomplete."
+  },
+  "production_acceptance_scope": "RUN5 completed:18 real UI journeys passed,0 failed,9 deliberate fault-injection omissions covered in CI fixture. All temporary access retired.",
+  "real_acceptance_completed": true,
+  "real_acceptance_run": 52461795018
 }

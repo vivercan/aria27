@@ -1,0 +1,7 @@
+{
+  "mode": "qa",
+  "tag": "AURORA QA E2E 2-1798525353392-9f946",
+  "candidate_id": "9acc5f06-6e26-4555-9f58-24e919eb9760",
+  "appointment_id": "a9fad015-a8fa-4c54-b1a7-a824526922da",
+  "cleanup": "archive candidate; cancel appointment; no DELETE; workspace/account retirement belongs to operator"
+}
