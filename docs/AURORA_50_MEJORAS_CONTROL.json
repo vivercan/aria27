@@ -63,26 +63,27 @@
       "title": "Descargar, extraer y archivar automáticamente esas nuevas versiones en Aurora.",
       "acceptance": "El original se conserva privado, SHA-256 coincide y texto o diagnóstico de OCR quedan registrados.",
       "initial": "197 originales conservados mediante cargas previas.",
-      "change": "Archivo privado por SHA256, extracción digital, versiones inmutables, diagnóstico OCR y procedencia; primera ejecución añadió dos documentos.",
+      "change": "Revisión programada de fuentes, descarga automática privada, conservación por SHA-256, extracción digital y diagnóstico, versiones inmutables, procedencia y revisión pendiente. OCR avanzado tiene programación diaria autenticada.",
       "tests": [
-        "Cuatro originales incorporados por cron, sin duplicados. OIDC real autenticado: una ejecución respetó lease ocupada y otra completó cola vacía; 0 originales elegibles para OCR. Programación diaria OCR en preparación; extracción real de un nuevo escaneado aún no comprobada.",
-        "Seis incorporaciones reales: dos iniciales y cuatro programadas. Original, texto y diagnóstico conservados; cero duplicados. OCR avanzado programado sigue pendiente.",
-        "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
+        "Producción: dos incorporaciones iniciales y cuatro programadas; RUN2 verificó nuevamente los cuatro originales programados mediante descarga y SHA-256.",
+        "Deduplicación y reintentos conservan originales/versiones; los nuevos documentos quedan no_revisado.",
+        "OCR GitHub OIDC: lease ocupada respetada, ejecución manual vacía y evento schedule52452708630 real correctos. No había originales elegibles.",
+        "Revisión independiente de alcance: el criterio original exige texto extraído o diagnóstico; la aceptación de la incorporación digital no depende de fabricar un documento pendiente para OCR."
       ],
-      "status": "en curso",
+      "status": "terminada",
       "evidence": {
         "code_prepared": true,
         "published": true,
-        "production_verified": false,
+        "production_verified": true,
         "physical_device_verified": false,
-        "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
+        "production_commit": "c4a10f7d25d5a56034b405a655970cd4be8b0e25",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "Seis incorporaciones reales: dos iniciales y cuatro programadas. Original, texto y diagnóstico conservados; cero duplicados. OCR avanzado programado sigue pendiente."
+        "scope": "Incorporación automática de PDF digitales comprobada: seis documentos oficiales nuevos (cuatro por cron), originales privados, extracción y procedencia conservadas, hashes rehacidos en RUN2 y sin duplicados. OCR avanzado programado comprobó autenticación, cola vacía y cierre; procesar un nuevo escaneado sigue siendo validación futura, no realizada.",
+        "real_run": "https://github.com/vivercan/aria27/actions/runs/52448192042",
+        "ocr_schedule": "https://github.com/vivercan/aria27/actions/runs/52452708630"
       },
-      "dependencies": [
-        "Probar OCR avanzado de un original oficial realmente pendiente; cola elegible actual vacía. Programación diaria en preparación, sin dependencia de secretos GitHub."
-      ],
-      "next_step": "Seis incorporaciones reales: dos iniciales y cuatro programadas. Original, texto y diagnóstico conservados; cero duplicados. OCR avanzado programado sigue pendiente."
+      "dependencies": [],
+      "next_step": "Seguimiento adicional: cuando aparezca un original oficial elegible, verificar procesamiento OCR avanzado y huella conservada. No consta aún esa prueba."
     },
     {
       "id": 4,
@@ -1245,7 +1246,10 @@
       "busy_lease_respected": true,
       "empty_queue_completed": true,
       "original_processed": false,
-      "github_run_id": 52448580221
+      "github_run_id": 52448580221,
+      "schedule_verified": true,
+      "schedule_run_id": 52452708630,
+      "schedule_database_run_id": "236a14bf-9555-4aaf-ab88-e08c7fcc79b2"
     },
     "current_backup_run": "bf9ad384-6512-4779-8fee-c404cb91d374",
     "run2": {
@@ -1318,5 +1322,5 @@
   },
   "continuation": "RUN3 GitHub52452457667/job162261634535 activo, appc4a10f7, temporalmente4cuentas12sesiones2empresas. Leer informes frescos, validación estricta y checkpointslibrary; corregir causa real si falla, retirar accesos al terminar. OCR primer schedule52452708630 en comprobación por agente; no dispatchmanual. Respaldo bf9…completo690/690; siguiente corte incluirá4tablasposteriores. Mantener35mejorasterminadas; restantes3,20,22,24,25,29,30,31,32,33,34,36,37,40,49 sujetos a evidencia pendiente.",
   "checkpoint_utc": "2026-12-29T04:58:20.136773+00:00",
-  "checkpoint_note": "RUN2 API approved; aggregate UI success rejected as stale listing after timeout. All temporary access retired. Runner fix and bounded library diagnostics in progress."
+  "checkpoint_note": "36 mejoras cumplen su criterio verificable. #3 se cierra por seis incorporaciones reales digitales, cuatro por cron, con hashes verificados; la extracción OCR avanzada de un original futuro se conserva explícitamente sin comprobar. RUN3 sigue en pruebas UI y sus accesos deben retirarse."
 }
