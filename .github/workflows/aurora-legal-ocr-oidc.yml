@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   ocr:
-    if: github.ref == 'refs/heads/main' && vars.AURORA_LEGAL_OCR_OIDC_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -25,6 +25,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install pinned verifier dependencies without lifecycle scripts
+        id: verifier
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Record only allowed verified GitHub identity claims
+        run: node scripts/legal-load/ocr-oidc-acceptance.mjs claims
+      - name: Confirm the public endpoint requires authentication
+        run: node scripts/legal-load/ocr-oidc-acceptance.mjs anonymous
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -38,10 +49,13 @@ jobs:
         env:
           OCR_LIMIT: ${{ inputs.limit }}
         run: python scripts/legal-load/ocr_oidc.py --apply --limit "$OCR_LIMIT" --max-seconds 2100
+      - name: Record sanitized worker JSON in durable logs
+        if: ${{ always() && steps.verifier.outcome == 'success' }}
+        run: node scripts/legal-load/ocr-oidc-acceptance.mjs report
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: aurora-ocr-oidc-${{ github.run_id }}
-          path: _local/legal-ocr-oidc/report.json
+          path: _local/legal-ocr-oidc/acceptance-*.json
           if-no-files-found: ignore
           retention-days: 14
