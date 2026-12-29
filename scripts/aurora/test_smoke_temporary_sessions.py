@@ -87,11 +87,12 @@ class TemporarySessionContracts(unittest.TestCase):
                     module.prepare_artifact(folder, reports)
                 lines = log.getvalue().splitlines()
                 emitted = [json.loads(line.removeprefix("AURORA_QA_REPORT ")) for line in lines if line.startswith("AURORA_QA_REPORT ")]
-                self.assertEqual(len(emitted), 2)
+                self.assertEqual(len(emitted), 3)
                 by_name = {item["file"]: item["report"] for item in emitted}
                 self.assertEqual(by_name["rh-production.json"]["summary"]["fail"], 1)
                 self.assertFalse(by_name["ui-summary.json"]["evidence_validation"]["passed"])
                 self.assertIn("ui_report_missing", by_name["ui-summary.json"]["evidence_validation"]["reasons"])
+                self.assertEqual(by_name["ui-summary-compact.json"]["evidence_validation"], by_name["ui-summary.json"]["evidence_validation"])
                 limited = [json.loads(line.removeprefix("AURORA_QA_REPORT_LIMIT ")) for line in lines if line.startswith("AURORA_QA_REPORT_LIMIT ")]
                 self.assertEqual(len(limited), 1)
                 self.assertEqual(limited[0]["file"], "oversized.json")
@@ -458,6 +459,135 @@ class FreshUiEvidenceContracts(unittest.TestCase):
             self.assertTrue(result["all_sessions_rejected"])
             self.assertTrue(result["account_retirement_required_by_operator"])
             self.assertTrue(all(c.calls == [("DELETE", "/api/aurora/auth"), ("GET", "/api/aurora/session")] for c in connections))
+
+
+class CompactUiSummaryContracts(unittest.TestCase):
+    def test_projection_matches_every_result_and_digest_covers_exact_utf8_bytes(self):
+        full = {"scope": "synthetic_ui", "execution": {"run_id": "gh123a1", "step_outcome": "failure"},
+                "stats": {"expected": 1, "unexpected": 1, "skipped": 1},
+                "evidence_validation": {"passed": False, "reasons": ["ui_step_not_successful"]},
+                "global_errors": 2, "attachments": [{"name": "ATTACHMENT_MUST_NOT_BE_PROJECTED", "large": "x" * 20000}],
+                "tests": [
+                    {"title": "Prueba número " + str(i), "project": project, "status": outcome,
+                     "results": [{"status": status, "duration_ms": i + 0.25, "started_at": "2026-12-29T00:00:00Z",
+                                  "worker_index": i, "errors": [{"message": "ERROR_DETAILS_MUST_NOT_BE_PROJECTED" * 100}] * i},
+                                 {"status": "skipped", "duration_ms": 0, "started_at": None, "worker_index": -1, "errors": []}]}
+                    for i, (project, outcome, status) in enumerate([
+                        ("desktop", "expected", "passed"), ("mobile-simulated", "unexpected", "timedOut"),
+                        ("tablet-simulated", "skipped", "skipped")])]}
+        full_bytes = (json.dumps(full, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        compact = module.compact_ui_summary(full_bytes)
+        self.assertEqual(json.loads(full_bytes), full)
+        for key in ("scope", "execution", "stats", "evidence_validation"):
+            self.assertEqual(compact[key], full[key])
+        self.assertEqual(compact["global_error_count"], 2)
+        self.assertEqual(compact["full_report"], {"file": "ui-summary.json", "sha256": hashlib.sha256(full_bytes).hexdigest(),
+                                                 "bytes": len(full_bytes)})
+        self.assertEqual(len(compact["tests"]), len(full["tests"]))
+        for expected, actual in zip(full["tests"], compact["tests"]):
+            for key in ("title", "project", "status"):
+                self.assertEqual(actual[key], expected[key])
+            self.assertEqual(len(actual["results"]), len(expected["results"]))
+            for original, result in zip(expected["results"], actual["results"]):
+                self.assertEqual(result, {**{key: original[key] for key in ("status", "duration_ms", "started_at", "worker_index")},
+                                          "errors_count": len(original["errors"])})
+        encoded = json.dumps(compact, ensure_ascii=False)
+        self.assertNotIn("ATTACHMENT_MUST_NOT_BE_PROJECTED", encoded)
+        self.assertNotIn("ERROR_DETAILS_MUST_NOT_BE_PROJECTED", encoded)
+        self.assertNotIn("attachments", compact)
+        # Formatting bytes matter too: a semantically identical file has its own digest.
+        changed = module.compact_ui_summary(full_bytes + b" ")
+        self.assertNotEqual(changed["full_report"]["sha256"], compact["full_report"]["sha256"])
+        self.assertEqual(changed["full_report"]["bytes"], len(full_bytes) + 1)
+
+    def test_large_full_summary_stays_intact_while_compact_reaches_logs_under_same_cap(self):
+        previous = Path.cwd()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); os.chdir(root)
+            try:
+                private = root / "private"; private.mkdir(); reports = root / "reports"
+                local = root / "_local"; local.mkdir()
+                document = {"stats": {"expected": 0, "unexpected": 27, "flaky": 0, "skipped": 0},
+                            "errors": [], "suites": [{"title": "Synthetic volume", "specs": [
+                    {"title": "Prueba número " + str(i), "tests": [
+                        {"projectName": sorted(module.UI_PROJECTS)[i % 3], "status": "unexpected",
+                         "results": [{"status": "failed", "duration": 10, "workerIndex": 0,
+                                      "errors": [{"message": "LONG_ERROR_DETAIL_" + "x" * 4000}]}]}]}
+                    for i in range(27)]}]}
+                (local / "playwright-results.json").write_text(json.dumps(document))
+                log = io.StringIO()
+                with contextlib.redirect_stdout(log):
+                    module.prepare_artifact(private, reports)
+                full_bytes = (reports / "ui-summary.json").read_bytes()
+                full = json.loads(full_bytes)
+                compact = json.loads((reports / "ui-summary-compact.json").read_bytes())
+                self.assertGreater(len(full_bytes), 64 * 1024)
+                self.assertEqual(full_bytes, (json.dumps(full, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+                self.assertEqual(len(full["tests"]), 27)
+                self.assertEqual(len(compact["tests"]), 27)
+                self.assertEqual(compact["full_report"]["sha256"], hashlib.sha256(full_bytes).hexdigest())
+                self.assertEqual(compact["full_report"]["bytes"], len(full_bytes))
+                self.assertTrue(all(test["results"][0]["errors_count"] == 1 for test in compact["tests"]))
+                emitted = [json.loads(line.removeprefix("AURORA_QA_REPORT ")) for line in log.getvalue().splitlines()
+                           if line.startswith("AURORA_QA_REPORT ")]
+                compact_payload = next(item for item in emitted if item["file"] == "ui-summary-compact.json")
+                self.assertEqual(compact_payload["report"], compact)
+                self.assertLess(len(json.dumps(compact_payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")), 64 * 1024)
+                limited = [json.loads(line.removeprefix("AURORA_QA_REPORT_LIMIT ")) for line in log.getvalue().splitlines()
+                           if line.startswith("AURORA_QA_REPORT_LIMIT ")]
+                full_limit = next(item for item in limited if item["file"] == "ui-summary.json")
+                self.assertEqual(full_limit["per_file_limit"], 64 * 1024)
+                self.assertTrue(full_limit["full_report_preserved_in_artifact"])
+                self.assertNotIn("LONG_ERROR_DETAIL_", log.getvalue())
+            finally:
+                os.chdir(previous)
+
+    def test_secret_present_only_in_full_summary_blocks_all_report_emission(self):
+        previous = Path.cwd()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); os.chdir(root)
+            try:
+                private = root / "private"; reports = root / "reports"
+                token = "d" * 64
+                module.write_private(private / "ui.json", {"base_url": module.ORIGIN, "auth_mode": "temporary_sessions",
+                                                          "users": {"admin": {"session_token": token}}})
+                local = root / "_local"; local.mkdir()
+                document = {"suites": [{"title": "UI", "specs": [{"title": "secret scan", "tests": [
+                    {"projectName": "desktop", "status": "unexpected",
+                     "results": [{"status": "failed", "duration": 1, "workerIndex": 0,
+                                  "errors": [{"message": "PRIVATE_ERROR_ONLY " + token}]}]}]}]}]}
+                (local / "playwright-results.json").write_text(json.dumps(document))
+                log = io.StringIO()
+                with contextlib.redirect_stdout(log), self.assertRaisesRegex(ValueError, "artifact_contains_session_token"):
+                    module.prepare_artifact(private, reports)
+                self.assertIn(token, (reports / "ui-summary.json").read_text())
+                self.assertNotIn(token, (reports / "ui-summary-compact.json").read_text())
+                compact = json.loads((reports / "ui-summary-compact.json").read_text())
+                self.assertEqual(compact["tests"][0]["results"][0]["errors_count"], 1)
+                self.assertNotIn("AURORA_QA_REPORT", log.getvalue())
+                self.assertNotIn(token, log.getvalue())
+                self.assertTrue((private / "ui.json").exists())
+            finally:
+                os.chdir(previous)
+
+    def test_assessment_reads_full_summary_and_never_falls_back_to_green_compact(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            reports = Path(temporary)
+            for name in ("rh-production.json", "legal-production.json"):
+                (reports / name).write_text(json.dumps({"summary": {"pass": 1, "fail": 0}}))
+            (reports / "session-cleanup.json").write_text(json.dumps({"all_sessions_rejected": True}))
+            full = {"scope": "FULL_REPORT", "stats": {"unexpected": 0}, "tests": []}
+            compact = {"scope": "COMPACT_REPORT", "stats": {"expected": 27, "unexpected": 0},
+                       "evidence_validation": {"passed": True}}
+            (reports / "ui-summary.json").write_text(json.dumps(full))
+            (reports / "ui-summary-compact.json").write_text(json.dumps(compact))
+            with patch.object(module, "validate_ui_evidence", wraps=module.validate_ui_evidence) as validate, contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(module.assess(reports), 1)
+                self.assertEqual(validate.call_args.args[0], full)
+            (reports / "ui-summary.json").unlink()
+            with patch.object(module, "validate_ui_evidence", wraps=module.validate_ui_evidence) as validate, contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(module.assess(reports), 1)
+                validate.assert_not_called()
 
 if __name__ == "__main__":
     unittest.main()

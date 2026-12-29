@@ -7,7 +7,7 @@
     "articles": 14533,
     "ocr_pending_meaning": "30 documentos con OCR aplicado y texto archivado, pendientes de revisión humana de calidad; no 30 archivos sin extraer."
   },
-  "as_of": "2026-12-29T04:58:20.136773+00:00",
+  "as_of": "2026-12-29T06:10:14.421661+00:00",
   "production_baseline_commit": "c4a10f7d25d5a56034b405a655970cd4be8b0e25",
   "items": [
     {
@@ -17,6 +17,7 @@
       "initial": "Incorporación manual; programación automática de originales sin comprobar.",
       "change": "Cron Vercel cada 20 minutos procesa fuentes vencidas a 24 h; worker persistente, pendiente de publicación y observación.",
       "tests": [
+        "Extractor avanzado: primera ejecución schedule 52452708630 verificada; identidad del workflow, rechazo anónimo 401, adquisición/liberación de lease y cierre sin documentos elegibles. No se procesó un nuevo escaneado.",
         "62 ejecuciones programadas registradas; frecuencia de 20 minutos para revisar fuentes vencidas a 24 horas. Máximo observado: 16.98 segundos por lote.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
@@ -28,11 +29,9 @@
         "physical_device_verified": false,
         "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "62 ejecuciones programadas registradas; frecuencia de 20 minutos para revisar fuentes vencidas a 24 horas. Máximo observado: 16.98 segundos por lote."
+        "scope": "Revisión de fuentes vencidas a 24 horas mediante lotes programados de Vercel. Se observaron 62 ejecuciones en un corte anterior; no se presenta esa cifra como total actual. El extractor avanzado adicional tiene horario 53 4 * * * y su primera ejecución programada real fue 52452708630, autenticada por OIDC, sin secretos GitHub persistentes; encontró cero originales elegibles."
       },
-      "dependencies": [
-        "Programación existente Vercel en implementación; workflow Python requiere secretos GitHub."
-      ],
+      "dependencies": [],
       "next_step": "Mantener comprobaciones; no representa prueba en dispositivo físico."
     },
     {
@@ -1115,6 +1114,7 @@
       "initial": "Sin recorrido completo automatizado de todos los tamaños solicitados.",
       "change": "Recorridos automatizados en escritorio, celular y tableta simulados; capturas, detección de desbordamiento y fallos de aplicación. Primera ejecución detectó foco/etiquetas, corregidos para repetir CI.",
       "tests": [
+        "RUN4 52456946883: recorrido de 17 pantallas aprobado en los tres tamaños, con evidencia individual; todas las sesiones y cuentas de prueba fueron retiradas.",
         "RUN3: las17pantallas autenticadas se recorrieron correctamente en los tres tamaños simulados, sin errores de red ni desbordamiento horizontal.",
         "17 pantallas autenticadas verificadas en tres tamaños simulados con la app compilada y APIs sintéticas. No prueba de teléfono físico.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
@@ -1127,7 +1127,7 @@
         "physical_device_verified": false,
         "production_commit": "c4a10f7d25d5a56034b405a655970cd4be8b0e25",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "17 pantallas autenticadas verificadas en tres tamaños simulados con la app compilada y APIs sintéticas. No prueba de teléfono físico.",
+        "scope": "RUN4 verificó 17 pantallas autenticadas de producción en escritorio, celular simulado y tableta simulada con empresas y cuentas sintéticas. Las pruebas no equivalen a usar un teléfono físico.",
         "report": "docs/evidence/aurora-50/acceptance-run-52452457667/ui-summary.json"
       },
       "dependencies": [
@@ -1365,24 +1365,19 @@
       "active_workspaces": 0
     },
     "release_candidates": {
-      "main": "43ed15224c9d3c52426e9a64885eef4883e53a35",
-      "main_tree": "e97eb2eaf14323a7609f5f8c531b655f78494762",
-      "pr197": {
-        "sha": "43ed15224c9d3c52426e9a64885eef4883e53a35",
+      "pr200": {
         "merged": true,
-        "message": "Pull Request successfully merged"
+        "head": "458573a04a05651782a3e169a500fea517fe3d16",
+        "merge": "d4cbf8d168045ae2bc448b1232bb3cf10856cf63",
+        "ci": 52459523248
       },
-      "pr198": {
-        "sha": "334e575330c34f9878446c23f423f221ac447def",
+      "pr201": {
         "merged": true,
-        "message": "Pull Request successfully merged"
-      },
-      "pr199": {
-        "sha": "19a47a4a9f182a07812ad1a73bc22dce72906d80",
-        "merged": true,
-        "message": "Pull Request successfully merged"
-      },
-      "ci": 52455980923
+        "head": "c8c0578e993a035934437559aed7be226b78f0c5",
+        "merge": "5b02d5c3583dc21bb72248cdda66d5f76a983b8a",
+        "ci": 52460178120,
+        "preview_retry_ready": true
+      }
     },
     "run4": {
       "run_id": 52456946883,
@@ -1458,9 +1453,54 @@
         "passwords_remaining": 0
       }
     },
-    "scheduled_refresh_runs_previous_observation": 62
+    "scheduled_refresh_runs_previous_observation": 62,
+    "run5": {
+      "run_id": 52461795018,
+      "job_id": 162292212007,
+      "production_commit": "5b02d5c3583dc21bb72248cdda66d5f76a983b8a",
+      "execution_commit": "ba47578dc56348cde2faa76fc334c6c6e1f96287",
+      "production_deployment": "dpl_dLD9Wm6GNVVPnpXMHk71fymo8Fqi",
+      "exact_production_ready": true,
+      "trigger_retirement": {
+        "commit": "2cba17232038c27cd176f1eb56fe5ab11636fb4f",
+        "tree": "f2d5da654e1c5a5f753cf9ea048f3e0b6e9dcd2e",
+        "run_id": 52461795018,
+        "push_trigger_retired": true
+      },
+      "provisioning": {
+        "run_id": "gh52461795018a1",
+        "accounts": 4,
+        "sessions": 12,
+        "expires_at": "2026-12-29T06:39:11.533865+00:00",
+        "workspaces": 2,
+        "provisioned_at": "2026-12-29T06:10:14.421661+00:00",
+        "raw_tokens_received": 0,
+        "settings_rows_seeded": 0,
+        "password_login_enabled": false
+      },
+      "status": "running",
+      "access_retirement_required": true,
+      "accounts": 4,
+      "sessions": 12,
+      "workspaces": 2,
+      "next": "Read fresh full/compact reports and individual UI evidence. Retire all temporary sessions, accounts and workspaces; verify zero active access. Do not provision this run again.",
+      "retirement_scope": {
+        "account_ids": [
+          "505fb1bd-fdc9-4cb6-854c-d5038e0b02ef",
+          "e793f862-f322-4390-850e-d491a8bd8ddb",
+          "93e3296d-1d60-4bc1-a2fa-c7d1d9f557ae",
+          "e65716b7-14f4-4732-947b-79fc5ac2eda6"
+        ],
+        "workspace_ids": [
+          "13dce578-19bd-49db-beae-9c7dc95eba50",
+          "2748fc4c-23a4-4c7c-8ecf-cca775b443a3"
+        ],
+        "username_prefix": "qa50_gh52461795018a1_",
+        "workspace_name_prefix": "QA AURORA 50 gh52461795018a1 "
+      }
+    }
   },
-  "continuation": "Revisar CI de PR200 (458573a...) y del resumen compacto del runner. Integrar tras aprobar; app no cambia respecto de43ed152. Repetir aceptación real con nueva identidad después de comprobar versión publicada. No reutilizar RUN4. Cerrar manual, enlaces de documento, ZIP, formato y suite sólo con sus comprobaciones efectivas.",
-  "checkpoint_utc": "2026-12-29T05:45:37.888756+00:00",
-  "checkpoint_note": "45 mejoras aceptadas. Quedan 22, 24, 25, 40 y 49: la búsqueda y el seguimiento ya pasaron; el recorrido de biblioteca falló al buscar el manual sólo en la primera página del catálogo. PR200 corrige el discovery; se añade un resumen compacto de evidencia. RUN4 tiene todos los accesos retirados."
+  "continuation": "Read fresh full/compact reports and individual UI evidence. Retire all temporary sessions, accounts and workspaces; verify zero active access. Do not provision this run again.",
+  "checkpoint_utc": "2026-12-29T06:10:14.421661+00:00",
+  "checkpoint_note": "RUN5 activo; 45 mejoras aceptadas, cinco pendientes de comprobar. Todas las rondas anteriores retiradas."
 }

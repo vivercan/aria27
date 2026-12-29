@@ -3,6 +3,7 @@ import {writeFile} from "node:fs/promises";
 import {PDFDocument} from "pdf-lib";
 import {unzipSync,strFromU8} from "fflate";
 import {test,expect,type Request} from "@playwright/test";
+import {discoverCatalogItem,type LegalCatalogPage} from "./aurora-catalog-discovery";
 import {api,archiveOwnCandidate,cancelOwnAgenda,evidence,execution,login,navigate,noApplicationAlerts,noHorizontalOverflow,prepare,sections,syntheticRun,type Row} from "./aurora-ui-helpers";
 
 const headings:Record<string,RegExp>={candidates:/^Candidatos$/,sourcing:/Buscar perfiles profesionales externos/,operations:/^Agenda y seguimiento$/,vacancies:/^Vacantes$/,evaluations:/^Evaluaciones$/,people:/^Personas$/,time_entries:/^Jornadas$/,cases:/^Casos$/,biometrics:/Tu presencia cuenta/,documents:/Todo, en su expediente/,templates:/Dale forma al acuerdo/,library:/Encuentra el fundamento/,updates:/Que RH no se quede ayer/,calculator:/Cada hora, explicada/,chat:/Una buena pregunta/,settings:/Tu empresa/};
@@ -95,7 +96,7 @@ test.describe("Aurora authenticated UI",()=>{
   };
   try{
    await checkpoint("library-before-login");await login(page);await run.settle();await checkpoint("library-before-catalog");
-   const catalog=await api<{items:Row[]}>(page,"/api/aurora/legal?mode=documents");expect(catalog.status).toBe(200);
+   const catalog=await api<LegalCatalogPage<Row>>(page,"/api/aurora/legal?mode=documents");expect(catalog.status).toBe(200);
    const target=catalog.body.items.find(item=>item.media_type==="application/pdf");expect(target,"QA needs at least one archived PDF").toBeTruthy();documentId=String(target!.id);
    await checkpoint("library-before-archive");await navigate(page,"library");await page.getByRole("button",{name:"Archivo, NOM y autoridades",exact:true}).click();await run.settle();
 
@@ -122,7 +123,15 @@ test.describe("Aurora authenticated UI",()=>{
      await checkpoint("article-links-verified");
     });
     await test.step("Biblioteca real: manual sin artículos y página dos",async()=>{
-     const manual=catalog.body.items.find(item=>/Manual de usuario/i.test(String(item.title)));expect(manual,"QA needs an archived manual").toBeTruthy();manualId=String(manual!.id);
+     await checkpoint("manual-before-discovery");
+     const discovery=await discoverCatalogItem(catalog.body,item=>item.media_type==="application/pdf"&&/Manual de usuario/i.test(String(item.title)),async offset=>{
+      await checkpoint("manual-catalog-offset-"+offset);
+      const result=await api<LegalCatalogPage<Row>>(page,"/api/aurora/legal?mode=documents&offset="+offset);
+      expect(result.status,"Read the next authenticated catalog page").toBe(200);return result.body;
+     });
+     const manual=discovery.item;
+     await testInfo.attach("manual-catalog-discovery.json",{body:Buffer.from(JSON.stringify({pages:discovery.pages,inspected:discovery.inspected,last_offset:discovery.last_offset,total:discovery.total,document_id:manual?.id||null,first_page_only:false,physical_device:false},null,2)),contentType:"application/json"});
+     expect(manual,"QA needs an archived PDF manual in the bounded, paginated catalog").toBeTruthy();manualId=String(manual!.id);
      await checkpoint("manual-before-deep-link");
      const manualResponse=page.waitForResponse(response=>{const url=new URL(response.url());return url.pathname==="/api/aurora/legal"&&url.searchParams.get("mode")==="document"&&url.searchParams.get("id")===manualId;},{timeout:30000});
      await page.goto(run.config.url+"?legal=document&id="+manualId);const manualResult=await manualResponse;expect(manualResult.status()).toBe(200);

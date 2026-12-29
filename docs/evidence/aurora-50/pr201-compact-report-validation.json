@@ -1,0 +1,34 @@
+{
+  "head": "c8c0578e993a035934437559aed7be226b78f0c5",
+  "tree": "f2d5da654e1c5a5f753cf9ea048f3e0b6e9dcd2e",
+  "ci_run": 52460178120,
+  "ci_passed": {
+    "vitest": 990,
+    "python": 57,
+    "faceid": 11,
+    "ui_fixture": 24,
+    "ui_deliberate_skips": 3
+  },
+  "review": {
+    "head": "c8c0578e993a035934437559aed7be226b78f0c5",
+    "tree": "f2d5da654e1c5a5f753cf9ea048f3e0b6e9dcd2e",
+    "result": "no_blocker",
+    "scope": "Compact projection preserves execution, validation, test/result statuses and error counts, plus exact full-report SHA-256/bytes. Full report remains unchanged; assess continues to read only full evidence. Existing64KiB cap and secret scan preserved. Tests include secret present only in full report and rejection of a falsely green compact report. Includes reviewed PR200 unchanged."
+  },
+  "first_preview": {
+    "deployment": "dpl_4ieLnqUNzh6irurjUDzvBGsA6S76",
+    "state": "ERROR",
+    "cause": "Next font/Turbopack failed resolving Plus Jakarta Sans; no runtime code change in this PR."
+  },
+  "same_head_retry": {
+    "deployment": "dpl_39TMxV4pNFjLBfAcWDDEUNuTuUrQ",
+    "state": "READY"
+  },
+  "production": {
+    "commit": "5b02d5c3583dc21bb72248cdda66d5f76a983b8a",
+    "deployment": "dpl_dLD9Wm6GNVVPnpXMHk71fymo8Fqi",
+    "exact_ready": true
+  },
+  "real_acceptance_run": 52461795018,
+  "real_acceptance_completed": false
+}
