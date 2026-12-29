@@ -1,7 +1,5 @@
-name: Aurora official originals and OCR
+name: Aurora legacy refresh (manual recovery only)
 on:
-  schedule:
-    - cron: '17 12 * * *'
   workflow_dispatch:
 permissions:
   contents: read

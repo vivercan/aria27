@@ -7,8 +7,8 @@
     "articles": 14533,
     "ocr_pending_meaning": "30 documentos con OCR aplicado y texto archivado, pendientes de revisión humana de calidad; no 30 archivos sin extraer."
   },
-  "as_of": "2026-12-29T04:26:47.698433+00:00",
-  "production_baseline_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
+  "as_of": "2026-12-29 04:40:31.319516+00",
+  "production_baseline_commit": "6d46175eaa0798aca8b6e88da65c8198a3a56807",
   "items": [
     {
       "id": 1,
@@ -184,22 +184,23 @@
       "initial": "Versiones conservadas por huella; sin agrupación visible.",
       "change": "Agrupación por URL de fuente y lista de huellas/fechas; no implica reforma.",
       "tests": [
+        "RUN2 52448192042: API documental aprobada; Hidalgo pasó en escritorio, celular simulado y tableta simulada. Comparación literal no acredita reforma jurídica.",
         "Dos originales reales de Hidalgo agrupados en producción con procedencia y huellas conservadas. Migración aplicada; aceptación API/UI RUN2 en curso.",
         "Familias por fuente disponibles. No hay todavía un par real de versiones conservadas de una misma URL.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
-      "status": "en curso",
+      "status": "terminada",
       "evidence": {
         "code_prepared": true,
         "published": true,
-        "production_verified": false,
+        "production_verified": true,
         "physical_device_verified": false,
         "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "Familias por fuente disponibles. No hay todavía un par real de versiones conservadas de una misma URL."
+        "scope": "RUN2 real legal API verified original hashes/metadata and literal comparison; all three Hidalgo browser journeys passed in console logs before the separate library timeout. Screenshots not recovered from interrupted aggregate reporter."
       },
       "dependencies": [],
-      "next_step": "Familias por fuente disponibles. No hay todavía un par real de versiones conservadas de una misma URL."
+      "next_step": "Mantener regresión y conservar fuentes; no prueba física ni revisión jurídica."
     },
     {
       "id": 9,
@@ -208,22 +209,23 @@
       "initial": "Sin comparación visible de versiones.",
       "change": "Comparación literal paginada por fragmentos de versiones de una misma fuente.",
       "tests": [
+        "RUN2 52448192042: API documental aprobada; Hidalgo pasó en escritorio, celular simulado y tableta simulada. Comparación literal no acredita reforma jurídica.",
         "Comparador literal publicado para el par real de Hidalgo entre URLs distintas. RUN2 comprobará fragmentos y navegación; no certifica una reforma ni vigencia jurídica.",
         "Comparación aislada aprobada y rechazos de versiones no comparables comprobados en producción. Falta un par real de la misma fuente.",
         "CI PR183: 915 pruebas Vitest, contratos SQL/restauración y 15 recorridos UI sintéticos aprobados."
       ],
-      "status": "en curso",
+      "status": "terminada",
       "evidence": {
         "code_prepared": true,
         "published": true,
-        "production_verified": false,
+        "production_verified": true,
         "physical_device_verified": false,
         "production_commit": "30162ff90b457994adb8ddd438005bdaf5ab495b",
         "ci": "https://github.com/vivercan/aria27/actions/runs/52236690337",
-        "scope": "Comparación aislada aprobada y rechazos de versiones no comparables comprobados en producción. Falta un par real de la misma fuente."
+        "scope": "RUN2 real legal API verified original hashes/metadata and literal comparison; all three Hidalgo browser journeys passed in console logs before the separate library timeout. Screenshots not recovered from interrupted aggregate reporter."
       },
       "dependencies": [],
-      "next_step": "Comparación aislada aprobada y rechazos de versiones no comparables comprobados en producción. Falta un par real de la misma fuente."
+      "next_step": "Mantener regresión y conservar fuentes; no prueba física ni revisión jurídica."
     },
     {
       "id": 10,
@@ -1223,9 +1225,18 @@
       "original_processed": false,
       "github_run_id": 52448580221
     },
-    "current_backup_run": "bf9ad384-6512-4779-8fee-c404cb91d374"
+    "current_backup_run": "bf9ad384-6512-4779-8fee-c404cb91d374",
+    "run2": {
+      "run_id": 52448192042,
+      "rh_pass": 33,
+      "legal_pass": 24,
+      "legal_blocked": 1,
+      "aggregate_ui_accepted": false,
+      "active_temporary_accounts": 0,
+      "unrevoked_sessions": 0
+    }
   },
-  "continuation": "Terminar RUN2 GitHub52448192042 contra producción30162ff; leer informes y adjuntos sanitizados, retirar4cuentas/12sesiones/2empresas, corregir fallos reales. Cerrar evidencia del respaldo bf9ad384…; revisar PRs independientes de pruebas y programación OCR; actualizar50estados con alcance explícito. No repetir migraciones por diferencia de timestamp.",
-  "checkpoint_utc": "2026-12-29T04:26:47.698433+00:00",
-  "checkpoint_note": "RUN2 de aceptación real activo; estados no se cierran por compilación ni por pasos parciales."
+  "continuation": "PR195 fusionada6d46175: verificar despliegue y primer evento schedule OCR diario04:53UTC, sin original elegible. Revisar PR194 de cobertura/diagnóstico biblioteca y nuevo PR del runner (no aceptar --list viejo ni todos omitidos). Ejecutar RUN3 con nuevas cuentas y marcador de inicio; retirar accesos. Verificar cierre de backupbf9… y publicar evidencia individual50.",
+  "checkpoint_utc": "2026-12-29 04:40:31.319516+00",
+  "checkpoint_note": "RUN2 API approved; aggregate UI success rejected as stale listing after timeout. All temporary access retired. Runner fix and bounded library diagnostics in progress."
 }
