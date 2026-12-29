@@ -5,6 +5,11 @@ import { diagnosePages, legalIdentity, officialUrl } from "./legal-refresh";
 import type { OcrIdentity } from "./legal-ocr-identity";
 
 export const OCR_BODY_LIMIT = 3_750_000;
+export class OcrCommandError extends Error {
+  constructor(readonly status: 400 | 409 | 503) {
+    super(status === 400 ? "worker_invalid_request" : status === 409 ? "worker_command_rejected" : "worker_temporarily_unavailable");
+  }
+}
 const common = { request_id: z.uuid() };
 const target = { source_id: z.uuid(), content_hash: z.string().regex(/^[a-f0-9]{64}$/) };
 export const ocrCommand = z.discriminatedUnion("command", [
@@ -37,7 +42,8 @@ export function validOcrSource(source: QueuedSource): boolean {
 
 /** Only legal-queue commands exist. No client table, bucket, path or RPC names. */
 export async function executeOcrCommand(db: SupabaseClient, identity: OcrIdentity, rawBody: string) {
-  const command = ocrCommand.parse(JSON.parse(rawBody));
+  let command: z.infer<typeof ocrCommand>;
+  try { command = ocrCommand.parse(JSON.parse(rawBody)); } catch { throw new OcrCommandError(400); }
   const data: Row = {};
   if (command.command === "finish") data.failed = command.failed ?? false;
   if (command.command === "complete" || command.command === "fail") {
@@ -46,14 +52,14 @@ export async function executeOcrCommand(db: SupabaseClient, identity: OcrIdentit
     else {
       const { data: source, error } = await db.from("legal_refresh_sources").select("id,source_url,title,enabled,kind,status,error_code,last_original_hash,last_original_storage_path,config")
         .eq("id", command.source_id).maybeSingle();
-      if (error) throw new Error("worker_storage_unavailable");
+      if (error) throw new OcrCommandError(503);
       // An exact successful retry is handled in the transactional RPC even when
       // the source is no longer pending. Never import from caller-supplied URLs.
       if (source && validOcrSource(source as QueuedSource) && source.last_original_hash === command.content_hash) {
         const literalPages = command.full_text.split("\n\f\n");
         if (literalPages.length !== command.pages_ocr.length || command.ocr !== command.pages_ocr.some(Boolean) ||
             !command.full_text.trim() || !source.config.required_text.every((term: string) => norm(command.full_text).includes(norm(term)))) {
-          throw new Error("invalid_extraction");
+          throw new OcrCommandError(409);
         }
         const diagnosed = diagnosePages({ full_text: command.full_text, ocr: command.ocr,
           published_date: null, effective_date: null, last_amendment: null });
@@ -74,13 +80,20 @@ export async function executeOcrCommand(db: SupabaseClient, identity: OcrIdentit
     p_request_id: command.request_id, p_jti: identity.jti, p_body_hash: hash(rawBody),
     p_command: command.command, p_trigger: identity.trigger, p_data: data,
   });
-  if (error) throw new Error("worker_command_rejected");
+  if (error) {
+    const code = String(error.code || "");
+    // Business validation/replay/lease and constraint conflicts are permanent.
+    // Network, pool, timeout and unavailable-server errors remain retryable.
+    if (code === "P0001" || code.startsWith("23")) throw new OcrCommandError(409);
+    if (code.startsWith("22")) throw new OcrCommandError(400);
+    throw new OcrCommandError(503);
+  }
   if (command.command !== "next" || !result?.source) return result;
   const source = result.source as QueuedSource;
-  if (!validOcrSource(source)) throw new Error("worker_source_not_allowed");
+  if (!validOcrSource(source)) throw new OcrCommandError(409);
   const path = source.last_original_storage_path.slice("legal-raw/".length);
   const signed = await db.storage.from("legal-raw").createSignedUrl(path, 300);
-  if (signed.error || !signed.data?.signedUrl) throw new Error("worker_storage_unavailable");
+  if (signed.error || !signed.data?.signedUrl) throw new OcrCommandError(503);
   return { run_id: result.run_id, source: { id: source.id, title: source.title,
     source_url: source.source_url, content_hash: source.last_original_hash,
     download_url: signed.data.signedUrl, required_text: source.config.required_text } };

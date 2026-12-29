@@ -26,6 +26,8 @@ La biblioteca JOSE verifica RS256 y los claims registrados antes de autorizar. S
 
 Cada comando obtiene un token nuevo. La base consume su jti, ligado al run de GitHub, UUID de solicitud y SHA-256 de los bytes exactos del cuerpo. Un reintento de transporte conserva esos tres valores y devuelve el resultado previamente confirmado. Usar el token con otra solicitud se rechaza. Si un token expira después de una respuesta incierta, los checkpoints por fuente/ejecución y la deduplicación por huella siguen impidiendo un segundo documento. No se guardan JWT ni credenciales.
 
+Los errores públicos distinguen solicitud inválida (400), conflicto de lease/replay/validación (409) y servicio temporalmente no disponible (503). Los errores de red, base o firma de URL no se convierten en conflictos. Una firma fallida después de confirmar next permite repetir exactamente UUID/jti/cuerpo y recuperar la misma fuente, sin otro avance. Un cierre interrumpido sin eventos queda fallido; no aparece como éxito por estar vacío.
+
 El RPC usa SECURITY INVOKER, search_path fijo y acceso exclusivo de service_role. Ambas tablas aditivas tienen RLS y ningún permiso para anon/authenticated. No hay SQL dinámico. La cuenta privilegiada ya existente permanece en Vercel. El endpoint es un límite de aplicación deliberadamente pequeño, no un proxy de PostgREST.
 
 La lease del coordinador existente dura 30 minutos, se renueva por comando y se comprueba dentro de la misma transacción que importa. El OCR por documento está limitado a 20 minutos más límites de descarga y de herramientas por página. El workflow termina a los 45 minutos. Una interrupción no cambia el PDF y una lease vencida no permite confirmar resultados.

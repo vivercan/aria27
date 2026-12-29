@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyOcrIdentity } from "@/lib/aurora/legal-ocr-identity";
 import { createLegalRefreshClient } from "@/lib/aurora/legal-refresh-client";
-import { executeOcrCommand, OCR_BODY_LIMIT } from "@/lib/aurora/legal-ocr-worker";
+import { executeOcrCommand, OCR_BODY_LIMIT, OcrCommandError } from "@/lib/aurora/legal-ocr-worker";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -39,8 +39,9 @@ export async function POST(request: NextRequest) {
   try {
     const db = createLegalRefreshClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
     return response(await executeOcrCommand(db, identity, body));
-  } catch {
-    // Never echo JWTs, signed URLs, raw database errors or source contents.
-    return response({ error: "worker_command_rejected" }, 409);
+  } catch (error) {
+    // Typed errors contain fixed public codes; never echo raw upstream errors.
+    if (error instanceof OcrCommandError) return response({ error: error.message }, error.status);
+    return response({ error: "worker_temporarily_unavailable" }, 503);
   }
 }

@@ -57,7 +57,11 @@ try {
   const reuse = make('next'); reuse[3] = beginning[3];
   await assert.rejects(send(reuse), /already consumed/);
   assert.equal(await count('legal_ocr_requests'),1);
-  assert.equal((await call('next')).source.id,ids[0]);
+  const nextCommand = make('next');
+  const assigned = await send(nextCommand);
+  assert.equal(assigned.source.id,ids[0]);
+  assert.deepEqual(await send(nextCommand),assigned);
+  assert.equal(await count('legal_ocr_requests'),2);
 
   const bad = extraction(0); bad.pages[0].text = 'altered';
   await assert.rejects(call('complete',bad), /reconstruct/);

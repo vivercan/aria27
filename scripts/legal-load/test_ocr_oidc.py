@@ -60,6 +60,12 @@ class OcrWorkerTests(unittest.TestCase):
             Worker(lambda: 'synthetic', session).command('begin')
         self.assertEqual(len(session.calls), 3)
 
+    def test_real_conflict_is_not_retried(self):
+        session = Session([Response(409)])
+        with self.assertRaisesRegex(WorkerError, 'worker_request_rejected'):
+            Worker(lambda: 'synthetic', session).command('next')
+        self.assertEqual(len(session.calls), 1)
+
     def test_download_checks_exact_storage_origin_path_and_hash(self):
         data = b'%PDF-synthetic-original'
         item = source(data)
