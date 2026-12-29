@@ -18,6 +18,7 @@ export async function installAuroraFixture(page:Page,baseUrl:string,options:Auro
  let authenticated=false;
  const unexpected:string[]=[],favorites=new Set<string>(),drafts=new Map<string,Row>();
  const faults={candidateSaveResponsesDropped:0,draftClearsRejected:0,draftClearResponsesDropped:0};
+ const originalBytes=new Map<string,Buffer>();
  const document={id:fixtureIds.document,title:"Manual sintético de Recursos Humanos",jurisdiction:"MX",institution:"Institución sintética",document_type:"manual",family_count:1,source_url:"https://example.gob.mx/synthetic.pdf",fetched_at:now(),published_date:"2026-01-01",content_hash:hash,last_amendment:null,effective_date:null,review_status:"no_revisado",notes:"SYNTHETIC FIXTURE. No es un documento jurídico ni un registro de producción.",media_type:"application/pdf",ocr:false};
  const tables:Record<string,Row[]>={
   vacancies:[{id:fixtureIds.vacancy,title:"Vacante sintética QA",department:"Pruebas",location:"Entorno simulado",description:"Fixture",requirements:"Fixture",status:"abierta",document_checklist:["CV"],created_at:now(),updated_at:now()}],
@@ -101,9 +102,21 @@ export async function installAuroraFixture(page:Page,baseUrl:string,options:Auro
    const match=(!url.searchParams.get("institution")||url.searchParams.get("institution")===document.institution)&&(!url.searchParams.get("document_type")||url.searchParams.get("document_type")==="manual")&&(!url.searchParams.get("jurisdiction")||url.searchParams.get("jurisdiction")==="MX");
    return reply(route,{items:match?[document]:[],total:match?1:0,next:null});
   }
+  // Local byte readback for a URL issued by the authenticated document endpoint.
+  // It uses the uploaded multipart bytes; this is not a Supabase ACL/storage mock.
+  if(path.startsWith("fixture-originals/")&&method==="GET"){
+   const id=path.slice("fixture-originals/".length),row=tables.documents.find(item=>item.id===id),bytes=originalBytes.get(id);
+   if(!row||!bytes)return reply(route,{error:"Fixture: original no encontrado"},404);
+   return route.fulfill({status:200,contentType:String(row.mime_type),headers:{"Cache-Control":"private, no-store","X-Aurora-E2E":"fixture-local-only"},body:bytes});
+  }
+  if(path==="documents"&&method==="GET"&&url.searchParams.has("id")){
+   const id=url.searchParams.get("id")!,row=tables.documents.find(item=>item.id===id);
+   if(!row)return reply(route,{error:"No encontrado"},404);
+   return reply(route,url.searchParams.get("metadata")==="1"?{item:row}:{url:new URL("/api/aurora/fixture-originals/"+id,base).href});
+  }
   if(path==="documents"&&method==="POST"){
    // Browser FormData is intentionally kept intact. This local fixture covers
-   // synthetic TXT CVs only; it does not emulate private storage or server ACLs.
+   // synthetic TXT CVs and readback only; it does not emulate server ACLs.
    const raw=req.postDataBuffer(),contentType=req.headers()["content-type"]||"";
    if(!raw||!contentType.startsWith("multipart/form-data;"))return reply(route,{error:"Fixture: se requiere multipart"},400);
    const form=await new Response(new Uint8Array(raw).buffer,{headers:{"content-type":contentType}}).formData().catch(()=>null);
@@ -112,9 +125,11 @@ export async function installAuroraFixture(page:Page,baseUrl:string,options:Auro
    if(!tables.candidates.some(item=>item.id===candidateId))return reply(route,{error:"Fixture: candidato no encontrado"},404);
    const bytes=Buffer.from(await file.arrayBuffer()),sha=createHash("sha256").update(bytes).digest("hex");
    const id=req.headers()["x-aurora-request-id"]||randomUUID(),previous=tables.documents.find(item=>item.id===id),category=String(form?.get("category")||"documento");
-   if(previous)return reply(route,previous.content_sha256===sha&&previous.candidate_id===candidateId&&previous.category===category?{item:previous}:{error:"Fixture: referencia distinta"},previous.content_sha256===sha&&previous.candidate_id===candidateId&&previous.category===category?200:409);
+   if(previous)return reply(route,previous.content_sha256===sha&&previous.candidate_id===candidateId&&previous.category===category?{item:{id:previous.id,name:previous.name,created_at:previous.created_at}}:{error:"Fixture: referencia distinta"},previous.content_sha256===sha&&previous.candidate_id===candidateId&&previous.category===category?200:409);
    const row={id,name:file.name,mime_type:file.type,size_bytes:bytes.length,content_sha256:sha,category,candidate_id:candidateId,person_id:null,evaluation_id:null,expires_on:null,supersedes_id:null,workspace_id:fixtureIds.workspace,created_by:fixtureCredentials.username,created_at:now(),updated_at:now()};
-   tables.documents.unshift(row);return reply(route,{item:row},201);
+   originalBytes.set(id,bytes);tables.documents.unshift(row);
+   // Match the production receipt: persisted metadata is available only by GET.
+   return reply(route,{item:{id:row.id,name:row.name,created_at:row.created_at}},201);
   }
   const [resource,id]=path.split("/");if(["candidates","vacancies","evaluations","people","cases","time_entries","documents"].includes(resource)){
    if(method==="GET"){

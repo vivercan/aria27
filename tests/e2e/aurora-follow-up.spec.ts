@@ -44,8 +44,41 @@ test.describe("Aurora functional follow-up evidence", () => {
         const response = await fetch("/api/aurora/documents", { method: "POST", credentials: "same-origin", cache: "no-store", headers: { "X-Aurora-Request-Id": originalId }, body });
         return { status: response.status, body: await response.json() };
       }, { candidateId, original, originalId, fileName });
+      // Upload returns a receipt. Verify persisted fields through the authenticated
+      // metadata endpoint, then read back the original rather than trusting the receipt.
       expect(upload.status).toBe(201); documentId = String(upload.body.item.id);
-      expect(upload.body.item).toMatchObject({ id: originalId, candidate_id: candidateId, category: "CV", content_sha256: createHash("sha256").update(original).digest("hex") });
+      expect(documentId).toBe(originalId);
+      const expectedOriginalHash = createHash("sha256").update(original).digest("hex");
+      const metadata = await api<{ item: Row }>(page, "/api/aurora/documents?id=" + documentId + "&metadata=1");
+      expect(metadata.status).toBe(200);
+      expect(metadata.body.item).toMatchObject({
+        id: originalId, candidate_id: candidateId, person_id: null, evaluation_id: null,
+        name: fileName, category: "CV", mime_type: "text/plain", size_bytes: Buffer.byteLength(original),
+        content_sha256: expectedOriginalHash,
+      });
+      const download = await api<{ url: string }>(page, "/api/aurora/documents?id=" + documentId);
+      expect(download.status).toBe(200); expect(typeof download.body.url).toBe("string");
+      const readback = await page.evaluate(async url => {
+        try {
+          const response = await fetch(url, { credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(30000) });
+          return { status: response.status, bytes: response.ok ? Array.from(new Uint8Array(await response.arrayBuffer())) : [] };
+        } catch {
+          // Do not include the temporary signed URL in logs or evidence.
+          return { status: 0, bytes: [] };
+        }
+      }, download.body.url);
+      expect(readback.status, "Read the authorized synthetic original").toBe(200);
+      expect(readback.bytes.length).toBe(Buffer.byteLength(original));
+      const actualOriginalHash = createHash("sha256").update(Buffer.from(readback.bytes)).digest("hex");
+      expect(actualOriginalHash).toBe(expectedOriginalHash);
+      const originalVerification = {
+        metadata_status: metadata.status, download_status: readback.status, bytes: readback.bytes.length,
+        expected_sha256: expectedOriginalHash, actual_sha256: actualOriginalHash,
+      };
+      await testInfo.attach("follow-up-original.json", {
+        body: Buffer.from(JSON.stringify({ original_id: documentId, ...originalVerification }, null, 2)),
+        contentType: "application/json",
+      });
       const lookups = await api<{ accounts: Row[] }>(page, "/api/aurora/operations?mode=lookups");
       expect(lookups.status).toBe(200); expect(lookups.body.accounts.length).toBeGreaterThan(0);
       const assignee = lookups.body.accounts[0];
@@ -116,6 +149,7 @@ test.describe("Aurora functional follow-up evidence", () => {
       await testInfo.attach("functional-follow-up.json", { body: Buffer.from(JSON.stringify({
         mode: run.config.mode, viewport: testInfo.project.name, physical_device: false,
         vacancy_id: vacancyId, candidate_ids: candidates, original_id: documentId,
+        original_verification: originalVerification,
         vacancy_filter: ["all", "linked", "unassigned"], persisted_assignee: assignee.id,
         current_stage_days: observedDays, follow_up_on: overview.body.today,
         checklist: { CV: "presente", Autorización: "pendiente" }, attention_opens_own_detail: true,
