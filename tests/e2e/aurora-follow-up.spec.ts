@@ -60,7 +60,7 @@ test.describe("Aurora functional follow-up evidence", () => {
       const requirements = page.locator("section").filter({ has: page.getByRole("heading", { name: "Responsables y requisitos de vacantes", exact: true }) });
       await requirements.getByLabel("Vacante", { exact: true }).selectOption(vacancyId);
       await requirements.getByLabel("Responsable", { exact: true }).selectOption(String(assignee.id));
-      await requirements.getByLabel("Documentos requeridos · uno por línea", { exact: true }).fill("CV\nAutorización");
+      await requirements.getByLabel(/^Documentos requeridos · uno por línea/).fill("CV\nAutorización");
       const saved = page.waitForResponse(response => new URL(response.url()).pathname === "/api/aurora/operations" && response.request().method() === "POST" && response.request().postDataJSON().action === "vacancy");
       await requirements.getByRole("button", { name: "Guardar requisitos y responsable", exact: true }).click();
       expect((await saved).status()).toBe(200); await run.settle();
@@ -68,7 +68,7 @@ test.describe("Aurora functional follow-up evidence", () => {
       expect(persistedVacancy.status).toBe(200);
       expect(persistedVacancy.body.item).toMatchObject({ assigned_account_id: assignee.id, document_checklist: ["CV", "Autorización"] });
       await expect(requirements.getByLabel("Responsable", { exact: true })).toHaveValue(String(assignee.id));
-      await expect(requirements.getByLabel("Documentos requeridos · uno por línea", { exact: true })).toHaveValue("CV\nAutorización");
+      await expect(requirements.getByLabel(/^Documentos requeridos · uno por línea/)).toHaveValue("CV\nAutorización");
 
       await navigate(page, "candidates"); await run.settle();
       await page.getByRole("button", { name: "Ver tablero por etapa y vacante", exact: true }).click(); await run.settle();
