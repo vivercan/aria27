@@ -91,13 +91,51 @@ test('oversized or malformed worker reports fail before any content is emitted',
   await assert.rejects(workerReport(async () => 'x'.repeat(64001)));
   await assert.rejects(workerReport(async () => '{"secret":"NEVER_PRINT_SECRET"'));
 });
-test('acceptance workflow is manual/main only and uploads only sanitized artifacts', async () => {
+test('daily queue has one schedule, bounded fallback, main identity and sanitized artifacts', async () => {
   const workflow=await readFile(new URL('../../.github/workflows/aurora-legal-ocr-oidc.yml',import.meta.url),'utf8');
   assert.match(workflow,/workflow_dispatch:/);
   assert.match(workflow,/if: github\.ref == 'refs\/heads\/main'\s*\n/);
   assert.ok(!workflow.includes('vars.AURORA_LEGAL_OCR_OIDC_ENABLED'));
-  assert.ok(!/^\s+(schedule|push|pull_request):/m.test(workflow));
+  assert.ok(!/^\s+(push|pull_request):/m.test(workflow));
+  assert.match(workflow,/schedule:\s*\n\s*- cron: '17 12 \* \* \*'/);
+  assert.match(workflow,/OCR_LIMIT: \$\{\{ inputs\.limit \|\| '3' \}\}/);
+  assert.match(workflow,/default: '1'/);
+  const legacy=await readFile(new URL('../../.github/workflows/aurora-legal-refresh.yml',import.meta.url),'utf8');
+  assert.ok(!/^\s+schedule:/m.test(legacy));
+  assert.match(legacy,/workflow_dispatch:/);
   assert.match(workflow,/path: _local\/legal-ocr-oidc\/acceptance-\*\.json/);
   assert.ok(!workflow.includes('cat _local/legal-ocr-oidc/report.json'));
   assert.ok(!workflow.includes('secrets.SUPABASE'));
+});
+
+test('schedule observation preserves pending original acceptance', () => {
+  const report=sanitizeWorkerReport({ status:'finished',claim_attempts:2,
+    summary:{ trigger:'schedule',advanced_ocr_scheduled:true,processed:0,imported:0,worker_failed:false } });
+  assert.equal(report.summary.trigger,'schedule');
+  assert.equal(report.summary.advanced_ocr_scheduled,true);
+  assert.equal(report.claim_attempts,2);
+  assert.equal(report.queue_observation,'empty');
+  assert.equal(report.operational_acceptance,false);
+  assert.equal(report.ocr_original_verified,false);
+  for (const trigger of ['manual',undefined,'other']) {
+    const manual=sanitizeWorkerReport({ status:'finished',summary:{ trigger,advanced_ocr_scheduled:true,processed:0 } });
+    assert.equal(manual.summary.advanced_ocr_scheduled,false);
+  }
+});
+test('busy exhaustion does not count as inspecting an empty queue', () => {
+  const report=sanitizeWorkerReport({ status:'skipped',reason:'busy',claim_attempts:3,busy_retry_exhausted:true });
+  assert.equal(report.claim_attempts,3);
+  assert.equal(report.busy_retry_exhausted,true);
+  assert.equal(report.queue_observation,'not_confirmed');
+  assert.equal(report.operational_acceptance,false);
+});
+
+test('verified schedule identity keeps the exact main workflow trust', async () => {
+  const token=await signed({ event_name:'schedule' });
+  const report=await permittedClaims(token,verify);
+  assert.equal(report.status,'verified');
+  assert.equal(report.claims.event_name,'schedule');
+  assert.equal(report.claims.workflow_ref,OCR_WORKFLOW_REF);
+  assert.equal(report.ocr_original_verified,false);
+  assert.ok(!JSON.stringify(report).includes(token));
 });
