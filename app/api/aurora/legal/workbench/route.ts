@@ -18,10 +18,11 @@ export async function GET(req:NextRequest){
   return json({...(options.data||{}),favorites:(favorites.data||[]).map(x=>x.document_id),favorite_total:favorites.count,can_review:auth.role!=="viewer",principal_name:auth.name});
  }
  if(p.mode==="overview"){
-  let sourceQuery=db.from("legal_refresh_source_status").select("id,source_url,title,agency,jurisdiction,kind,enabled,last_checked_at,last_success_at,last_archived_at,last_original_archived_at,last_original_hash,last_hash,last_document_id,status,consecutive_failures,next_attempt_at,error_code,pending_extraction,overdue",{count:"exact"});
-  if(p.source_filter==="attention")sourceQuery=sourceQuery.or("status.in.(pending,retry,blocked),overdue.eq.true,pending_extraction.eq.true");
+  let sourceQuery=db.from("legal_refresh_source_status").select("id,source_url,title,agency,jurisdiction,kind,enabled,last_checked_at,last_success_at,last_archived_at,last_original_archived_at,last_original_hash,last_hash,last_document_id,status,consecutive_failures,next_attempt_at,error_code,pending_extraction,overdue,pending_quality",{count:"exact"});
+  if(p.source_filter==="attention")sourceQuery=sourceQuery.or("status.in.(pending,retry,blocked),overdue.eq.true,pending_extraction.eq.true,pending_quality.eq.true");
   if(p.source_filter==="overdue")sourceQuery=sourceQuery.eq("overdue",true);
   if(p.source_filter==="extraction")sourceQuery=sourceQuery.eq("pending_extraction",true);
+  if(p.source_filter==="quality")sourceQuery=sourceQuery.eq("pending_quality",true);
   if(p.source_filter==="retry")sourceQuery=sourceQuery.in("status",["retry","blocked"]);
   const [runs,sources,events,daily]=await Promise.all([
    db.from("legal_refresh_runs").select("id,trigger,status,started_at,finished_at,heartbeat_at,summary,error_code").order("started_at",{ascending:false}).limit(14),

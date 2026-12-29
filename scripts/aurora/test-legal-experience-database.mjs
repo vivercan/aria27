@@ -39,8 +39,19 @@ await db.query('insert into aurora_legal_reviews(workspace_id,document_id,assign
 assert.equal((await db.query('select review_status from legal_documents where id=$1',[first])).rows[0].review_status,'revisado_abogado');
 await db.query(`insert into legal_refresh_sources(id,source_url,title,kind,last_original_archived_at,last_original_hash,last_original_storage_path)
  values($1,$2,'Synthetic pending OCR','document',now(),$3,$4)`,[first,url,'d'.repeat(64),'legal-raw/originals/dd/'+ 'd'.repeat(64)+'.pdf']);
-const source=(await db.query('select pending_extraction,overdue,last_archived_at from legal_refresh_source_status where id=$1',[first])).rows[0];
-assert.equal(source.pending_extraction,true);assert.equal(source.overdue,true);assert.equal(source.last_archived_at,null);
+const source=(await db.query('select pending_extraction,pending_quality,overdue,last_archived_at from legal_refresh_source_status where id=$1',[first])).rows[0];
+assert.equal(source.pending_quality,false);assert.equal(source.pending_extraction,true);assert.equal(source.overdue,true);assert.equal(source.last_archived_at,null);
+// A diagnosed original with quality warnings already has text; it is not waiting for extraction.
+await db.query('update legal_refresh_sources set last_document_id=$1,last_hash=$2,last_original_hash=$2,last_original_storage_path=$3 where id=$1',[first,'a'.repeat(64),'legal-raw/originals/aa/'+ 'a'.repeat(64)+'.pdf']);
+await db.query('update legal_document_quality set flagged_pages=ARRAY[1] where id=$1',[first]);
+const sourceFlags=async()=>(await db.query('select pending_extraction,pending_quality from legal_refresh_source_status where id=$1',[first])).rows[0];
+assert.deepEqual(await sourceFlags(),{pending_extraction:false,pending_quality:true});
+await db.query('update legal_document_quality set flagged_pages=ARRAY[]::integer[] where id=$1',[first]);
+assert.deepEqual(await sourceFlags(),{pending_extraction:false,pending_quality:false});
+await db.query('update legal_refresh_sources set last_original_hash=$2 where id=$1',[first,'e'.repeat(64)]);
+assert.deepEqual(await sourceFlags(),{pending_extraction:true,pending_quality:false});
+await db.query('delete from legal_document_quality where id=$1',[first]);
+assert.deepEqual(await sourceFlags(),{pending_extraction:true,pending_quality:true});
 await db.query("insert into legal_refresh_runs(id,run_key,trigger) values($1,'synthetic-daily','manual')",[first]);
 await db.query("insert into legal_refresh_events(run_id,source_id,source_url,outcome,details) values($1,$1,$2,'retry',$3)",[first,url,{original_verified:true,error_code:'original_archived_ocr_pending'}]);
 const daily=(await db.query('select * from aurora_legal_daily_summary()')).rows[0];

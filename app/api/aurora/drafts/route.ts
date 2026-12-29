@@ -30,8 +30,14 @@ export async function POST(req: NextRequest) {
     if (!result.data) return json({ error: "El borrador cambió en otra ventana" }, 409);
     return json({ item: result.data });
   }
-  const result = await db.rpc("aurora_save_draft", { p_workspace: auth.workspace_id, p_principal: principal, p_key: key, p_resource: input.resource, p_record: input.record_id, p_version: input.record_version, p_request: input.request_id, p_values: input.payload, p_revision: input.revision });
-  if (result.error?.code === "40001") return json({ error: "El borrador cambió en otra ventana. Vuelve a abrirlo para elegir qué recuperar." }, 409);
-  if (result.error) return dbError(result.error);
-  return json({ item: result.data });
+  const deadline = AbortSignal.timeout(12_000);
+  try {
+    const result = await db.rpc("aurora_save_draft", { p_workspace: auth.workspace_id, p_principal: principal, p_key: key, p_resource: input.resource, p_record: input.record_id, p_version: input.record_version, p_request: input.request_id, p_values: input.payload, p_revision: input.revision }).abortSignal(deadline);
+    if (deadline.aborted) return json({ error: "No se pudo confirmar el borrador a tiempo. Vuelve a abrirlo para comprobar su estado." }, 503);
+    if (result.error?.code === "PT409" || result.error?.code === "40001") return json({ error: "El borrador cambió en otra ventana. Vuelve a abrirlo para elegir qué recuperar." }, 409);
+    if (result.error) return dbError(result.error);
+    return json({ item: result.data });
+  } catch {
+    return json({ error: "No se pudo confirmar el borrador. Vuelve a abrirlo para comprobar su estado." }, 503);
+  }
 }

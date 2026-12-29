@@ -4,7 +4,7 @@ export const workbenchQuery = z.object({
  mode:z.enum(["bootstrap","overview","coverage","versions","compare","pages","quality","reviews"]).default("bootstrap"),
  id:z.uuid().optional(),other:z.uuid().optional(),offset:z.coerce.number().int().min(0).max(100000).default(0),
  page:z.coerce.number().int().min(1).max(10000).optional(),block:z.coerce.number().int().min(0).max(10000).default(0),
- source_filter:z.enum(["all","attention","overdue","extraction","retry"]).default("all"),
+ source_filter:z.enum(["all","attention","overdue","extraction","quality","retry"]).default("all"),
 }).strict().superRefine((v,c)=>{
  if(["versions","compare","pages","quality"].includes(v.mode)&&!v.id)c.addIssue({code:"custom",message:"Falta el documento"});
  if(v.mode==="compare"&&(!v.other||v.other===v.id))c.addIssue({code:"custom",message:"Elige dos versiones distintas"});
