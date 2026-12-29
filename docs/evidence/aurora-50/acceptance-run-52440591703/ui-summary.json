@@ -1,0 +1,314 @@
+{
+  "scope": "real_production_QA_sessions_simulated_viewports_no_physical_device",
+  "password_login_tested": false,
+  "stats": {
+    "startTime": "2026-12-29T03:28:27.203Z",
+    "duration": 418059.55000000005,
+    "expected": 0,
+    "skipped": 9,
+    "unexpected": 12,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "desktop",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 18681,
+          "errors": [
+            {
+              "message": "Error: Unexpected API errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"500 /api/aurora/settings\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at aurora-ui-helpers.ts:51\n\n  49 |  testInfo.annotations.push({type:\"evidence-scope\",description:config.mode===\"fixture\"?\"LOCAL FIXTURE UI — intercepted synthetic APIs; not production E2E or physical hardware\":\"REAL QA WORKSPACE — qa50_* synthetic account; simulated viewport, not physical hardware\"});\n  50 |  const settle=async()=>{await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));await expect.poll(()=>pending.size,{timeout:30000,message:\"Aurora API requests should settle\"}).toBe(0);};\n> 51 |  return {config,fixture,settle,async verify(){await settle();await noApplicationAlerts(page);expect(fixture?.unexpected||[],\"Every fixture route must be explicit\").toEqual([]);expect(errors,\"Uncaught browser errors\").toEqual([]);expect(apiErrors,\"Unexpected API errors\").toEqual([]);}};\n     |                                                                                                                                                                                                                                                                                ^\n  52 | }\n  53 | export async function noApplicationAlerts(page:Page){\n  54 |  // Next uses this exact shadow-root node to announce route titles to screen readers.\n    at Object.verify (/home/runner/work/aria27/aria27/tests/e2e/aurora-ui-helpers.ts:51:272)\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-cv.spec.ts:114:7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "mobile-simulated",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 18165,
+          "errors": [
+            {
+              "message": "Error: Unexpected API errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"500 /api/aurora/settings\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at aurora-ui-helpers.ts:51\n\n  49 |  testInfo.annotations.push({type:\"evidence-scope\",description:config.mode===\"fixture\"?\"LOCAL FIXTURE UI — intercepted synthetic APIs; not production E2E or physical hardware\":\"REAL QA WORKSPACE — qa50_* synthetic account; simulated viewport, not physical hardware\"});\n  50 |  const settle=async()=>{await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));await expect.poll(()=>pending.size,{timeout:30000,message:\"Aurora API requests should settle\"}).toBe(0);};\n> 51 |  return {config,fixture,settle,async verify(){await settle();await noApplicationAlerts(page);expect(fixture?.unexpected||[],\"Every fixture route must be explicit\").toEqual([]);expect(errors,\"Uncaught browser errors\").toEqual([]);expect(apiErrors,\"Unexpected API errors\").toEqual([]);}};\n     |                                                                                                                                                                                                                                                                                ^\n  52 | }\n  53 | export async function noApplicationAlerts(page:Page){\n  54 |  // Next uses this exact shadow-root node to announce route titles to screen readers.\n    at Object.verify (/home/runner/work/aria27/aria27/tests/e2e/aurora-ui-helpers.ts:51:272)\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-cv.spec.ts:114:7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-cv.spec.ts / Aurora CV queue compara dos CV sintéticos, exige revisión, guarda uno y omite el otro",
+      "project": "tablet-simulated",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 18307,
+          "errors": [
+            {
+              "message": "Error: Unexpected API errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"500 /api/aurora/settings\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at aurora-ui-helpers.ts:51\n\n  49 |  testInfo.annotations.push({type:\"evidence-scope\",description:config.mode===\"fixture\"?\"LOCAL FIXTURE UI — intercepted synthetic APIs; not production E2E or physical hardware\":\"REAL QA WORKSPACE — qa50_* synthetic account; simulated viewport, not physical hardware\"});\n  50 |  const settle=async()=>{await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));await expect.poll(()=>pending.size,{timeout:30000,message:\"Aurora API requests should settle\"}).toBe(0);};\n> 51 |  return {config,fixture,settle,async verify(){await settle();await noApplicationAlerts(page);expect(fixture?.unexpected||[],\"Every fixture route must be explicit\").toEqual([]);expect(errors,\"Uncaught browser errors\").toEqual([]);expect(apiErrors,\"Unexpected API errors\").toEqual([]);}};\n     |                                                                                                                                                                                                                                                                                ^\n  52 | }\n  53 | export async function noApplicationAlerts(page:Page){\n  54 |  // Next uses this exact shadow-root node to announce route titles to screen readers.\n    at Object.verify (/home/runner/work/aria27/aria27/tests/e2e/aurora-ui-helpers.ts:51:272)\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-cv.spec.ts:114:7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only failed discard permits recovery, editing and another server save",
+      "project": "desktop",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 103,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only failed discard permits recovery, editing and another server save",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 88,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only failed discard permits recovery, editing and another server save",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 118,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only lost clear response is confirmed without restoring the discarded payload",
+      "project": "desktop",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 105,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only lost clear response is confirmed without restoring the discarded payload",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 78,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-draft-clear.spec.ts / Private draft discard interruption — local fixtures only lost clear response is confirmed without restoring the discarded payload",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 78,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "desktop",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 39429,
+          "errors": [
+            {
+              "message": "Error: Unexpected API errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"500 /api/aurora/settings\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at aurora-ui-helpers.ts:51\n\n  49 |  testInfo.annotations.push({type:\"evidence-scope\",description:config.mode===\"fixture\"?\"LOCAL FIXTURE UI — intercepted synthetic APIs; not production E2E or physical hardware\":\"REAL QA WORKSPACE — qa50_* synthetic account; simulated viewport, not physical hardware\"});\n  50 |  const settle=async()=>{await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));await expect.poll(()=>pending.size,{timeout:30000,message:\"Aurora API requests should settle\"}).toBe(0);};\n> 51 |  return {config,fixture,settle,async verify(){await settle();await noApplicationAlerts(page);expect(fixture?.unexpected||[],\"Every fixture route must be explicit\").toEqual([]);expect(errors,\"Uncaught browser errors\").toEqual([]);expect(apiErrors,\"Unexpected API errors\").toEqual([]);}};\n     |                                                                                                                                                                                                                                                                                ^\n  52 | }\n  53 | export async function noApplicationAlerts(page:Page){\n  54 |  // Next uses this exact shadow-root node to announce route titles to screen readers.\n    at Object.verify (/home/runner/work/aria27/aria27/tests/e2e/aurora-ui-helpers.ts:51:272)\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:22:446"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "mobile-simulated",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 37533,
+          "errors": [
+            {
+              "message": "Error: Unexpected API errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"500 /api/aurora/settings\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at aurora-ui-helpers.ts:51\n\n  49 |  testInfo.annotations.push({type:\"evidence-scope\",description:config.mode===\"fixture\"?\"LOCAL FIXTURE UI — intercepted synthetic APIs; not production E2E or physical hardware\":\"REAL QA WORKSPACE — qa50_* synthetic account; simulated viewport, not physical hardware\"});\n  50 |  const settle=async()=>{await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));await expect.poll(()=>pending.size,{timeout:30000,message:\"Aurora API requests should settle\"}).toBe(0);};\n> 51 |  return {config,fixture,settle,async verify(){await settle();await noApplicationAlerts(page);expect(fixture?.unexpected||[],\"Every fixture route must be explicit\").toEqual([]);expect(errors,\"Uncaught browser errors\").toEqual([]);expect(apiErrors,\"Unexpected API errors\").toEqual([]);}};\n     |                                                                                                                                                                                                                                                                                ^\n  52 | }\n  53 | export async function noApplicationAlerts(page:Page){\n  54 |  // Next uses this exact shadow-root node to announce route titles to screen readers.\n    at Object.verify (/home/runner/work/aria27/aria27/tests/e2e/aurora-ui-helpers.ts:51:272)\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:22:446"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI login y todas las secciones disponibles, sin errores ni desbordamiento",
+      "project": "tablet-simulated",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 37571,
+          "errors": [
+            {
+              "message": "Error: Unexpected API errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"500 /api/aurora/settings\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at aurora-ui-helpers.ts:51\n\n  49 |  testInfo.annotations.push({type:\"evidence-scope\",description:config.mode===\"fixture\"?\"LOCAL FIXTURE UI — intercepted synthetic APIs; not production E2E or physical hardware\":\"REAL QA WORKSPACE — qa50_* synthetic account; simulated viewport, not physical hardware\"});\n  50 |  const settle=async()=>{await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));await expect.poll(()=>pending.size,{timeout:30000,message:\"Aurora API requests should settle\"}).toBe(0);};\n> 51 |  return {config,fixture,settle,async verify(){await settle();await noApplicationAlerts(page);expect(fixture?.unexpected||[],\"Every fixture route must be explicit\").toEqual([]);expect(errors,\"Uncaught browser errors\").toEqual([]);expect(apiErrors,\"Unexpected API errors\").toEqual([]);}};\n     |                                                                                                                                                                                                                                                                                ^\n  52 | }\n  53 | export async function noApplicationAlerts(page:Page){\n  54 |  // Next uses this exact shadow-root node to announce route titles to screen readers.\n    at Object.verify (/home/runner/work/aria27/aria27/tests/e2e/aurora-ui-helpers.ts:51:272)\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:22:446"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "desktop",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 26858,
+          "errors": [
+            {
+              "message": "Error: Unexpected API errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"500 /api/aurora/settings\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at aurora-ui-helpers.ts:51\n\n  49 |  testInfo.annotations.push({type:\"evidence-scope\",description:config.mode===\"fixture\"?\"LOCAL FIXTURE UI — intercepted synthetic APIs; not production E2E or physical hardware\":\"REAL QA WORKSPACE — qa50_* synthetic account; simulated viewport, not physical hardware\"});\n  50 |  const settle=async()=>{await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));await expect.poll(()=>pending.size,{timeout:30000,message:\"Aurora API requests should settle\"}).toBe(0);};\n> 51 |  return {config,fixture,settle,async verify(){await settle();await noApplicationAlerts(page);expect(fixture?.unexpected||[],\"Every fixture route must be explicit\").toEqual([]);expect(errors,\"Uncaught browser errors\").toEqual([]);expect(apiErrors,\"Unexpected API errors\").toEqual([]);}};\n     |                                                                                                                                                                                                                                                                                ^\n  52 | }\n  53 | export async function noApplicationAlerts(page:Page){\n  54 |  // Next uses this exact shadow-root node to announce route titles to screen readers.\n    at Object.verify (/home/runner/work/aria27/aria27/tests/e2e/aurora-ui-helpers.ts:51:272)\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:57:371"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "mobile-simulated",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 26076,
+          "errors": [
+            {
+              "message": "Error: Unexpected API errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"500 /api/aurora/settings\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at aurora-ui-helpers.ts:51\n\n  49 |  testInfo.annotations.push({type:\"evidence-scope\",description:config.mode===\"fixture\"?\"LOCAL FIXTURE UI — intercepted synthetic APIs; not production E2E or physical hardware\":\"REAL QA WORKSPACE — qa50_* synthetic account; simulated viewport, not physical hardware\"});\n  50 |  const settle=async()=>{await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));await expect.poll(()=>pending.size,{timeout:30000,message:\"Aurora API requests should settle\"}).toBe(0);};\n> 51 |  return {config,fixture,settle,async verify(){await settle();await noApplicationAlerts(page);expect(fixture?.unexpected||[],\"Every fixture route must be explicit\").toEqual([]);expect(errors,\"Uncaught browser errors\").toEqual([]);expect(apiErrors,\"Unexpected API errors\").toEqual([]);}};\n     |                                                                                                                                                                                                                                                                                ^\n  52 | }\n  53 | export async function noApplicationAlerts(page:Page){\n  54 |  // Next uses this exact shadow-root node to announce route titles to screen readers.\n    at Object.verify (/home/runner/work/aria27/aria27/tests/e2e/aurora-ui-helpers.ts:51:272)\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:57:371"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI candidato sintético: teclado, foco, cambios sin guardar, edición, tablero y agenda",
+      "project": "tablet-simulated",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 26275,
+          "errors": [
+            {
+              "message": "Error: Unexpected API errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"500 /api/aurora/settings\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at aurora-ui-helpers.ts:51\n\n  49 |  testInfo.annotations.push({type:\"evidence-scope\",description:config.mode===\"fixture\"?\"LOCAL FIXTURE UI — intercepted synthetic APIs; not production E2E or physical hardware\":\"REAL QA WORKSPACE — qa50_* synthetic account; simulated viewport, not physical hardware\"});\n  50 |  const settle=async()=>{await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));await expect.poll(()=>pending.size,{timeout:30000,message:\"Aurora API requests should settle\"}).toBe(0);};\n> 51 |  return {config,fixture,settle,async verify(){await settle();await noApplicationAlerts(page);expect(fixture?.unexpected||[],\"Every fixture route must be explicit\").toEqual([]);expect(errors,\"Uncaught browser errors\").toEqual([]);expect(apiErrors,\"Unexpected API errors\").toEqual([]);}};\n     |                                                                                                                                                                                                                                                                                ^\n  52 | }\n  53 | export async function noApplicationAlerts(page:Page){\n  54 |  // Next uses this exact shadow-root node to announce route titles to screen readers.\n    at Object.verify (/home/runner/work/aria27/aria27/tests/e2e/aurora-ui-helpers.ts:51:272)\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:57:371"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "desktop",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 53593,
+          "errors": [
+            {
+              "message": "Error: Aurora should not contain application error alerts\n\nAurora should not contain application error alerts\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"id\": \"\",\u001b[39m\n\u001b[31m+     \"text\": \"No fue posible guardar o consultar. Intenta nuevamente.\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n\n   at aurora-ui-helpers.ts:59\n\n  57 |   const root=node.getRootNode();\n  58 |   return !(node.id===\"__next-route-announcer__\"&&root instanceof ShadowRoot&&root.host.localName===\"next-route-announcer\");\n> 59 |  }).map(node=>({id:node.id,text:(node.textContent||\"\").slice(0,400)}))),{message:\"Aurora should not contain application error alerts\"}).toEqual([]);\n     |                                                                                                                                         ^\n  60 | }\n  61 | export async function login(page:Page){\n  62 |  const config=execution();\n    at noApplicationAlerts (/home/runner/work/aria27/aria27/tests/e2e/aurora-ui-helpers.ts:59:137)\n    at Object.verify (/home/runner/work/aria27/aria27/tests/e2e/aurora-ui-helpers.ts:51:68)\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:105:416"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "mobile-simulated",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 53263,
+          "errors": [
+            {
+              "message": "Error: Aurora should not contain application error alerts\n\nAurora should not contain application error alerts\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"id\": \"\",\u001b[39m\n\u001b[31m+     \"text\": \"No fue posible guardar o consultar. Intenta nuevamente.\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n\n   at aurora-ui-helpers.ts:59\n\n  57 |   const root=node.getRootNode();\n  58 |   return !(node.id===\"__next-route-announcer__\"&&root instanceof ShadowRoot&&root.host.localName===\"next-route-announcer\");\n> 59 |  }).map(node=>({id:node.id,text:(node.textContent||\"\").slice(0,400)}))),{message:\"Aurora should not contain application error alerts\"}).toEqual([]);\n     |                                                                                                                                         ^\n  60 | }\n  61 | export async function login(page:Page){\n  62 |  const config=execution();\n    at noApplicationAlerts (/home/runner/work/aria27/aria27/tests/e2e/aurora-ui-helpers.ts:59:137)\n    at Object.verify (/home/runner/work/aria27/aria27/tests/e2e/aurora-ui-helpers.ts:51:68)\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:105:416"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI biblioteca: filtros, favoritos, enlace autenticado, visor y formato PDF",
+      "project": "tablet-simulated",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "duration_ms": 51219,
+          "errors": [
+            {
+              "message": "Error: Aurora should not contain application error alerts\n\nAurora should not contain application error alerts\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"id\": \"\",\u001b[39m\n\u001b[31m+     \"text\": \"No fue posible guardar o consultar. Intenta nuevamente.\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n\n   at aurora-ui-helpers.ts:59\n\n  57 |   const root=node.getRootNode();\n  58 |   return !(node.id===\"__next-route-announcer__\"&&root instanceof ShadowRoot&&root.host.localName===\"next-route-announcer\");\n> 59 |  }).map(node=>({id:node.id,text:(node.textContent||\"\").slice(0,400)}))),{message:\"Aurora should not contain application error alerts\"}).toEqual([]);\n     |                                                                                                                                         ^\n  60 | }\n  61 | export async function login(page:Page){\n  62 |  const config=execution();\n    at noApplicationAlerts (/home/runner/work/aria27/aria27/tests/e2e/aurora-ui-helpers.ts:59:137)\n    at Object.verify (/home/runner/work/aria27/aria27/tests/e2e/aurora-ui-helpers.ts:51:68)\n    at /home/runner/work/aria27/aria27/tests/e2e/aurora-ui.spec.ts:105:416"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI interrupción local: confirma el guardado sin crear otro candidato",
+      "project": "desktop",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 117,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI interrupción local: confirma el guardado sin crear otro candidato",
+      "project": "mobile-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 78,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "title": "aurora-ui.spec.ts / Aurora authenticated UI interrupción local: confirma el guardado sin crear otro candidato",
+      "project": "tablet-simulated",
+      "status": "skipped",
+      "results": [
+        {
+          "status": "skipped",
+          "duration_ms": 134,
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

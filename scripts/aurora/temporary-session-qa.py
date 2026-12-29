@@ -2,6 +2,7 @@
 """Temporary, operator-provisioned production QA sessions. Never provisions database access."""
 from __future__ import annotations
 import argparse
+import base64
 import hashlib
 import importlib.util
 import json
@@ -126,6 +127,54 @@ def close(folder, report):
     print(json.dumps({k: v for k, v in result.items() if k != "checks"}))
     return 0 if result["all_sessions_rejected"] else 1
 
+def collect_playwright_attachments(data, reports, output):
+    """Recover explicit JSON/PNG evidence from Playwright's body or owned output paths."""
+    files, index = [], []
+    total_bytes = 0
+    root = output.resolve()
+    def visit(suite, prefix=""):
+        nonlocal total_bytes
+        title = prefix + str(suite.get("title", ""))
+        for spec in suite.get("specs", []):
+            for test in spec.get("tests", []):
+                for result in test.get("results", []):
+                    for attachment in result.get("attachments", []):
+                        content_type = attachment.get("contentType")
+                        if content_type not in ("application/json", "image/png"):
+                            continue
+                        if attachment.get("body") is not None:
+                            content = base64.b64decode(attachment["body"], validate=True)
+                        elif attachment.get("path"):
+                            path = Path(attachment["path"])
+                            resolved = path.resolve()
+                            if not resolved.is_relative_to(root) or path.is_symlink() or not resolved.is_file():
+                                raise ValueError("unsafe_attachment_path")
+                            content = resolved.read_bytes()
+                        else:
+                            continue
+                        total_bytes += len(content)
+                        if len(content) > 16 * 1024 * 1024 or total_bytes > 64 * 1024 * 1024:
+                            raise ValueError("attachment_size_limit")
+                        if content_type == "application/json":
+                            json.loads(content.decode("utf-8"))
+                        elif not content.startswith(b"\x89PNG\r\n\x1a\n"):
+                            raise ValueError("invalid_png_attachment")
+                        suffix = ".json" if content_type == "application/json" else ".png"
+                        name = re.sub(r"[^a-zA-Z0-9_-]+", "_", str(attachment.get("name", "evidence")))[:100]
+                        target = reports / "ui-attachments" / ("attachment-%03d-%s%s" % (len(files) + 1, name, suffix))
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.write_bytes(content)
+                        files.append(target)
+                        index.append({"file": str(target.relative_to(reports)), "name": attachment.get("name"),
+                                      "test": title + " " + str(spec.get("title", "")), "project": test.get("projectName"),
+                                      "result": result.get("status"), "content_type": content_type,
+                                      "bytes": len(content), "sha256": hashlib.sha256(content).hexdigest()})
+        for child in suite.get("suites", []):
+            visit(child, title + " / ")
+    for suite in data.get("suites", []):
+        visit(suite)
+    return files, index
+
 def prepare_artifact(folder, reports):
     tokens = []
     for phase in PHASES:
@@ -134,8 +183,11 @@ def prepare_artifact(folder, reports):
             tokens.extend(u["session_token"].encode() for u in read_private(path)["users"].values())
     # Only selected JSON results and PNG images are exported; never HTML traces, cookies or originals.
     playwright = Path("_local/playwright-results.json")
+    output = Path("_local/playwright-output")
+    attachments = []
     if playwright.exists():
         data = json.loads(playwright.read_text())
+        attachments, attachment_index = collect_playwright_attachments(data, reports, output)
         tests = []
         def visit(suite, prefix=""):
             name = prefix + str(suite.get("title", ""))
@@ -149,14 +201,15 @@ def prepare_artifact(folder, reports):
             visit(suite)
         reports.mkdir(parents=True, exist_ok=True)
         (reports / "ui-summary.json").write_text(json.dumps({"scope": "real_production_QA_sessions_simulated_viewports_no_physical_device",
-             "password_login_tested": False, "stats": data.get("stats"), "tests": tests}, ensure_ascii=False, indent=2) + "\n")
-    files = list(reports.glob("*.json"))
-    output = Path("_local/playwright-output")
+             "password_login_tested": False, "stats": data.get("stats"), "tests": tests, "attachments": attachment_index}, ensure_ascii=False, indent=2) + "\n")
+    files = list(reports.glob("*.json")) + attachments
     if output.exists():
         # Copy only screenshots and structured non-secret attachments. Raw request/trace material is excluded.
         import shutil
         for path in output.rglob("*"):
             if path.is_file() and path.suffix in (".png", ".json"):
+                if path.is_symlink() or not path.resolve().is_relative_to(output.resolve()):
+                    raise ValueError("unsafe_attachment_path")
                 target = reports / "ui-attachments" / path.relative_to(output)
                 target.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(path, target); files.append(target)
     report_payloads = []
