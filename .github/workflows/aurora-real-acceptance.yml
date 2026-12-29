@@ -1,8 +1,6 @@
 name: Aurora real QA acceptance
 on:
   workflow_dispatch:
-  push:
-    branches: [codex/aurora-50-run3-20261228]
 permissions:
   contents: read
 concurrency:
