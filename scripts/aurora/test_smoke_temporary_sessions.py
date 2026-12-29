@@ -1,6 +1,7 @@
 """Offline contracts for temporary QA credentials and artifact selection."""
 import base64
 import contextlib
+from datetime import datetime, timedelta, timezone
 import hashlib
 import importlib.util
 import io
@@ -83,9 +84,11 @@ class TemporarySessionContracts(unittest.TestCase):
                     module.prepare_artifact(folder, reports)
                 lines = log.getvalue().splitlines()
                 emitted = [json.loads(line.removeprefix("AURORA_QA_REPORT ")) for line in lines if line.startswith("AURORA_QA_REPORT ")]
-                self.assertEqual(len(emitted), 1)
-                self.assertEqual(emitted[0]["file"], "rh-production.json")
-                self.assertEqual(emitted[0]["report"]["summary"]["fail"], 1)
+                self.assertEqual(len(emitted), 2)
+                by_name = {item["file"]: item["report"] for item in emitted}
+                self.assertEqual(by_name["rh-production.json"]["summary"]["fail"], 1)
+                self.assertFalse(by_name["ui-summary.json"]["evidence_validation"]["passed"])
+                self.assertIn("ui_report_missing", by_name["ui-summary.json"]["evidence_validation"]["reasons"])
                 limited = [json.loads(line.removeprefix("AURORA_QA_REPORT_LIMIT ")) for line in lines if line.startswith("AURORA_QA_REPORT_LIMIT ")]
                 self.assertEqual(len(limited), 1)
                 self.assertEqual(limited[0]["file"], "oversized.json")
@@ -176,6 +179,212 @@ class TemporarySessionContracts(unittest.TestCase):
                 document = {"suites": [{"specs": [{"tests": [{"results": [{"attachments": [attachment]}]}]}]}]}
                 with self.assertRaises(ValueError):
                     module.collect_playwright_attachments(document, root / "reports", root / "output")
+
+
+class FreshUiEvidenceContracts(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime.now(timezone.utc)
+        self.run_id = "gh12345a2"
+
+    def document(self, projects=None):
+        projects = projects or sorted(module.UI_PROJECTS)
+        return {"stats": {"startTime": (self.now - timedelta(seconds=30)).isoformat(),
+                          "duration": 10000, "expected": len(projects), "unexpected": 0, "flaky": 0, "skipped": 0},
+                "errors": [], "suites": [{"title": "Synthetic real-mode contract", "specs": [
+                    {"title": "archive", "tests": [
+                        {"projectName": project, "status": "expected", "results": [
+                            {"status": "passed", "duration": 10, "workerIndex": 0, "errors": [],
+                             "startTime": (self.now - timedelta(seconds=29-i)).isoformat()}]}
+                        for i, project in enumerate(projects)]}]}]}
+
+    def evaluate(self, document, outcome="success", marker_run=None, old_mtime=False):
+        previous = Path.cwd()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); os.chdir(root)
+            try:
+                private = root / "private"; reports = root / "reports"; reports.mkdir()
+                config = {"base_url": module.ORIGIN, "auth_mode": "temporary_sessions", "run_id": self.run_id,
+                          "users": {"admin": {"session_token": "f" * 64}}}
+                module.write_private(private / "ui.json", config)
+                module.write_private(private / "ui-start.json", {**config, "users": {},
+                    "format": "aurora-ui-execution-v1", "run_id": marker_run or self.run_id,
+                    "started_at": (self.now - timedelta(seconds=60)).isoformat()})
+                local = root / "_local"; local.mkdir()
+                report = local / "playwright-results.json"
+                if document is not None:
+                    report.write_text(json.dumps(document))
+                    if old_mtime:
+                        stamp = (self.now - timedelta(seconds=120)).timestamp()
+                        os.utime(report, (stamp, stamp))
+                for name in ("rh-production.json", "legal-production.json"):
+                    (reports / name).write_text(json.dumps({"summary": {"pass": 1, "fail": 0}}))
+                (reports / "session-cleanup.json").write_text(json.dumps({"all_sessions_rejected": True}))
+                log = io.StringIO()
+                with patch.dict(os.environ, {"GITHUB_RUN_ID": "12345", "GITHUB_RUN_ATTEMPT": "2",
+                                             "GITHUB_WORKSPACE": str(root), "AURORA_UI_STEP_OUTCOME": outcome}), contextlib.redirect_stdout(log):
+                    module.prepare_artifact(private, reports)
+                    summary = json.loads((reports / "ui-summary.json").read_text())
+                    # assess must recompute, not trust this cached acceptance indicator.
+                    tampered = {**summary, "evidence_validation": {"passed": True}}
+                    (reports / "ui-summary.json").write_text(json.dumps(tampered))
+                    code = module.assess(reports)
+                self.assertNotIn("f" * 64, log.getvalue())
+                return summary, code, log.getvalue()
+            finally:
+                os.chdir(previous)
+
+    def test_old_list_report_with_zero_expected_and_all_skipped_is_not_green(self):
+        document = self.document()
+        document["stats"].update({"startTime": (self.now - timedelta(minutes=4)).isoformat(),
+                                  "duration": 0, "expected": 0, "skipped": 24})
+        document["suites"][0]["specs"][0]["tests"] = [
+            {"projectName": sorted(module.UI_PROJECTS)[i % 3], "status": "skipped", "results": []}
+            for i in range(24)]
+        summary, code, _ = self.evaluate(document)
+        self.assertEqual(code, 1)
+        self.assertIn("ui_report_start_not_fresh", summary["evidence_validation"]["reasons"])
+        self.assertIn("ui_listing_or_no_execution", summary["evidence_validation"]["reasons"])
+        self.assertIn("ui_no_executed_passing_tests", summary["evidence_validation"]["reasons"])
+
+    def test_stale_passing_report_is_rejected_even_with_fresh_file_mtime(self):
+        document = self.document()
+        document["stats"]["startTime"] = (self.now - timedelta(minutes=4)).isoformat()
+        summary, code, _ = self.evaluate(document)
+        self.assertEqual(code, 1)
+        self.assertIn("ui_report_start_not_fresh", summary["evidence_validation"]["reasons"])
+
+    def test_missing_report_exports_diagnostic_and_fails_assessment(self):
+        summary, code, log = self.evaluate(None, outcome="failure")
+        self.assertEqual(code, 1)
+        self.assertFalse(summary["execution"]["report_present"])
+        self.assertIn("ui_report_missing", summary["evidence_validation"]["reasons"])
+        self.assertIn("ui_step_not_successful", summary["evidence_validation"]["reasons"])
+        self.assertIn('"file":"ui-summary.json"', log)
+
+    def test_failed_or_timed_out_step_cannot_pass_with_green_statistics(self):
+        for outcome in ("failure", "cancelled", "skipped", ""):
+            with self.subTest(outcome=outcome):
+                summary, code, _ = self.evaluate(self.document(), outcome=outcome)
+                self.assertEqual(code, 1)
+                self.assertEqual(summary["stats"]["unexpected"], 0)
+                self.assertIn("ui_step_not_successful", summary["evidence_validation"]["reasons"])
+
+    def test_fresh_executed_passes_in_all_three_viewports_are_accepted(self):
+        summary, code, _ = self.evaluate(self.document())
+        self.assertEqual(code, 0)
+        self.assertTrue(summary["evidence_validation"]["passed"])
+        self.assertEqual(summary["evidence_validation"]["executed_tests"], 3)
+        self.assertEqual(summary["evidence_validation"]["passed_projects"], sorted(module.UI_PROJECTS))
+        self.assertEqual(summary["execution"]["run_id"], self.run_id)
+
+    def test_fresh_all_skipped_and_zero_tests_are_rejected(self):
+        for empty in (False, True):
+            with self.subTest(empty=empty):
+                document = self.document()
+                document["stats"].update({"expected": 0, "skipped": 0 if empty else 3})
+                if empty:
+                    document["suites"] = []
+                else:
+                    for test in document["suites"][0]["specs"][0]["tests"]:
+                        test.update({"status": "skipped", "results": []})
+                summary, code, _ = self.evaluate(document)
+                self.assertEqual(code, 1)
+                self.assertIn("ui_no_executed_passing_tests", summary["evidence_validation"]["reasons"])
+
+    def test_missing_viewport_and_other_run_marker_are_rejected(self):
+        summary, code, _ = self.evaluate(self.document(["desktop", "mobile-simulated"]))
+        self.assertEqual(code, 1)
+        self.assertEqual(summary["evidence_validation"]["missing_projects"], ["tablet-simulated"])
+        summary, code, _ = self.evaluate(self.document(), marker_run="gh12345a1")
+        self.assertEqual(code, 1)
+        self.assertIn("ui_run_identity_mismatch", summary["evidence_validation"]["reasons"])
+
+    def test_old_result_or_old_report_file_cannot_claim_fresh_execution(self):
+        document = self.document()
+        document["suites"][0]["specs"][0]["tests"][0]["results"][0]["startTime"] = (self.now - timedelta(minutes=4)).isoformat()
+        summary, code, _ = self.evaluate(document)
+        self.assertEqual(code, 1)
+        self.assertIn("ui_test_result_not_fresh", summary["evidence_validation"]["reasons"])
+        summary, code, _ = self.evaluate(self.document(), old_mtime=True)
+        self.assertEqual(code, 1)
+        self.assertIn("ui_report_file_not_fresh", summary["evidence_validation"]["reasons"])
+
+    def test_ui_start_removes_only_owned_previous_json_and_binds_current_run(self):
+        previous = Path.cwd()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); os.chdir(root)
+            try:
+                private = root / "private"
+                module.write_private(private / "ui.json", {"base_url": module.ORIGIN, "auth_mode": "temporary_sessions",
+                                                         "run_id": self.run_id, "users": {}})
+                local = root / "_local"; local.mkdir()
+                stale = local / "playwright-results.json"; stale.write_text('{"stale":true}')
+                sibling = local / "keep.json"; sibling.write_text('{"keep":true}')
+                with patch.dict(os.environ, {"GITHUB_RUN_ID": "12345", "GITHUB_RUN_ATTEMPT": "2",
+                                             "GITHUB_WORKSPACE": str(root)}), contextlib.redirect_stdout(io.StringIO()):
+                    module.start_ui(private)
+                self.assertFalse(stale.exists())
+                self.assertEqual(sibling.read_text(), '{"keep":true}')
+                marker = module.read_private(private / "ui-start.json")
+                self.assertEqual(marker["run_id"], self.run_id)
+                self.assertGreaterEqual(module.parse_time(marker["started_at"]), self.now)
+                self.assertEqual((private / "ui-start.json").stat().st_mode & 0o777, 0o600)
+            finally:
+                os.chdir(previous)
+
+    def test_ui_start_rejects_symlinks_without_deleting_their_targets(self):
+        previous = Path.cwd()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); os.chdir(root)
+            try:
+                private = root / "private"
+                module.write_private(private / "ui.json", {"base_url": module.ORIGIN, "auth_mode": "temporary_sessions",
+                                                         "run_id": self.run_id, "users": {}})
+                local = root / "_local"; local.mkdir()
+                target = root / "outside.json"; target.write_text('{"keep":true}')
+                linked = local / "playwright-results.json"; linked.symlink_to(target)
+                with patch.dict(os.environ, {"GITHUB_RUN_ID": "12345", "GITHUB_RUN_ATTEMPT": "2",
+                                             "GITHUB_WORKSPACE": str(root)}):
+                    with self.assertRaisesRegex(ValueError, "unsafe_playwright_report_path"):
+                        module.start_ui(private)
+                self.assertTrue(linked.is_symlink())
+                self.assertEqual(target.read_text(), '{"keep":true}')
+            finally:
+                os.chdir(previous)
+
+    def test_workflow_lists_without_json_and_propagates_raw_ui_outcome(self):
+        workflow = Path(__file__).resolve().parents[2] / ".github/workflows/aurora-real-acceptance.yml"
+        text = workflow.read_text()
+        self.assertIn("playwright test --list --reporter=list", text)
+        self.assertNotIn("playwright test --list\n", text)
+        self.assertLess(text.index("temporary-session-qa.py ui-start"), text.index("npm run test:ui"))
+        self.assertEqual(text.count("AURORA_UI_STEP_OUTCOME: " + "$" + "{{ steps.ui.outcome }}"), 2)
+        self.assertNotIn("steps.ui.conclusion", text)
+        self.assertIn("timeout-minutes: 12", text)
+
+    def test_close_still_revokes_and_checks_all_twelve_sessions(self):
+        class Connection:
+            def __init__(self): self.calls = []
+            def request(self, method, path):
+                self.calls.append((method, path))
+                return type("Response", (), {"status": 200 if method == "DELETE" else 401})()
+        connections = []
+        def make_client(_user):
+            connection = Connection(); connections.append(connection); return connection
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); private = root / "private"
+            for phase in module.PHASES:
+                module.write_private(private / (phase + ".json"), {"base_url": module.ORIGIN, "auth_mode": "temporary_sessions",
+                    "users": {role: {"session_token": "synthetic"} for role in module.smoke.ROLES}})
+            report = root / "cleanup.json"
+            with patch.object(module, "client", side_effect=make_client), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(module.close(private, report), 0)
+            result = json.loads(report.read_text())
+            self.assertEqual(len(connections), 12)
+            self.assertEqual(len(result["checks"]), 12)
+            self.assertTrue(result["all_sessions_rejected"])
+            self.assertTrue(result["account_retirement_required_by_operator"])
+            self.assertTrue(all(c.calls == [("DELETE", "/api/aurora/auth"), ("GET", "/api/aurora/session")] for c in connections))
 
 if __name__ == "__main__":
     unittest.main()
