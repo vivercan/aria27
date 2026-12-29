@@ -58,6 +58,11 @@ class TemporarySessionContracts(unittest.TestCase):
                     module.prepare_artifact(folder, reports)
                 self.assertNotIn("AURORA_QA_REPORT", log.getvalue())
                 self.assertTrue((folder / "ui.json").exists())
+                (reports / "invalid.json").write_text('{"unexpected":"' + "\\u0065" * 64 + '"}')
+                escaped_log = io.StringIO()
+                with contextlib.redirect_stdout(escaped_log), self.assertRaisesRegex(ValueError, "artifact_contains_escaped_session_token"):
+                    module.prepare_artifact(folder, reports)
+                self.assertNotIn("AURORA_QA_REPORT", escaped_log.getvalue())
             finally:
                 os.chdir(previous)
 

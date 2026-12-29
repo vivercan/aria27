@@ -166,7 +166,11 @@ def prepare_artifact(folder, reports):
             raise ValueError("artifact_contains_session_token")
         if path.suffix == ".json":
             # Read and parse only the same bytes just scanned. Do not re-read unverified output later.
-            report_payloads.append({"file": str(path.relative_to(reports)), "report": json.loads(content.decode("utf-8"))})
+            decoded = json.loads(content.decode("utf-8"))
+            normalized = json.dumps(decoded, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            if any(token in normalized for token in tokens):
+                raise ValueError("artifact_contains_escaped_session_token")
+            report_payloads.append({"file": str(path.relative_to(reports)), "report": decoded})
     # All selected files must pass the scan before any report is emitted to logs.
     # Delete only runner-owned secret configuration after export has been checked.
     for path in folder.glob("*.json"):
