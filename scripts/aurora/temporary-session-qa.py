@@ -340,6 +340,23 @@ def collect_playwright_attachments(data, reports, output):
         visit(suite)
     return files, index
 
+def compact_ui_summary(full_bytes):
+    """Diagnostic projection only; assess always reads the complete report."""
+    full = json.loads(full_bytes.decode("utf-8"))
+    tests = []
+    for test in full.get("tests", []):
+        tests.append({"title": test.get("title"), "project": test.get("project"), "status": test.get("status"),
+                      "results": [{"status": result.get("status"), "duration_ms": result.get("duration_ms"),
+                                   "started_at": result.get("started_at"), "worker_index": result.get("worker_index"),
+                                   "errors_count": len(result.get("errors", []))}
+                                  for result in test.get("results", [])]})
+    return {"format": "aurora-ui-summary-compact-v1", "scope": full.get("scope"),
+            "execution": full.get("execution"), "stats": full.get("stats"),
+            "evidence_validation": full.get("evidence_validation"), "tests": tests,
+            "global_error_count": full.get("global_errors", 0),
+            "full_report": {"file": "ui-summary.json", "sha256": hashlib.sha256(full_bytes).hexdigest(),
+                            "bytes": len(full_bytes)}}
+
 def prepare_artifact(folder, reports):
     tokens = []
     for phase in PHASES:
@@ -389,7 +406,10 @@ def prepare_artifact(folder, reports):
     summary["evidence_validation"] = validate_ui_evidence(summary, github_run_identity(), ui_step_outcome())
     # Even a timeout that never wrote JSON must leave an explicit diagnostic.
     reports.mkdir(parents=True, exist_ok=True)
-    (reports / "ui-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
+    full_bytes = (json.dumps(summary, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    (reports / "ui-summary.json").write_bytes(full_bytes)
+    compact = compact_ui_summary(full_bytes)
+    (reports / "ui-summary-compact.json").write_text(json.dumps(compact, ensure_ascii=False, separators=(",", ":")) + "\n")
     files = list(reports.glob("*.json")) + attachments
     if output.exists():
         # Copy only screenshots and structured non-secret attachments. Raw request/trace material is excluded.
