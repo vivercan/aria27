@@ -39,16 +39,24 @@ function openItem(item,day){
   if(/^[\w-]{11}$/.test(m.youtube||""))box.append(link(m.tituloTutorial || "Ver video complementario","https://www.youtube.com/watch?v="+m.youtube));
   byId("detail").showModal();
 }
+const practical={
+ browsewright:"Repite búsquedas de inventario en un portal autorizado sin entrar manualmente cada vez. La versión 0.12.0 permite supervisar el navegador; requiere instalación.",
+ orso:"Cambia una página web y revisa el borrador antes de publicarlo. Útil si trabajas en Mac y tu sitio está en GitHub.",
+ fitcheck:"Antes de descargar un modelo de IA, revisa si cabe en la memoria de tu tarjeta gráfica. La versión web básica es gratuita; el cálculo es orientativo.",
+ "miser-dlp":"Filtra consultas que podrían exponer contraseñas o datos sensibles antes de enviarlas a un modelo. Requiere configurar y probar reglas de seguridad.",
+ skybench:"Compara agentes que rellenan formularios antes de elegir uno. La evaluación reúne 81 ejecuciones; no demuestra desempeño en tu empresa.",
+ "mimamsa-sft-v1":"Datos para entrenar modelos en idiomas de India. No es una aplicación lista para usar ni acredita español."
+};
 function row(item,day){
  const r=el("article",null,"row"),m=media[item.id]||{},copy=el("div",null,"copy"),target=SignalReader.href("revision",item.id,day);
  r.append(SignalReader.visual(item.id,item.titulo,item.categoria,asset(m.mp4)?m.mp4:false,target,m.imagenFuente?m.imagen:null,m.credito));
  const title=link(item.titulo,target);title.className="title";
  const meta=el("div",null,"entry-meta");meta.append(el("span",item.nombre+" · "+item.categoria,"entry-name"),el("span",item.nivel+" · "+(niveles[item.nivel]||""),"entry-level"));
- copy.append(title,meta,el("p",item.breve||item.resuelve,"sub"));
+ copy.append(title,meta,el("p",practical[item.id]||item.resuelve||item.breve,"sub"));
  const actions=el("div",null,"row-actions"),more=link("Cómo usarlo →",target);more.className="reader-more";actions.append(more);
  if(asset(item.zip)){const a=link("Descargar ZIP",item.zip);a.download="";actions.append(a);}
  copy.append(actions);r.append(copy);
- const side=el("details",null,"reader-side");side.append(el("summary","Qué se probó y qué debes cuidar"),el("p",item.prueba||"Sin probar"),el("p",item.limite||""));r.append(side);return r;
+ const side=el("details",null,"reader-side");side.append(el("summary","Qué cambió, prueba y límites"),el("p",item.breve||""),el("p",item.prueba||"Sin probar"),el("p",item.limite||""));r.append(side);return r;
 }
 function render(){
  const allDays=date==="all", day=editions.find(d=>d.fecha===date);
