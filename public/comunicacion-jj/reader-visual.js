@@ -95,28 +95,24 @@
    skybench: { style: "bench", caption: "Pruebas de formularios web", rows: [["ejecuciones", "81"], ["configuraciones", "21"]] },
    "mimamsa-sft-v1": { style: "data", caption: "Datos para entrenar modelos", rows: [["Formato", "Parquet"], ["Contenido", "Preguntas y conversaciones"], ["Idiomas", "7 de India"]] }
  };
+ // Imágenes editoriales ilustrativas, no capturas ni resultados de pruebas.
+ const coverCaptions={stock:"Ejemplo ficticio · 4 unidades",draft:"Ejemplo Git · 8,500 → 8,900",memory:"Modelo + caché + otros consumos",redact:"Ejemplo de ocultación",bench:"81 ejecuciones · 21 configuraciones",data:"Datos Parquet · siete idiomas"};
  function editorialCover(story, href, title, video) {
-   const cover = el("a", "reader-visual edition-cover edition-" + story.style);
-   cover.href = href;
-   cover.setAttribute("aria-label", "Abrir explicación: " + title);
-   const body = el("div", "edition-example");
-   body.append(el("span", "edition-caption", story.caption));
-   const rows = el("dl", "edition-values");
-   for (const [label, value] of story.rows) {
-     const row = el("div");
-     row.append(el("dt", null, label), el("dd", null, value));
-     rows.append(row);
-   }
-   body.append(rows);
-   if (video) body.append(el("small", "edition-video", "▶ Video en la ficha"));
-   cover.append(body);
+   const cover=el("a","reader-visual edition-cover editorial-photo edition-"+story.style);
+   cover.href=href;
+   cover.setAttribute("aria-label","Abrir explicación: "+title+". Ilustración editorial. "+story.caption+": "+story.rows.map(([label,value])=>label+" "+value).join("; "));
+   const art=el("div","editorial-image");art.setAttribute("aria-hidden","true");
+   cover.append(art,el("span","editorial-caption",coverCaptions[story.style]||story.caption),el("span","editorial-label","Ilustración editorial"));
+   if(video)cover.append(el("small","edition-video","▶ Video en la ficha"));
    return cover;
  }
  function visual(id,title,category,hasVideo,href,photo,credit){
-   if (Object.hasOwn(coverStories, id)) return editorialCover(coverStories[id], href, title, hasVideo);
-   const [input,out,kind]=info(id,title,category);
+   const revisionDate=new URL(href,document.baseURI).searchParams.get("fecha");
+   if (Object.hasOwn(coverStories,id) && revisionDate==="2026-12-27") return editorialCover(coverStories[id],href,title,hasVideo);
+   const [input,out,kind]=info(revisionDate&&revisionDate>"2026-12-27"?"":id,title,category);
    if(!imagePath(photo)){const known={"browsewright-20261227":["fuentes/browsewright.webp","Yuikij · interfaz documentada de Browsewright (MIT)"],"orso-0143-20261226":["fuentes/orso.webp","Blaise1030 · interfaz documentada de Orso (MIT)"]}[id];if(known)[photo,credit]=known;}
-   const a=el("a","reader-visual reader-"+kind);a.href=href;a.setAttribute("aria-label","Abrir explicación: "+title);
+   const a=el("a","reader-visual editorial-photo editorial-topic reader-"+kind);a.href=href;a.setAttribute("aria-label","Abrir explicación: "+title);
+   const art=el("div","editorial-image");art.setAttribute("aria-hidden","true");a.append(art);
    const figure=el("div","reader-diagram");figure.append(icon(kind));
    const labels=el("div","reader-visual-labels");
    labels.append(el("span",null,input),el("span","reader-arrow","→"),el("strong",null,out));
@@ -124,9 +120,9 @@
    if(imagePath(photo)){
      const img=el("img","reader-frame");img.src=photo;img.loading="lazy";img.decoding="async";img.width=320;img.height=180;img.alt=credit||"Imagen de la fuente";
      a.classList.add("has-frame");a.insertBefore(img,figure);
-     img.addEventListener("error",()=>{img.remove();a.classList.remove("has-frame");a.querySelector(".reader-visual-kicker").textContent="ESQUEMA EXPLICATIVO";},{once:true});
+     img.addEventListener("error",()=>{img.remove();a.classList.remove("has-frame");a.querySelector(".reader-visual-kicker").textContent="ILUSTRACIÓN EDITORIAL";},{once:true});
    }
-   a.append(el("span","reader-visual-kicker",imagePath(photo)?"IMAGEN DE LA FUENTE":"ESQUEMA EXPLICATIVO"));
+   a.append(el("span","reader-visual-kicker",imagePath(photo)?"IMAGEN DE LA FUENTE":"ILUSTRACIÓN EDITORIAL"));
    if(hasVideo)a.append(el("span","reader-visual-video","▶ Hay vídeo en la ficha"));
    return a;
  }

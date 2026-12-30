@@ -7,7 +7,17 @@
  const link=(label,url)=>{const a=make("a",null,label);a.href=url;if(https(url)){a.target="_blank";a.rel="noopener noreferrer"}return a};
  const get=async path=>{const r=await fetch(path,{signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();return r.json()};
  const remote="https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/";
- const getBoth=async name=>{try{return await get(remote+name)}catch{return get(name)}};
+ const getBoth=async name=>{
+  if(name!=="ediciones.json"){try{return await get(remote+name)}catch{return get(name)}}
+  const rs=await Promise.allSettled([get(name),get(remote+name)]), days=new Map();
+  for(const r of rs)if(r.status==="fulfilled"&&Array.isArray(r.value))for(const d of r.value){
+    if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)||!Array.isArray(d.entradas))continue;
+    const old=days.get(d.fecha), items=new Map((old?.entradas||[]).map(i=>[i.id,i]));
+    for(const i of d.entradas)if(i&&typeof i.id==="string"&&i.id.trim())items.set(i.id,i);
+    days.set(d.fecha,{...old,...d,entradas:[...items.values()]});
+  }
+  return [...days.values()].sort((a,b)=>b.fecha.localeCompare(a.fecha));
+ };
  const section=(title,...nodes)=>{const b=make("section","detail-block");b.append(make("h2",null,title),...nodes.filter(Boolean));return b};
  const paragraph=x=>make("p",null,x);
  function layout(title,meta,lead){
@@ -45,7 +55,7 @@
   }else if(type==="revision"||type==="herramienta"){
    const [rows,media]=await Promise.all([getBoth(type==="revision"?"ediciones.json":"catalogo.json"),get("catalogo-medios.json").catch(()=>({}))]);
    let item,day;if(type==="revision"){day=rows.find(d=>d.fecha===date);item=day?.entradas.find(x=>x.id===id)}else item=rows.find(x=>x.id===id);if(!item)throw Error();
-   const m=media[id]||item.multimedia||{},title=type==="revision"?item.titulo:item.nombre,lead=type==="revision"?item.breve||item.resuelve:item.funcion;
+   const m=(type==="revision"&&date>"2026-12-27")?(item.multimedia||{}):(media[id]||item.multimedia||{}),title=type==="revision"?item.titulo:item.nombre,lead=type==="revision"?item.breve||item.resuelve:item.funcion;
    const {body,aside}=layout(title,[type==="revision"?item.nombre:item.editor,day?.fecha||"Incorporada "+item.incorporada,item.categoria||item.tipo].filter(Boolean).join(" · "),lead);$("back").href=type==="revision"?"./?edicion="+encodeURIComponent(date)+"#daily":"herramientas.html#herr-"+id;
    if(type==="revision"){
      body.append(section("Para qué sirve",paragraph(item.resuelve)),section("Prueba y alcance",paragraph(item.prueba||"Sin probar")),section("Cuándo descartarla",paragraph(item.limite||"Sin límite documentado")),section("Idioma y región",paragraph([item.idioma,item.region].filter(Boolean).join(" · "))));

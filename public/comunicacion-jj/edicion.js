@@ -13,20 +13,26 @@ let archive=false,limit=20,library=[],weekly=[],news=[],searchLoaded=false,parti
 editions.sort((a,b)=>b.fecha.localeCompare(a.fecha));
 const params=new URLSearchParams(location.search), requested=params.get("edicion");
 let lastDay=editions.some(d=>d.fecha===requested)?requested:editions[0].fecha;
-let date=requested==="todas"?"all":lastDay;
-archive=params.get("vista")!=="recomendadas";
+let date=requested==="todas"?"all":editions.some(d=>d.fecha===requested)?requested:"current";
+let feedResolved=false;
+let pendingDate=/^\d{4}-\d{2}-\d{2}$/.test(requested||"")&&!editions.some(d=>d.fecha===requested)?requested:null;
+archive=date==="all"||params.get("vista")!=="recomendadas";
 const initialLevel=params.get("nivel");
 if(archive&&Object.hasOwn(niveles,initialLevel||""))byId("level").value=initialLevel;
 function syncView(){
  const url=new URL(location.href);
- if(date==="all")url.searchParams.set("edicion","todas");else if(date!==editions[0].fecha)url.searchParams.set("edicion",date);else url.searchParams.delete("edicion");
- if(archive&&date!=="all")url.searchParams.set("vista","revisadas");else url.searchParams.delete("vista");
+ if(pendingDate)url.searchParams.set("edicion",pendingDate);else if(date==="all")url.searchParams.set("edicion","todas");else if(date==="current")url.searchParams.delete("edicion");else url.searchParams.set("edicion",date);
+ if(date!=="all")url.searchParams.set("vista",archive?"revisadas":"recomendadas");else url.searchParams.delete("vista");
  if(archive&&byId("level").value)url.searchParams.set("nivel",byId("level").value);else url.searchParams.delete("nivel");
  history.replaceState(null,"",url);
 }
 function picked(rows){return rows.filter(i=>i.nivel==="A"&&[i.nombre,i.titulo,i.resuelve,i.prueba,i.limite,i.categoria,i.idioma,i.region].every(v=>typeof v==="string"&&v.trim())&&safeUrl(i.url)).slice(0,6);}
+// La portada muestra la revisión vigente por ID; el historial conserva las fechas.
+function latestGroups(days){const seen=new Set();return [...days].sort((a,b)=>b.fecha.localeCompare(a.fecha)).map(d=>({...d,entradas:d.entradas.filter(i=>{if(seen.has(i.id))return false;seen.add(i.id);return true;})})).filter(d=>d.entradas.length);}
+function mergeDays(saved,remote){const dates=new Map();for(const day of [...saved,...remote]){const previous=dates.get(day.fecha);const items=new Map((previous?.entradas||[]).map(i=>[i.id,i]));for(const item of day.entradas)items.set(item.id,item);dates.set(day.fecha,{...previous,...day,entradas:[...items.values()]});}return [...dates.values()].sort((a,b)=>b.fecha.localeCompare(a.fecha));}
+function restoreView(){const url=new URL(location.href);const requested=url.searchParams.get("edicion");date=requested==="todas"?"all":editions.some(d=>d.fecha===requested)?requested:"current";pendingDate=!feedResolved&&/^\d{4}-\d{2}-\d{2}$/.test(requested||"")&&!editions.some(d=>d.fecha===requested)?requested:null;if(date!=="all"&&date!=="current")lastDay=date;archive=date==="all"||url.searchParams.get("vista")!=="recomendadas";const level=url.searchParams.get("nivel")||"";byId("level").value=archive&&Object.hasOwn(niveles,level)?level:"";options();render();}
 function options(){
- const day=byId("day");day.replaceChildren(new Option("Todas las ediciones","all"),...editions.map(d=>new Option(fmt(d.fecha),d.fecha)));day.value=date;
+ const day=byId("day");day.replaceChildren(new Option("Últimas revisiones por herramienta","current"),new Option("Historial completo · todas las revisiones","all"),...editions.map(d=>new Option(fmt(d.fecha),d.fecha)));day.value=date;
 }
 function openItem(item,day){
   const box=byId("story"),m=media[item.id]||{};box.replaceChildren(el("p",fmt(day)+" · "+item.categoria,"eyebrow"),el("h2",item.titulo),el("p",item.nombre+" · "+item.resuelve));
@@ -48,52 +54,52 @@ const practical={
  "mimamsa-sft-v1":"Datos para entrenar modelos en idiomas de India. No es una aplicación lista para usar ni acredita español."
 };
 function row(item,day){
- const r=el("article",null,"row"),m=media[item.id]||{},copy=el("div",null,"copy"),target=SignalReader.href("revision",item.id,day);
+ const r=el("article",null,"row"),m=day<="2026-12-27"?(media[item.id]||{}):{},copy=el("div",null,"copy"),target=SignalReader.href("revision",item.id,day);
  r.append(SignalReader.visual(item.id,item.titulo,item.categoria,asset(m.mp4)?m.mp4:false,target,m.imagenFuente?m.imagen:null,m.credito));
  const title=link(item.titulo,target);title.className="title";
- const meta=el("div",null,"entry-meta");meta.append(el("span",item.nombre+" · "+item.categoria,"entry-name"),el("span",item.nivel+" · "+(niveles[item.nivel]||""),"entry-level"));
- copy.append(title,meta,el("p",practical[item.id]||item.resuelve||item.breve,"sub"));
+ const meta=el("div",null,"entry-meta"), badge=el("span",item.nivel+" · "+(niveles[item.nivel]||""),"entry-level");badge.dataset.level=item.nivel;meta.append(el("span",item.nombre+" · "+item.categoria,"entry-name"),badge);
+ copy.append(title,meta,el("p",(day==="2026-12-27"?practical[item.id]:null)||item.resuelve||item.breve,"sub"));
  const actions=el("div",null,"row-actions"),more=link("Cómo usarlo →",target);more.className="reader-more";actions.append(more);
  if(asset(item.zip)){const a=link("Descargar ZIP",item.zip);a.download="";actions.append(a);}
  copy.append(actions);r.append(copy);
  const side=el("details",null,"reader-side");side.append(el("summary","Qué cambió, prueba y límites"),el("p",item.breve||""),el("p",item.prueba||"Sin probar"),el("p",item.limite||""));r.append(side);return r;
 }
 function render(){
- const allDays=date==="all", day=editions.find(d=>d.fecha===date);
- const groups=allDays?editions:(day?[day]:[editions[0]]);
+ const allDays=date==="all", current=date==="current", grouped=allDays||current, day=editions.find(d=>d.fecha===date);
+ const groups=current?latestGroups(editions):allDays?editions:(day?[day]:[editions[0]]);
  const all=groups.flatMap(d=>d.entradas), featured=groups.flatMap(d=>picked(d.entradas));
  const level=byId("level").value, showArchive=allDays||archive;
- document.querySelector("h1").textContent=allDays?"Archivo de herramientas de IA":date===editions[0].fecha?"Herramientas de IA de la última edición":"Herramientas de IA de esta edición";
- byId("reviewed").textContent=all.length;byId("chosen").textContent=featured.length;
- byId("edition-count").textContent=allDays?groups.length+" ediciones":"";
- byId("edition-count").hidden=!allDays;
+ document.querySelector("h1").textContent=current?"Descubre las herramientas de IA":allDays?"Historial completo de revisiones":date===editions[0].fecha?"Herramientas de IA de la última edición":"Herramientas de IA de esta edición";
+ byId("reviewed").textContent=all.length;byId("reviewed-label").textContent=current?"herramientas":"revisiones";byId("chosen").textContent=featured.length;
+ byId("edition-count").textContent=current?" · "+editions.reduce((n,d)=>n+d.entradas.length,0)+" revisiones en el historial":allDays?groups.length+" ediciones":"";
+ byId("edition-count").hidden=!grouped;
  const archiveButton=byId("archive");
  archiveButton.textContent=archive?"Solo recomendadas":"Ver las "+all.length+" revisadas →";
  archiveButton.hidden=allDays;archiveButton.setAttribute("aria-pressed",String(!allDays&&archive));
  const allButton=byId("all-days");
  allButton.setAttribute("aria-pressed",String(allDays));
- allButton.textContent=allDays?"Solo la última edición":"Ver todas las fechas";
+ allButton.textContent=allDays?"Volver a las últimas revisiones":"Ver historial completo";
  byId("filter").hidden=!showArchive;
  const root=byId("entries"), fragment=document.createDocumentFragment();
- root.classList.toggle("all-editions",allDays);
+ root.classList.toggle("all-editions",grouped);
  let count=0;
  for(const group of groups){
    const rows=showArchive?group.entradas.filter(i=>!level||level===i.nivel):picked(group.entradas);
    if(!rows.length)continue;
    count+=rows.length;
    let target=fragment;
-   if(allDays){
+   if(grouped){
      const section=el("section",null,"edition-group");
      const heading=el("h2",fmt(group.fecha),"edition-heading");
      heading.id="edition-"+group.fecha;
-     heading.append(el("span",rows.length+(rows.length===1?" revisión":" revisiones"),"edition-total"));
+     heading.append(el("span",rows.length+(current?(rows.length===1?" herramienta":" herramientas"):(rows.length===1?" revisión":" revisiones")),"edition-total"));
      section.setAttribute("aria-labelledby",heading.id);section.append(heading);fragment.append(section);target=section;
    }
    for(const item of rows)target.append(row(item,group.fecha));
  }
  if(!count)fragment.append(el("p",showArchive?"Sin entradas en este nivel. Selecciona Todos para volver al listado completo.":"Ninguna herramienta entró a la portada en esta edición.","empty-list"));
  root.replaceChildren(fragment);
- byId("visible-count").textContent=showArchive?count+" de "+all.length+" revisiones":"";
+ byId("visible-count").textContent=showArchive?count+" de "+all.length+(current?" herramientas":" revisiones"):"";
  byId("visible-count").hidden=!showArchive;
 }
 async function json(path){const r=await fetch(path,{cache:"no-cache",signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();return r.json();}
@@ -129,12 +135,14 @@ function loadIndexes() {
 }
 byId("q").oninput=()=>{limit=20;search();if(byId("q").value)loadIndexes();};byId("next").onclick=()=>{limit+=20;search();};
 function setDate(value){
- if(date!=="all")lastDay=date;
- if(value==="all"){date="all";archive=true;}else{date=value;lastDay=value;archive=true;}
+ // Una elección manual gana a la fecha solicitada inicialmente.
+ pendingDate=null;byId("notice").textContent="";
+ if(date!=="all"&&date!=="current")lastDay=date;
+ if(value==="all"||value==="current"){date=value;archive=true;}else{date=value;lastDay=value;archive=true;}
  byId("day").value=date;byId("level").value="";render();syncView();
 }
 byId("day").onchange=e=>setDate(e.target.value);
-byId("all-days").onclick=()=>setDate(date==="all"?(editions.some(d=>d.fecha===lastDay)?lastDay:editions[0].fecha):"all");
+byId("all-days").onclick=()=>setDate(date==="all"?"current":"all");
 byId("archive").onclick=()=>{archive=!archive;byId("level").value="";render();syncView();};
 byId("level").onchange=()=>{render();syncView();};
 byId("close").onclick=()=>byId("detail").close();byId("detail").onclose=()=>byId("story").replaceChildren();
@@ -143,7 +151,7 @@ document.addEventListener("keydown",e=>{if(e.key==="/"&&!["INPUT","SELECT","TEXT
 const jumps=document.querySelector(".reader-jumps");
 if (jumps) {
  const sections = [
-   ["Herramientas del día", "edicion", "daily"],
+   ["Herramientas de IA", "edicion", "daily"],
    ["Noticias de IA", "noticias", "desk-news"],
    ["Catálogo", "catalogo", "desk-tools"]
  ];
@@ -185,11 +193,12 @@ if (jumps) {
    search();
    showSection();
  });
- window.addEventListener("popstate", showSection);
+ window.addEventListener("popstate",()=>{restoreView();showSection();});
  window.addEventListener("hashchange", showSection);
  showSection();
 }
 const brand=document.querySelector(".signal-name small");if(brand){brand.textContent="Lo nuevo en IA, explicado en español.";brand.lang="es";}
 options();render();
-json(remote).then(days=>{if(!Array.isArray(days)||!days.length||!days.every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)&&Array.isArray(d.entradas)))throw Error();days.sort((a,b)=>b.fecha.localeCompare(a.fecha));if(days[0].fecha<editions[0].fecha)return;const newest=date===editions[0].fecha;editions=days;if(date!=="all"&&(newest||!editions.some(d=>d.fecha===date)))date=editions[0].fecha;if(!editions.some(d=>d.fecha===lastDay))lastDay=editions[0].fecha;options();render();search();}).catch(()=>{byId("notice").textContent=date==="all"?"Mostrando el historial guardado.":"Mostrando la edición guardada del "+fmt(date)+".";});
+if(pendingDate)byId("notice").textContent="Buscando la edición solicitada del "+fmt(pendingDate)+"…";
+json(remote).then(days=>{if(!Array.isArray(days)||!days.length||!days.every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)&&Array.isArray(d.entradas)&&d.entradas.every(i=>i&&typeof i.id==="string"&&i.id.trim())&&new Set(d.entradas.map(i=>i.id)).size===d.entradas.length))throw Error();editions=mergeDays(editions,days);feedResolved=true;if(pendingDate){const target=pendingDate;pendingDate=null;if(editions.some(d=>d.fecha===target)){date=target;lastDay=target;byId("notice").textContent="";}else{byId("notice").textContent="No se encontró la edición solicitada del "+fmt(target)+". Mostramos las revisiones vigentes.";}syncView();}if(date!=="all"&&date!=="current"&&!editions.some(d=>d.fecha===date))date="current";if(!editions.some(d=>d.fecha===lastDay))lastDay=editions[0].fecha;options();render();search();}).catch(()=>{feedResolved=true;if(pendingDate){const target=pendingDate;pendingDate=null;byId("notice").textContent="No fue posible consultar la edición solicitada del "+fmt(target)+". Mostramos las revisiones guardadas.";return;}byId("notice").textContent=date==="all"?"Mostrando el historial guardado.":date==="current"?"Mostrando las revisiones guardadas.":"Mostrando la edición guardada del "+fmt(date)+".";});
 json("catalogo-medios.json").then(m=>{media=m;render();}).catch(()=>{});
