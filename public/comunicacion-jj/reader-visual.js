@@ -95,25 +95,15 @@
    skybench: { style: "bench", caption: "Pruebas de formularios web", rows: [["ejecuciones", "81"], ["configuraciones", "21"]] },
    "mimamsa-sft-v1": { style: "data", caption: "Datos para entrenar modelos", rows: [["Formato", "Parquet"], ["Contenido", "Preguntas y conversaciones"], ["Idiomas", "7 de India"]] }
  };
- // Ilustraciones explicativas originales. No son capturas de la app ni pruebas.
- const editorialArt = {
-   stock: `<rect x="26" y="34" width="207" height="136" rx="13" fill="#fff" stroke="#A9BDE8" stroke-width="2"/><path d="M27 62h205" stroke="#A9BDE8" stroke-width="2"/><circle cx="42" cy="48" r="4" fill="#2563EB"/><circle cx="55" cy="48" r="4" fill="#F59E0B"/><rect x="47" y="78" width="164" height="52" rx="9" fill="#E8EEFF"/><path d="M62 105a11 11 0 1 1 22 0 11 11 0 0 1-22 0m19 8 10 10" stroke="#1D4ED8" stroke-width="3" fill="none" stroke-linecap="round"/><text x="101" y="111" class="big">B-07</text><text x="47" y="151" class="small">Consultar inventario</text><path d="M244 103h38m-10-9 10 9-10 9" class="arrow"/><g transform="translate(299 45)"><rect width="100" height="54" rx="9" fill="#2563EB"/><path d="M50 0v54M0 13h100" fill="none" stroke="#C7D8FF" stroke-width="2"/><rect x="21" y="62" width="73" height="43" rx="8" fill="#11243D"/><path d="M56 62v43M21 75h73" stroke="#BDD0EA" stroke-width="2"/></g><text x="350" y="176" text-anchor="middle" class="big">4 unidades</text>`,
-   draft: `<rect x="36" y="39" width="166" height="127" rx="12" fill="#fff" stroke="#A9BDE8" stroke-width="2"/><rect x="36" y="39" width="166" height="32" rx="12" fill="#11243D"/><text x="119" y="60" text-anchor="middle" class="white">Publicado</text><path d="M55 84h100m-100 13h73m-73 48h107" stroke="#C4D2E9" stroke-width="5" stroke-linecap="round"/><text x="119" y="132" text-anchor="middle" class="big">8,500</text><path d="M211 104h25m-9-8 9 8-9 8" class="arrow"/><rect x="248" y="39" width="156" height="127" rx="12" fill="#fff" stroke="#2563EB" stroke-width="2"/><rect x="248" y="39" width="156" height="32" rx="12" fill="#2563EB"/><text x="326" y="60" text-anchor="middle" class="white">Borrador</text><path d="M269 83h103m-103 14h68m-68 47h95" stroke="#C4D2E9" stroke-width="5" stroke-linecap="round"/><rect x="268" y="107" width="116" height="32" rx="7" fill="#FFF0D2"/><text x="326" y="130" text-anchor="middle" class="big">8,900</text><text x="220" y="183" text-anchor="middle" class="small">Revisar antes de publicar</text>`,
-   memory: `<g transform="translate(35 44)"><rect width="148" height="112" rx="14" fill="#11243D"/><rect x="30" y="26" width="88" height="60" rx="9" fill="#2563EB"/><path d="M12 20v72M136 20v72M24 12h100M24 100h100" stroke="#8FAFF7" stroke-width="4" stroke-dasharray="10 6"/><text x="74" y="64" text-anchor="middle" class="white" style="font-size:22px">GPU</text></g><path d="M194 100h34m-9-8 9 8-9 8" class="arrow"/><g transform="translate(242 43)"><rect width="164" height="37" rx="7" fill="#2563EB"/><text x="82" y="24" text-anchor="middle" class="white">Modelo</text><rect y="43" width="164" height="31" rx="7" fill="#A8C1FF"/><text x="82" y="64" text-anchor="middle" class="label">Caché</text><rect y="80" width="164" height="29" rx="7" fill="#F8D48C"/><text x="82" y="100" text-anchor="middle" class="label">Otros consumos</text></g><text x="324" y="178" text-anchor="middle" class="small">¿Cabe en memoria?</text>`,
-   redact: `<rect x="26" y="57" width="159" height="69" rx="11" fill="#fff" stroke="#C5D2E8" stroke-width="2"/><text x="105" y="79" text-anchor="middle" class="small">Consulta</text><text x="105" y="103" text-anchor="middle" class="code">Clave: DEMO</text><path d="M194 92h17m-8-7 8 7-8 7" class="arrow"/><path d="M220 53 246 62v31c0 19-15 34-26 40-11-6-26-21-26-40V62z" fill="#2563EB"/><path d="m209 92 8 8 15-19" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M253 92h17m-8-7 8 7-8 7" class="arrow"/><rect x="280" y="57" width="134" height="69" rx="11" fill="#fff" stroke="#2563EB" stroke-width="2"/><text x="347" y="79" text-anchor="middle" class="small">Filtrada</text><text x="347" y="103" text-anchor="middle" class="code">Clave: ▪▪▪▪</text><text x="220" y="165" text-anchor="middle" class="small">Protege antes de enviar</text>`,
-   bench: `<rect x="26" y="36" width="149" height="144" rx="12" fill="#fff" stroke="#A9BDE8" stroke-width="2"/><rect x="45" y="56" width="112" height="13" rx="5" fill="#11243D"/><g fill="#E8EEFF"><rect x="46" y="83" width="20" height="20" rx="4"/><rect x="46" y="113" width="20" height="20" rx="4"/><rect x="46" y="143" width="20" height="20" rx="4"/></g><path d="m50 92 5 5 8-11m-13 36 5 5 8-11m-13 36 5 5 8-11" stroke="#2563EB" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M76 93h62m-62 30h48m-48 30h62" stroke="#C4D2E9" stroke-width="6" stroke-linecap="round"/><text x="230" y="90" text-anchor="middle" class="number">81</text><text x="230" y="112" text-anchor="middle" class="small">ejecuciones</text><path d="M290 52v96" stroke="#A9BDE8" stroke-width="2"/><text x="357" y="90" text-anchor="middle" class="number">21</text><text x="357" y="112" text-anchor="middle" class="small">configuraciones</text><text x="293" y="155" text-anchor="middle" class="small">Agentes rellenando formularios</text>`,
-   data: `<g transform="translate(35 35)"><rect x="13" y="13" width="131" height="139" rx="12" fill="#B3C8FA"/><rect width="131" height="139" rx="12" fill="#fff" stroke="#A9BDE8" stroke-width="2"/><path d="M22 37h85m-85 21h85m-85 21h85m-85 21h85" stroke="#C4D2E9" stroke-width="3"/><path d="M49 26v85m28-85v85" stroke="#C4D2E9" stroke-width="3"/><text x="65" y="130" text-anchor="middle" class="label">Parquet</text></g><path d="M198 103h34m-10-8 10 8-10 8" class="arrow"/><g fill="#2563EB"><circle cx="264" cy="55" r="11"/><circle cx="300" cy="55" r="11"/><circle cx="336" cy="55" r="11"/><circle cx="372" cy="55" r="11"/><circle cx="282" cy="87" r="11"/><circle cx="318" cy="87" r="11"/><circle cx="354" cy="87" r="11"/></g><text x="321" y="135" text-anchor="middle" class="big">7 idiomas</text><text x="321" y="155" text-anchor="middle" class="small">Datos de India</text>`
- };
+ // Imágenes editoriales ilustrativas, no capturas ni resultados de pruebas.
+ const coverCaptions={stock:"Ejemplo ficticio · 4 unidades",draft:"Ejemplo Git · 8,500 → 8,900",memory:"Modelo + caché + otros consumos",redact:"Ejemplo de ocultación",bench:"81 ejecuciones · 21 configuraciones",data:"Datos Parquet · siete idiomas"};
  function editorialCover(story, href, title, video) {
-   const cover = el("a", "reader-visual edition-cover edition-" + story.style);
-   cover.href = href;
-   cover.setAttribute("aria-label", "Abrir explicación: " + title + ". " + story.caption + ": " + story.rows.map(([label,value])=>label+" "+value).join("; "));
-   const art=el("div","edition-illustration");
-   art.setAttribute("aria-hidden","true");
-   // Todos los fragmentos anteriores son constantes de autoría propia; no interpolar datos del proveedor.
-   art.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" preserveAspectRatio="xMidYMid meet"><style>.edition-illustration .big,.edition-illustration .number{font:750 23px system-ui,sans-serif;fill:#11243D}.edition-illustration .number{font-size:38px;fill:#1D4ED8}.edition-illustration .small{font:600 13px system-ui,sans-serif;fill:#35465C}.edition-illustration .label,.edition-illustration .white{font:700 14px system-ui,sans-serif;fill:#11243D}.edition-illustration .white{fill:#fff}.edition-illustration .code{font:700 13px ui-monospace,monospace;fill:#11243D}.edition-illustration .arrow{fill:none;stroke:#1D4ED8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}</style>'+editorialArt[story.style]+'</svg>';
-   cover.append(art,el("span","edition-caption",story.caption));
-   if (video) cover.append(el("small","edition-video","▶ Video en la ficha"));
+   const cover=el("a","reader-visual edition-cover editorial-photo edition-"+story.style);
+   cover.href=href;
+   cover.setAttribute("aria-label","Abrir explicación: "+title+". Ilustración editorial. "+story.caption+": "+story.rows.map(([label,value])=>label+" "+value).join("; "));
+   const art=el("div","editorial-image");art.setAttribute("aria-hidden","true");
+   cover.append(art,el("span","editorial-caption",coverCaptions[story.style]||story.caption),el("span","editorial-label","Ilustración editorial"));
+   if(video)cover.append(el("small","edition-video","▶ Video en la ficha"));
    return cover;
  }
  function visual(id,title,category,hasVideo,href,photo,credit){
@@ -121,7 +111,8 @@
    if (Object.hasOwn(coverStories,id) && revisionDate==="2026-12-27") return editorialCover(coverStories[id],href,title,hasVideo);
    const [input,out,kind]=info(revisionDate&&revisionDate>"2026-12-27"?"":id,title,category);
    if(!imagePath(photo)){const known={"browsewright-20261227":["fuentes/browsewright.webp","Yuikij · interfaz documentada de Browsewright (MIT)"],"orso-0143-20261226":["fuentes/orso.webp","Blaise1030 · interfaz documentada de Orso (MIT)"]}[id];if(known)[photo,credit]=known;}
-   const a=el("a","reader-visual reader-"+kind);a.href=href;a.setAttribute("aria-label","Abrir explicación: "+title);
+   const a=el("a","reader-visual editorial-photo editorial-topic reader-"+kind);a.href=href;a.setAttribute("aria-label","Abrir explicación: "+title);
+   const art=el("div","editorial-image");art.setAttribute("aria-hidden","true");a.append(art);
    const figure=el("div","reader-diagram");figure.append(icon(kind));
    const labels=el("div","reader-visual-labels");
    labels.append(el("span",null,input),el("span","reader-arrow","→"),el("strong",null,out));
@@ -129,9 +120,9 @@
    if(imagePath(photo)){
      const img=el("img","reader-frame");img.src=photo;img.loading="lazy";img.decoding="async";img.width=320;img.height=180;img.alt=credit||"Imagen de la fuente";
      a.classList.add("has-frame");a.insertBefore(img,figure);
-     img.addEventListener("error",()=>{img.remove();a.classList.remove("has-frame");a.querySelector(".reader-visual-kicker").textContent="ESQUEMA EXPLICATIVO";},{once:true});
+     img.addEventListener("error",()=>{img.remove();a.classList.remove("has-frame");a.querySelector(".reader-visual-kicker").textContent="ILUSTRACIÓN EDITORIAL";},{once:true});
    }
-   a.append(el("span","reader-visual-kicker",imagePath(photo)?"IMAGEN DE LA FUENTE":"ESQUEMA EXPLICATIVO"));
+   a.append(el("span","reader-visual-kicker",imagePath(photo)?"IMAGEN DE LA FUENTE":"ILUSTRACIÓN EDITORIAL"));
    if(hasVideo)a.append(el("span","reader-visual-video","▶ Hay vídeo en la ficha"));
    return a;
  }
