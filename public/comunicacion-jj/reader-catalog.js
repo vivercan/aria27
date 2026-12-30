@@ -7,10 +7,10 @@
    if(card.querySelector(":scope > .reader-visual"))continue;
    const id=card.id.slice(5),title=card.querySelector("h3");if(!title)continue;
    const target=SignalReader.href("herramienta",id);
-   card.prepend(SignalReader.visual(id,title.textContent,card.querySelector(".datos small")?.textContent,media[id]?.mp4||!!card.querySelector("[data-demo]"),target));
+   card.prepend(SignalReader.visual(id,title.textContent,card.querySelector(".datos small")?.textContent,media[id]?.mp4||!!card.querySelector("[data-demo]"),target,media[id]?.imagenFuente?media[id].imagen:null,media[id]?.credito));
    if(!title.querySelector("a")){const a=document.createElement("a");a.href=target;a.textContent=title.textContent;title.replaceChildren(a)}
    const actions=card.querySelector(".acciones");
-   if(actions&&!actions.querySelector(".reader-more")){const more=document.createElement("a");more.href=target;more.className="reader-more";more.textContent="Ver más";actions.prepend(more)}
+   if(actions&&!actions.querySelector(".reader-more")){const more=document.createElement("a");more.href=target;more.className="reader-more";more.textContent="Cómo usarla →";actions.prepend(more)}
   }
  }
  new MutationObserver(improve).observe(root,{childList:true,subtree:true});improve();

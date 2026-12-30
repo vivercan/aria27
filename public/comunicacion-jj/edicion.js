@@ -13,7 +13,7 @@ let archive=false,limit=20,library=[],weekly=[],news=[],searchLoaded=false,parti
 editions.sort((a,b)=>b.fecha.localeCompare(a.fecha));
 const params=new URLSearchParams(location.search), requested=params.get("edicion");
 let lastDay=editions.some(d=>d.fecha===requested)?requested:editions[0].fecha;
-let date=!requested||requested==="todas"?"all":lastDay;
+let date=requested==="todas"?"all":lastDay;
 archive=params.get("vista")!=="recomendadas";
 const initialLevel=params.get("nivel");
 if(archive&&Object.hasOwn(niveles,initialLevel||""))byId("level").value=initialLevel;
@@ -39,23 +39,31 @@ function openItem(item,day){
   if(/^[\w-]{11}$/.test(m.youtube||""))box.append(link(m.tituloTutorial || "Ver video complementario","https://www.youtube.com/watch?v="+m.youtube));
   byId("detail").showModal();
 }
+const practical={
+ browsewright:"Repite búsquedas de inventario en un portal autorizado sin entrar manualmente cada vez. La versión 0.12.0 permite supervisar el navegador; requiere instalación.",
+ orso:"Cambia una página web y revisa el borrador antes de publicarlo. Útil si trabajas en Mac y tu sitio está en GitHub.",
+ fitcheck:"Antes de descargar un modelo de IA, revisa si cabe en la memoria de tu tarjeta gráfica. La versión web básica es gratuita; el cálculo es orientativo.",
+ "miser-dlp":"Filtra consultas que podrían exponer contraseñas o datos sensibles antes de enviarlas a un modelo. Requiere configurar y probar reglas de seguridad.",
+ skybench:"Compara agentes que rellenan formularios antes de elegir uno. La evaluación reúne 81 ejecuciones; no demuestra desempeño en tu empresa.",
+ "mimamsa-sft-v1":"Datos para entrenar modelos en idiomas de India. No es una aplicación lista para usar ni acredita español."
+};
 function row(item,day){
  const r=el("article",null,"row"),m=media[item.id]||{},copy=el("div",null,"copy"),target=SignalReader.href("revision",item.id,day);
- r.append(SignalReader.visual(item.id,item.titulo,item.categoria,asset(m.mp4)?m.mp4:false,target));
+ r.append(SignalReader.visual(item.id,item.titulo,item.categoria,asset(m.mp4)?m.mp4:false,target,m.imagenFuente?m.imagen:null,m.credito));
  const title=link(item.titulo,target);title.className="title";
  const meta=el("div",null,"entry-meta");meta.append(el("span",item.nombre+" · "+item.categoria,"entry-name"),el("span",item.nivel+" · "+(niveles[item.nivel]||""),"entry-level"));
- copy.append(title,meta,el("p",item.breve||item.resuelve,"sub"));
- const actions=el("div",null,"row-actions"),more=link("Ver más",target);more.className="reader-more";actions.append(more);
+ copy.append(title,meta,el("p",practical[item.id]||item.resuelve||item.breve,"sub"));
+ const actions=el("div",null,"row-actions"),more=link("Cómo usarlo →",target);more.className="reader-more";actions.append(more);
  if(asset(item.zip)){const a=link("Descargar ZIP",item.zip);a.download="";actions.append(a);}
  copy.append(actions);r.append(copy);
- const side=el("div",null,"reader-side");side.append(el("strong","Prueba / límite"),el("p",item.prueba||"Sin probar"),el("p",item.limite||""));r.append(side);return r;
+ const side=el("details",null,"reader-side");side.append(el("summary","Qué cambió, prueba y límites"),el("p",item.breve||""),el("p",item.prueba||"Sin probar"),el("p",item.limite||""));r.append(side);return r;
 }
 function render(){
  const allDays=date==="all", day=editions.find(d=>d.fecha===date);
  const groups=allDays?editions:(day?[day]:[editions[0]]);
  const all=groups.flatMap(d=>d.entradas), featured=groups.flatMap(d=>picked(d.entradas));
  const level=byId("level").value, showArchive=allDays||archive;
- document.querySelector("h1").textContent=allDays?"Todas las herramientas revisadas":date===editions[0].fecha?"Qué probar hoy":"Qué probar ese día";
+ document.querySelector("h1").textContent=allDays?"Archivo de utilerías y trucos":date===editions[0].fecha?"Utilerías y trucos de la última edición":"Utilerías y trucos de ese día";
  byId("reviewed").textContent=all.length;byId("chosen").textContent=featured.length;
  byId("edition-count").textContent=allDays?groups.length+" ediciones":"";
  byId("edition-count").hidden=!allDays;
@@ -131,6 +139,10 @@ byId("archive").onclick=()=>{archive=!archive;byId("level").value="";render();sy
 byId("level").onchange=()=>{render();syncView();};
 byId("close").onclick=()=>byId("detail").close();byId("detail").onclose=()=>byId("story").replaceChildren();
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName)&&!byId("detail").open){e.preventDefault();byId("q").focus();}});
+// Navegación editorial: fuentes existentes, sin cifras fijas.
+const jumps=document.querySelector(".reader-jumps");
+if(jumps){const items=[["Utilerías y trucos","#daily"],["Noticias de IA","#desk-news"],["Catálogo","#desk-tools"],["Descargar skills","skills.html"],["Aprender","curso.html"],["Archivo","archivo.html"]];jumps.replaceChildren(...items.map(([label,href])=>link(label,href)));}
+const brand=document.querySelector(".signal-name small");if(brand){brand.textContent="Lo nuevo en IA, explicado en español.";brand.lang="es";}
 options();render();
 json(remote).then(days=>{if(!Array.isArray(days)||!days.length||!days.every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)&&Array.isArray(d.entradas)))throw Error();days.sort((a,b)=>b.fecha.localeCompare(a.fecha));if(days[0].fecha<editions[0].fecha)return;const newest=date===editions[0].fecha;editions=days;if(date!=="all"&&(newest||!editions.some(d=>d.fecha===date)))date=editions[0].fecha;if(!editions.some(d=>d.fecha===lastDay))lastDay=editions[0].fecha;options();render();search();}).catch(()=>{byId("notice").textContent=date==="all"?"Mostrando el historial guardado.":"Mostrando la edición guardada del "+fmt(date)+".";});
 json("catalogo-medios.json").then(m=>{media=m;render();}).catch(()=>{});
