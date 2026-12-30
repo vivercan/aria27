@@ -206,3 +206,4 @@ body:has(#signal-desk) #signal-desk .edition-cover.edition-memory {background:#e
 body:has(#signal-desk) #signal-desk .edition-cover.edition-redact {background:#f4eae2!important}
 body:has(#signal-desk) #signal-desk .edition-cover.edition-bench {background:#dfebf5!important}
 body:has(#signal-desk) #signal-desk .edition-cover.edition-data {background:#f2ecdd!important}
+body:has(#signal-desk) :is(#signal-desk, #daily, #desk-news, #desk-tools)[hidden] {display:none!important}
