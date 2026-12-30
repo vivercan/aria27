@@ -14,12 +14,14 @@ editions.sort((a,b)=>b.fecha.localeCompare(a.fecha));
 const params=new URLSearchParams(location.search), requested=params.get("edicion");
 let lastDay=editions.some(d=>d.fecha===requested)?requested:editions[0].fecha;
 let date=requested==="todas"?"all":editions.some(d=>d.fecha===requested)?requested:"current";
+let feedResolved=false;
+let pendingDate=/^\d{4}-\d{2}-\d{2}$/.test(requested||"")&&!editions.some(d=>d.fecha===requested)?requested:null;
 archive=date==="all"||params.get("vista")!=="recomendadas";
 const initialLevel=params.get("nivel");
 if(archive&&Object.hasOwn(niveles,initialLevel||""))byId("level").value=initialLevel;
 function syncView(){
  const url=new URL(location.href);
- if(date==="all")url.searchParams.set("edicion","todas");else if(date==="current")url.searchParams.delete("edicion");else url.searchParams.set("edicion",date);
+ if(pendingDate)url.searchParams.set("edicion",pendingDate);else if(date==="all")url.searchParams.set("edicion","todas");else if(date==="current")url.searchParams.delete("edicion");else url.searchParams.set("edicion",date);
  if(date!=="all")url.searchParams.set("vista",archive?"revisadas":"recomendadas");else url.searchParams.delete("vista");
  if(archive&&byId("level").value)url.searchParams.set("nivel",byId("level").value);else url.searchParams.delete("nivel");
  history.replaceState(null,"",url);
@@ -28,7 +30,7 @@ function picked(rows){return rows.filter(i=>i.nivel==="A"&&[i.nombre,i.titulo,i.
 // La portada muestra la revisión vigente por ID; el historial conserva las fechas.
 function latestGroups(days){const seen=new Set();return [...days].sort((a,b)=>b.fecha.localeCompare(a.fecha)).map(d=>({...d,entradas:d.entradas.filter(i=>{if(seen.has(i.id))return false;seen.add(i.id);return true;})})).filter(d=>d.entradas.length);}
 function mergeDays(saved,remote){const dates=new Map();for(const day of [...saved,...remote]){const previous=dates.get(day.fecha);const items=new Map((previous?.entradas||[]).map(i=>[i.id,i]));for(const item of day.entradas)items.set(item.id,item);dates.set(day.fecha,{...previous,...day,entradas:[...items.values()]});}return [...dates.values()].sort((a,b)=>b.fecha.localeCompare(a.fecha));}
-function restoreView(){const url=new URL(location.href);const requested=url.searchParams.get("edicion");date=requested==="todas"?"all":editions.some(d=>d.fecha===requested)?requested:"current";if(date!=="all"&&date!=="current")lastDay=date;archive=date==="all"||url.searchParams.get("vista")!=="recomendadas";const level=url.searchParams.get("nivel")||"";byId("level").value=archive&&Object.hasOwn(niveles,level)?level:"";options();render();}
+function restoreView(){const url=new URL(location.href);const requested=url.searchParams.get("edicion");date=requested==="todas"?"all":editions.some(d=>d.fecha===requested)?requested:"current";pendingDate=!feedResolved&&/^\d{4}-\d{2}-\d{2}$/.test(requested||"")&&!editions.some(d=>d.fecha===requested)?requested:null;if(date!=="all"&&date!=="current")lastDay=date;archive=date==="all"||url.searchParams.get("vista")!=="recomendadas";const level=url.searchParams.get("nivel")||"";byId("level").value=archive&&Object.hasOwn(niveles,level)?level:"";options();render();}
 function options(){
  const day=byId("day");day.replaceChildren(new Option("Últimas revisiones por herramienta","current"),new Option("Historial completo · todas las revisiones","all"),...editions.map(d=>new Option(fmt(d.fecha),d.fecha)));day.value=date;
 }
@@ -133,6 +135,8 @@ function loadIndexes() {
 }
 byId("q").oninput=()=>{limit=20;search();if(byId("q").value)loadIndexes();};byId("next").onclick=()=>{limit+=20;search();};
 function setDate(value){
+ // Una elección manual gana a la fecha solicitada inicialmente.
+ pendingDate=null;byId("notice").textContent="";
  if(date!=="all"&&date!=="current")lastDay=date;
  if(value==="all"||value==="current"){date=value;archive=true;}else{date=value;lastDay=value;archive=true;}
  byId("day").value=date;byId("level").value="";render();syncView();
@@ -195,5 +199,6 @@ if (jumps) {
 }
 const brand=document.querySelector(".signal-name small");if(brand){brand.textContent="Lo nuevo en IA, explicado en español.";brand.lang="es";}
 options();render();
-json(remote).then(days=>{if(!Array.isArray(days)||!days.length||!days.every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)&&Array.isArray(d.entradas)&&d.entradas.every(i=>i&&typeof i.id==="string"&&i.id.trim())&&new Set(d.entradas.map(i=>i.id)).size===d.entradas.length))throw Error();editions=mergeDays(editions,days);if(date!=="all"&&date!=="current"&&!editions.some(d=>d.fecha===date))date="current";if(!editions.some(d=>d.fecha===lastDay))lastDay=editions[0].fecha;options();render();search();}).catch(()=>{byId("notice").textContent=date==="all"?"Mostrando el historial guardado.":date==="current"?"Mostrando las revisiones guardadas.":"Mostrando la edición guardada del "+fmt(date)+".";});
+if(pendingDate)byId("notice").textContent="Buscando la edición solicitada del "+fmt(pendingDate)+"…";
+json(remote).then(days=>{if(!Array.isArray(days)||!days.length||!days.every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)&&Array.isArray(d.entradas)&&d.entradas.every(i=>i&&typeof i.id==="string"&&i.id.trim())&&new Set(d.entradas.map(i=>i.id)).size===d.entradas.length))throw Error();editions=mergeDays(editions,days);feedResolved=true;if(pendingDate){const target=pendingDate;pendingDate=null;if(editions.some(d=>d.fecha===target)){date=target;lastDay=target;byId("notice").textContent="";}else{byId("notice").textContent="No se encontró la edición solicitada del "+fmt(target)+". Mostramos las revisiones vigentes.";}syncView();}if(date!=="all"&&date!=="current"&&!editions.some(d=>d.fecha===date))date="current";if(!editions.some(d=>d.fecha===lastDay))lastDay=editions[0].fecha;options();render();search();}).catch(()=>{feedResolved=true;if(pendingDate){const target=pendingDate;pendingDate=null;byId("notice").textContent="No fue posible consultar la edición solicitada del "+fmt(target)+". Mostramos las revisiones guardadas.";return;}byId("notice").textContent=date==="all"?"Mostrando el historial guardado.":date==="current"?"Mostrando las revisiones guardadas.":"Mostrando la edición guardada del "+fmt(date)+".";});
 json("catalogo-medios.json").then(m=>{media=m;render();}).catch(()=>{});
