@@ -1,6 +1,12 @@
 "use strict";
 (() => {
  const examples={
+ "browsewright":["Página con inventario","Consulta repetible","flow"],
+ "orso":["Cambio de contenido","Borrador revisable","doc"],
+ "fitcheck":["Modelo + GPU","Compatibilidad estimada","chart"],
+ "miser-dlp":["Consulta con datos sensibles","Bloqueo u ocultación","flow"],
+ "skybench":["Formularios web","Comparación de agentes","chart"],
+ "mimamsa-sft-v1":["Datos de entrenamiento","Conjunto Parquet","doc"],
  "qwen-code-0320-graficas-tablas":["CSV por sucursal","Gráfica filtrada","chart"],
  "hellocloud-zdr-llmjp42-api":["Petición a la API","Respuesta del modelo","code"],
  "trinity-111-playbooks":["Tarea del agente","Flujo con scripts","flow"],
@@ -61,24 +67,24 @@
    const clean=String(title||category||"Consulta la explicación").trim();
    return [matched?.[1]||category||"Novedad",clean,kind];
  }
- const validVideo=p=>typeof p==="string"&&/^(?:fuentes|medios|demos-catalogo)\/[\w.-]+\.mp4$/i.test(p);
- const observer=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){observer.unobserve(e.target);if(e.target.isConnected)previewFrame(e.target)}},{rootMargin:"100px"}):null;
- function previewFrame(a){
-   const path=a.dataset.video;if(!validVideo(path))return;
-   const v=el("video","reader-frame");v.muted=true;v.playsInline=true;v.preload="metadata";v.setAttribute("aria-hidden","true");
-   v.addEventListener("loadedmetadata",()=>{if(Number.isFinite(v.duration)&&v.duration>1)v.currentTime=Math.min(v.duration-.25,Math.max(.4,v.duration*.43));},{once:true});
-   v.addEventListener("seeked",()=>{if(!a.isConnected||!v.videoWidth)return;a.insertBefore(v,a.querySelector(".reader-visual-body"));a.classList.add("has-frame");},{once:true});
-   v.src=path;v.load();
- }
- function visual(id,title,category,hasVideo,href){
+ const imagePath=p=>typeof p==="string"&&/^fuentes\/[\w.-]+\.(?:webp|png|jpe?g|svg)$/i.test(p);
+ const diagrams={chart:["M3 18h18","M6 16V9","M12 16V4","M18 16v-5"],code:["M9 6l-6 6 6 6","M15 6l6 6-6 6","M14 4l-4 16"],flow:["M3 4h7v6H3z","M14 14h7v6h-7z","M10 7h7v7"],doc:["M6 3h8l4 4v14H6z","M14 3v5h4","M9 12h6","M9 16h6"],audio:["M3 12h2","M7 8v8","M11 4v16","M15 7v10","M19 10v4"],image:["M3 4h18v16H3z","M5 17l5-6 4 4 3-3 3 5","M16 8h.01"],video:["M3 5h18v14H3z","M10 9l5 3-5 3z"]};
+ function icon(kind){const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.7");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
+ for(const d of diagrams[kind]||diagrams.doc){const p=document.createElementNS(svg.namespaceURI,"path");p.setAttribute("d",d);svg.append(p)}return svg;}
+ function visual(id,title,category,hasVideo,href,photo,credit){
    const [input,out,kind]=info(id,title,category);
-   const a=el("a","reader-visual reader-"+kind);a.href=href;a.setAttribute("aria-label",(hasVideo?"Ver explicación y vídeo: ":"Ver explicación: ")+title);
-   a.append(el("span","reader-visual-kicker","USO ILUSTRATIVO"));
-   const body=el("div","reader-visual-body"),glyph=el("div","reader-glyph");glyph.setAttribute("aria-hidden","true");
-   for(let j=0;j<5;j++)glyph.append(el("i"));
-   const labels=el("div","reader-visual-labels");labels.append(el("span",null,input),el("strong",null,out));body.append(glyph,labels);a.append(body);
-   if(hasVideo)a.append(el("span","reader-visual-video","▶ Vídeo disponible"));
-   if(validVideo(hasVideo)){a.dataset.video=hasVideo;observer?.observe(a);}
+   const a=el("a","reader-visual reader-"+kind);a.href=href;a.setAttribute("aria-label","Abrir explicación: "+title);
+   const figure=el("div","reader-diagram");figure.append(icon(kind));
+   const labels=el("div","reader-visual-labels");
+   labels.append(el("span",null,input),el("span","reader-arrow","→"),el("strong",null,examples[id]?out:"Consulta el caso de uso"));
+   figure.append(labels);a.append(figure);
+   if(imagePath(photo)){
+     const img=el("img","reader-frame");img.src=photo;img.loading="lazy";img.decoding="async";img.width=320;img.height=180;img.alt=credit||"Imagen de la fuente";
+     a.classList.add("has-frame");a.insertBefore(img,figure);
+     img.addEventListener("error",()=>{img.remove();a.classList.remove("has-frame");a.querySelector(".reader-visual-kicker").textContent="ESQUEMA EXPLICATIVO";},{once:true});
+   }
+   a.append(el("span","reader-visual-kicker",imagePath(photo)?"IMAGEN DE LA FUENTE":"ESQUEMA EXPLICATIVO"));
+   if(hasVideo)a.append(el("span","reader-visual-video","▶ Hay vídeo en la ficha"));
    return a;
  }
  function href(type,id,date){return "ficha.html?tipo="+encodeURIComponent(type)+"&id="+encodeURIComponent(id)+(date?"&fecha="+encodeURIComponent(date):"");}

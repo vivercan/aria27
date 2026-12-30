@@ -12,7 +12,7 @@
  const sourceName=s=>{try{return new URL(s).hostname.replace(/^www\./,"")}catch{return "Publicación original"}};
  const textCover=(el,url)=>{el.classList.add("source-tile");el.append(make("span",null,"FUENTE ORIGINAL"),make("strong",null,sourceName(url)),make("small",null,"Consultar publicación ↗"));};
  const fetchJSON=async path=>{const r=await fetch(path,{cache:"no-cache",signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error("No disponible");return r.json()};
- const stories=$("desk-stories"), more=$("desk-more");let all=[],shown=Infinity,active=[];
+ const stories=$("desk-stories"), more=$("desk-more");let all=[],shown=12,active=[];
  try{const v=JSON.parse(localStorage.getItem("timonfx27.intereses")||"[]");if(Array.isArray(v))active=v.filter(x=>["modelos","agentes","desarrollo","productividad","audiovisual"].includes(x))}catch{}
  const filterStories=()=>all;
  const playCover=(e,a)=>{
@@ -26,16 +26,16 @@
  function story(a){
    const art=make("article","desk-story");art.dataset.story=a.id;
    const target=SignalReader.href("noticia",a.id);
-   const cover=SignalReader.visual(a.id,a.title,a.meta,a.mp4,target);
+   const cover=SignalReader.visual(a.id,a.title,a.meta,a.mp4,target,a.pic,a.credit);
    const copy=make("div","desk-story-copy"),meta=make("div","desk-meta");meta.append(make("span",null,a.meta),make("span",null,a.date));
    const title=make("h3");title.append(link(a.title,target));
-   const actions=make("div","desk-story-links");actions.append(link("Ver más",target,"reader-more"));if(a.mp4)actions.append(link("▶ Ver vídeo",target));
+   const actions=make("div","desk-story-links");actions.append(link("Entender la noticia →",target,"reader-more"));if(a.mp4)actions.append(link("▶ Ver vídeo",target));
    copy.append(meta,title,make("p",null,a.intro),actions);
-   const side=make("div","reader-side");side.append(make("strong",null,"Detalle práctico"),make("p",null,a.detail||"Abre la explicación en español para conocer las condiciones y la fuente."));
+   const side=make("details","reader-side");side.append(make("summary",null,"Aplicación práctica"),make("p",null,a.detail||"Abre la explicación en español para conocer las condiciones y la fuente."));
    art.append(cover,copy,side);return art;
  }
  function renderStories(append=false){
-   const rows=filterStories();$("desk-news-count").textContent=rows.length;
+   const rows=filterStories();$("desk-news-count").textContent=rows.length; const jump=document.querySelector(".reader-jumps a[href=\"#desk-news\"]");if(jump)jump.textContent="Noticias ("+rows.length+")";
    if(!append)stories.replaceChildren();
    const start=append?stories.children.length:0;for(const [i,a] of rows.slice(start,shown).entries())stories.append(story(a,!append&&i<4));
    if(!rows.length)stories.append(make("p","desk-empty","No hay publicaciones en los intereses seleccionados. Puedes cambiarlos en Novedades."));
@@ -71,9 +71,9 @@
  function tool(h,m){
    const target=SignalReader.href("herramienta",h.id),li=make("li","desk-tool");
    li.dataset.tool=h.id;li.dataset.kind=h.tipo;li.dataset.search=[h.nombre,h.editor,h.tipo,h.funcion,h.prueba].join(" ");
-   const cover=SignalReader.visual(h.id,m?.titulo||h.nombre,h.tipo,validAsset(m?.mp4)?m.mp4:false,target);
-   const copy=make("div","desk-tool-copy");copy.append(link(h.nombre,target,"desk-tool-name"),make("p",null,h.funcion),make("small",null,h.tipo+" · "+h.editor+" · "+(h.incorporada||"")),link("Ver más",target,"reader-more"));
-   const side=make("div","reader-side");side.append(make("strong",null,"Cómo probar"),make("p",null,h.prueba));
+   const cover=SignalReader.visual(h.id,h.nombre,h.tipo,validAsset(m?.mp4)?m.mp4:false,target,m?.imagenFuente?m.imagen:null,m?.credito);
+   const copy=make("div","desk-tool-copy");copy.append(link(h.nombre,target,"desk-tool-name"),make("p",null,h.funcion),make("small",null,h.tipo+" · "+h.editor+" · "+(h.incorporada||"")),link("Cómo usarla →",target,"reader-more"));
+   const side=make("details","reader-side");side.append(make("summary",null,"Cómo probarla"),make("p",null,h.prueba));
    li.append(cover,copy,side);return li;
  }
  async function loadCatalog(){
