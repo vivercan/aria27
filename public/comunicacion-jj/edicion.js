@@ -63,7 +63,7 @@ function render(){
  const groups=allDays?editions:(day?[day]:[editions[0]]);
  const all=groups.flatMap(d=>d.entradas), featured=groups.flatMap(d=>picked(d.entradas));
  const level=byId("level").value, showArchive=allDays||archive;
- document.querySelector("h1").textContent=allDays?"Archivo de utilerías y trucos":date===editions[0].fecha?"Utilerías y trucos de la última edición":"Utilerías y trucos de ese día";
+ document.querySelector("h1").textContent=allDays?"Archivo de herramientas de IA":date===editions[0].fecha?"Herramientas de IA de la última edición":"Herramientas de IA de esta edición";
  byId("reviewed").textContent=all.length;byId("chosen").textContent=featured.length;
  byId("edition-count").textContent=allDays?groups.length+" ediciones":"";
  byId("edition-count").hidden=!allDays;
@@ -98,7 +98,7 @@ function render(){
 }
 async function json(path){const r=await fetch(path,{cache:"no-cache",signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();return r.json();}
 function search(){
- const q=norm(byId("q").value.trim()), words=q.split(/\s+/);byId("results").hidden=!q;byId("daily").hidden=Boolean(q);if(!q)return;
+ const q=norm(byId("q").value.trim()), words=q.split(/\s+/);byId("results").hidden=!q;byId("signal-desk").hidden=Boolean(q);if(!q)return;
  const entries=editions.flatMap(d=>d.entradas.map(i=>({title:i.nombre,body:[i.titulo,i.resuelve,i.categoria,i.nivel,i.limite,i.prueba,d.fecha].join(" "),label:"Edición · "+d.fecha,url:SignalReader.href("revision",i.id,d.fecha)})));
  const all=[...entries,...news,...library,...weekly,{title:"Crear un curso con IA",body:"Formación capacitación guion video evaluación",label:"Curso guiado",url:"curso.html"}];
  const hits=all.filter(i=>words.every(w=>norm(i.title+" "+i.body+" "+i.label).includes(w)));
@@ -141,7 +141,54 @@ byId("close").onclick=()=>byId("detail").close();byId("detail").onclose=()=>byId
 document.addEventListener("keydown",e=>{if(e.key==="/"&&!["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName)&&!byId("detail").open){e.preventDefault();byId("q").focus();}});
 // Navegación editorial: fuentes existentes, sin cifras fijas.
 const jumps=document.querySelector(".reader-jumps");
-if(jumps){const items=[["Utilerías y trucos","#daily"],["Noticias de IA","#desk-news"],["Catálogo","#desk-tools"],["Descargar skills","skills.html"],["Aprender","curso.html"],["Archivo","archivo.html"]];jumps.replaceChildren(...items.map(([label,href])=>link(label,href)));}
+if (jumps) {
+ const sections = [
+   ["Herramientas del día", "edicion", "daily"],
+   ["Noticias de IA", "noticias", "desk-news"],
+   ["Catálogo", "catalogo", "desk-tools"]
+ ];
+ const pages = [["Descargar skills", "skills.html"], ["Aprender", "curso.html"], ["Archivo", "archivo.html"]];
+ const sectionLinks = sections.map(([label, key, panel]) => {
+   const item = link(label, location.href);
+   item.dataset.section = key;
+   item.setAttribute("aria-controls", panel);
+   return item;
+ });
+ jumps.replaceChildren(...sectionLinks, ...pages.map(([label, path]) => link(label, path)));
+
+ function sectionUrl(key) {
+   const url = new URL(location.href);
+   url.hash = "";
+   url.searchParams.set("seccion", key);
+   return url;
+ }
+
+ function showSection() {
+   const url = new URL(location.href);
+   const legacy = sections.find(([, , panel]) => "#" + panel === url.hash);
+   const selected = legacy || sections.find(([, key]) => key === url.searchParams.get("seccion")) || sections[0];
+   if (legacy) history.replaceState(history.state, "", sectionUrl(selected[1]));
+   sections.forEach(([, key, panel], index) => {
+     const active = key === selected[1];
+     byId(panel).hidden = !active;
+     sectionLinks[index].href = sectionUrl(key);
+     if (active) sectionLinks[index].setAttribute("aria-current", "location");
+     else sectionLinks[index].removeAttribute("aria-current");
+   });
+ }
+ jumps.addEventListener("click", event => {
+   const item = event.target.closest("a[data-section]");
+   if (!item || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+   event.preventDefault();
+   if (!item.hasAttribute("aria-current")) history.pushState(null, "", sectionUrl(item.dataset.section));
+   byId("q").value = "";
+   search();
+   showSection();
+ });
+ window.addEventListener("popstate", showSection);
+ window.addEventListener("hashchange", showSection);
+ showSection();
+}
 const brand=document.querySelector(".signal-name small");if(brand){brand.textContent="Lo nuevo en IA, explicado en español.";brand.lang="es";}
 options();render();
 json(remote).then(days=>{if(!Array.isArray(days)||!days.length||!days.every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)&&Array.isArray(d.entradas)))throw Error();days.sort((a,b)=>b.fecha.localeCompare(a.fecha));if(days[0].fecha<editions[0].fecha)return;const newest=date===editions[0].fecha;editions=days;if(date!=="all"&&(newest||!editions.some(d=>d.fecha===date)))date=editions[0].fecha;if(!editions.some(d=>d.fecha===lastDay))lastDay=editions[0].fecha;options();render();search();}).catch(()=>{byId("notice").textContent=date==="all"?"Mostrando el historial guardado.":"Mostrando la edición guardada del "+fmt(date)+".";});

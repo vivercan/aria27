@@ -86,7 +86,34 @@
  const diagrams={chart:["M3 18h18","M6 16V9","M12 16V4","M18 16v-5"],code:["M9 6l-6 6 6 6","M15 6l6 6-6 6","M14 4l-4 16"],flow:["M3 4h7v6H3z","M14 14h7v6h-7z","M10 7h7v7"],doc:["M6 3h8l4 4v14H6z","M14 3v5h4","M9 12h6","M9 16h6"],audio:["M3 12h2","M7 8v8","M11 4v16","M15 7v10","M19 10v4"],image:["M3 4h18v16H3z","M5 17l5-6 4 4 3-3 3 5","M16 8h.01"],video:["M3 5h18v14H3z","M10 9l5 3-5 3z"]};
  function icon(kind){const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.7");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
  for(const d of diagrams[kind]||diagrams.doc){const p=document.createElementNS(svg.namespaceURI,"path");p.setAttribute("d",d);svg.append(p)}return svg;}
+ // Datos editoriales que acompañan a las seis fichas de la edición del 27 de diciembre.
+ const coverStories = {
+   browsewright: { style: "stock", caption: "Ejemplo con inventario ficticio", rows: [["Referencia", "B-07"], ["Existencias", "4 unidades"]] },
+   orso: { style: "draft", caption: "Ejemplo en Git local", rows: [["Publicado", "8,500"], ["Borrador", "8,900"]] },
+   fitcheck: { style: "memory", caption: "Cómo se estima la memoria", rows: [["Pesos del modelo", "+"], ["Caché de contexto", "+"], ["Otros consumos", "="], ["Total estimado", "Memoria requerida"]] },
+   "miser-dlp": { style: "redact", caption: "Ejemplo de ocultación", rows: [["Consulta recibida", "Mi clave es DEMO"], ["Consulta filtrada", "Mi clave es ████"]] },
+   skybench: { style: "bench", caption: "Pruebas de formularios web", rows: [["ejecuciones", "81"], ["configuraciones", "21"]] },
+   "mimamsa-sft-v1": { style: "data", caption: "Datos para entrenar modelos", rows: [["Formato", "Parquet"], ["Contenido", "Preguntas y conversaciones"], ["Idiomas", "7 de India"]] }
+ };
+ function editorialCover(story, href, title, video) {
+   const cover = el("a", "reader-visual edition-cover edition-" + story.style);
+   cover.href = href;
+   cover.setAttribute("aria-label", "Abrir explicación: " + title);
+   const body = el("div", "edition-example");
+   body.append(el("span", "edition-caption", story.caption));
+   const rows = el("dl", "edition-values");
+   for (const [label, value] of story.rows) {
+     const row = el("div");
+     row.append(el("dt", null, label), el("dd", null, value));
+     rows.append(row);
+   }
+   body.append(rows);
+   if (video) body.append(el("small", "edition-video", "▶ Video en la ficha"));
+   cover.append(body);
+   return cover;
+ }
  function visual(id,title,category,hasVideo,href,photo,credit){
+   if (Object.hasOwn(coverStories, id)) return editorialCover(coverStories[id], href, title, hasVideo);
    const [input,out,kind]=info(id,title,category);
    if(!imagePath(photo)){const known={"browsewright-20261227":["fuentes/browsewright.webp","Yuikij · interfaz documentada de Browsewright (MIT)"],"orso-0143-20261226":["fuentes/orso.webp","Blaise1030 · interfaz documentada de Orso (MIT)"]}[id];if(known)[photo,credit]=known;}
    const a=el("a","reader-visual reader-"+kind);a.href=href;a.setAttribute("aria-label","Abrir explicación: "+title);
