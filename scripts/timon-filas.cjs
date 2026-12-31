@@ -40,7 +40,12 @@ async function checkGuide(page,width) {
     assert.ok((await guide.locator('.jj-actions-start a').getAttribute('href')).startsWith('https://'));
     assert.ok((await guide.locator('.jj-check').innerText()).length>40);
     await guide.locator('.jj-actions-start button').click();
-    assert.match(await guide.locator('.jj-actions-start button').innerText(),/Copiado|seleccionado/);
+    const feedback = guide.locator('.jj-actions-start button');
+    await feedback.filter({hasText:/Copiado|seleccionado/}).waitFor({state:'visible',timeout:5000});
+    assert.match(await feedback.innerText(),/Copiado|seleccionado/);
+    if((await feedback.innerText()).includes('seleccionado')){
+      assert.equal(await page.evaluate(()=>window.getSelection().toString()),await guide.locator('.jj-example blockquote').innerText());
+    }
     const link=await guide.locator('.jj-links a').first().getAttribute('href');
     assert.equal(new URL(link).protocol,'https:');
     sources.add(link);
