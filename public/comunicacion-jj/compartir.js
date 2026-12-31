@@ -510,7 +510,8 @@ SOFTWARE.
    if(task.value==="archivos"&&id==="claude")benefit="Contrasta los archivos que guardaste en tu proyecto.";
    if(task.value==="redactar"&&id==="chatgpt")benefit="Transforma tus notas en un informe y ajusta el tono.";
    if(task.value==="datos"&&id==="mistral")benefit="Analiza una tabla y prepara un informe.";
-   return '<section><h3>'+icon(id)+items[i][1]+'</h3><a target="_blank" rel="noopener noreferrer" href="'+r.url+'">'+r.price+' ↗</a><p>'+benefit+'</p><p><strong>Límite</strong> · '+r.limit+'</p><button type="button" data-review="'+i+'">Reseña y tutorial →</button></section>';
+   const price=money.value==="free"?"Qué incluye gratis ↗":r.price+" ↗";
+  return '<section><h3>'+icon(id)+items[i][1]+'</h3><a target="_blank" rel="noopener noreferrer" href="'+r.url+'">'+price+'</a><p class="jj-benefit">'+benefit+'</p><p><strong>Límite</strong> · '+r.limit+'</p><button type="button" data-review="'+i+'">Reseña y tutorial →</button></section>';
   }).join("")+'</div>';
   box.scrollTop=0;
   results.querySelector(".jj-reset").onclick=()=>{for(const el of filters.querySelectorAll("select"))el.selectedIndex=0;compare();task.focus()};
@@ -528,7 +529,7 @@ SOFTWARE.
   extra.innerHTML='<h2>Visitas por categoría</h2><p>Mundo · Noviembre de 2026. Puestos por visitas, no por calidad.</p><div class="jj-match">'+[
    ["Chatbots e IA","ai-chatbots-and-tools",["chatgpt.com","gemini.google.com","claude.ai","chat.deepseek.com","openai.com"]],
    ["Diseño y multimedia","computers-electronics-and-technology/graphics-multimedia-and-web-design",["canva.com",null,"lovable.app","capcut.com","remove.bg"]]
-  ].map(([title,path,list])=>'<section><h3>'+title+'</h3>'+list.map((domain,i)=>domain?'<p class="jj-rank"><strong>'+(i+1)+'</strong> '+domain+'</p>':'<p class="jj-rank"><strong>2</strong> Omitido por contenido para adultos</p>').join("")+'<a target="_blank" rel="noopener noreferrer" href="https://www.similarweb.com/top-websites/'+path+'/">Ver en Similarweb ↗</a></section>').join("")+'</div><p>Sin cambios de puesto frente a octubre · Consulta del 31 dic 2026.</p><h2>¿Quién gana visitas?</h2><p>Semrush · Visitas estimadas de noviembre frente a octubre de 2026. Cada barra parte de cero.</p><div class="jj-growth">'+[["huggingface.co",8.45],["claude.ai",6.89],["mistral.ai",4.08],["deepseek.com",-3.53],["chatgpt.com",-6.21],["gemini.google.com",-6.23],["perplexity.ai",-7.5]].map(([domain,change])=>'<a href="https://www.semrush.com/website/'+domain+'/overview/" target="_blank" rel="noopener noreferrer">'+domain+'<span class="jj-meter" aria-hidden="true"><i style="width:'+Math.abs(change)*5+'%;'+(change<0?'right:50%;background:#7046a8':'left:50%')+'"></i></span><b>'+(change>0?"+":"")+change+' %</b></a>').join("")+'</div>';
+  ].map(([title,path,list])=>'<section><h3>'+title+'</h3>'+list.map((domain,i)=>domain?'<p class="jj-rank"><strong>'+(i+1)+'</strong> '+domain+'</p>':'<p class="jj-rank"><strong>2</strong> Omitido por contenido para adultos</p>').join("")+'<a target="_blank" rel="noopener noreferrer" href="https://www.similarweb.com/top-websites/'+path+'/">Ver en Similarweb ↗</a></section>').join("")+'</div><p>Sin cambios de puesto frente a octubre · Consulta del 31 dic 2026.</p><h2 class="jj-change">¿Quién gana visitas?</h2><p>Semrush · Visitas estimadas de noviembre frente a octubre de 2026. Cada barra parte de cero.</p><div class="jj-axis"><span>← Bajan</span><span>0</span><span>Suben →</span></div><div class="jj-growth">'+[["huggingface.co",8.45],["claude.ai",6.89],["mistral.ai",4.08],["deepseek.com",-3.53],["chatgpt.com",-6.21],["gemini.google.com",-6.23],["perplexity.ai",-7.5]].map(([domain,change])=>'<a href="https://www.semrush.com/website/'+domain+'/overview/" target="_blank" rel="noopener noreferrer">'+domain+'<span class="jj-meter" aria-hidden="true"><i style="width:'+Math.abs(change)*5+'%;'+(change<0?'right:50%;background:#7046a8':'left:50%')+'"></i></span><b>'+(change>0?"+":"")+change+' %</b></a>').join("")+'</div>';
  }
  function switchMode(next){
   mode=next;box.dataset.mode=String(next);
@@ -581,6 +582,13 @@ SOFTWARE.
    }
   };
  }
+ box.addEventListener('close',()=>{
+  const current=new URL(location.href);
+  if(current.searchParams.has("guia")){
+   current.searchParams.delete("guia");
+   history.replaceState({...history.state,jjGuide:null},"",current);
+  }
+ });
  choices.forEach((b,i)=>b.onclick=()=>read(i));
  open.onclick=()=>{switchMode(0);read(selected);box.showModal();box.scrollTop=0};
  review.addEventListener("click",event=>{

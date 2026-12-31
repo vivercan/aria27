@@ -31,7 +31,7 @@ function article(x){
   const name=norm(x.nombre.split(" · ")[0]);
   const h=catalogo.find(h=>norm(h.nombre)===name),m=h&&recursos[h.id];
   const ficha=h?'<a class="archive-current" href="herramientas.html#herr-'+encodeURIComponent(h.id)+'">'+(m&&safePath(m.mp4)?"Ficha actual y video →":"Ficha actual →")+'</a>':"";
-  return `<article class="archive-media"><span class="archive-concept" aria-hidden="true">${visual}</span><div><time datetime="${esc(x.fecha)}">${esc(fecha(x.fecha,{day:"numeric",month:"short",year:"numeric"}))} · ${esc(x.editor)}${x.version?" · "+esc(x.version):""}</time><h3>${esc(x.nombre)}</h3><details class="jj-use"><summary>¿Para qué sirve?</summary><p>${esc(x.uso)}</p></details><a href="${esc(x.url)}" target="_blank" rel="noopener">Fuente del lanzamiento ↗</a> ${ficha}</div></article>`;
+  return `<article class="archive-media"><span class="archive-concept" aria-hidden="true">${visual}</span><div><time datetime="${esc(x.fecha)}">${esc(fecha(x.fecha,{day:"numeric",month:"short",year:"numeric"}))} · ${esc(x.editor)}${x.version?" · "+esc(x.version):""}</time><h3>${esc(x.nombre)}</h3><details class="jj-use"><summary>¿Para qué sirve?</summary><p>${esc(x.uso)}</p></details><div class="jj-foot"><a href="${esc(x.url)}" target="_blank" rel="noopener">Fuente del lanzamiento ↗</a> ${ficha}</div></div></article>`;
 }
 function render(){
   const terms=claves(norm(elem("consulta").value)).trim().split(/\s+/).filter(Boolean);
