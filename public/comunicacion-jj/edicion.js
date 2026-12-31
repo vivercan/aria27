@@ -108,6 +108,7 @@ function search(){
  const entries=editions.flatMap(d=>d.entradas.map(i=>({title:i.nombre,body:[i.titulo,i.resuelve,i.categoria,i.nivel,i.limite,i.prueba,d.fecha].join(" "),label:"Edición · "+d.fecha,url:SignalReader.href("revision",i.id,d.fecha)})));
  const all=[...entries,...news,...library,...weekly,{title:"Crear un curso con IA",body:"Formación capacitación guion video evaluación",label:"Curso guiado",url:"curso.html"}];
  const hits=all.filter(i=>words.every(w=>norm(i.title+" "+i.body+" "+i.label).includes(w)));
+ hits.sort((a,b)=>Number(norm(b.title)===q)-Number(norm(a.title)===q));
  byId("match").textContent=hits.length+" coincidencias"+(!searchLoaded?" · cargando biblioteca e historial…":partial?" · índice parcial":"");
  byId("hits").replaceChildren(...hits.map(i=>{const node=el("article",null,"row"),copy=el("div",null,"copy"),t=i.open?el("button",i.title,"title"):link(i.title,i.url);if(i.open)t.onclick=i.open;copy.append(t,el("p",i.label,"sub"));node.append(copy);return node;}));byId("next").hidden=true;
 }

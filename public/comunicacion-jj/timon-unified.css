@@ -274,3 +274,28 @@ html body #signal-content .cabecera>div>p:last-child{margin-bottom:0!important}
 html body #signal-desk #entries .edition-group:first-child article:first-of-type .title{font-size:20px!important}
 html body #signal-content #semanas .week{grid-template-columns:minmax(0,1fr)!important}
 }
+ 
+html body :is(.skip-link,.signal-skip){color:#fff!important;background:#10294a!important}
+html body #signal-desk .ledger .ledger-counts i{color:#334867!important}
+html body #signal-content #titulares .news-card :is(.news-full,.news-full *,p,small,time,code,figcaption,em,strong):not(a):not(button):not(a *){color:#233c5c!important}
+html body #signal-content #titulares .news-card .news-full{background:white!important}
+html body #signal-content #capsulas .eyebrow,html body #signal-content #leccion .etiqueta,html body #signal-content #proyecto .etiqueta{color:#153d9d!important}
+html body main #semanas .archive-concept img{width:100%;height:100%;object-fit:cover}
+html body #jj-actions{display:flex;align-items:center;gap:12px;position:absolute;z-index:20;top:10px;right:2vw;font:650 14px/1 system-ui}
+html body #jj-actions a,html body #jj-actions button,html body main .share-one{cursor:pointer;border:0;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:6px;text-decoration:none!important;font:650 14px/1 system-ui!important}
+html body #jj-actions a{background:#123570!important;color:white!important;border:1px solid #9ab8ee}
+html body #jj-actions button{background:#bafa39!important;color:#071f43!important}
+html body main .share-one,html body dialog .share-one{background:#e7efff!important;color:#103ba2!important;border:1px solid #6580ac!important;min-height:33px;border-radius:5px;font-weight:650}
+html body #jj-actions :focus-visible{outline:3px solid white;outline-offset:2px}
+html body #jj-share{width:min(390px,92vw)!important;max-height:90dvh!important;inset:0!important;padding:0!important;margin:auto!important;box-sizing:border-box!important;color:#0b2648!important;background:white!important;border:none!important;border-radius:16px!important;box-shadow:0 15px 70px #04153460!important}
+html body #jj-share:not([open]){display:none!important}
+#jj-share::backdrop{background:#001638b0}
+html body #jj-share>div{padding:22px;display:grid;gap:10px}
+html body #jj-share #jj-heading{font:800 26px/1.2 system-ui;color:#102746;margin:0 0 10px}
+html body #jj-share :is(a,button,input){border:1px solid #637ca2!important;border-radius:7px!important;min-height:44px;padding:10px!important;color:#12388d!important;background:#eef3ff!important;text-align:center;font:650 16px/1.4 system-ui!important;cursor:pointer;box-sizing:border-box!important;max-width:100%;min-width:0}
+html body #jj-share #jj-whatsapp{background:#096343!important;color:#fff!important;text-decoration:none!important}
+html body #jj-share #jj-address{width:100%;font:400 14px system-ui!important;background:white!important;cursor:text}
+html body #jj-share #jj-close{position:absolute;top:13px;right:14px;width:44px}
+html body #jj-share #jj-result{min-height:22px;color:#12388d;margin:0}
+html body footer .journal-link{color:#103d99!important;background:#edf3ff!important;padding:5px 10px;border-radius:4px}
+@media(max-width:840px){html body #jj-actions{position:static;background:#09234a;justify-content:space-between;padding:4px 12px;gap:7px}html body #jj-actions :is(a,button){min-height:33px;flex:1;font-size:13px!important}}

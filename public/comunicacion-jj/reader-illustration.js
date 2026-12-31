@@ -30,7 +30,7 @@
   [/plan|version|revision|regla|proceso/,"check","Proceso"]
  ];
  const art={
-  cost:'<rect x="9" y="18" width="118" height="105" rx="12" fill="#f5e2bc"/><rect x="21" y="29" width="94" height="28" rx="5" fill="#fff9e8"/><path d="M27 69h82M27 81h65M27 93h52" stroke="#947a56" stroke-width="6" stroke-linecap="round"/><circle cx="113" cy="110" r="32" fill="#ecc56a" stroke="#f7e3a0" stroke-width="5"/><text x="113" y="122" text-anchor="middle" font-size="34" font-weight="800" fill="#81592c">$</text>',
+  cost:'<rect x="9" y="18" width="118" height="105" rx="12" fill="#d3e1fa"/><rect x="21" y="29" width="94" height="28" rx="5" fill="#ffffff"/><path d="M27 69h82M27 81h65M27 93h52" stroke="#947a56" stroke-width="6" stroke-linecap="round"/><circle cx="113" cy="110" r="32" fill="#ecc56a" stroke="#f7e3a0" stroke-width="5"/><text x="113" y="122" text-anchor="middle" font-size="34" font-weight="800" fill="#81592c">$</text>',
   voice:'<rect x="44" y="12" width="49" height="87" rx="25" fill="#d2dded"/><path d="M31 68v13a37 37 0 0074 0V68M68 119v21M43 140h50" fill="none" stroke="#d6e1f4" stroke-width="8" stroke-linecap="round"/><path d="M53 34h31M53 46h31M53 58h31" stroke="#526686" stroke-width="5" stroke-linecap="round"/><path d="M11 43v36M119 35v53M131 51v19" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>',
   caption:'<rect x="10" y="20" width="130" height="93" rx="10" fill="#16253f" stroke="#b7d2ff" stroke-width="4"/><path d="M22 48l7 15 10-29 9 35 10-18 10 12 8-26 10 43 12-29 11 12 16-12" stroke="var(--accent)" stroke-width="4" fill="none"/><rect x="30" y="87" width="89" height="13" rx="4" fill="#fff"/><path d="M39 93h24m5 0h40" stroke="#2f5071" stroke-width="3"/>',
   film:'<rect x="10" y="35" width="132" height="92" rx="9" fill="#223957" stroke="#89aacc" stroke-width="4"/><path d="M10 35L140 15l3 22L13 57z" fill="#e7efff"/><path d="M34 31l-10 23m42-28L54 49m44-29L85 44m44-29l-12 24" stroke="#14253b" stroke-width="9"/><path d="M59 69l39 19-39 19z" fill="var(--accent)"/>',
@@ -54,15 +54,58 @@
  };
  const palettes=[["#071a3b","#1042b5","#bdff30"],["#1039bf","#051e44","#f6faff"],["#142445","#315584","#cbff3e"],["#061839","#164990","#b4e7ff"],["#102650","#183cb3","#eff7ff"]];
  const splitTitle=s=>{const w=String(s).split(/\s+/);let lines=[],line="";for(const word of w){if((line+" "+word).trim().length>27&&line){lines.push(line);line=word}else line=(line+" "+word).trim()}if(line)lines.push(line);return lines.slice(0,3).map((x,i)=>i===2&&lines.length>3?x+"…":x)};
+ const examples={
+ 'hallmark':['Dirección de arte','Aa','10 → 0 fallas','Dos muestras de control','type'],
+ 'impeccable':['Revisión de interfaz','01','Contraste','Legibilidad y ritmo','compare'],
+ 'taste-skill':['Composición','2:1','Portada + columna','Jerarquía editorial','layout'],
+ 'web-design-guidelines':['Navegación','Tab','Foco visible','Recorrido de teclado','check'],
+ 'design-md':['Sistema visual','Aa','Color y escala','Guía para la interfaz','image'],
+ 'enhance-prompt':['Instrucciones','→','De idea a guía','Objetivo, estilo y límites','paper'],
+ 'extract-design-md':['Extracción','15/15','Pruebas de Stitch','Suite oficial del proyecto','check'],
+ 'react-components':['Componentes','</>','Vista → React','Divide por función','code'],
+ 'frontend-design':['Tipografía','Rr','Ritmo editorial','Títulos, texto y escala','type'],
+ 'huggingface-gradio':['Interfaz de prueba','Py','Entrada → Salida','Demostración en Python','browser'],
+ 'ui-ux-pro-max':['Guía de estilo','RGB','Paleta y fuente','Un sistema para la web','layout'],
+ 'design-taste':['Control visual','HEX','Color incorrecto','Detectado en la muestra','image'],
+ 'accessibility':['Accesibilidad','4.5:1','Texto normal','Contraste mínimo','type'],
+ 'core-web-vitals':['Experiencia','LCP','Carga principal','Medir contenido visible','browser'],
+ 'performance':['Rendimiento','KB','Peso de página','Reducir transferencias','cloud'],
+ 'seo':['Buscadores','H1','Título de página','Rastreo y metadatos','paper'],
+ 'web-quality-audit':['Calidad web','✓','Revisar y medir','De hallazgo a corrección','compare'],
+ 'best-practices':['Revisión técnica','TLS','Conexión segura','Buenas prácticas web','shield'],
+ 'frontend-app-builder':['Construcción','UI','De texto a vista','Diseña una aplicación','layout'],
+ 'frontend-testing-debugging':['Prueba de pantalla','390','Ancho en píxeles','Reproducir un error','browser'],
+ 'ideate':['Producto','A/B','Explorar opciones','Dos caminos para una tarea','brain'],
+ 'audit':['Auditoría de UX','03','¿Dónde se atora?','Paso, fricción y causa','compare']
+ };
+ function sample(data,title){
+ const [label,big,main,sub,kind]=data;
+ const detail={
+ 'RGB':'<rect width="222" height="40" fill="#c7ff42"/><rect y="50" width="222" height="40" fill="#071d48"/><rect y="100" width="222" height="40" fill="white"/>',
+ 'Aa':'<path d="M0 12H230M0 136H230" stroke="#bdff36" stroke-width="3"/>',
+ '4.5:1':'<circle fill="white" cx="112" cy="78" r="84"/><path d="M112 -6a84 84 0 010 168Z" fill="#08152c"/>',
+ '01':'<path d="M0 0H110V145H0Z" fill="#fff"/><path d="M120 0H230V145H120Z" fill="#071a40"/>',
+ '03':'<path d="M0 75H220" stroke="#fff" stroke-width="6"/><circle cx="20" cy="75" r="18" fill="#fff"/><circle cx="108" cy="75" r="18" fill="#fff"/><circle cx="202" cy="75" r="25" fill="#c4ff41"/>',
+ 'UI':'<rect x="48" y="-30" width="126" height="205" rx="13" fill="#fff"/><path d="M61 0H160V67H61Z" fill="#163eb5"/><path d="M61 88H160M61 105H129" stroke="#112851" stroke-width="7"/><rect x="61" y="124" width="99" height="27" rx="5" fill="#bafa39"/>',
+ 'Tab':'<rect x="14" y="36" width="198" height="75" rx="8" stroke="#bcff40" stroke-width="5" fill="#071d48"/><path d="M48 74H151L128 52M151 74L128 97M173 52V97" fill="none" stroke="white" stroke-width="7"/>',
+ 'HEX':'<circle cx="78" cy="41" r="55" fill="#c1fb3a"/><circle cx="137" cy="103" r="55" fill="#051d41"/><circle cx="177" cy="23" r="31" fill="#fff"/>',
+ 'H1':'<rect width="227" height="145" fill="white"/><path d="M20 35H190" stroke="#0e3062" stroke-width="16"/><path d="M20 70H205M20 90H188M20 110H148" stroke="#3457bc" stroke-width="7"/>',
+ 'LCP':'<path d="M22 125A96 96 0 0 1 214 125" stroke="#fff" stroke-width="23" fill="none"/><path d="M118 125L174 32" stroke="#baff35" stroke-width="12"/>',
+ '390':'<rect x="67" y="-23" width="110" height="195" rx="12" stroke="white" stroke-width="7" fill="#071e40"/><path d="M10 72H232M24 57L10 72L24 87M218 57L232 72L218 87" stroke="#bcff39" stroke-width="7" fill="none"/>'
+ }[big];
+ const motif=(detail&&!(big==="Aa"&&kind!=="type"))?detail+(big==="Aa"&&kind==="type"?'<text x="0" y="127" fill="white" font-family="Georgia" font-size="147">Aa</text>':''):kind==="layout"?'<rect x="0" y="0" width="154" height="98" fill="#fff"/><rect x="165" width="76" height="98" fill="#bcfc36"/><path d="M0 117H241M0 133H210" stroke="white" stroke-width="6"/>':kind==="type"?'<text x="0" y="130" fill="white" font-family="Georgia" font-weight="bold" font-size="166">'+esc(big)+'</text>':'<g transform="translate(58 -10) scale(1.25)">'+art[kind]+'</g>';
+ return '<svg viewBox="0 0 640 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(title)+'"><rect width="640" height="284" fill="#071f48"/><path d="M334 0H640V284H395Z" fill="#1245bd"/><g transform="translate(365 65)">'+motif+'</g><g font-family="Segoe UI,Arial" font-weight="700"><text x="26" y="50" fill="#c4ff41" font-size="23">'+esc(label.toUpperCase())+'</text><text x="24" y="148" font-size="'+(big.length>3?64:85)+'" fill="white">'+esc(big)+'</text><text x="26" y="208" font-size="30" fill="white">'+esc(main)+'</text><text x="26" y="247" font-size="23" fill="#d5e6ff">'+esc(sub)+'</text></g></svg>';
+ }
  function svg(key,title,company){
+  const demo=examples[key.replace(/^skill:/,"")];if(key.startsWith("skill:")&&demo)return sample(demo,title);
   const n=clean(title), hits=themes.filter(([r])=>r.test(n)), [_,kind,topic]=hits[0]||themes[17];
   const second=hits.find(h=>h[1]!==kind)||themes.find(h=>h[1]===(kind==="robot"?"check":"robot"));
   const h=hash(key+"|"+title),[bg,mid,accent]=palettes[h%palettes.length],flip=(h>>>3)&1,layout=(h>>>4)%3;
   const brand=String(company||title.split(/\s+/).slice(0,2).join(" ")).slice(0,34);
-  const lx=flip?332:30, x1=flip?32:340, x2=flip?160:470;
-  const y1=layout===0?66:layout===1?85:45, y2=layout===0?112:layout===1?55:130;
-  const lines=splitTitle(title);
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 284" role="img" aria-label="'+esc(title)+'" style="--accent:'+accent+'"><defs><linearGradient id="b'+h+'" x2="1" y2="1"><stop stop-color="'+bg+'"/><stop offset="1" stop-color="'+mid+'"/></linearGradient><filter id="s'+h+'" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-opacity=".38"/></filter></defs><rect width="640" height="284" fill="url(#b'+h+')"/><circle cx="'+(flip?112:530)+'" cy="110" r="144" fill="#ffffff" opacity=".06"/><path d="M0 245Q160 203 320 245T640 245V284H0" fill="#081528" opacity=".22"/><path d="M'+(x1+70)+' '+(y1+76)+'L'+(x2+42)+' '+(y2+40)+'" stroke="'+accent+'" stroke-width="3" stroke-dasharray="5 8" opacity=".85"/><ellipse cx="'+(x1+70)+'" cy="'+(y1+150)+'" rx="73" ry="10" fill="#000" opacity=".18"/><ellipse cx="'+(x2+40)+'" cy="'+(y2+91)+'" rx="45" ry="7" fill="#000" opacity=".18"/><g transform="translate('+x1+' '+y1+') scale(1.04)" filter="url(#s'+h+')">'+art[kind]+'</g><g transform="translate('+x2+' '+y2+') scale(.66)" filter="url(#s'+h+')">'+art[second[1]]+'</g><g font-family="Inter,Arial,sans-serif"><rect x="'+lx+'" y="38" width="24" height="4" rx="2" fill="'+accent+'"/><text x="'+lx+'" y="60" font-size="13" font-weight="700" letter-spacing="1.2" fill="'+accent+'">'+esc(topic.toUpperCase())+'</text><text x="'+lx+'" y="86" fill="#e1eafd" font-size="15" font-weight="600">'+esc(brand)+'</text>'+lines.map((s,i)=>'<text x="'+lx+'" y="'+(118+25*i)+'" fill="white" font-size="18" font-weight="700">'+esc(s)+'</text>').join("")+'<text x="'+lx+'" y="233" font-size="11" fill="#cfdbec">Concepto ilustrado · Timón Face</text></g></svg>';
+  const lx=flip?332:30, x1=(flip?32:340)+(title.length%23)-11, x2=(flip?160:470)+(brand.length%16)-8;
+  const y1=(layout===0?66:layout===1?85:45)+hits.length*2, y2=(layout===0?112:layout===1?55:130)-title.split(" ").length%17;
+  const lines=splitTitle(title.split(" · ")[0]);
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 284" role="img" aria-label="'+esc(title)+'" style="--accent:'+accent+'"><defs><linearGradient id="b'+h+'" x2="1" y2="1"><stop stop-color="'+bg+'"/><stop offset="1" stop-color="'+mid+'"/></linearGradient><filter id="s'+h+'" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-opacity=".38"/></filter></defs><rect width="640" height="284" fill="url(#b'+h+')"/><circle cx="'+(flip?112:530)+'" cy="110" r="144" fill="#ffffff" opacity=".06"/><path d="M0 245Q160 203 320 245T640 245V284H0" fill="#081528" opacity=".22"/><path d="M'+(x1+70)+' '+(y1+76)+'L'+(x2+42)+' '+(y2+40)+'" stroke="'+accent+'" stroke-width="3" stroke-dasharray="5 8" opacity=".85"/><ellipse cx="'+(x1+70)+'" cy="'+(y1+150)+'" rx="73" ry="10" fill="#000" opacity=".18"/><ellipse cx="'+(x2+40)+'" cy="'+(y2+91)+'" rx="45" ry="7" fill="#000" opacity=".18"/><g transform="translate('+x1+' '+y1+') scale(1.04)" filter="url(#s'+h+')">'+art[kind]+'</g><g transform="translate('+x2+' '+y2+') scale(.66)" filter="url(#s'+h+')">'+art[second[1]]+'</g><g font-family="Inter,Arial,sans-serif"><rect x="'+lx+'" y="38" width="24" height="4" rx="2" fill="'+accent+'"/><text x="'+lx+'" y="60" font-size="13" font-weight="700" letter-spacing="1.2" fill="'+accent+'">'+esc(topic.toUpperCase())+'</text><text x="'+lx+'" y="86" fill="#e1eafd" font-size="15" font-weight="600">'+esc(brand)+'</text>'+lines.map((s,i)=>'<text x="'+lx+'" y="'+(118+25*i)+'" fill="white" font-size="21" font-weight="700">'+esc(s)+'</text>').join("")+'<text x="'+lx+'" y="233" font-size="15" fill="#cfdbec">Ilustración editorial</text></g></svg>';
  }
  window.TimonIllustration=svg;
 })();

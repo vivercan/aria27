@@ -27,7 +27,7 @@ const portadas={
 };
 function article(x){
   const id="archivo:"+x.nombre+":"+x.fecha+":"+(x.version||"");
-  const visual=portadas[x.url]?'<img loading="lazy" width="640" height="284" style="width:100%;height:100%;object-fit:cover" alt="" src="'+esc(portadas[x.url])+'">':window.TimonIllustration(id,x.nombre+" · "+x.uso,x.editor);
+  const visual=portadas[x.url]?'<img loading="lazy" width="640" height="284" alt="" src="'+esc(portadas[x.url])+'">':window.TimonIllustration(id,x.nombre+" · "+x.uso,x.editor);
   const name=norm(x.nombre.split(" · ")[0]);
   const h=catalogo.find(h=>norm(h.nombre)===name),m=h&&recursos[h.id];
   const ficha=h?'<a class="archive-current" href="herramientas.html#herr-'+encodeURIComponent(h.id)+'">'+(m&&safePath(m.mp4)?"Ficha actual y video →":"Ficha actual →")+'</a>':"";
