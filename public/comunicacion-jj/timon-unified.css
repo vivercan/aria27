@@ -766,3 +766,106 @@ html body dialog#jj-guide{width:100%!important;max-width:100%!important;max-heig
 #jj-guide .jj-example summary{padding:7px 9px!important}
 }
 }
+@layer timonRows {
+#jj-guide .jj-modes{display:flex;gap:5px;background:#08254e;padding:0 16px 10px}
+#jj-guide .jj-modes button{flex:1;justify-content:center;border:0;background:#173d72!important;color:white!important;font:700 15px/1.2 system-ui!important;padding:9px!important}
+#jj-guide .jj-modes [aria-pressed=true]{color:#09274d!important;background:#bbfa42!important;box-shadow:none!important}
+html body #jj-guide[data-mode="1"] :is(#jj-picker,.jj-options,.jj-review),html body #jj-guide[data-mode="2"] :is(#jj-picker,.jj-options,.jj-review),#jj-guide[data-mode="0"] .jj-extra{display:none!important}
+#jj-guide .jj-extra{padding:16px 20px;font:16px/1.4 system-ui}
+#jj-guide .jj-filters,#jj-guide .jj-match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#jj-guide .jj-filters{grid-template-columns:1.4fr 1fr 1fr}
+#jj-guide .jj-filters label{display:grid;gap:5px;min-width:0;font:700 14px/1.3 system-ui;color:#12305a}
+#jj-guide .jj-filters select{width:100%;min-width:0;color:#0b2752!important;background:white!important;font:500 15px system-ui!important;padding:6px 4px;border:1px solid #637b9e;border-radius:5px;min-height:42px}
+#jj-guide .jj-match section{min-width:0;background:#f2f6fe;border-top:3px solid #1547c4;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0}
+#jj-guide .jj-match p{margin:0}
+#jj-guide .jj-match h3{margin:0;display:flex;align-items:center;gap:8px;font:800 19px/1.2 system-ui;color:#092347}
+#jj-guide .jj-match button{margin-top:auto;font:700 15px system-ui!important;padding:9px!important}
+#jj-guide .jj-reset{margin-top:12px}
+#jj-guide .jj-rank strong{display:inline-block;width:30px;text-align:center;background:#103da9;color:white;border-radius:4px;margin-right:7px}
+#jj-guide .jj-plan{padding:10px 0;border-top:1px solid #adbfda;font-size:15px}
+#jj-guide .jj-plan p{margin:6px 0}
+#jj-guide .jj-review{padding-top:12px}
+#jj-guide .jj-links{margin-bottom:6px}
+@media(min-width:741px){#jj-guide .jj-options{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:10px}
+#jj-guide .jj-options button{min-height:66px}
+#jj-guide .jj-options button span{font-size:14px!important}
+#jj-guide .jj-options small{font-size:13px!important}}
+@media(max-width:740px){
+#jj-guide .jj-extra{padding:12px}
+#jj-guide .jj-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#jj-guide .jj-filters label:first-child{grid-column:1/-1}
+#jj-guide .jj-modes{padding:0 6px 7px;gap:4px}
+#jj-guide .jj-modes button{font-size:14px!important;padding:9px 2px!important}
+#jj-guide .jj-options button{padding:4px!important}
+#jj-guide .jj-options{gap:4px}
+}
+@media(max-width:570px){#jj-guide .jj-match{grid-template-columns:minmax(0,1fr)}}
+}
+
+@layer timonRows{
+#jj-guide .jj-growth a{display:flex;justify-content:space-between;gap:6px;align-items:center;min-height:40px;border-top:1px solid #c3cfe4}
+#jj-guide .jj-growth b{width:auto;height:auto;font-size:15px;color:#0b315f;font-variant-numeric:tabular-nums}
+#jj-guide .jj-match a{overflow-wrap:anywhere}
+#jj-guide .jj-match section:only-child{grid-column:1/-1}
+@media(max-width:360px){#jj-guide .jj-filters select{font-size:14px!important}}
+}
+
+@layer timonRows{
+#jj-guide .jj-top{position:sticky;top:0;z-index:4;background:#08254e}
+#jj-guide .jj-top form{position:static}
+#jj-guide .jj-status{display:flex;align-items:center;justify-content:space-between;margin:10px 0 5px}
+#jj-guide .jj-status button{margin:0;padding:7px 12px!important;font:650 14px/1.2 system-ui!important}
+#jj-guide .jj-status+small{margin-bottom:10px}
+#jj-guide .jj-send{float:right;display:inline-flex;align-items:center;min-height:30px;color:#104797!important}
+#jj-guide .jj-review>small:first-child{display:flow-root;line-height:30px!important}
+#jj-guide .jj-rank+a{margin-top:auto}
+#jj-guide .jj-match .jj-rank{font-size:15px}
+#jj-guide .jj-match .jj-rank strong{font-size:15px}
+#jj-guide .jj-modes button{box-shadow:none!important}
+#jj-guide .jj-extra h2{font-size:23px}
+#jj-guide .jj-extra p{line-height:1.35}
+#jj-guide .jj-extra a{font-size:15px}
+#jj-guide .jj-review h2{margin-top:0}
+#jj-guide .jj-match button{scroll-margin-top:130px}
+#jj-guide :is(select,summary,a){scroll-margin-top:130px}
+@media(min-width:741px) and (max-width:900px){
+#jj-guide .jj-options button{flex-direction:column;justify-content:center;text-align:center!important}
+#jj-guide .jj-options small{font-size:14px!important}
+}
+@media(max-width:740px){
+#jj-guide .jj-extra h2{font-size:20px}
+#jj-guide .jj-match section{gap:6px;padding:12px}
+#jj-guide .jj-extra p{margin:6px 0}
+#jj-guide .jj-match .jj-rank{margin:0}
+#jj-guide .jj-review{padding-top:4px}
+#jj-guide .jj-status+small{font-size:13px}
+}
+}
+
+@layer timonRows{html body dialog#jj-guide{scroll-padding-top:120px}#jj-guide .jj-top button{scroll-margin-top:0}}
+
+@layer timonRows{
+#jj-guide .jj-growth a{display:grid;grid-template-columns:172px minmax(50px,1fr) 85px;gap:12px}
+#jj-guide .jj-growth b{text-align:right}
+#jj-guide .jj-meter{display:block;position:relative;height:12px;background:#edf2fb;border-radius:3px}
+#jj-guide .jj-meter::before{content:"";position:absolute;left:50%;height:18px;top:-3px;border-left:1px solid #546680}
+#jj-guide .jj-meter i{position:absolute;top:0;height:12px;background:#164acb;border-radius:2px}
+#jj-guide .jj-rank{display:flex;align-items:center;gap:3px}
+@media(max-width:570px){
+#jj-guide .jj-growth a{grid-template-columns:1fr 75px;gap:2px;padding:5px 0}
+#jj-guide .jj-meter{grid-row:2;grid-column:1/-1}
+#jj-guide .jj-match section p{margin:0}
+}
+@media(max-width:360px){
+#jj-guide .jj-extra{padding:8px 10px}
+#jj-guide .jj-extra p{font-size:15px}
+#jj-guide .jj-match section{gap:5px;padding:9px}
+#jj-guide .jj-extra h2{margin:3px 0}
+#jj-guide .jj-review .jj-links{margin:0}
+#jj-guide .jj-review .jj-plan{padding:5px 0}
+#jj-guide .jj-review .jj-plan p{margin:3px 0}
+#jj-guide .jj-review .jj-links a{min-height:33px}
+#jj-guide .jj-status{margin:6px 0}
+#jj-guide .jj-filters select{min-height:37px}
+}
+}
