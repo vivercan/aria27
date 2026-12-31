@@ -27,3 +27,8 @@
 .jj-picks span{display:block;font-size:clamp(17px,1.45vw,22px);line-height:1.24;padding:15px 12px 15px 0}
 .jj-picks em{display:block;color:#c1ff43;font-size:16px;font-style:normal;margin-top:8px}
 @media(max-width:900px){.jj-picks{grid-template-columns:1fr}.jj-picks img{width:38%}.jj-picks a{gap:12px}.jj-picks span{font-size:16px}.jj-picks em{font-size:15px}}
+.jj-inspect{overflow:auto;margin:12px 2px 4px;outline-offset:2px}
+.jj-inspect:focus-visible{outline:2px solid #bcfc39}
+.jj-macro dialog .jj-inspect img{width:max(100%,min(172vw,135vh));max-width:none;max-height:none;margin:0 auto}
+.jj-macro dialog p{color:white;font-size:15px;margin:6px 2px}
+.jj-macro dialog p:empty{display:none}

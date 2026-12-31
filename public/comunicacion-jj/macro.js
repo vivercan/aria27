@@ -11,7 +11,15 @@ function select(b){
 }
 buttons.forEach(b=>b.onclick=()=>select(b));
 const dialog=root.querySelector('dialog'),expand=root.querySelector('.jj-expand');
-expand.onclick=()=>{dialog.showModal();dialog.querySelector('button').focus()};
+const panel=document.createElement('div'),large=dialog.querySelector('img'),tip=document.createElement('p');
+panel.tabIndex=0;panel.className='jj-inspect';panel.setAttribute('role','region');panel.setAttribute('aria-label','Detalle ampliado');
+large.replaceWith(panel);panel.append(large);dialog.append(tip);
+expand.onclick=()=>{
+ dialog.showModal();
+ panel.scrollLeft=(panel.scrollWidth-panel.clientWidth)*(parseFloat(frame.style.getPropertyValue('--spot'))||50)/100;
+ tip.textContent=panel.scrollWidth>panel.clientWidth?'Desliza la imagen o usa las flechas para explorar el detalle.':'';
+ panel.focus()
+};
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 dialog.addEventListener('close',()=>expand.focus());
 photo.addEventListener('error',()=>{frame.hidden=true;expand.hidden=true;buttons.forEach(b=>b.hidden=true)});

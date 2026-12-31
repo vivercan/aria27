@@ -475,7 +475,7 @@ SOFTWARE.
 };
  const tasks={
   todas:["Todas las tareas",items.map(r=>r[0])],
-  contraste:["Grok y Claude · de la fuente al informe",["grok","claude"]],
+  contraste:["Grok vs. Claude",["grok","claude"]],
   datos:["Analizar tablas",["chatgpt","mistral"]],
   fuentes:["Investigar con fuentes",["perplexity","gemini","grok"]],
   redactar:["Redactar y revisar",["claude","mistral","chatgpt","meta"]],
@@ -516,7 +516,7 @@ SOFTWARE.
    if(task.value==="redactar"&&id==="chatgpt")benefit="Transforma tus notas en un informe y ajusta el tono.";
    if(task.value==="datos"&&id==="mistral")benefit="Analiza una tabla y prepara un informe.";
    if(task.value==="contraste")benefit=id==="grok"?"Busca el anuncio original y compara la fecha con lo que viste en redes.":"Pega el anuncio y pide un resumen que separe lo confirmado de las dudas.";
-   const price=money.value==="free"?"Plan gratis ↗":r.price+" ↗";
+   const price=money.value==="free"?"Plan gratis ↗":r.price+" ↗";
   return '<section><h3>'+icon(id)+items[i][1]+'</h3><a target="_blank" rel="noopener noreferrer" href="'+r.url+'">'+price+'</a><p class="jj-benefit">'+benefit+'</p><p><strong>Límite</strong> · '+r.limit+'</p><button type="button" data-review="'+i+'">Ver reseña →</button></section>';
   }).join("")+'</div>';
   box.scrollTop=0;
