@@ -126,7 +126,16 @@ async function measure(page, selector, label) {
           const digest = createHash('sha256').update(fs.readFileSync(path.join(root,href))).digest('hex');
           assert.equal(digest,'efcc9c32b11f94467f373f7df604df7640d64f9ad898040868af7670a9ff2c3d');
           await row.locator('.jj-zoom img').evaluate(el=>el.decode());
+          assert.match(await page.locator('#skill-total').innerText(),/1 visible$/);
+          const preview = row.locator('.jj-zoom img');
+          const beforeWidth = (await preview.boundingBox()).width;
+          await preview.click();
+          const enlarged = page.locator('#jj-picture img');
+          await enlarged.evaluate(el=>el.decode());
+          assert.ok((await enlarged.boundingBox()).width>beforeWidth);
+          await page.locator('#jj-picture button').click();
           await row.locator('details summary').first().click();
+          assert.ok((await row.locator('.detalle').first().boundingBox()).width<800);
           assert.match(await row.innerText(),/0\.6\.21/);
           assert.ok(await row.locator('.detalle p').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=16));
           if(width<=390)assert.ok((await row.locator('.jj-zoom').boundingBox()).width>=228);

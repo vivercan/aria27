@@ -56,7 +56,7 @@ function render(){
   if(exact>0)rows.unshift(...rows.splice(exact,1));
   const visible=showAll?rows.length:Math.min(limit,rows.length);
   list.innerHTML=rows.slice(0,visible).map(card).join("") || "<p>Prueba con otra palabra o con todos los usos.</p>";
-  document.querySelector("#skill-total").textContent=rows.length+" de "+library.length+" skills · "+visible+" visibles";
+  document.querySelector("#skill-total").textContent=rows.length+" de "+library.length+" skills · "+visible+(visible===1?" visible":" visibles");
   document.querySelector("#skill-mas").hidden=rows.length<=visible;
   const allButton=document.querySelector("#skill-todos");
   allButton.hidden=!showAll&&rows.length<=16;
