@@ -52,7 +52,7 @@
   box:'<path d="M75 14L140 49v65l-65 35L10 114V49z" fill="#d4ad76" stroke="#edd3a1" stroke-width="3"/><path d="M10 49l65 35 65-35-65-35z" fill="#e9ca91"/><path d="M75 84v65l65-35V49z" fill="#b18b5e"/><path d="M42 31l66 36v31l-20 11V78L22 42z" fill="#f1e2b8"/><rect x="22" y="97" width="35" height="21" rx="3" fill="#f6edd8"/>',
   check:'<rect x="19" y="17" width="112" height="123" rx="11" fill="#c3d3eb"/><rect x="29" y="28" width="92" height="102" rx="6" fill="#f3f7fb"/><rect x="54" y="10" width="42" height="22" rx="7" fill="#5679a6"/><path d="M41 56l7 7 10-14M41 80l7 7 10-14M41 104l7 7 10-14" stroke="#2f987b" fill="none" stroke-width="5"/><path d="M68 56h38M68 80h33M68 104h38" stroke="#8ea8c8" stroke-width="5" stroke-linecap="round"/>'
  };
- const palettes=[["#162b4b","#385b89","#bdf335"],["#283650","#795d96","#f9cc77"],["#152c38","#2c7176","#c9f57b"],["#382b44","#855d6c","#ffd08a"],["#1c2944","#315fba","#a8e8ff"],["#30334b","#5b6d89","#f2b970"],["#1f3543","#477f99","#f0dc95"]];
+ const palettes=[["#071a3b","#1042b5","#bdff30"],["#1039bf","#051e44","#f6faff"],["#142445","#315584","#cbff3e"],["#061839","#164990","#b4e7ff"],["#102650","#183cb3","#eff7ff"]];
  const splitTitle=s=>{const w=String(s).split(/\s+/);let lines=[],line="";for(const word of w){if((line+" "+word).trim().length>27&&line){lines.push(line);line=word}else line=(line+" "+word).trim()}if(line)lines.push(line);return lines.slice(0,3).map((x,i)=>i===2&&lines.length>3?x+"…":x)};
  function svg(key,title,company){
   const n=clean(title), hits=themes.filter(([r])=>r.test(n)), [_,kind,topic]=hits[0]||themes[17];

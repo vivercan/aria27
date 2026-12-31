@@ -69,7 +69,7 @@ function render(){
  const groups=current?latestGroups(editions):allDays?editions:(day?[day]:[editions[0]]);
  const all=groups.flatMap(d=>d.entradas), featured=groups.flatMap(d=>picked(d.entradas));
  const level=byId("level").value, showArchive=allDays||archive;
- document.querySelector("h1").textContent=current?"Descubre las herramientas de IA":allDays?"Historial completo de revisiones":date===editions[0].fecha?"Herramientas de IA de la última edición":"Herramientas de IA de esta edición";
+ document.querySelector("h1").textContent=current?"Herramientas para probar hoy":allDays?"Historial completo de revisiones":date===editions[0].fecha?"Herramientas de IA de la última edición":"Herramientas de IA de esta edición";
  byId("reviewed").textContent=all.length;byId("reviewed-label").textContent=current?"herramientas":"revisiones";byId("chosen").textContent=featured.length;
  byId("edition-count").textContent=current?" · "+editions.reduce((n,d)=>n+d.entradas.length,0)+" revisiones en el historial":allDays?groups.length+" ediciones":"";
  byId("edition-count").hidden=!grouped;
@@ -123,8 +123,8 @@ async function newsIndex() {
 }
 function loadIndexes() {
  if (indexes) return indexes;
- indexes = Promise.allSettled([json("biblioteca.json"), json("historial.json"), newsIndex()]).then(([b,h,n]) => {
-   if (b.status === "fulfilled") library = b.value.map(i => ({title:i.name, body:[i.desc,i.task,i.categoria].join(" "), label:"Skill descargable", url:"skills.html#"+encodeURIComponent(i.id)}));
+ indexes = Promise.allSettled([Promise.all([json("biblioteca.json"),json("diseno.json").catch(()=>[])]).then(([old,added])=>[...added.map(x=>({...x,desc:x.purpose,task:x.example,categoria:[x.category,...x.tags,...x.platforms].join(" ")})),...old]), json("historial.json"), newsIndex()]).then(([b,h,n]) => {
+   if (b.status === "fulfilled") library = b.value.map(i => ({title:i.name, body:[i.desc,i.task,i.categoria].join(" "), label:i.download===null?"Skill · fuente oficial":"Skill descargable", url:"skills.html#"+encodeURIComponent(i.id)}));
    if (h.status === "fulfilled") weekly = h.value.flatMap(w => w.entradas.map(i => ({title:i.nombre, body:i.uso+" "+i.editor, label:"Archivo semanal · "+i.fecha, url:"archivo.html?q="+encodeURIComponent(i.nombre)})));
    if (n.status === "fulfilled") news = n.value;
    partial = [b,h,n].some(result => result.status === "rejected");
