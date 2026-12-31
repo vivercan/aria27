@@ -502,7 +502,7 @@ SOFTWARE.
    const dev=task.value==="desarrollo"||id==="huggingface";
    return (money.value==="all"||(rates[id].free&&!(id==="deepseek"&&task.value==="desarrollo"))===(money.value==="free"))&&(level.value==="all"||dev===(level.value==="dev"));
   });
-  results.innerHTML='<div class="jj-status"><strong role="status">'+(ids.length?ids.length+' '+(ids.length===1?'opción':'opciones'):'Sin coincidencias')+'</strong><button type="button" class="jj-reset">Quitar filtros</button></div><small>'+(ids.length?'31 dic 2026 · Precios según región.':'Cambia la tarea, el presupuesto o la experiencia.')+'</small><div class="jj-match">'+ids.map(id=>{
+  results.innerHTML='<div class="jj-status"><strong role="status">'+(ids.length?ids.length+' '+(ids.length===1?'opción':'opciones'):'Sin coincidencias')+'</strong><button type="button" class="jj-reset">Quitar filtros</button></div><small>'+(ids.length?'31 dic 2026 · Precios según región.':'Cambia la tarea, el presupuesto o la experiencia.')+'</small><div class="jj-match '+(ids.length===2?'jj-pair':'')+'">'+ids.map(id=>{
    const i=items.findIndex(row=>row[0]===id),r=rates[id];
    let benefit=task.value==="desarrollo"&&id==="deepseek"?"Conecta una aplicación al modelo. Esta función es de pago.":r.benefit;
    if(task.value==="imagen"&&id==="chatgpt")benefit="Boceta la escena y ajusta la imagen mediante instrucciones.";

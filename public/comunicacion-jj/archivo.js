@@ -27,7 +27,7 @@ const portadas={
 };
 function article(x){
   const id="archivo:"+x.nombre+":"+x.fecha+":"+(x.version||"");
-  const visual=portadas[x.url]?'<img loading="lazy" width="640" height="284" alt="" src="'+esc(portadas[x.url])+'">':window.TimonIllustration(id,x.nombre+" · "+x.uso,x.editor);
+  const visual=x.url==="https://github.com/crewAIInc/crewAI/releases/tag/1.15.37"?'<svg viewBox="0 0 640 284" width="640" height="284" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="284" fill="#08254a"/><g font-family="Arial" font-weight="700" font-size="38"><rect x="25" y="38" width="590" height="190" rx="14" fill="white"/><path fill="#1648b7" d="M25 52Q25 38 39 38H601Q615 38 615 52V126H25Z"/><path stroke="#a3b7cf" stroke-width="3" d="M226 40V227M425 40V227"/><g text-anchor="middle" fill="white"><text x="125" y="96">Tarifa</text><text x="325" y="96">Moneda</text><text x="520" y="96">Unidad</text></g><g text-anchor="middle" fill="#0c2849"><text x="125" y="192">1,200</text><text x="325" y="192">MXN</text><text x="520" y="192">Viaje</text></g></g></svg>':portadas[x.url]?'<img loading="lazy" width="640" height="284" alt="" src="'+esc(portadas[x.url])+'">':window.TimonIllustration(id,x.nombre+" · "+x.uso,x.editor);
   const name=norm(x.nombre.split(" · ")[0]);
   const h=catalogo.find(h=>norm(h.nombre)===name),m=h&&recursos[h.id];
   const ficha=h?'<a class="archive-current" href="herramientas.html#herr-'+encodeURIComponent(h.id)+'">'+(m&&safePath(m.mp4)?"Ficha actual y video →":"Ficha actual →")+'</a>':"";

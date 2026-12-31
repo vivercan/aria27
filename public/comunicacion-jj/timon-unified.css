@@ -952,3 +952,23 @@ html body #jj-guide[data-mode="1"] :is(#jj-picker,.jj-options,.jj-review),html b
  #semanas .archive-concept{position:relative}
  #semanas .archive-concept:has(svg>g[font-family="Inter,Arial,sans-serif"])::after{content:"Ilustración editorial";position:absolute;bottom:3px;left:4px;background:#082347;color:white;font:600 12px/1.35 system-ui;padding:2px 6px;border-radius:3px}
 }
+
+@layer timonRows {
+ @media(max-width:470px){
+ body[data-signal-page=archivo] .signal-subhead .signal-shell .timon-subnav{gap:4px!important;padding:5px 7px!important}
+ body[data-signal-page=archivo] .signal-subhead .signal-shell .timon-subnav a{min-height:33px!important;padding:3px!important;line-height:1.12!important}
+ body[data-signal-page=archivo] .signal-shell{padding-block:3px!important;gap:4px!important}
+ #signal-content .jj-archive-top .signal-resultbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important}
+ #signal-content .jj-archive-top #total{font-size:14px!important;line-height:1.28!important}
+ #signal-content .jj-archive-top{margin-top:3px!important}
+ #semanas .archive-media .archive-concept:has(svg){aspect-ratio:2.3!important}
+ }
+ @media(max-width:570px){
+ #jj-guide .jj-pair{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+ #jj-guide .jj-pair section{display:grid!important;grid-template-rows:subgrid!important;grid-row:span 5;align-items:start;min-width:0;padding:8px 6px!important;overflow-wrap:anywhere}
+ #jj-guide .jj-pair section :is(p,a,button){font-size:14px!important;line-height:1.34!important;min-width:0;white-space:normal!important}
+ #jj-guide .jj-pair h3{display:flex;align-items:center;gap:4px!important;flex-wrap:wrap;font-size:16px!important}
+ #jj-guide .jj-pair h3 img{width:20px;height:20px}
+ #jj-guide .jj-pair button{padding:5px!important;width:100%!important}
+ }
+}
