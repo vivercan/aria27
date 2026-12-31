@@ -35,7 +35,7 @@ function card(h, index) {
   const img=localVideos||extras?'<button type="button" class="signal-mini skill-mini" data-preview aria-label="Reproducir video de '+title+'" aria-expanded="false">'+poster+'<span class="signal-mini-play" aria-hidden="true">▶ Ver video</span></button>':'<button type="button" class="jj-zoom" aria-label="Ampliar imagen de '+title+'">'+poster+'</button>';
   const films=localVideos||extras?'<details class="media-panel"><summary>Ver videos <span>('+((m.clips||[]).length+(m.tutoriales||[]).length)+')</span></summary><div class="video-options">'+localVideos+extras+'</div><div class="viewer"></div></details>':'';
   const url=h.external?h.download:"descargas/"+h.id+".zip";
-  const action=url?'<a class="download" download href="'+e(url)+'" aria-label="Descargar ZIP de '+title+'">↓ Descargar ZIP</a>':'<a class="download" href="'+e(h.source)+'" target="_blank" rel="noopener">Abrir fuente oficial ↗</a>';
+  const action=url?'<a class="download jj-get" download href="'+e(url)+'" aria-label="Descargar ZIP de '+title+'">↓ Descargar ZIP</a>':'<a class="download jj-get" aria-label="Obtener · '+title+'" href="'+e(h.source)+'" target="_blank" rel="noopener">Obtener</a>';
   const version=h.version||h.source.match(/\b[0-9a-f]{40}\b/i)?.[0]?.slice(0,10)||h.fechaInstantanea||"Sin versión declarada";
   const demand=activity(h);
   const signal=demand?'<p><a href="'+e(demand.source)+'" target="_blank" rel="noopener">'+demand.count+' descargas en 7 días · cambio '+(demand.delta>=0?'+':'')+demand.delta+' · corte '+e(demand.end)+'</a></p>':'';

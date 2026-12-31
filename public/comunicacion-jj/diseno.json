@@ -128,8 +128,8 @@
     "requirements": "Archivos de interfaz y acceso a la guía de Vercel.",
     "license": "MIT",
     "source": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines",
-    "download": null,
-    "distribution": "Instalación desde el original. ZIP sin validar, sin copia local.",
+    "download": "/jj-skills/web-design-guidelines.zip",
+    "distribution": "ZIP verificado con licencia MIT y procedencia. Revisa las instrucciones antes de instalar.",
     "category": "Auditoría",
     "tags": [
       "accesibilidad",
@@ -361,8 +361,8 @@
     "requirements": "Python 3 para buscar en los datos locales.",
     "license": "MIT",
     "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6/.claude/skills/ui-ux-pro-max",
-    "download": null,
-    "distribution": "Instalación desde el original. ZIP sin validar, sin copia local.",
+    "download": "/jj-skills/ui-ux-pro-max.zip",
+    "distribution": "ZIP verificado con licencia MIT y procedencia. Revisa las instrucciones antes de instalar.",
     "category": "Sistema visual",
     "tags": [
       "diseño",
@@ -621,8 +621,8 @@
     "requirements": "Codex con Build Web Apps y acceso al proyecto.",
     "license": "MIT",
     "source": "https://github.com/openai/plugins/tree/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3/plugins/build-web-apps/skills/frontend-app-builder",
-    "download": null,
-    "distribution": "Instalación desde el original. ZIP sin validar, sin copia local.",
+    "download": "/jj-skills/frontend-app-builder.zip",
+    "distribution": "ZIP verificado con licencia MIT y procedencia. Revisa las instrucciones antes de instalar.",
     "category": "Desarrollo",
     "tags": [
       "interfaz",
@@ -650,8 +650,8 @@
     "requirements": "Codex con Build Web Apps y acceso al proyecto.",
     "license": "MIT",
     "source": "https://github.com/openai/plugins/tree/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3/plugins/build-web-apps/skills/frontend-testing-debugging",
-    "download": null,
-    "distribution": "Instalación desde el original. ZIP sin validar, sin copia local.",
+    "download": "/jj-skills/frontend-testing-debugging.zip",
+    "distribution": "ZIP verificado con licencia MIT y procedencia. Revisa las instrucciones antes de instalar.",
     "category": "Auditoría",
     "tags": [
       "navegador",

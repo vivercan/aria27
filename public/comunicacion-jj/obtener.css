@@ -1,0 +1,51 @@
+body a.jj-get,body .jj-options a[rel~=sponsored],body .skill-card .download.jj-get{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;height:auto;max-width:100%;padding:9px 15px;border:1px solid #1241ae;border-radius:7px;background:#103fbe;color:white;text-decoration:none;font:750 16px/1.25 "Segoe UI",system-ui,sans-serif;white-space:normal;overflow-wrap:anywhere;gap:8px;text-align:center;width:fit-content;vertical-align:middle}
+body a.jj-get[download]::after{content:"↓"}
+body a.jj-get:not([download])::after{content:"↗";font-size:16px}
+body .jj-options a[rel~=sponsored],body .hero a.jj-get,body .principal a.jj-get{background:#bafa32;color:#092349;border-color:#092349}
+body a.jj-get:hover,body .jj-options a[rel~=sponsored]:hover,body .skill-card .download.jj-get:hover{background:#092349;color:#fff;text-decoration:underline}
+body a.jj-get:focus-visible,body .jj-install summary:focus-visible{outline:3px solid #092349;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+body .jj-get-group{margin:12px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 15px;text-align:left;max-width:100%}
+body .jj-get-group .jj-get-info{margin:0;font:500 16px/1.4 "Segoe UI",sans-serif;color:inherit;flex:1 1 280px}
+body .jj-install{flex-basis:100%;min-width:0;background:#edf3ff;color:#10274a;padding:0 14px 6px;border-left:4px solid #1246c2}
+body .jj-install summary{cursor:pointer;padding:12px 0;font-weight:750}
+body .jj-install code{display:block;font-size:16px;overflow-wrap:anywhere;background:#0b2449;color:white;padding:12px;border-radius:6px}
+body .jj-install a{display:inline-block;padding:10px 0;color:#103f9e;text-decoration:underline}
+body :is(.reader-local-actions,.row-actions,.desk-story-links,.acciones,.jj-foot){display:flex;flex-wrap:wrap;align-items:center;gap:8px;height:auto}
+body :is(.desk-tool-copy,.item .copy,.panel,.jj-rank,article)>.jj-get{margin:6px 8px 4px 0}
+body :is(.row-actions,.reader-local-actions,.desk-story-links,.desk-tool-copy,.acciones,.jj-foot) .reader-more,body .item .copy .read{color:#103f9e;background:white;border:1px solid #9db3d8;border-radius:7px;padding:9px 12px;min-height:44px;white-space:normal;font-weight:700;display:inline-flex;align-items:center}
+body .jj-rank .jj-get{margin-left:auto;font-size:14px;padding:6px 9px}
+body .jj-rank{flex-wrap:wrap;align-items:center}
+body .jj-get-group .jj-install p{color:#10274a}
+body .skill-card a.jj-get[download]::after{display:none}
+body .jj-get:empty{display:none}
+body .jj-foot:has(.jj-get) a:not(.jj-get){min-height:42px;display:inline-flex;align-items:center}
+body .jj-get-group:has(.jj-install){max-width:920px}
+@media(max-width:600px){body :is(.desk-story-links,.reader-local-actions,.row-actions,.acciones,.jj-foot){gap:6px}body a.jj-get{font-size:15px;padding:8px 11px}body .jj-rank{display:flex;gap:5px}body .jj-get-group{margin:8px 0}}
+/* Las páginas heredadas aplican el color del enlace de texto también a los botones. */
+html body :is(main,dialog,#signal-desk,#signal-content,#jj-guide,#entries) a.jj-get, html body a.jj-get{color:#fff!important;background:#103fbe!important;border:1px solid #103fbe!important;min-height:44px!important}
+html body :is(.detail-heading,.principal,.hero,#detail-content .detail-heading,.jj-options) a.jj-get,html body .jj-options a[rel~=sponsored]{color:#092349!important;background:#bafa32!important;border:1px solid #092349!important}
+html body #detail-content .detail-heading .jj-get-group details.jj-install :is(p,summary){color:#092349!important}
+html body #detail-content .detail-heading .jj-get-group details.jj-install a{color:#103f9e!important}
+html body :is(main,dialog,#signal-desk,#signal-content,#jj-guide,#entries) a.jj-get:is(:hover,:focus-visible){color:white!important;background:#092349!important;text-decoration:underline}
+html body :is(main,dialog,#signal-desk,#signal-content,#jj-guide,#entries) a.jj-get:focus-visible{outline:3px solid #092349!important;outline-offset:3px!important;box-shadow:0 0 0 3px white!important}
+
+.detail-block h2,.detail-block figcaption{overflow-wrap:anywhere}
+@media(max-width:600px){
+ html body :is(.news-body,.dusk-tool-body,.copy:has(>.row-actions),.item .copy:has(>.jj-get)){display:flex!important;flex-direction:column;align-items:stretch}
+ html body :is(.news-body>.news-intro,.dusk-tool-body>p,.dusk-tool-body>.prueba,.copy:has(>.row-actions)>.sub,.item .copy>.summary){order:2}
+ html body :is(.news-body>details,.copy:has(>.row-actions)>details){order:3}
+ html body :is(.news-body>.news-actions,.copy>.row-actions,.dusk-tool-body>.acciones){margin:6px 0!important;padding-top:0!important}
+}
+ /* La cuadrícula heredada reservaba la segunda fila al enlace de salida.
+    Mantener el título al frente y seguir el mismo recorrido al tabular. */
+ html body :is(#inicio,#signal-content) #lista .grid article .dusk-tool-body:has(>.acciones>.jj-get){
+   display:flex!important;flex-direction:column;reading-flow:flex-visual;
+   & > .acciones{
+     display:flex!important;flex-wrap:wrap;reading-flow:flex-visual;
+     order:-1!important;align-items:center!important;justify-content:flex-start!important;
+     gap:6px!important;margin:4px 0 8px!important;padding:0!important;
+   }
+   & > .acciones > .jj-get{order:-1}
+   & > :is(.datos,h3){order:-2!important}
+   & > p{order:0!important}
+ }
