@@ -75,3 +75,10 @@ summary{color:#99ceff;cursor:pointer;font-weight:650;font-size:.88rem}.detalle,.
     #jj-picture form button {flex:none}
   }
 }
+@layer timonRows {
+  @media(max-width:840px) {
+    #skills .skill-row {row-gap:8px!important}
+    #skills .skill-row :is(.download,.share-one) {min-height:44px!important;box-sizing:border-box!important}
+    #skills .doc-score {text-wrap:balance}
+  }
+}
