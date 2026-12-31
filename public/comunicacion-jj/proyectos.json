@@ -25,13 +25,13 @@
   "date": "2025-07-31",
   "archived": false,
   "sha": "802fb4713906133fcbd0d8dc5351620ca4773036",
-  "name": "FLUX",
+  "name": "FLUX · generación",
   "task": "Describe el encuadre y la luz para preparar una foto de producto antes de una sesión.",
   "rank": 2,
-  "ram": "",
+  "ram": "13 GB · FLUX.2 klein 4B",
   "guide": "imagen",
   "terms": "",
-  "alt": "https://huggingface.co/black-forest-labs/FLUX.1-schnell"
+  "alt": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"
  },
  {
   "cat": 1,
@@ -95,8 +95,9 @@
   "rank": 6,
   "ram": "3 × 80 GB · modelo 80B",
   "guide": "imagen",
-  "terms": "",
-  "alt": "https://huggingface.co/tencent/HunyuanImage-3.0"
+  "terms": "Tencent Hunyuan Community",
+  "alt": "https://huggingface.co/tencent/HunyuanImage-3.0",
+  "licenseUrl": "https://github.com/Tencent-Hunyuan/HunyuanImage-3.0/blob/6e9113a692a27a0751d82aba3b2015a876646c03/LICENSE"
  },
  {
   "cat": 1,
@@ -139,7 +140,7 @@
   "date": "2026-02-10",
   "archived": false,
   "sha": "6b5e1f5cec987d404be5ac6657db3b9aacb56a89",
-  "name": "Qwen-Image · edición",
+  "name": "Qwen-Image-Edit",
   "task": "Cambia el letrero de una tienda en una fotografía y revisa que conserve la perspectiva.",
   "rank": 1,
   "ram": "",
@@ -156,13 +157,13 @@
   "date": "2025-07-31",
   "archived": false,
   "sha": "802fb4713906133fcbd0d8dc5351620ca4773036",
-  "name": "FLUX · edición",
+  "name": "FLUX.1 Kontext · edición",
   "task": "Usa una foto de referencia para probar otro color de tapicería en el mismo sillón.",
   "rank": 2,
-  "ram": "13 GB · klein 4B",
+  "ram": "",
   "guide": "imagen",
-  "terms": "",
-  "alt": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"
+  "terms": "Kontext dev · consultar modelo",
+  "alt": "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev"
  },
  {
   "cat": 2,
@@ -508,7 +509,8 @@
   "ram": "80 GB · Scout Int4",
   "guide": "llm-local",
   "terms": "",
-  "alt": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E"
+  "alt": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E",
+  "licenseUrl": "https://github.com/meta-llama/llama-models/blob/a059b09c423d05633c039e1874581da5f855b044/LICENSE"
  },
  {
   "cat": 4,
@@ -535,7 +537,7 @@
   "date": "2026-12-31",
   "archived": false,
   "sha": "471a75da991d85a0beef836836b3bd62e3cb162c",
-  "name": "vllm",
+  "name": "vLLM",
   "task": "Sirve un modelo a varios usuarios y mide cuánto esperan cuando preguntan al mismo tiempo.",
   "rank": 1,
   "ram": "",
@@ -551,7 +553,7 @@
   "date": "2026-12-31",
   "archived": false,
   "sha": "186f509a4b3765d8b5bf25ccabbd7da8c9ca5862",
-  "name": "sglang",
+  "name": "SGLang",
   "task": "Ensaya consultas repetidas sobre un mismo documento aprovechando el texto que comparten.",
   "rank": 2,
   "ram": "",
@@ -583,7 +585,7 @@
   "date": "2026-12-31",
   "archived": false,
   "sha": "41fe6e017997178532a0ff4420bdc93f1cf95f7f",
-  "name": "ollama",
+  "name": "Ollama",
   "task": "Descarga un modelo compatible y conversa con él desde tu computadora.",
   "rank": 4,
   "ram": "",
@@ -604,7 +606,8 @@
   "rank": 5,
   "ram": "",
   "guide": "llm-local",
-  "terms": ""
+  "terms": "",
+  "licenseUrl": "https://github.com/NVIDIA/TensorRT-LLM/blob/3e3055c3092cd813e9e2ac58bfeaa16474366642/LICENSE"
  },
  {
   "cat": 5,
@@ -663,7 +666,7 @@
   "date": "2025-08-06",
   "archived": false,
   "sha": "dfb907a02bba8152ca444717ca5d78747ccb4bec",
-  "name": "kokoro",
+  "name": "Kokoro-82M",
   "task": "Escucha una versión narrada de tu anuncio para detectar frases difíciles de decir.",
   "rank": 1,
   "ram": "CPU · 82M",
@@ -680,7 +683,7 @@
   "date": "2026-12-19",
   "archived": false,
   "sha": "baccef17232ef18bb2152a6b503e717cf8ed0a23",
-  "name": "Coqui TTS",
+  "name": "Coqui TTS · XTTS-v2",
   "task": "Prueba distintas voces y pronunciaciones desde un proyecto en Python.",
   "rank": 2,
   "ram": "",
@@ -696,7 +699,7 @@
   "date": "2026-12-26",
   "archived": false,
   "sha": "cc812d31d4a9b05452a1b906b086f5417a4cbd4a",
-  "name": "chatterbox",
+  "name": "Chatterbox",
   "task": "Usa una grabación propia como referencia de voz para narrar una bienvenida.",
   "rank": 3,
   "ram": "",
@@ -793,10 +796,10 @@
   "date": "2026-08-31",
   "archived": false,
   "sha": "86098128c0b4f24f0e2aa2994de830614b474227",
-  "name": "whisper",
+  "name": "Whisper · large-v3",
   "task": "Convierte una nota de voz en texto y coteja nombres y cantidades con el audio.",
   "rank": 1,
-  "ram": "1 GB · tiny, aproximadamente",
+  "ram": "10 GB · large, aproximadamente",
   "guide": "transcripcion",
   "terms": ""
  },
@@ -956,7 +959,7 @@
   "date": "2026-05-26",
   "archived": false,
   "sha": "3241adba4fc2a85cf5b29d9eb68d42f40a28e820",
-  "name": "stable-audio-tools",
+  "name": "Stable Audio Tools",
   "task": "Usa ejemplos de programación para experimentar con efectos de sonido.",
   "rank": 3,
   "ram": "",
@@ -1075,8 +1078,9 @@
   "rank": 2,
   "ram": "10 GB · forma, 29 GB con textura",
   "guide": "",
-  "terms": "",
-  "alt": "https://huggingface.co/tencent/Hunyuan3D-2.1"
+  "terms": "Hunyuan 3D 2.1 Community",
+  "alt": "https://huggingface.co/tencent/Hunyuan3D-2.1",
+  "licenseUrl": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/cb8965df64dd1b462fd77cbe86d7728e6b2e23ef/LICENSE"
  },
  {
   "cat": 9,
@@ -1140,8 +1144,9 @@
   "rank": 6,
   "ram": "6 GB · forma, 16 GB con textura",
   "guide": "",
-  "terms": "",
-  "alt": "https://huggingface.co/tencent/Hunyuan3D-2"
+  "terms": "Hunyuan 3D 2.0 Community",
+  "alt": "https://huggingface.co/tencent/Hunyuan3D-2",
+  "licenseUrl": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/f8db63096c8282cb27354314d896feba5ba6ff8a/LICENSE"
  },
  {
   "cat": 9,
@@ -1157,8 +1162,9 @@
   "rank": 7,
   "ram": "",
   "guide": "",
-  "terms": "",
-  "alt": "https://huggingface.co/stabilityai/stable-fast-3d"
+  "terms": "Stability AI Community",
+  "alt": "https://huggingface.co/stabilityai/stable-fast-3d",
+  "licenseUrl": "https://github.com/Stability-AI/stable-fast-3d/blob/ff21fc491b4dc5314bf6734c7c0dabd86b5f5bb2/LICENSE.md"
  },
  {
   "cat": 9,
@@ -1174,7 +1180,8 @@
   "rank": 8,
   "ram": "",
   "guide": "",
-  "terms": ""
+  "terms": "Hunyuan 3D 2.0 Community",
+  "licenseUrl": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/f8db63096c8282cb27354314d896feba5ba6ff8a/LICENSE"
  },
  {
   "cat": 10,
@@ -1185,7 +1192,7 @@
   "date": "2026-01-27",
   "archived": false,
   "sha": "e4de8c24441a67e1b7df56abea10645059bb1185",
-  "name": "SeedVR",
+  "name": "SeedVR · SeedVR2",
   "task": "Restaura un video deteriorado y verifica que los detalles se mantengan entre fotogramas.",
   "rank": 1,
   "ram": "",
@@ -1222,7 +1229,8 @@
   "rank": 3,
   "ram": "",
   "guide": "",
-  "terms": ""
+  "terms": "SUPIR Software License",
+  "licenseUrl": "https://github.com/Fanghua-Yu/SUPIR/blob/0b96d300602b2113e36cf53cd375e744848c0c1b/LICENSE"
  },
  {
   "cat": 10,
@@ -1286,7 +1294,8 @@
   "rank": 7,
   "ram": "",
   "guide": "",
-  "terms": ""
+  "terms": "S-Lab 1.0",
+  "licenseUrl": "https://github.com/sczhou/CodeFormer/blob/b33cc7d639d6545bfcccc7e0bc6ae51f24e79c2b/LICENSE"
  },
  {
   "cat": 10,
@@ -1346,7 +1355,7 @@
   "date": "2026-12-31",
   "archived": false,
   "sha": "543dd3db7955d24830fad382de9ccba7e4dfa36c",
-  "name": "docling",
+  "name": "Docling",
   "task": "Organiza títulos, párrafos y tablas de distintos archivos antes de consultarlos con IA.",
   "rank": 3,
   "ram": "",
@@ -1458,7 +1467,7 @@
   "date": "2026-12-16",
   "archived": false,
   "sha": "9989d14323e87ca176c90916100e9437751b9129",
-  "name": "cline",
+  "name": "Cline",
   "task": "Pide un plan en tu editor antes de autorizar cambios en archivos.",
   "rank": 2,
   "ram": "",
@@ -1474,7 +1483,7 @@
   "date": "2026-05-22",
   "archived": false,
   "sha": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
-  "name": "aider",
+  "name": "Aider",
   "task": "Modifica un programa por conversación y revisa las diferencias registradas en Git.",
   "rank": 3,
   "ram": "",
@@ -1570,7 +1579,7 @@
   "date": "2026-12-31",
   "archived": false,
   "sha": "ec940138f15c4e46c958b498e635e1c55eb7bf74",
-  "name": "firecrawl",
+  "name": "Firecrawl",
   "task": "Convierte una página de documentación pública en texto ordenado para consultarla.",
   "rank": 1,
   "ram": "",
@@ -1586,7 +1595,7 @@
   "date": "2026-12-24",
   "archived": false,
   "sha": "ae5bf8403c68688cd2893b5890d32d4dda7cfb19",
-  "name": "crawl4ai",
+  "name": "Crawl4AI",
   "task": "Reúne artículos de un sitio autorizado y separa el contenido de los menús.",
   "rank": 2,
   "ram": "",
@@ -1698,7 +1707,7 @@
   "date": "2026-12-30",
   "archived": false,
   "sha": "1c868a6bf3bff543d555206f5776f910f1efaeb1",
-  "name": "penpot",
+  "name": "Penpot",
   "task": "Diseña pantallas enlazadas y prueba si alguien encuentra cómo hacer una compra.",
   "rank": 1,
   "ram": "",
@@ -1751,7 +1760,8 @@
   "rank": 4,
   "ram": "",
   "guide": "diseno",
-  "terms": ""
+  "terms": "",
+  "licenseUrl": "https://github.com/toeverything/AFFiNE/blob/216fe12f27018d6eb1b35776bf8a5cb0d03cadb6/LICENSE"
  },
  {
   "cat": 14,
@@ -1815,7 +1825,8 @@
   "rank": 8,
   "ram": "",
   "guide": "diseno",
-  "terms": ""
+  "terms": "",
+  "licenseUrl": "https://github.com/GNOME/gimp/blob/3f4f9878bb0cb635eb0e05d44151625bc65e7772/LICENSE"
  },
  {
   "cat": 15,
@@ -1826,7 +1837,7 @@
   "date": "2026-12-19",
   "archived": false,
   "sha": "8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4",
-  "name": "open-webui",
+  "name": "Open WebUI",
   "task": "Abre un chat en tu red para conversar con modelos instalados en un servidor propio.",
   "rank": 1,
   "ram": "",
@@ -2232,7 +2243,8 @@
   "rank": 0,
   "ram": "",
   "guide": "",
-  "terms": ""
+  "terms": "CC0 · solo la lista",
+  "licenseUrl": "https://github.com/zhuyansen/awesome-humanizer-skills/blob/ce4ee6f02180c92529549c83519144341f66ade7/LICENSE"
  },
  {
   "cat": 6,

@@ -1,0 +1,1 @@
+document.getElementById('salto').onchange=e=>{if(e.target.value)location.hash='tema-'+e.target.value}
