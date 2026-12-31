@@ -16,6 +16,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: anterior
+          persist-credentials: false
+          sparse-checkout: public/comunicacion-jj
       - name: Verificar archivos e integridad
         run: |
           python3 - <<'PY'
@@ -39,7 +46,12 @@ jobs:
       - name: Chrome en escritorio, tablet y celular
         run: |
           python3 -m http.server 8777 -b 127.0.0.1 -d public >/dev/null 2>&1 &
-          trap 'kill $!' EXIT
+          actual=$!
+          if [ -d anterior/public ]; then
+            python3 -m http.server 8778 -b 127.0.0.1 -d anterior/public >/dev/null 2>&1 &
+            previo=$!
+          fi
+          trap 'kill "$actual" ${previo:-}' EXIT
           mkdir -p evidencia
           node --input-type=module <<'JS'
           import { chromium } from "@playwright/test";
@@ -80,9 +92,23 @@ jobs:
             for(const width of [390,768,1366]){
               const p=await browser.newPage({viewport:{width,height:850},serviceWorkers:"block"});
               await p.route("**/*",r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
-              const pages=fs.readdirSync("public"+dir).filter(x=>x.endsWith(".html"));
+              const marker="googlef8d1a1db3f09357a.html";
+              const pages=fs.readdirSync("public"+dir).filter(x=>x.endsWith(".html")&&x!==marker);
+              if(width===390)await check(origin+dir+marker,sha(fs.readFileSync("public"+dir+marker)));
+              if(!prod){
+                const old=await browser.newPage({viewport:{width,height:850},serviceWorkers:"block"});
+                const oldOrigin="http://127.0.0.1:8778";
+                await old.route("**/*",r=>new URL(r.request().url()).origin===oldOrigin?r.continue():r.abort());
+                for(const file of pages){
+                  if(!fs.existsSync("anterior/public"+dir+file))continue;
+                  await old.goto(oldOrigin+dir+file+(file==="ficha.html"?"?tipo=noticia&id=soundboard-maker-clips-formacion":""),{waitUntil:"load"});
+                  await old.screenshot({path:"evidencia/antes/"+width+"-"+file+".jpg",quality:84});
+                }
+                await old.close();
+              }
               for(const name of pages){
                 const route=name==="ficha.html"?name+"?tipo=noticia&id=soundboard-maker-clips-formacion":name;
+                console.log(width,name);
                 const res=await p.goto(origin+dir+route,{waitUntil:"domcontentloaded"});
                 if(!res.ok())throw Error(route);
                 await p.waitForSelector("#jj-shortcuts a");
@@ -100,7 +126,7 @@ jobs:
                   if(sha(fs.readFileSync(await d.path()))!==files.get("/jj-skills/hallmark.zip"))throw Error("Hallmark");
                 }
                 if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Overflow "+name+" "+width);
-                await p.screenshot({path:"evidencia/"+width+"-"+name+".jpg",quality:84});
+                await p.screenshot({path:"evidencia/despues/"+width+"-"+name+".jpg",quality:84});
               }
               console.log(width,pages.length,"vistas, Hallmark y Soundboard correctos");
               await p.close();
