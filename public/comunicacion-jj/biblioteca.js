@@ -137,8 +137,24 @@ async function init(){
       const detail=document.getElementById(id)?.querySelector(".skill-links>details");
       if(detail)detail.open=true;
     }
+    // El primer cuadro puede conservar la altura del estado de carga.
+    const stop=new AbortController();
+    const cancel=()=>stop.abort();
+    for(const event of ["pointerdown","wheel","touchstart","keydown","pagehide"])
+      window.addEventListener(event,cancel,{once:true,passive:true,signal:stop.signal});
     await document.fonts.ready;
-    requestAnimationFrame(()=>scrollTo({top:saved.y,behavior:"instant"}));
+    const until=performance.now()+1800;
+    function restoreScroll(){
+      if(stop.signal.aborted)return;
+      const maxY=document.scrollingElement.scrollHeight-innerHeight;
+      if(maxY<saved.y && performance.now()<until){
+        requestAnimationFrame(restoreScroll);
+        return;
+      }
+      cancel();
+      scrollTo({top:saved.y,behavior:"instant"});
+    }
+    requestAnimationFrame(restoreScroll);
     return;
   }
   const position=searchEdited ? -1 : library.findIndex(r=>r.id===location.hash.slice(1));
