@@ -1,8 +1,9 @@
 // node scripts/timon-filas.cjs — requiere @playwright/test y Chromium
-const { chromium } = require('playwright');
-const fs = require('node:fs');
-const path = require('node:path');
-const assert = require('node:assert/strict');
+async function run() {
+const { chromium } = await import('playwright');
+const fs = await import('node:fs');
+const path = await import('node:path');
+const { default: assert } = await import('node:assert/strict');
 const root = path.resolve(__dirname, '../public');
 const sections = {
   index: '#entries .edition-group, #entries:not(.all-editions)',
@@ -35,7 +36,7 @@ async function measure(page, selector, label) {
   return result.rows;
 }
 
-(async () => {
+
   const browser = await chromium.launch(process.env.JJ_CHROME ? {channel:'chrome'} : {});
   let count = 0;
   try {
@@ -69,4 +70,5 @@ async function measure(page, selector, label) {
       await page.close();
     }
   } finally { await browser.close(); }
-})().catch(e => {console.error(e);process.exitCode=1});
+}
+run().catch(e => {console.error(e);process.exitCode=1});
