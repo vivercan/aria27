@@ -67,9 +67,9 @@ jobs:
           const browser=await chromium.launch({channel:"chrome"});
           try {
             if(prod){
-              const expected=sha(fs.readFileSync("public"+dir+"obtener.js"));
+              const expected=sha(fs.readFileSync("public"+dir+"cabecera-jj.js"));
               for(let n=0;n<40;n++){
-                const r=await fetch(origin+dir+"obtener.js");
+                const r=await fetch(origin+dir+"cabecera-jj.js");
                 if(r.ok&&sha(Buffer.from(await r.arrayBuffer()))===expected)break;
                 if(n===39)throw Error("El dominio aún no sirve esta revisión");
                 await sleep(10000)
@@ -90,14 +90,14 @@ jobs:
               await check(origin+path,digest);
             }}));
             console.log(files.size,"descargas HTTP con SHA-256 coincidente");
-            for(const width of [390,768,1366]){
-              const p=await browser.newPage({viewport:{width,height:850},serviceWorkers:"block"});
+            for(const width of [320,360,390,430,768,1366]){
+              const p=await browser.newPage({viewport:{width,height:width===320?568:850},isMobile:width<=430,hasTouch:width<=430,serviceWorkers:"block"});
               await p.route("**/*",r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
               const marker="googlef8d1a1db3f09357a.html";
               const pages=fs.readdirSync("public"+dir).filter(x=>x.endsWith(".html")&&x!==marker);
               if(width===390)await check(origin+dir+marker,sha(fs.readFileSync("public"+dir+marker)));
               if(!prod){
-                const old=await browser.newPage({viewport:{width,height:850},serviceWorkers:"block"});
+                const old=await browser.newPage({viewport:{width,height:width===320?568:850},isMobile:width<=430,hasTouch:width<=430,serviceWorkers:"block"});
                 const oldOrigin="http://127.0.0.1:8778";
                 await old.route("**/*",r=>new URL(r.request().url()).origin===oldOrigin?r.continue():r.abort());
                 for(const file of pages){
@@ -114,6 +114,20 @@ jobs:
                 if(!res.ok())throw Error(route);
                 await p.waitForSelector("#jj-shortcuts a");
                 if(await p.locator("#jj-shortcuts a").count()!==14)throw Error("Guías "+name);
+                if(width<=430){
+                  await p.waitForSelector("#jj-phone-nav");
+                  if(await p.locator("nav.reader-jumps:visible,nav.timon-subnav:visible").count())throw Error("Navegación duplicada");
+                  if(await p.locator("#jj-phone-nav a:visible").count()!==4)throw Error("Barra móvil incompleta");
+                  if(name==="index.html"){
+                    await p.tap("#jj-phone-nav button");
+                    await p.waitForSelector("#jj-phone-menu[open]");
+                    if(await p.locator("#jj-phone-menu a").count()!==7)throw Error("Menú incompleto");
+                    await p.tap("#jj-phone-menu button");
+                    await p.tap("#jj-phone-tools button[aria-label=Compartir]");
+                    await p.waitForSelector("#jj-share[open]");
+                    await p.tap("#jj-close");
+                  }
+                }else if(await p.locator("#jj-phone-nav:visible").count())throw Error("Menú móvil en escritorio");
                 if(name!=="curso.html")await p.waitForSelector("a.jj-get:visible",{timeout:15000});
                 if(name==="herramientas.html"){
                   const cards=p.locator("#lista article:visible");
@@ -132,6 +146,15 @@ jobs:
                 }
                 if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Overflow "+name+" "+width);
                 await p.screenshot({path:"evidencia/despues/"+width+"-"+name+".jpg",quality:84});
+              }
+              if(width<=430){
+                await p.goto(origin+dir+"noticias.html",{waitUntil:"domcontentloaded"});
+                await p.fill("#news-query","Soundboard");
+                await p.tap("#soundboard-maker-clips-formacion .reader-more");
+                await p.waitForSelector(".jj-install");
+                await p.tap("#back");
+                await p.waitForFunction(()=>document.querySelector("#news-query")?.value==="Soundboard");
+                if(await p.locator("article.news-card:visible").count()!==1)throw Error("Se perdió el filtro");
               }
               console.log(width,pages.length,"vistas, Hallmark y Soundboard correctos");
               await p.close();
