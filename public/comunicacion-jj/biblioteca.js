@@ -87,7 +87,14 @@ list.addEventListener("click",ev=>{
   const b=ev.target.closest("[data-clip],[data-canal]");if(b)showFilm(b);
 });
 list.addEventListener("toggle",ev=>{const d=ev.target;if(!d.matches(".media-panel"))return;const p=d.closest("article")?.querySelector("[data-preview]");if(p)p.setAttribute("aria-expanded",String(d.open));if(d.open){const b=d.querySelector("button");if(b)showFilm(b);}else{d.querySelector(".viewer").replaceChildren();}},true);
-document.querySelector("#skill-buscar").addEventListener("input",()=>{limit=16;render()});
+const searchBox=document.querySelector("#skill-buscar");
+let searchEdited=searchBox.value!=="";
+if(!searchEdited)searchBox.value=new URLSearchParams(location.search).get("q")||"";
+searchBox.addEventListener("input",()=>{
+  searchEdited=true;
+  limit=16;
+  if(library.length)render();
+});
 document.querySelector("#skill-categoria").addEventListener("change",()=>{limit=16;render()});
 document.querySelector("#skill-mas").addEventListener("click",()=>{limit+=32;render()});
 document.querySelector("#skill-todos").addEventListener("click",()=>{showAll=!showAll;limit=16;render()});
@@ -115,7 +122,6 @@ async function init(){
   document.querySelectorAll("[data-term]").forEach(b=>b.onclick=()=>{document.getElementById("limpiar").click();document.getElementById("skill-buscar").value=b.dataset.term;render()});
   const category=document.querySelector("#skill-categoria");
   [...new Set(library.map(r=>r.categoria).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es")).forEach(c=>category.add(new Option(c,c)));
-  document.querySelector("#skill-buscar").value=new URLSearchParams(location.search).get("q")||"";
   const fields=["skill-buscar","skill-categoria","plataforma","desde","nota","solozip"];
   const saved=history.state?.libraryView;
   window.addEventListener("pagehide",()=>{
@@ -123,7 +129,7 @@ async function init(){
     const opened=Array.from(list.querySelectorAll(".skill-links>details:first-child[open]"),el=>el.closest("article").id);
     history.replaceState({...history.state,libraryView:{values,opened,limit,order,showAll,y:scrollY}},"");
   });
-  if(saved && performance.getEntriesByType("navigation")[0]?.type==="back_forward"){
+  if(!searchEdited && saved && performance.getEntriesByType("navigation")[0]?.type==="back_forward"){
     fields.forEach((id,i)=>{document.getElementById(id).value=saved.values[i]});
     ({limit,order,showAll}=saved);
     render();
@@ -131,11 +137,27 @@ async function init(){
       const detail=document.getElementById(id)?.querySelector(".skill-links>details");
       if(detail)detail.open=true;
     }
+    // El primer cuadro puede conservar la altura del estado de carga.
+    const stop=new AbortController();
+    const cancel=()=>stop.abort();
+    for(const event of ["pointerdown","wheel","touchstart","keydown","pagehide"])
+      window.addEventListener(event,cancel,{once:true,passive:true,signal:stop.signal});
     await document.fonts.ready;
-    requestAnimationFrame(()=>scrollTo({top:saved.y,behavior:"instant"}));
+    const until=performance.now()+1800;
+    function restoreScroll(){
+      if(stop.signal.aborted)return;
+      const maxY=document.scrollingElement.scrollHeight-innerHeight;
+      if(maxY<saved.y && performance.now()<until){
+        requestAnimationFrame(restoreScroll);
+        return;
+      }
+      cancel();
+      scrollTo({top:saved.y,behavior:"instant"});
+    }
+    requestAnimationFrame(restoreScroll);
     return;
   }
-  const position=library.findIndex(r=>r.id===location.hash.slice(1));
+  const position=searchEdited ? -1 : library.findIndex(r=>r.id===location.hash.slice(1));
   if(position>=0){document.querySelector("#skill-buscar").value=library[position].name;showAll=true;}
   render();
   if(position>=0){
