@@ -756,3 +756,13 @@ html body dialog#jj-guide{width:100%!important;max-width:100%!important;max-heig
 #jj-guide h2{font-size:20px}
 }
 }
+
+@layer timonRows{
+@media(max-width:360px){
+#jj-guide .jj-review p,#jj-guide .jj-example blockquote{font-size:15px!important;line-height:1.28!important}
+#jj-guide .jj-review small{font-size:13px!important;line-height:1.25!important}
+#jj-guide .jj-links a{min-height:36px}
+#jj-guide .jj-review h2{font-size:19px!important;margin:4px 0!important}
+#jj-guide .jj-example summary{padding:7px 9px!important}
+}
+}
