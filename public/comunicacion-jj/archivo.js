@@ -40,11 +40,11 @@ function render(){
     return terms.every(t=>corpus.includes(t)) && x.fecha.startsWith(elem("mes").value) && (!elem("editor").value||x.editor===elem("editor").value);
   })})).filter(w=>w.entradas.length);
   const n=groups.reduce((sum,w)=>sum+w.entradas.length,0);
-  elem("total").textContent=n+" novedades en "+groups.length+" semanas";
+  elem("total").textContent=n===0?"Sin resultados":n+(n===1?" novedad en ":" novedades en ")+groups.length+(groups.length===1?" semana":" semanas");
   elem("semanas").innerHTML=groups.slice(0,showAll?groups.length:limit).map(w=>'<section class="week"><h2>Semana del '+esc(fecha(w.desde,{day:"numeric",month:"short",year:"numeric"}))+' al '+esc(fecha(w.hasta,{day:"numeric",month:"short",year:"numeric"}))+'</h2>'+w.entradas.map(article).join("")+'</section>').join("")||"<p>Prueba con otra palabra o cambia los filtros.</p>";
   elem("mas").hidden=showAll||groups.length<=limit;
   const allButton=elem("archivo-todos");
-  allButton.hidden=!showAll&&groups.length<=8;
+  allButton.hidden=groups.length<=8;
   allButton.setAttribute("aria-pressed",String(showAll));
   allButton.textContent=showAll?"Mostrar menos":"Ver todas las semanas";
 }
