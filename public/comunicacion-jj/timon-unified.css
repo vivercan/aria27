@@ -612,3 +612,4 @@ html body[data-signal-page=lectura] #detail .detail-media img{width:100%;max-hei
  html body[data-signal-page=lectura] #feed .item .headline{font-size:19px!important}
  html body #signal-content #leccion .player-info{display:grid!important;gap:8px!important}
 }
+html body #lista #herr-ace-music .reader-visual .reader-visual-kicker{top:6px!important;bottom:auto!important;left:6px!important;right:auto!important}
