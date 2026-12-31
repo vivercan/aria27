@@ -114,6 +114,18 @@ jobs:
                 if(!res.ok())throw Error(route);
                 await p.waitForSelector("#jj-shortcuts a");
                 if(await p.locator("#jj-shortcuts a").count()!==13)throw Error("Guías "+name);
+                if(width>=1600){
+                  const rows=await p.evaluate(()=>{
+                    const counts=new Map();
+                    for(const chip of document.querySelectorAll("#jj-shortcuts a")){
+                      const y=Math.round(chip.getBoundingClientRect().y);
+                      counts.set(y,(counts.get(y)||0)+1);
+                    }
+                    return [...counts.values()];
+                  });
+                  if(rows.join(",")!=="7,6")throw Error("Filas de guías desequilibradas "+name+" "+rows);
+                }
+
                 if(await p.locator('#jj-shortcuts a[href*="huggingface"]').count())throw Error("Hugging Face en cabecera");
                 if(name==="index.html"){
                   await p.waitForFunction(()=>[...document.querySelectorAll("#entries a.jj-get")].some(a=>a.getClientRects().length&&getComputedStyle(a).visibility==="visible"),{},{timeout:25000});
