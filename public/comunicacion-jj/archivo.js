@@ -7,7 +7,7 @@ const fecha=(s,opts)=>new Intl.DateTimeFormat("es-MX",{timeZone:"UTC",...opts}).
 let archivo=[],limit=8,showAll=true, recursos={}, catalogo=[];
 const safePath=s=>typeof s==="string"&&/^(?:fuentes|medios|demos-catalogo)\/[\w.-]+$/.test(s);
 const portadas={
-  "https://github.com/huggingface/huggingface_hub/releases/tag/v2.9.0": "fuentes/timon-unica-7eb1c68881aa36.webp",
+  "https://github.com/huggingface/huggingface_hub/releases/tag/v2.9.0": "fuentes/hub-xet-290.svg",
   "https://huggingface.co/blog/LingYu-Robotics/lingyu-real-world-robotics-dataset-v110-47-tasks": "fuentes/timon-unica-8976507e0f4463.webp",
   "https://discuss.huggingface.co/t/taskguard-verify-what-ai-coding-agents-actually-complete/195141": "fuentes/timon-unica-d49f5ee91d29f9.webp",
   "https://github.com/microsoft/Agensh/releases/tag/v1.6": "fuentes/timon-unica-40e0403e994ec5.webp",

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 284" role="img" aria-label="Hub 2.9.0. Con Xet V2 se copia el modelo de un repositorio a otro por su huella digital sin pasar por tu computadora.">
+<rect width="720" height="284" fill="#092347"/>
+<g font-family="Segoe UI,Arial,sans-serif" font-weight="700" fill="white" text-anchor="middle">
+<text x="360" y="54" font-size="31">Hub 2.9.0 · Copia en la nube</text>
+<path d="M32 93h68l19 18h104v97H32z" fill="#1d51d9" stroke="#799dff" stroke-width="3"/>
+<path d="M497 93h68l19 18h104v97H497z" fill="#baff35"/>
+<text x="127" y="170" font-size="31">Origen</text><text x="591" y="170" fill="#092347" font-size="31">Destino</text>
+<path d="M247 152H466m-26-24 26 24-26 24" stroke="#baff35" stroke-linecap="round" stroke-linejoin="round" stroke-width="8" fill="none"/>
+<text x="352" y="116" font-size="26">Huella digital</text><text x="360" y="251" font-size="25">Xet V2 · Sin descargar el modelo</text></g></svg>

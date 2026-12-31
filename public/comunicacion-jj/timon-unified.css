@@ -463,6 +463,55 @@ html body :is(#signal-content,#signal-desk,#inicio,main) :is(input,select,textar
 html body #signal-desk .reader-visual .editorial-caption, html body main .reader-visual .editorial-caption{background:#092147!important;color:white!important}
 html body #signal-desk #daily #day,html body #signal-content #skill-buscar,html body #signal-desk input,html body #signal-content :is(input,select,textarea){border-color:#526889!important}
 
+html body #signal-desk #daily #entries .edition-group .row .copy .row-actions{height:auto!important;min-height:40px!important;flex:0 0 auto!important;position:static!important;margin-top:auto!important;align-items:center!important}
+@media(min-width:841px){
+html body :is(#inicio,#signal-content) #lista .grid{grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))!important}
+html body :is(#inicio,#signal-content) #lista .grid article{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+html body :is(#inicio,#signal-content) #lista .grid article .reader-visual{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:2.25!important;max-height:275px!important}
+html body :is(#inicio,#signal-content) #lista .grid article .dusk-tool-body{flex:1!important}
+}
+
+@media(max-width:640px){
+html body[data-signal-page=lectura]:not(.compact) main #feed .item .copy{height:auto!important;min-height:0!important}
+html body[data-signal-page=lectura]:not(.compact) main #feed .item .copy .read{margin:0!important;padding:7px 10px!important}
+}
+html body :is(#inicio,#signal-content) #lista .grid article .dusk-tool-body .acciones{order:-1!important;margin:0 0 5px!important;padding-top:0!important;border:0!important}
+html body :is(#inicio,#signal-content) #lista .grid article .dusk-tool-body :is(.datos,h3,p){order:-2!important}
+html body :is(#inicio,#signal-content) #lista .grid article .dusk-tool-body .prueba{margin-top:auto!important}
+
+html body main img[src$="hub-xet-290.svg"]{object-fit:contain!important;background:#092347}
+html body main a[data-cover-asset$="hub-xet-290.svg"] .reader-visual-kicker{display:none!important}
+html body #skills .jj-zoom svg>g[font-weight] text:not(:nth-child(2)){display:none}
+html body #skills .jj-zoom svg>g[font-weight] text:nth-child(2){transform:translate(20px,25px)}
+@media(max-width:840px){
+html body main:has(#semanas) .cabecera{padding:9px 12px!important}
+html body main:has(#semanas) .cabecera p, html body main:has(#semanas) .cabecera .overline{display:none!important}
+html body #signal-content .finder-panel:has(#consulta),html body #signal-content .finder-panel .searchbar:has(#consulta){padding:4px!important;gap:2px!important;box-shadow:none!important;border:none!important}
+html body #signal-content .finder-panel:has(#consulta) .signal-resultbar{margin:0!important;padding:0!important}
+html body main:has(#lista) #estado{margin:4px 0!important}
+html body main:has(#lista) .seccion{padding:8px 10px!important;gap:3px!important}
+html body main:has(#lista) #heading{font-size:19px!important;line-height:1.15!important;margin:0!important}
+html body main #lista .grid{margin-top:4px!important}
+html body main #lista h3:not(article h3){margin-block:5px!important;padding-block:2px!important}
+html body main #lista .grid article .dusk-tool-body .acciones{gap:5px!important;margin-block:0!important}
+html body #signal-content #lista .grid article .dusk-tool-body{padding-block:6px!important}
+html body main:has(#intereses) .signal-news-controls{padding:4px!important;gap:3px!important}
+html body main:has(#intereses) .signal-news-controls .jj-fold{margin:0!important}
+html body[data-signal-page=lectura] main .toolbar:has(#query){gap:5px!important;margin-block:3px!important;padding-block:0!important}
+html body[data-signal-page=lectura] main .toolbar:has(#query) .title{padding:7px 12px!important}
+html body[data-signal-page=lectura] main #feed .item .summary{font-size:14px!important;line-height:1.32!important}
+}
+html body[data-signal-page=lectura]:not(.compact) main #feed article.item .cover img[src$="hub-xet-290.svg"]{object-fit:contain!important;background:#092347}
+
+html body #signal-content #skills button.skill-mini .signal-mini-play{display:flex!important;align-items:center;justify-content:center;font-size:14px!important;line-height:1.2!important;color:white!important;background:#092147!important;position:absolute!important;inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;width:max-content!important;height:auto!important;padding:6px 9px!important;border-radius:6px!important}
+@media(max-width:540px){
+html body main #lista .grid article .dusk-tool-body .acciones{display:grid!important;grid-template-columns:auto auto!important;justify-content:space-between!important}
+html body main #lista .grid article .dusk-tool-body .acciones button{grid-row:1!important;grid-column:2!important}
+html body main #lista .grid article .dusk-tool-body .acciones a:not(.reader-more){grid-column:1/-1!important;grid-row:2!important}
+html body #signal-content .intro:has(h1){padding:10px 14px!important;gap:6px!important}
+html body #signal-content .intro h1{font-size:22px!important}
+html body #signal-content .intro p:not(.etiqueta){font-size:14px!important;line-height:1.32!important;margin-block:4px!important}
+}
 /* Curso, ficha individual y lector */
 html body #signal-content .aula #temario .modulo{
  display:grid!important;grid-template-columns:25px 39px minmax(0,1fr)!important;
