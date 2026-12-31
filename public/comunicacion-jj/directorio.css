@@ -32,3 +32,5 @@
 .jj-macro dialog .jj-inspect img{width:max(100%,min(172vw,135vh));max-width:none;max-height:none;margin:0 auto}
 .jj-macro dialog p{color:white;font-size:15px;margin:6px 2px}
 .jj-macro dialog p:empty{display:none}
+
+@media(max-width:600px){.jj-points .jj-expand:nth-child(3){grid-column:1/-1}}
