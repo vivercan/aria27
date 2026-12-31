@@ -115,6 +115,36 @@ async function measure(page, selector, label) {
           },name==='index'?'#entries':'#titulares');
           assert.deepEqual(duplicates,[],label+' imágenes repetidas: '+duplicates.slice(0,3));
         }
+        if (name === 'skills') {
+          const search = page.locator('#skill-buscar');
+          await search.fill('pruebas omitidas');
+          const row = page.locator('#constraint-driven-development');
+          await row.waitFor({state:'visible',timeout:8000});
+          const href = await row.locator('a.download').getAttribute('href');
+          assert.equal(href, '/jj-skills/constraint-driven-development.zip');
+          const { createHash } = await import('node:crypto');
+          const digest = createHash('sha256').update(fs.readFileSync(path.join(root,href))).digest('hex');
+          assert.equal(digest,'efcc9c32b11f94467f373f7df604df7640d64f9ad898040868af7670a9ff2c3d');
+          await row.locator('.jj-zoom img').evaluate(el=>el.decode());
+          assert.match(await page.locator('#skill-total').innerText(),/1 visible$/);
+          const preview = row.locator('.jj-zoom img');
+          const beforeWidth = (await preview.boundingBox()).width;
+          await preview.click();
+          const enlarged = page.locator('#jj-picture img');
+          await enlarged.evaluate(el=>el.decode());
+          assert.ok((await enlarged.boundingBox()).width>beforeWidth);
+          await page.locator('#jj-picture button').click();
+          await row.locator('details summary').first().click();
+          assert.ok((await row.locator('.detalle').first().boundingBox()).width<800);
+          assert.match(await row.innerText(),/0\.6\.21/);
+          assert.ok(await row.locator('.detalle p').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=16));
+          if(width<=390)assert.ok((await row.locator('.jj-zoom').boundingBox()).width>=228);
+          await page.locator('#jj-actions a[href="lectura.html"]').click();
+          await page.goBack();
+          await row.locator('details[open]').waitFor({state:'visible',timeout:8000});
+          assert.equal(await page.locator('#skill-buscar').inputValue(),'pruebas omitidas');
+          assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+        }
         if (name === 'index') {
           await checkGuide(page,width);
           for (const value of ['A','B','C','D']) {

@@ -722,5 +722,63 @@
     "review": "Combina evidencia de pantalla y recorrido. Los permisos de la herramienta limitan su distribución. Índice documental sobre 10. Versión 2, licencia 1, ZIP 0, extensión de la guía 2 y actividad del repositorio 2.",
     "dateLabel": "Fecha del commit de referencia",
     "commit": "https://github.com/openai/plugins/commit/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3"
+  },
+  {
+    "id": "constraint-driven-development",
+    "name": "Constraint-Driven Development",
+    "author": "Addy Osmani",
+    "purpose": "Detecta si un agente dejó una sola prueba activa y obtuvo un resultado verde sin revisar las demás. Revisa las alertas antes de bloquear cambios.",
+    "date": "2026-12-30",
+    "version": "Agent Skills 0.6.22",
+    "platforms": [
+      "Codex",
+      "Claude Code",
+      "Agentes con SKILL.md"
+    ],
+    "example": "En una copia de prueba, marca con test.only uno de dos casos de tarifas. Pide al agente comparar el cambio con la rama base. Quita la marca y confirma que se ejecutan ambos.",
+    "requirements": "Necesitas Git y Node.js. Instala la carpeta del skill. Para ejecutar el control adicional, revisa el ejemplo de references/floor-guard.md, guarda el bloque de código como floor-guard.mjs y ejecuta node floor-guard.mjs --base origin/main desde el repositorio si esa es tu rama base. Instalar el skill por sí solo no activa el control.",
+    "license": "MIT",
+    "source": "https://github.com/addyosmani/agent-skills/tree/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/constraint-driven-development",
+    "download": "/jj-skills/constraint-driven-development.zip",
+    "distribution": "Paquete del skill con su guía, referencias y licencia MIT. No incluye el resto del repositorio.",
+    "category": "Calidad de software",
+    "tags": [
+      "constraint driven development",
+      "constraint-driven-development",
+      "Agent Skills",
+      "test.only",
+      "pruebas omitidas",
+      "pruebas exclusivas",
+      "regresión",
+      "control de calidad",
+      "auditoría",
+      "testing",
+      "QA",
+      "test",
+      "tarifas",
+      "agentes"
+    ],
+    "rating": 10,
+    "review": "Dos puntos por cada evidencia documental disponible en esta revisión: versión, licencia, ZIP verificado, guía de más de 20 KB y actividad reciente. La puntuación no mide precisión. El control marcó también dos ejemplos inocuos.",
+    "dateLabel": "Fecha del lanzamiento",
+    "commit": "https://github.com/addyosmani/agent-skills/commit/abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+    "checks": [
+      [
+        "Pasaron los 63 casos oficiales del control de cambios.",
+        true
+      ],
+      [
+        "Detectó la prueba exclusiva que la versión 0.6.21 dejó pasar.",
+        true
+      ],
+      [
+        "Tras corregirla se ejecutaron los dos casos sin alerta.",
+        true
+      ],
+      [
+        "Distinguir código activo de un comentario y una cadena que mencionan test.only.",
+        false
+      ]
+    ]
   }
 ]
