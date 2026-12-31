@@ -1,0 +1,586 @@
+[
+ {
+  "cat": 1,
+  "repo": "QwenLM/Qwen-Image-2.1"
+ },
+ {
+  "cat": 1,
+  "repo": "black-forest-labs/flux"
+ },
+ {
+  "cat": 1,
+  "repo": "hf:Tongyi-MAI/Z-Image-Turbo"
+ },
+ {
+  "cat": 1,
+  "repo": "Stability-AI/generative-models"
+ },
+ {
+  "cat": 1,
+  "repo": "hf:stabilityai/stable-diffusion-xl-base-1.0"
+ },
+ {
+  "cat": 1,
+  "repo": "Tencent-Hunyuan/HunyuanImage-3.0"
+ },
+ {
+  "cat": 1,
+  "repo": "zai-org/GLM-Image"
+ },
+ {
+  "cat": 1,
+  "repo": "lodestone-rock/flow"
+ },
+ {
+  "cat": 2,
+  "repo": "QwenLM/Qwen-Image"
+ },
+ {
+  "cat": 2,
+  "repo": "black-forest-labs/flux"
+ },
+ {
+  "cat": 2,
+  "repo": "VectorSpaceLab/OmniGen2"
+ },
+ {
+  "cat": 2,
+  "repo": "stepfun-ai/Step1X-Edit"
+ },
+ {
+  "cat": 2,
+  "repo": "OpenSenseNova/SenseNova-U1"
+ },
+ {
+  "cat": 2,
+  "repo": "QwenLM/Qwen-Image-Layered"
+ },
+ {
+  "cat": 2,
+  "repo": "ByteDance-Seed/Bagel"
+ },
+ {
+  "cat": 2,
+  "repo": "PKU-YuanGroup/UniWorld"
+ },
+ {
+  "cat": 3,
+  "repo": "Wan-Video/Wan2.2"
+ },
+ {
+  "cat": 3,
+  "repo": "Tencent-Hunyuan/HunyuanVideo"
+ },
+ {
+  "cat": 3,
+  "repo": "Lightricks/LTX-Video"
+ },
+ {
+  "cat": 3,
+  "repo": "MiniMax-AI/MiniMax-H3"
+ },
+ {
+  "cat": 3,
+  "repo": "zai-org/CogVideo"
+ },
+ {
+  "cat": 3,
+  "repo": "huggingface/diffusers"
+ },
+ {
+  "cat": 3,
+  "repo": "lllyasviel/FramePack"
+ },
+ {
+  "cat": 3,
+  "repo": "deepbeepmeep/WanGP"
+ },
+ {
+  "cat": 4,
+  "repo": "QwenLM/Qwen3"
+ },
+ {
+  "cat": 4,
+  "repo": "deepseek-ai/DeepSeek-V3"
+ },
+ {
+  "cat": 4,
+  "repo": "hf:openai/gpt-oss-20b"
+ },
+ {
+  "cat": 4,
+  "repo": "hf:google/gemma-3-27b-it"
+ },
+ {
+  "cat": 4,
+  "repo": "MoonshotAI/Kimi-K2"
+ },
+ {
+  "cat": 4,
+  "repo": "zai-org/GLM-4.5"
+ },
+ {
+  "cat": 4,
+  "repo": "meta-llama/llama-models"
+ },
+ {
+  "cat": 4,
+  "repo": "mistralai/mistral-inference",
+  "archived": true
+ },
+ {
+  "cat": 5,
+  "repo": "vllm-project/vllm"
+ },
+ {
+  "cat": 5,
+  "repo": "sgl-project/sglang"
+ },
+ {
+  "cat": 5,
+  "repo": "ggml-org/llama.cpp"
+ },
+ {
+  "cat": 5,
+  "repo": "ollama/ollama"
+ },
+ {
+  "cat": 5,
+  "repo": "NVIDIA/TensorRT-LLM"
+ },
+ {
+  "cat": 5,
+  "repo": "ml-explore/mlx"
+ },
+ {
+  "cat": 5,
+  "repo": "turboderp-org/exllamav2"
+ },
+ {
+  "cat": 5,
+  "repo": "huggingface/text-generation-inference",
+  "archived": true
+ },
+ {
+  "cat": 6,
+  "repo": "hexgrad/kokoro"
+ },
+ {
+  "cat": 6,
+  "repo": "idiap/coqui-ai-TTS"
+ },
+ {
+  "cat": 6,
+  "repo": "resemble-ai/chatterbox"
+ },
+ {
+  "cat": 6,
+  "repo": "QwenLM/Qwen3-TTS"
+ },
+ {
+  "cat": 6,
+  "repo": "canopyai/Orpheus-TTS"
+ },
+ {
+  "cat": 6,
+  "repo": "SWivid/F5-TTS"
+ },
+ {
+  "cat": 6,
+  "repo": "rhasspy/piper",
+  "archived": true
+ },
+ {
+  "cat": 6,
+  "repo": "KittenML/KittenTTS"
+ },
+ {
+  "cat": 7,
+  "repo": "openai/whisper"
+ },
+ {
+  "cat": 7,
+  "repo": "hf:nvidia/parakeet-tdt-0.6b-v3"
+ },
+ {
+  "cat": 7,
+  "repo": "QwenLM/Qwen3-ASR"
+ },
+ {
+  "cat": 7,
+  "repo": "NVIDIA-NeMo/Speech"
+ },
+ {
+  "cat": 7,
+  "repo": "hf:mistralai/Voxtral-Small-24B-2507"
+ },
+ {
+  "cat": 7,
+  "repo": "hf:CohereLabs/cohere-transcribe-2.0"
+ },
+ {
+  "cat": 7,
+  "repo": "moonshine-ai/moonshine"
+ },
+ {
+  "cat": 7,
+  "repo": "hf:ibm-granite/granite-speech-3.3-8b"
+ },
+ {
+  "cat": 8,
+  "repo": "ACE-Music/ACE-Step-1.5"
+ },
+ {
+  "cat": 8,
+  "repo": "multimodal-art-projection/YuE"
+ },
+ {
+  "cat": 8,
+  "repo": "Stability-AI/stable-audio-tools"
+ },
+ {
+  "cat": 8,
+  "repo": "ASLP-lab/DiffRhythm"
+ },
+ {
+  "cat": 8,
+  "repo": "facebookresearch/audiocraft"
+ },
+ {
+  "cat": 8,
+  "repo": "riffusion/riffusion-hobby"
+ },
+ {
+  "cat": 8,
+  "repo": "HeartMuLa/heartlib"
+ },
+ {
+  "cat": 8,
+  "repo": "magenta/magenta",
+  "archived": true
+ },
+ {
+  "cat": 9,
+  "repo": "microsoft/TRELLIS.2"
+ },
+ {
+  "cat": 9,
+  "repo": "Tencent-Hunyuan/Hunyuan3D-2.1"
+ },
+ {
+  "cat": 9,
+  "repo": "VAST-AI-Research/TripoSR"
+ },
+ {
+  "cat": 9,
+  "repo": "VAST-AI-Research/TripoSG"
+ },
+ {
+  "cat": 9,
+  "repo": "microsoft/TRELLIS"
+ },
+ {
+  "cat": 9,
+  "repo": "Tencent-Hunyuan/Hunyuan3D-2"
+ },
+ {
+  "cat": 9,
+  "repo": "Stability-AI/stable-fast-3d"
+ },
+ {
+  "cat": 9,
+  "repo": "Tencent-Hunyuan/Hunyuan3D-2"
+ },
+ {
+  "cat": 10,
+  "repo": "ByteDance-Seed/SeedVR"
+ },
+ {
+  "cat": 10,
+  "repo": "xinntao/Real-ESRGAN"
+ },
+ {
+  "cat": 10,
+  "repo": "Fanghua-Yu/SUPIR"
+ },
+ {
+  "cat": 10,
+  "repo": "upscayl/upscayl"
+ },
+ {
+  "cat": 10,
+  "repo": "k4yt3x/video2x"
+ },
+ {
+  "cat": 10,
+  "repo": "TencentARC/GFPGAN"
+ },
+ {
+  "cat": 10,
+  "repo": "sczhou/CodeFormer"
+ },
+ {
+  "cat": 10,
+  "repo": "hf:Kim2091/UltraSharp"
+ },
+ {
+  "cat": 11,
+  "repo": "PaddlePaddle/PaddleOCR"
+ },
+ {
+  "cat": 11,
+  "repo": "opendatalab/MinerU"
+ },
+ {
+  "cat": 11,
+  "repo": "docling-project/docling"
+ },
+ {
+  "cat": 11,
+  "repo": "datalab-to/surya"
+ },
+ {
+  "cat": 11,
+  "repo": "allenai/olmocr"
+ },
+ {
+  "cat": 11,
+  "repo": "deepseek-ai/DeepSeek-OCR"
+ },
+ {
+  "cat": 11,
+  "repo": "studio-dots-ai/dots.ocr"
+ },
+ {
+  "cat": 11,
+  "repo": "tesseract-ocr/tesseract"
+ },
+ {
+  "cat": 12,
+  "repo": "OpenHands/OpenHands"
+ },
+ {
+  "cat": 12,
+  "repo": "cline/cline"
+ },
+ {
+  "cat": 12,
+  "repo": "Aider-AI/aider"
+ },
+ {
+  "cat": 12,
+  "repo": "anomalyco/opencode"
+ },
+ {
+  "cat": 12,
+  "repo": "aaif-goose/goose"
+ },
+ {
+  "cat": 12,
+  "repo": "continuedev/continue"
+ },
+ {
+  "cat": 12,
+  "repo": "Kilo-Org/kilocode"
+ },
+ {
+  "cat": 12,
+  "repo": "QwenLM/qwen-code"
+ },
+ {
+  "cat": 13,
+  "repo": "firecrawl/firecrawl"
+ },
+ {
+  "cat": 13,
+  "repo": "unclecode/crawl4ai"
+ },
+ {
+  "cat": 13,
+  "repo": "browser-use/browser-use"
+ },
+ {
+  "cat": 13,
+  "repo": "D4Vinci/Scrapling"
+ },
+ {
+  "cat": 13,
+  "repo": "microsoft/playwright"
+ },
+ {
+  "cat": 13,
+  "repo": "scrapy/scrapy"
+ },
+ {
+  "cat": 13,
+  "repo": "apify/crawlee"
+ },
+ {
+  "cat": 13,
+  "repo": "adbar/trafilatura"
+ },
+ {
+  "cat": 14,
+  "repo": "penpot/penpot"
+ },
+ {
+  "cat": 14,
+  "repo": "excalidraw/excalidraw"
+ },
+ {
+  "cat": 14,
+  "repo": "Comfy-Org/ComfyUI"
+ },
+ {
+  "cat": 14,
+  "repo": "toeverything/AFFiNE"
+ },
+ {
+  "cat": 14,
+  "repo": "tldraw/tldraw"
+ },
+ {
+  "cat": 14,
+  "repo": "jgraph/drawio"
+ },
+ {
+  "cat": 14,
+  "repo": "inkscape/inkscape"
+ },
+ {
+  "cat": 14,
+  "repo": "GNOME/gimp"
+ },
+ {
+  "cat": 15,
+  "repo": "open-webui/open-webui"
+ },
+ {
+  "cat": 15,
+  "repo": "LibreChat-AI/LibreChat"
+ },
+ {
+  "cat": 15,
+  "repo": "aaif-goose/goose"
+ },
+ {
+  "cat": 15,
+  "repo": "OpenHands/OpenHands"
+ },
+ {
+  "cat": 15,
+  "repo": "cline/cline"
+ },
+ {
+  "cat": 15,
+  "repo": "anomalyco/opencode"
+ },
+ {
+  "cat": 15,
+  "repo": "continuedev/continue"
+ },
+ {
+  "cat": 15,
+  "repo": "Aider-AI/aider"
+ },
+ {
+  "cat": 12,
+  "repo": "QwenLM/Qwen3-Coder",
+  "extra": true
+ },
+ {
+  "cat": 11,
+  "repo": "zai-org/GLM-OCR",
+  "extra": true
+ },
+ {
+  "cat": 12,
+  "repo": "earendil-works/pi",
+  "extra": true
+ },
+ {
+  "cat": 16,
+  "repo": "infiniflow/ragflow",
+  "extra": true
+ },
+ {
+  "cat": 17,
+  "repo": "huggingface/sentence-transformers",
+  "extra": true
+ },
+ {
+  "cat": 18,
+  "repo": "huggingface/peft",
+  "extra": true
+ },
+ {
+  "cat": 19,
+  "repo": "mlflow/mlflow",
+  "extra": true
+ },
+ {
+  "cat": 20,
+  "repo": "EleutherAI/lm-evaluation-harness",
+  "extra": true
+ },
+ {
+  "cat": 21,
+  "repo": "huggingface/datasets",
+  "extra": true
+ },
+ {
+  "cat": 22,
+  "repo": "pipecat-ai/pipecat",
+  "extra": true
+ },
+ {
+  "cat": 23,
+  "repo": "huggingface/lerobot",
+  "extra": true
+ },
+ {
+  "cat": 24,
+  "repo": "opencv/opencv",
+  "extra": true
+ },
+ {
+  "cat": 25,
+  "repo": "blader/humanizer",
+  "extra": true
+ },
+ {
+  "cat": 25,
+  "repo": "Nutlope/hallmark",
+  "extra": true
+ },
+ {
+  "cat": 25,
+  "repo": "anthropics/skills",
+  "extra": true
+ },
+ {
+  "cat": 25,
+  "repo": "openai/skills",
+  "extra": true
+ },
+ {
+  "cat": 25,
+  "repo": "zhuyansen/awesome-humanizer-skills",
+  "extra": true
+ },
+ {
+  "cat": 6,
+  "repo": "OHF-Voice/piper1-gpl",
+  "extra": true
+ },
+ {
+  "cat": 12,
+  "repo": "bradAGI/awesome-cli-coding-agents",
+  "extra": true
+ },
+ {
+  "cat": 14,
+  "repo": "KlausSchaefers/quant-ux",
+  "extra": true
+ }
+]
