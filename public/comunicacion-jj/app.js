@@ -37,9 +37,9 @@ const enlace = (url, label) =>
   "</a>";
 function accionPrincipal(h) {
   if (h.id === "skill-creator" || h.id === "xlsx") {
-    return '<a href="descargas/' + h.id + '.zip" download>Descargar ZIP</a>';
+    return '<a class="jj-get" href="descargas/' + h.id + '.zip" download>Descargar ZIP</a>';
   }
-  return enlace(h.url, h.accion);
+  return JJAccess.html(h.url,h.id,h.nombre);
 }
 let items = [],
   tema = "Todas",
@@ -317,3 +317,4 @@ async function inicio() {
       "El catálogo no se pudo cargar. Vuelve a abrir la página.";
 }
 inicio();
+

@@ -48,6 +48,7 @@
        while(visual.firstChild)figure.append(visual.firstChild);
        visual.replaceWith(figure);
        if(image)image.loading="eager";
+       if(image&&/https?:\/\//i.test(image.alt))image.alt="Imagen de la fuente";
        figure.closest("section").querySelector("h2").textContent=image?.alt||"Ilustración editorial";
      }
    }
@@ -85,6 +86,7 @@
    else body.append(section("Qué se sabe",paragraph("La publicación disponible contiene el resumen anterior. No hay una prueba independiente adicional documentada.")));
    const c=clip(m);if(c)aside.append(c);else aside.append(section("Uso ilustrativo",SignalReader.visual(id,title,meta,false,location.href)));
    const e=evidence(m);if(e)aside.append(e);
+   const entry=JJAccess.button(a.querySelector(".news-source")?.href,id,title,null,true);if(entry)root.querySelector(".detail-heading").append(entry);
    const shown=new Set([...body.querySelectorAll("a[href]")].map(a=>a.href));const links=[...a.querySelectorAll("a[href^='https://']")].filter(x=>!shown.has(x.href));if(links.length)body.append(sources(links.map(x=>[x.textContent.trim()||"Fuente de la información",x.getAttribute("href")])));
   }else if(type==="revision"||type==="herramienta"){
    const [rows,media]=await Promise.all([getBoth(type==="revision"?"ediciones.json":"catalogo.json"),get("catalogo-medios.json").catch(()=>({}))]);
@@ -93,13 +95,14 @@
    const {body,aside}=layout(title,[type==="revision"?item.nombre:item.editor,day?.fecha||"Incorporada "+item.incorporada,item.categoria||item.tipo].filter(Boolean).join(" · "),lead);$("back").href=type==="revision"?"./?edicion="+encodeURIComponent(date)+"#daily":"herramientas.html#herr-"+id;
    if(type==="revision"){
      body.append(section("Para qué sirve",paragraph(item.resuelve)),section("Prueba y alcance",paragraph(item.prueba||"Sin probar")),section("Cuándo descartarla",paragraph(item.limite||"Sin límite documentado")),section("Idioma y región",paragraph([item.idioma,item.region].filter(Boolean).join(" · "))));
-     if(isAsset(item.zip))body.append(section("Descarga",link("Descargar ZIP",item.zip)));
+     
    }else{
      body.append(section("Cómo probar",paragraph(item.prueba)),section("Qué hacer",paragraph(item.accion)));
      if(item.novedad)body.append(section("Novedad oficial · "+item.novedad.fecha,paragraph(item.novedad.cambio)));
-     if(["skill-creator","xlsx"].includes(id))body.append(section("Descarga",link("Descargar ZIP","descargas/"+id+".zip")));
+     
    }
    const c=clip(m);if(c)aside.append(c);else aside.append(section("Uso ilustrativo",SignalReader.visual(id,m.titulo||title,item.tipo||item.categoria,false,location.href)));const e=evidence(m);if(e)aside.append(e);
+   const access=JJAccess.button(item.url,id,title,item.zip,true);if(access)root.querySelector(".detail-heading").append(access);
    const arr=[["Fuente oficial",item.url],["Anuncio oficial",item.novedad?.url||item.fuente],["Evidencia del editor",m.evidenciaUrl],["Crédito de imagen",m.imagenFuente]];if(/^[\w-]{11}$/.test(m.youtube||""))arr.push([m.tituloTutorial||"Vídeo del autor","https://www.youtube.com/watch?v="+m.youtube]);body.append(sources(arr));
   }else throw Error();
   organize();

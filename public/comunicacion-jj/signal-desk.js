@@ -30,7 +30,7 @@
    const copy=make("div","desk-story-copy"),meta=make("div","desk-meta");meta.append(make("span",null,a.meta),make("span",null,a.date));
    const title=make("h3");title.append(link(a.title,target));
    const actions=make("div","desk-story-links");actions.append(link("Entender la noticia →",target,"reader-more"));if(a.mp4)actions.append(link("▶ Ver vídeo",target));
-   copy.append(meta,title,make("p",null,a.intro),actions);
+   JJAccess.place(actions,null,a.id,a.title);copy.append(meta,title,make("p",null,a.intro),actions);
    const side=make("details","reader-side");side.append(make("summary",null,"Aplicación práctica"),make("p",null,a.detail||"Abre la explicación en español para conocer las condiciones y la fuente."));
    art.append(cover,copy,side);return art;
  }
@@ -88,7 +88,7 @@
    const cover=SignalReader.visual(h.id,h.nombre,h.tipo,validAsset(m?.mp4)?m.mp4:false,target,m?.imagenFuente?m.imagen:null,m?.credito);
    const copy=make("div","desk-tool-copy");copy.append(link(h.nombre,target,"desk-tool-name"),make("p",null,h.funcion),make("small",null,h.tipo+" · "+h.editor+" · "+(h.incorporada||"")),link("Cómo usarla →",target,"reader-more"));
    const side=make("details","reader-side");side.append(make("summary",null,"Cómo probarla"),make("p",null,h.prueba));
-   li.append(cover,copy,side);return li;
+   const action=JJAccess.button(h.url,h.id,h.nombre);if(action)copy.querySelector(".reader-more").before(action);li.append(cover,copy,side);return li;
  }
  async function loadCatalog(){
    const url="https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/catalogo.json";
@@ -104,3 +104,4 @@
  }
  loadCatalog().catch(()=>{});
 })();
+

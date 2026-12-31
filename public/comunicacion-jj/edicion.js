@@ -39,7 +39,7 @@ function openItem(item,day){
   const dl=el("dl");for(const [k,v] of [["Qué pasó en la prueba",item.prueba],["Cuándo descartarla",item.limite],["Idioma y región",item.idioma+" · "+item.region]]){dl.append(el("dt",k),el("dd",v));}box.append(dl);
   if(asset(m.mp4)){const v=el("video");v.controls=true;v.playsInline=true;v.preload="none";v.src=m.mp4;if(asset(m.imagen))v.poster=m.imagen;if(asset(m.subtitulos)){const t=el("track");t.kind="captions";t.srclang="es";t.label="Español";t.src=m.subtitulos;v.append(t);}box.append(el("p",m.titulo||"Demostración en español","eyebrow"),v);}
   if(asset(item.zip)){const a=link("Descargar ZIP",item.zip);a.download="";box.append(a);}
-  if(safeUrl(item.url))box.append(link("Abrir fuente oficial",item.url));
+  if(safeUrl(item.url)&&!asset(item.zip))JJAccess.place(box,item.url,item.id,item.nombre);
   if(safeUrl(item.fuente))box.append(link(item.lanzamiento ? "Ver lanzamiento · "+item.lanzamiento : "Ver fuente complementaria",item.fuente));
   if(safeUrl(m.imagenFuente))box.append(link("Crédito de imagen",m.imagenFuente));
   if(/^[\w-]{11}$/.test(m.youtube||""))box.append(link(m.tituloTutorial || "Ver video complementario","https://www.youtube.com/watch?v="+m.youtube));
@@ -60,7 +60,7 @@ function row(item,day){
  const meta=el("div",null,"entry-meta"), badge=el("span",item.nivel+" · "+(niveles[item.nivel]||""),"entry-level");badge.dataset.level=item.nivel;meta.append(el("span",item.nombre+" · "+item.categoria,"entry-name"),badge);
  copy.append(title,meta,el("p",(day==="2026-12-27"?practical[item.id]:null)||item.resuelve||item.breve,"sub"));
  const actions=el("div",null,"row-actions"),more=link("Cómo usarlo →",target);more.className="reader-more";actions.append(more);
- if(asset(item.zip)){const a=link("Descargar ZIP",item.zip);a.download="";actions.append(a);}
+ JJAccess.place(actions,item.url,item.id,item.nombre,item.zip);
  copy.append(actions);r.append(copy);
  const side=el("details",null,"reader-side");side.append(el("summary","Qué cambió, prueba y límites"),el("p",item.breve||""),el("p",item.prueba||"Sin probar"),el("p",item.limite||""));r.append(side);return r;
 }
@@ -105,12 +105,12 @@ function render(){
 async function json(path){const r=await fetch(path,{cache:"no-cache",signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();return r.json();}
 function search(){
  const q=norm(byId("q").value.trim()), words=q.split(/\s+/);byId("results").hidden=!q;byId("signal-desk").hidden=Boolean(q);if(!q)return;
- const entries=editions.flatMap(d=>d.entradas.map(i=>({title:i.nombre,body:[i.titulo,i.resuelve,i.categoria,i.nivel,i.limite,i.prueba,d.fecha].join(" "),label:"Edición · "+d.fecha,url:SignalReader.href("revision",i.id,d.fecha)})));
+ const entries=editions.flatMap(d=>d.entradas.map(i=>({title:i.nombre,body:[i.titulo,i.resuelve,i.categoria,i.nivel,i.limite,i.prueba,d.fecha].join(" "),access:[i.url,i.id,i.nombre,i.zip],label:"Edición · "+d.fecha,url:SignalReader.href("revision",i.id,d.fecha)})));
  const all=[...entries,...news,...library,...weekly,{title:"Crear un curso con IA",body:"Formación capacitación guion video evaluación",label:"Curso guiado",url:"curso.html"}];
  const hits=all.filter(i=>words.every(w=>norm(i.title+" "+i.body+" "+i.label).includes(w)));
 
  byId("match").textContent=hits.length+" coincidencias"+(!searchLoaded?" · cargando biblioteca e historial…":partial?" · índice parcial":"");
- byId("hits").replaceChildren(...hits.map(i=>{const node=el("article",null,"row"),copy=el("div",null,"copy"),t=i.open?el("button",i.title,"title"):link(i.title,i.url);if(i.open)t.onclick=i.open;copy.append(t,el("p",i.label,"sub"));node.append(copy);return node;}));byId("next").hidden=true;
+ byId("hits").replaceChildren(...hits.map(i=>{const node=el("article",null,"row"),copy=el("div",null,"copy"),t=i.open?el("button",i.title,"title"):link(i.title,i.url);if(i.open)t.onclick=i.open;copy.append(t,el("p",i.label,"sub"));if(i.access){const action=JJAccess.button(...i.access);if(action)copy.append(action)}node.append(copy);return node;}));byId("next").hidden=true;
 }
 let indexes;
 async function newsIndex() {
@@ -119,14 +119,14 @@ async function newsIndex() {
   const html = new DOMParser().parseFromString(await response.text(), "text/html");
   return [...html.querySelectorAll("#titulares article[id]")].map(article => ({
     title: article.querySelector("h2").textContent, body: article.textContent,
-    label: "Noticias mundiales", url: SignalReader.href("noticia",article.id)
+    access:[article.querySelector(".news-source")?.href,article.id,article.querySelector("h2").textContent],label: "Noticias mundiales", url: SignalReader.href("noticia",article.id)
   }));
 }
 function loadIndexes() {
  if (indexes) return indexes;
- indexes = Promise.allSettled([Promise.all([json("biblioteca.json"),json("diseno.json").catch(()=>[])]).then(([old,added])=>[...added.map(x=>({...x,desc:x.purpose,task:x.example,categoria:[x.category,...x.tags,...x.platforms].join(" ")})),...old]), json("historial.json"), newsIndex()]).then(([b,h,n]) => {
-   if (b.status === "fulfilled") library = b.value.map(i => ({title:i.name, body:[i.desc,i.task,i.categoria].join(" "), label:i.download===null?"Skill · fuente oficial":"Skill descargable", url:"skills.html#"+encodeURIComponent(i.id)}));
-   if (h.status === "fulfilled") weekly = h.value.flatMap(w => w.entradas.map(i => ({title:i.nombre, body:i.uso+" "+i.editor, label:"Archivo semanal · "+i.fecha, url:"archivo.html?q="+encodeURIComponent(i.nombre)})));
+ indexes = Promise.allSettled([Promise.all([json("biblioteca.json"),json("diseno.json").catch(()=>[])]).then(([old,added])=>[...(Array.isArray(added)?added:[]).filter(x=>x&&x.id&&x.name&&Array.isArray(x.platforms)).map(x=>({...x,desc:x.purpose,task:x.example,categoria:[x.category,...(Array.isArray(x.tags)?x.tags:[]),...x.platforms].join(" ")})),...old]), json("historial.json"), newsIndex()]).then(([b,h,n]) => {
+   if (b.status === "fulfilled") library = b.value.map(i => ({access:[i.source,i.id,i.name,i.download===undefined?"descargas/"+i.id+".zip":i.download],title:i.name, body:[i.desc,i.task,i.categoria].join(" "), label:i.download===null?"Skill · fuente oficial":"Skill descargable", url:"skills.html#"+encodeURIComponent(i.id)}));
+   if (h.status === "fulfilled") weekly = h.value.flatMap(w => w.entradas.map(i => ({access:[i.url,"",i.nombre],title:i.nombre, body:i.uso+" "+i.editor, label:"Archivo semanal · "+i.fecha, url:"archivo.html?q="+encodeURIComponent(i.nombre)})));
    if (n.status === "fulfilled") news = n.value;
    partial = [b,h,n].some(result => result.status === "rejected");
    searchLoaded = true;
@@ -203,3 +203,4 @@ options();render();
 if(pendingDate)byId("notice").textContent="Buscando la edición solicitada del "+fmt(pendingDate)+"…";
 json(remote).then(days=>{if(!Array.isArray(days)||!days.length||!days.every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)&&Array.isArray(d.entradas)&&d.entradas.every(i=>i&&typeof i.id==="string"&&i.id.trim())&&new Set(d.entradas.map(i=>i.id)).size===d.entradas.length))throw Error();editions=mergeDays(editions,days);feedResolved=true;if(pendingDate){const target=pendingDate;pendingDate=null;if(editions.some(d=>d.fecha===target)){date=target;lastDay=target;byId("notice").textContent="";}else{byId("notice").textContent="No se encontró la edición solicitada del "+fmt(target)+". Mostramos las revisiones vigentes.";}syncView();}if(date!=="all"&&date!=="current"&&!editions.some(d=>d.fecha===date))date="current";if(!editions.some(d=>d.fecha===lastDay))lastDay=editions[0].fecha;options();render();search();}).catch(()=>{feedResolved=true;if(pendingDate){const target=pendingDate;pendingDate=null;byId("notice").textContent="No fue posible consultar la edición solicitada del "+fmt(target)+". Mostramos las revisiones guardadas.";return;}byId("notice").textContent=date==="all"?"Mostrando el historial guardado.":date==="current"?"Mostrando las revisiones guardadas.":"Mostrando la edición guardada del "+fmt(date)+".";});
 json("catalogo-medios.json").then(m=>{media=m;render();}).catch(()=>{});
+
