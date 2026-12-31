@@ -112,3 +112,6 @@ body #inicio div#hallazgos[aria-label="Vistas"]>*{display:flex!important;justify
 body [data-cover-asset="tema-agensh.webp"] img.reader-frame{object-fit:cover!important;object-position:center 47%!important;width:100%!important;height:100%!important;max-width:none!important}
 body [data-cover-asset="tema-hf-hub.webp"] .editorial-caption,body [data-cover-asset="tema-openagentcore.webp"] .editorial-caption{font-size:14px!important}
 }
+@layer timonRows{
+body :is([data-cover-asset="tema-hf-hub.webp"],[data-cover-asset="tema-openagentcore.webp"]) .reader-visual-kicker{display:none!important}
+}
