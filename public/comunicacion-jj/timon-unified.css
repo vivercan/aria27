@@ -626,3 +626,38 @@ html body #signal-content #semanas .week article.archive-media h3{font-size:17px
 html body[data-signal-page=lectura]:not(.compact) main #feed article.item .cover{aspect-ratio:2.85!important}
 html body #signal-content #leccion video.player{height:auto!important;aspect-ratio:1.36!important;object-fit:contain!important;object-position:center top!important;box-sizing:border-box!important;background:#08162b!important}
 }
+/* Cada grupo por fecha distribuye el espacio restante sólo entre las fichas visibles. */
+@layer timonRows {
+@media(min-width:640px){
+ :where(#entries .edition-group,#entries:not(.all-editions),#titulares,#semanas .week,#lista .grid,#skills,#feed .grid){
+   --jj-cols:2; --jj-gap:14px;
+   display:flex!important;flex-flow:row wrap!important;gap:var(--jj-gap)!important;align-items:stretch!important;
+ }
+ :where(#entries .edition-group,#entries:not(.all-editions),#titulares,#semanas .week,#lista .grid,#skills,#feed .grid)>:not(article){flex:1 0 100%!important;min-width:0!important}
+ :where(#entries .edition-group,#entries:not(.all-editions),#titulares,#semanas .week,#lista .grid,#skills,#feed .grid)>article:not([hidden]){
+   --jj-units:1;
+   flex:var(--jj-units) 0 calc((100% + var(--jj-gap)) * var(--jj-units) / var(--jj-cols) - var(--jj-gap) - .5px)!important;
+   min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+ }
+ :is(#entries,#titulares,#lista,#semanas) article :is(.reader-visual,.archive-concept){max-height:270px!important}
+ #semanas .week{--jj-gap:10px}
+}
+@media(min-width:640px) and (max-width:1099px){
+ #feed .grid,#skills{--jj-cols:1}
+}
+@media(min-width:1000px){
+ :is(#entries .edition-group,#entries:not(.all-editions),#titulares,#semanas .week){--jj-cols:3}
+}
+@media(min-width:1050px){
+ #entries .edition-group:first-child>article:first-of-type:not([hidden]),#titulares>article:nth-child(1 of .news-card:not([hidden])){--jj-units:2}
+}
+@media(min-width:1160px){#lista .grid{--jj-cols:3}}
+@media(min-width:1300px){
+ :is(#entries .edition-group,#entries:not(.all-editions),#titulares){--jj-cols:4}
+}
+@media(min-width:1570px){#lista .grid{--jj-cols:4}}
+@media(min-width:1880px){:is(#lista .grid,#semanas .week){--jj-cols:4}}
+@media(max-width:639px){
+ :where(#entries .edition-group,#entries:not(.all-editions),#titulares,#semanas .week,#lista .grid,#skills,#feed .grid){grid-template-columns:minmax(0,1fr)!important}
+}
+}
