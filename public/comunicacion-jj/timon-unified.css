@@ -648,8 +648,15 @@ html body #signal-content #leccion video.player{height:auto!important;aspect-rat
 @media(min-width:1000px){
  :is(#entries .edition-group,#entries:not(.all-editions),#titulares,#semanas .week){--jj-cols:3}
 }
+@media(min-width:1300px){
+ #entries .edition-group:first-child>article:first-of-type:not([hidden]){--jj-units:2}
+}
+@media(min-width:1050px) and (max-width:1299px){
+ #entries .edition-group:first-child>article:first-of-type .reader-visual{aspect-ratio:2.25!important}
+ #entries .edition-group:first-child>article:first-of-type .title{font-size:20px!important}
+}
 @media(min-width:1050px){
- #entries .edition-group:first-child>article:first-of-type:not([hidden]),#titulares>article:nth-child(1 of .news-card:not([hidden])){--jj-units:2}
+ #titulares>article:nth-child(1 of .news-card:not([hidden])){--jj-units:2}
 }
 @media(min-width:1160px){#lista .grid{--jj-cols:3}}
 @media(min-width:1300px){
@@ -657,6 +664,15 @@ html body #signal-content #leccion video.player{height:auto!important;aspect-rat
 }
 @media(min-width:1570px){#lista .grid{--jj-cols:4}}
 @media(min-width:1880px){:is(#lista .grid,#semanas .week){--jj-cols:4}}
+/* Evita una ficha aislada después de una fila de tres o cuatro. */
+@media(min-width:1000px) and (max-width:1299px){
+ :is(#entries .edition-group,#entries:not(.all-editions)):has(>article:nth-last-of-type(1):nth-of-type(3n+4))>article:nth-last-of-type(-n+2){--jj-units:1.1}
+}
+@media(min-width:1300px){
+ :is(#entries .edition-group:not(:first-child),#entries:not(.all-editions)):has(>article:nth-last-of-type(1):nth-of-type(4n+5))>article:nth-last-of-type(-n+2),
+ #entries .edition-group:first-child:has(>article:nth-last-of-type(1):nth-of-type(4n+4))>article:nth-last-of-type(-n+2),
+ #titulares:has(>article:nth-child(4n+4 of .news-card:not([hidden])):nth-last-child(1 of .news-card:not([hidden])))>article:nth-last-child(-n+2 of .news-card:not([hidden])){--jj-units:1.1}
+}
 @media(max-width:639px){
  :where(#entries .edition-group,#entries:not(.all-editions),#titulares,#semanas .week,#lista .grid,#skills,#feed .grid){grid-template-columns:minmax(0,1fr)!important}
 }
