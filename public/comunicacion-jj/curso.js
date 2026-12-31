@@ -85,7 +85,7 @@ function pickModule(i,focus=false) {
   const note=typeof entry.note==="string"?entry.note:"";
   panel.innerHTML=`<p class="etiqueta">Módulo ${i+1} de ${lecciones.length}</p>
   <h2 id="titulo" tabindex="-1">${escapeText(row.title)}</h2><p class="lead">${escapeText(row.lead)}</p>
-  <video class="player" controls playsinline preload="none" poster="curso-medios/${id}.webp" aria-label="Video narrado en español: ${escapeText(row.title)}"><source src="curso-medios/${id}.mp4" type="video/mp4"><track kind="captions" src="curso-medios/${id}.vtt" srclang="es" label="Español"><a href="curso-medios/${id}.mp4">Abrir video en español</a></video>
+  <video class="player" controls playsinline preload="auto" poster="curso-medios/${id}.webp" aria-label="Video narrado en español: ${escapeText(row.title)}"><source src="curso-medios/${id}.mp4" type="video/mp4"><track kind="captions" src="curso-medios/${id}.vtt" srclang="es" label="Español"><a href="curso-medios/${id}.mp4">Abrir video en español</a></video>
   <div class="player-info"><span class="meta">Demostración JJ · ${duration} · Voz y subtítulos en español</span><button id="tutorial-btn" class="tutorial-button" type="button" aria-expanded="false" aria-controls="tutorial">Ver tutorial complementario</button></div><div class="tutorial" id="tutorial" hidden></div>
   <details class="transcripcion"><summary>Leer la transcripción</summary>${row.scenes.map(scene=>'<p>'+escapeText(scene[2])+'</p>').join("")}</details>
   <section class="trabajo"><h3>Práctica · ${row.minutes} min con el video</h3><ol>${row.steps.map(step=>'<li>'+escapeText(step)+'</li>').join("")}</ol>

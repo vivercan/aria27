@@ -92,7 +92,19 @@ document.querySelector("#skill-todos").addEventListener("click",()=>{showAll=!sh
 async function init(){
   const response=await fetch("biblioteca.json",{cache:"no-cache"});
   if(!response.ok)throw Error();const original=await response.json();
-  const extra=await fetch("diseno.json").then(r=>r.json()).catch(()=>[]);
+  // La colección adicional es opcional. Un error nunca debe bloquear la base.
+  const seen=new Set(original.map(row=>row.id));
+  const required=["id","name","author","purpose","date","version","example","requirements","license","source","category"];
+  const payload=await fetch("diseno.json",{signal:globalThis.AbortSignal?.timeout?.(7000)}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+  const extra=Array.isArray(payload)?payload.filter(x=>{
+    if(!x||!required.every(k=>typeof x[k]==="string"&&x[k].trim())||
+      !/^[a-z0-9_-]+$/i.test(x.id)||seen.has(x.id)||!/^https:\/\//.test(x.source)||
+      !Array.isArray(x.platforms)||!x.platforms.length||!x.platforms.every(p=>typeof p==="string")||
+      (x.tags!=null&&(!Array.isArray(x.tags)||!x.tags.every(t=>typeof t==="string")))||!Number.isFinite(x.rating)||!Number.isFinite(Date.parse(x.date))||
+      (x.download!=null&&!/^\/jj-skills\/[\w-]+\.zip$/.test(x.download))||
+      (x.checks!=null&&(!Array.isArray(x.checks)||!x.checks.every(c=>Array.isArray(c)&&typeof c[0]==="string"&&typeof c[1]==="boolean"))))return false;
+    seen.add(x.id);return true;
+  }).map(({id,name,author,purpose,date,version,example,requirements,license,source,category,platforms,rating,download,checks,tags,review,distribution,commit,demand})=>({id,name,author,purpose,date,version,example,requirements,license,source,category,platforms,rating,download,checks,tags,review,distribution,commit,demand})):[];
   library=[...extra.map(x=>({...x,external:true,desc:x.purpose,task:x.example,how:x.requirements,categoria:x.category,licencia:x.license,scope:"Evaluación de la revisión indicada.",checks:x.checks||[]})),...original.map(x=>({...x,platforms:[/Claude/.test(x.how)?"Claude":"Agentes con SKILL.md"]}))];
   const select=document.getElementById("plataforma");
   [...new Set(library.flatMap(r=>r.platforms))].sort().forEach(v=>select.add(new Option(v,v)));

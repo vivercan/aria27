@@ -613,3 +613,16 @@ html body[data-signal-page=lectura] #detail .detail-media img{width:100%;max-hei
  html body #signal-content #leccion .player-info{display:grid!important;gap:8px!important}
 }
 html body #lista #herr-ace-music .reader-visual .reader-visual-kicker{top:6px!important;bottom:auto!important;left:6px!important;right:auto!important}
+html body #signal-content #skills .skill-row .skill-identity :is(.byline,.skill-date){font-size:13px!important;line-height:1.35!important;color:#29486a!important}
+html body #signal-content #skills .skill-card .skill-links summary,html body #signal-content .metodo summary{min-height:34px!important;line-height:1.45!important;padding-block:7px!important;box-sizing:border-box!important;font-size:14px!important}
+@media(max-width:540px){
+html body #signal-content #lista .grid article .reader-visual,html body #inicio #lista .grid article .reader-visual{height:auto!important;aspect-ratio:2.85!important}
+html body #signal-content #lista .grid article .reader-visual.jj-task,html body #inicio #lista .grid article .reader-visual.jj-task{aspect-ratio:2.25!important}
+html body main:has(#lista) #estado{font-size:13px!important;line-height:1.25!important;margin:2px 0!important}
+html body main:has(#lista) #lista>section>h3{margin:0!important;padding-block:3px!important}
+html body #signal-content #semanas .week article.archive-media .archive-concept{aspect-ratio:3.15!important}
+html body #signal-content #semanas .week article.archive-media>div{padding:8px 10px!important}
+html body #signal-content #semanas .week article.archive-media h3{font-size:17px!important;line-height:1.23!important;margin:4px 0!important}
+html body[data-signal-page=lectura]:not(.compact) main #feed article.item .cover{aspect-ratio:2.85!important}
+html body #signal-content #leccion video.player{height:auto!important;aspect-ratio:1.36!important;object-fit:contain!important;object-position:center top!important;box-sizing:border-box!important;background:#08162b!important}
+}
