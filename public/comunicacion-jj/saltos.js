@@ -1,1 +1,1 @@
-document.getElementById('salto').onchange=e=>{if(e.target.value)location.hash='tema-'+e.target.value}
+function sync(){document.getElementById('salto').value=location.hash.replace('#tema-','')}window.addEventListener('hashchange',sync);sync();document.getElementById('salto').onchange=e=>{if(e.target.value)location.hash='tema-'+e.target.value}
