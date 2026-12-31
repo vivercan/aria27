@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(!panel.querySelector("h2")?.textContent.includes("Fuentes y recursos"))continue;
   for(const a of panel.querySelectorAll("a[href^=https]")){
    if(!a.matches("[rel~=sponsored]")&&/^(github\.com|huggingface\.co)$/.test(a.hostname)&&!/(?:\/blog\/|\/issues\/|\/discussions\/)/.test(a.pathname)){
-    a.textContent="Obtener · "+a.textContent.replace(/^(github\.com|huggingface\.co) · /,"");a.classList.add("jj-get");
+    a.textContent="Obtener · "+a.textContent.replace(/^(github\.com|huggingface\.co) · /,"").replace(/\s*↗\s*$/,"");a.classList.add("jj-get");
    }
   }
  }

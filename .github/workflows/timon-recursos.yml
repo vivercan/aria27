@@ -1,0 +1,115 @@
+name: Timón Face - descargas y navegación
+on:
+  pull_request:
+    branches: [main]
+    paths: ['public/comunicacion-jj/**','public/jj-skills/**','.github/workflows/timon-recursos.yml']
+  push:
+    branches: [main]
+    paths: ['public/comunicacion-jj/**','public/jj-skills/**']
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verificar archivos e integridad
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,zipfile,pathlib
+          root=pathlib.Path("public").resolve()
+          base=root/"comunicacion-jj"
+          paths=set()
+          for x in json.loads((base/"paquetes.json").read_text()):
+              f=((root/x["zip"].lstrip("/")) if x["zip"].startswith("/") else (base/x["zip"])).resolve()
+              assert f.is_relative_to(root) and f.suffix==".zip"
+              assert hashlib.sha256(f.read_bytes()).hexdigest()==x["sha256"],f
+              with zipfile.ZipFile(f) as z:
+                  assert not z.testzip() and any("licen" in name.lower() for name in z.namelist()),f
+              paths.add(f)
+          print(len(paths),"archivos ZIP verificados")
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Chrome en escritorio, tablet y celular
+        run: |
+          python3 -m http.server 8777 -b 127.0.0.1 -d public >/dev/null 2>&1 &
+          trap 'kill $!' EXIT
+          mkdir -p evidencia
+          node --input-type=module <<'JS'
+          import { chromium } from "@playwright/test";
+          import fs from "node:fs";
+          import {createHash} from "node:crypto";
+          const local="http://127.0.0.1:8777", live="https://aria.jjcrm27.com";
+          const prod=process.env.GITHUB_EVENT_NAME==="push";
+          const origin=prod?live:local, dir="/comunicacion-jj/";
+          const manifest=JSON.parse(fs.readFileSync("public"+dir+"paquetes.json","utf8"));
+          const sha=b=>createHash("sha256").update(b).digest("hex");
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          const files=new Map(manifest.map(x=>[new URL(x.zip,origin+dir).pathname,x.sha256]));
+          const browser=await chromium.launch({channel:"chrome"});
+          try {
+            if(prod){
+              const expected=sha(fs.readFileSync("public"+dir+"obtener.js"));
+              for(let n=0;n<40;n++){
+                const r=await fetch(origin+dir+"obtener.js");
+                if(r.ok&&sha(Buffer.from(await r.arrayBuffer()))===expected)break;
+                if(n===39)throw Error("El dominio aún no sirve esta revisión");
+                await sleep(10000)
+              }
+            }
+            console.log(browser.version(),origin);
+            const check=async(url,digest)=>{
+              for(let n=0;n<3;n++){
+                const r=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(30000)});
+                if(r.ok&&sha(Buffer.from(await r.arrayBuffer()))===digest)return;
+                if(n===2)throw Error("ZIP o respuesta incorrecta: "+url+" "+r.status);
+                await sleep(1500);
+              }
+            };
+            for(const [path,digest] of files){
+              if(!path.startsWith("/jj-skills/")&&!path.startsWith(dir+"descargas/"))throw Error(path);
+              await check(origin+path,digest);
+            }
+            console.log(files.size,"descargas HTTP con SHA-256 coincidente");
+            for(const width of [390,768,1366]){
+              const p=await browser.newPage({viewport:{width,height:850},serviceWorkers:"block"});
+              await p.route("**/*",r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+              const pages=fs.readdirSync("public"+dir).filter(x=>x.endsWith(".html"));
+              for(const name of pages){
+                const route=name==="ficha.html"?name+"?tipo=noticia&id=soundboard-maker-clips-formacion":name;
+                const res=await p.goto(origin+dir+route,{waitUntil:"domcontentloaded"});
+                if(!res.ok())throw Error(route);
+                await p.waitForSelector("#jj-shortcuts a");
+                if(await p.locator("#jj-shortcuts a").count()!==14)throw Error("Guías "+name);
+                if(name!=="curso.html")await p.waitForSelector("a.jj-get",{timeout:15000});
+                if(name==="ficha.html"){
+                  await p.locator(".jj-install summary").press("Enter");
+                  await p.waitForSelector('.jj-install code');
+                  if(!await p.locator('a.jj-get[href="https://github.com/andsmi/soundboard-maker#install"]').count())throw Error("Soundboard");
+                }
+                if(name==="skills.html"){
+                  await p.fill("#skill-buscar","Hallmark");
+                  const a=p.locator('a[download][href="/jj-skills/hallmark.zip"]');
+                  const [d]=await Promise.all([p.waitForEvent("download"),a.click()]);
+                  if(sha(fs.readFileSync(await d.path()))!==files.get("/jj-skills/hallmark.zip"))throw Error("Hallmark");
+                }
+                if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Overflow "+name+" "+width);
+                await p.screenshot({path:"evidencia/"+width+"-"+name+".jpg",quality:84});
+              }
+              console.log(width,pages.length,"vistas, Hallmark y Soundboard correctos");
+              await p.close();
+            }
+          }finally{await browser.close()}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: timon-face-chrome
+          path: evidencia/
+          retention-days: 14
