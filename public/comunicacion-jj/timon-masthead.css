@@ -1,0 +1,50 @@
+/* Identidad de Timón Face: un renglón, tres acentos, sin cambiar la navegación. */
+header a.timon-brand {
+  display: inline-flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: clamp(12px, 1.45vw, 24px) !important;
+  row-gap: 5px !important;
+  min-width: 0;
+  max-width: 100%;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  align-self: center !important;
+}
+header a.timon-brand > .timon-wordmark {
+  display: inline-flex !important;
+  align-items: center;
+  gap: .32em;
+  font: 850 clamp(25px, 2.35vw, 37px)/1.08 system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  letter-spacing: -.045em !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+}
+header a.timon-brand .timon-main { color: #b7f335 !important; }
+header a.timon-brand .timon-dot {
+  color: #ff6a00 !important;
+  font-size: 1.24em;
+  line-height: .75;
+  font-weight: 900;
+  text-shadow: 0 0 9px rgba(255, 106, 0, .42);
+}
+header a.timon-brand .timon-jj { color: #f6f8fb !important; }
+header a.timon-brand > .timon-slogan {
+  font: 500 clamp(12px, 1.15vw, 15px)/1.25 system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #e4edf7 !important;
+  white-space: nowrap !important;
+}
+header a.timon-brand .timon-accent { color: #b7f335 !important; font-weight: 800; }
+header a.timon-brand:focus-visible { outline: 2px solid #b7f335 !important; outline-offset: 5px; border-radius: 3px; }
+@media (max-width: 580px) {
+  header a.timon-brand { column-gap: 8px !important; }
+  header a.timon-brand > .timon-wordmark { font-size: clamp(17px, 5.4vw, 24px) !important; gap: .25em; }
+  header a.timon-brand > .timon-slogan { font-size: clamp(10px, 2.8vw, 12px) !important; }
+}
+/* Neutraliza estilos históricos de .brand span (lectura y fichas). */
+header a.timon-brand span { margin: 0 !important; }
+header a.timon-brand .timon-main,
+header a.timon-brand .timon-jj { font: inherit !important; letter-spacing: inherit !important; }
+header a.timon-brand .timon-accent { font: inherit !important; font-weight: 800 !important; letter-spacing: inherit !important; }
