@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" role="img" aria-label="Dos agentes reúnen datos y análisis en un informe">
+<rect width="660" height="300" fill="#082346"/>
+<path d="M215 80H305V220H215M305 150H387" stroke="#bbff36" stroke-width="9" fill="none"/><path fill="#bbff36" d="M374 127L408 150L374 173Z"/>
+<rect x="24" y="38" width="210" height="84" rx="14" fill="#184fc9"/><rect x="24" y="178" width="210" height="84" rx="14" fill="#184fc9"/>
+<path d="M418 27H570L631 88V273H418Z" fill="#fff"/><path fill="#a4c9ff" d="M570 27V88H631Z"/>
+<path d="M451 84H531M451 113H596M451 143H563" stroke="#1950c8" stroke-width="13"/>
+<g font-family="Arial,sans-serif" font-size="44" font-weight="700" fill="white" text-anchor="middle"><text x="129" y="96">Datos</text><text x="129" y="236">Análisis</text><text x="525" y="227" fill="#082346">Informe</text></g></svg>

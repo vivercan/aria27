@@ -2,3 +2,8 @@
 
 html body[data-signal-page=lectura]:not(.compact) main #feed article.item .cover:has(img[src*="jj-macro-"]){aspect-ratio:936/411!important;background:#eaf1fb}
 html body[data-signal-page=lectura]:not(.compact) main #feed article.item .cover img[src*="jj-macro-"]{object-fit:cover!important}
+@media(min-width:1000px){html body[data-signal-page=lectura]:not(.compact) main #feed article.item{grid-template-columns:minmax(235px, min(29%, 340px)) minmax(0,1fr)!important;align-items:center}
+html body[data-signal-page=lectura]:not(.compact) main #feed article.item .copy{align-self:center;height:auto!important}
+html body[data-signal-page=lectura]:not(.compact) main #feed article.item .copy .read{margin-top:8px!important}}
+html body[data-signal-page=lectura]:not(.compact) main #feed article.item .cover:has(img[src$="jj-agensh-flujo.svg"]){aspect-ratio:2.2!important}
+
