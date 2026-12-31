@@ -522,6 +522,11 @@ html body input:is(#q,#news-query,#buscar):is(#q,#news-query,#buscar):is(#q,#new
 html body :is(#inicio,#signal-content) #lista .grid article .dusk-tool-body .acciones{margin-top:auto!important;padding-top:5px!important}
 html body :is(#inicio,#signal-content) #lista .grid article .dusk-tool-body .prueba{margin-top:6px!important}
 
+@media(min-width:641px){
+html body :is(#inicio,#signal-content) #lista .grid article .dusk-tool-body .acciones{order:5!important;margin-top:auto!important;align-items:flex-start!important}
+html body :is(#inicio,#signal-content) #lista .grid article .dusk-tool-body .acciones .reader-more{align-self:flex-start!important}
+html body :is(#inicio,#signal-content) #lista .grid article .dusk-tool-body .prueba{margin-bottom:2px!important}
+}
 /* Curso, ficha individual y lector */
 html body #signal-content .aula #temario .modulo{
  display:grid!important;grid-template-columns:25px 39px minmax(0,1fr)!important;
