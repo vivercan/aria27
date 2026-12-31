@@ -52,6 +52,8 @@ function render(){
   if(order==="fecha")rows.sort((a,b)=>b.date.localeCompare(a.date));
   if(order==="votes" || order==="checks") rows.sort((a,b)=>(byVotes?(b.votes??-1)-(a.votes??-1):score(b)-score(a))||a.name.localeCompare(b.name,"es"));
 
+  const exact=rows.findIndex(row=>row.id===location.hash.slice(1)&&row.name===document.querySelector("#skill-buscar").value);
+  if(exact>0)rows.unshift(...rows.splice(exact,1));
   const visible=showAll?rows.length:Math.min(limit,rows.length);
   list.innerHTML=rows.slice(0,visible).map(card).join("") || "<p>Prueba con otra palabra o con todos los usos.</p>";
   document.querySelector("#skill-total").textContent=rows.length+" de "+library.length+" skills · "+visible+" visibles";
@@ -117,6 +119,12 @@ async function init(){
   const position=library.findIndex(r=>r.id===location.hash.slice(1));
   if(position>=0){document.querySelector("#skill-buscar").value=library[position].name;showAll=true;}
   render();
-  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({block:"center"});
+  if(position>=0){
+    const target=document.getElementById(library[position].id);
+    await document.fonts.ready;
+    requestAnimationFrame(()=>{
+      if(target?.isConnected)target.scrollIntoView({block:"center",behavior:"instant"});
+    });
+  }
 }
 init().catch(()=>{list.textContent="No se pudo cargar la biblioteca. Actualiza la página para volver a intentarlo.";});
