@@ -82,47 +82,36 @@
    const outputs={chart:"Analizar y comparar",code:"Desarrollar o consultar",flow:"Ordenar y automatizar",audio:"Procesar sonido",video:"Generar o editar video",image:"Crear o transformar imágenes",doc:"Extraer y organizar información"};
    return [matched?.[1]||"Información",outputs[kind],kind];
  }
- const imagePath=p=>typeof p==="string"&&/^fuentes\/[\w.-]+\.(?:webp|png|jpe?g|svg)$/i.test(p);
+ const imagePath=p=>typeof p==="string"&&/^(?:fuentes|medios)\/[\w.-]+\.(?:webp|png|jpe?g|svg)$/i.test(p);
  const diagrams={chart:["M3 18h18","M6 16V9","M12 16V4","M18 16v-5"],code:["M9 6l-6 6 6 6","M15 6l6 6-6 6","M14 4l-4 16"],flow:["M3 4h7v6H3z","M14 14h7v6h-7z","M10 7h7v7"],doc:["M6 3h8l4 4v14H6z","M14 3v5h4","M9 12h6","M9 16h6"],audio:["M3 12h2","M7 8v8","M11 4v16","M15 7v10","M19 10v4"],image:["M3 4h18v16H3z","M5 17l5-6 4 4 3-3 3 5","M16 8h.01"],video:["M3 5h18v14H3z","M10 9l5 3-5 3z"]};
  function icon(kind){const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.7");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
  for(const d of diagrams[kind]||diagrams.doc){const p=document.createElementNS(svg.namespaceURI,"path");p.setAttribute("d",d);svg.append(p)}return svg;}
- // Datos editoriales que acompañan a las seis fichas de la edición del 27 de diciembre.
- const coverStories = {
-   browsewright: { style: "stock", caption: "Ejemplo con inventario ficticio", rows: [["Referencia", "B-07"], ["Existencias", "4 unidades"]] },
-   orso: { style: "draft", caption: "Ejemplo en Git local", rows: [["Publicado", "8,500"], ["Borrador", "8,900"]] },
-   fitcheck: { style: "memory", caption: "Cómo se estima la memoria", rows: [["Pesos del modelo", "+"], ["Caché de contexto", "+"], ["Otros consumos", "="], ["Total estimado", "Memoria requerida"]] },
-   "miser-dlp": { style: "redact", caption: "Ejemplo de ocultación", rows: [["Consulta recibida", "Mi clave es DEMO"], ["Consulta filtrada", "Mi clave es ████"]] },
-   skybench: { style: "bench", caption: "Pruebas de formularios web", rows: [["ejecuciones", "81"], ["configuraciones", "21"]] },
-   "mimamsa-sft-v1": { style: "data", caption: "Datos para entrenar modelos", rows: [["Formato", "Parquet"], ["Contenido", "Preguntas y conversaciones"], ["Idiomas", "7 de India"]] }
- };
- // Imágenes editoriales ilustrativas, no capturas ni resultados de pruebas.
- const coverCaptions={stock:"Ejemplo ficticio · 4 unidades",draft:"Ejemplo Git · 8,500 → 8,900",memory:"Modelo + caché + otros consumos",redact:"Ejemplo de ocultación",bench:"81 ejecuciones · 21 configuraciones",data:"Datos Parquet · siete idiomas"};
- function editorialCover(story, href, title, video) {
-   const cover=el("a","reader-visual edition-cover editorial-photo edition-"+story.style);
-   cover.href=href;
-   cover.setAttribute("aria-label","Abrir explicación: "+title+". Ilustración editorial. "+story.caption+": "+story.rows.map(([label,value])=>label+" "+value).join("; "));
-   const art=el("div","editorial-image");art.setAttribute("aria-hidden","true");
-   cover.append(art,el("span","editorial-caption",coverCaptions[story.style]||story.caption),el("span","editorial-label","Ilustración editorial"));
-   if(video)cover.append(el("small","edition-video","▶ Video en la ficha"));
-   return cover;
- }
- function visual(id,title,category,hasVideo,href,photo,credit){
-   const revisionDate=new URL(href,document.baseURI).searchParams.get("fecha");
-   if (Object.hasOwn(coverStories,id) && revisionDate==="2026-12-27") return editorialCover(coverStories[id],href,title,hasVideo);
-   const [input,out,kind]=info(revisionDate&&revisionDate>"2026-12-27"?"":id,title,category);
-   if(!imagePath(photo)){const known={"browsewright-20261227":["fuentes/browsewright.webp","Yuikij · interfaz documentada de Browsewright (MIT)"],"orso-0143-20261226":["fuentes/orso.webp","Blaise1030 · interfaz documentada de Orso (MIT)"]}[id];if(known)[photo,credit]=known;}
-   const a=el("a","reader-visual editorial-photo editorial-topic reader-"+kind);a.href=href;a.setAttribute("aria-label","Abrir explicación: "+title);
-   const art=el("div","editorial-image");art.setAttribute("aria-hidden","true");a.append(art);
-   const figure=el("div","reader-diagram");figure.append(icon(kind));
-   const labels=el("div","reader-visual-labels");
-   labels.append(el("span",null,input),el("span","reader-arrow","→"),el("strong",null,out));
-   figure.append(labels);a.append(figure);
-   if(imagePath(photo)){
-     const img=el("img","reader-frame");img.src=photo;img.loading="lazy";img.decoding="async";img.width=320;img.height=180;img.alt=credit||"Imagen de la fuente";
-     a.classList.add("has-frame");a.insertBefore(img,figure);
-     img.addEventListener("error",()=>{img.remove();a.classList.remove("has-frame");a.querySelector(".reader-visual-kicker").textContent="ILUSTRACIÓN EDITORIAL";},{once:true});
+ function visual(id,title,category,hasVideo,href,photo,credit,company){
+   const query=new URL(href,document.baseURI).searchParams;
+   const type=query.get("tipo")||"herramienta", date=query.get("fecha");
+   const key=type+":"+id+(type==="revision"&&date?":"+date:"");
+   const cover=window.TIMON_COVERS?.[key];
+   const a=el("a","reader-visual editorial-photo unique-cover");
+   a.href=href;a.dataset.coverKey=key;a.setAttribute("aria-label","Abrir explicación: "+title);
+   const image=el("div","unique-image");a.append(image);
+   const label=el("span","reader-visual-kicker");
+   function illustration(){
+     image.replaceChildren();
+     a.classList.remove("unique-caption");a.querySelector(".editorial-caption")?.remove();
+     image.innerHTML=window.TimonIllustration(key,title,company);
+     label.textContent="Concepto ilustrado";
+     a.classList.remove("has-frame");a.dataset.coverAsset="concept:"+key;
    }
-   a.append(el("span","reader-visual-kicker",imagePath(photo)?"IMAGEN DE LA FUENTE":"ILUSTRACIÓN EDITORIAL"));
+   if(cover&&imagePath(cover.path)){
+     const img=el("img","reader-frame");img.src=cover.path;img.loading="lazy";img.decoding="async";img.width=720;img.height=320;img.alt=cover.credit||cover.label;
+     image.append(img);a.classList.add("has-frame");a.dataset.coverAsset=cover.path;
+     label.textContent=cover.label;
+     const captions={"revision:browsewright:2026-12-27":"Ejemplo ficticio · 4 unidades","revision:orso:2026-12-27":"Ejemplo Git · 8,500 → 8,900","revision:fitcheck:2026-12-27":"Modelo + caché + otros consumos","revision:miser-dlp:2026-12-27":"Ejemplo de ocultación","revision:skybench:2026-12-27":"81 ejecuciones · 21 configuraciones","revision:mimamsa-sft-v1:2026-12-27":"Datos Parquet · siete idiomas"};
+     if(captions[key]){a.classList.add("unique-caption");a.append(el("span","editorial-caption",captions[key]));}
+     if(cover.source)a.title=cover.label+" · "+cover.source;
+     img.addEventListener("error",illustration,{once:true});
+   }else illustration();
+   a.append(label);
    if(hasVideo)a.append(el("span","reader-visual-video","▶ Hay vídeo en la ficha"));
    return a;
  }
