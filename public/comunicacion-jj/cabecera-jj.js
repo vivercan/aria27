@@ -23,7 +23,7 @@
   const platforms = [
     ["chatgpt","ChatGPT"], ["gemini","Gemini"], ["claude","Claude"],
     ["deepseek","DeepSeek"], ["perplexity","Perplexity"], ["copilot","Copilot 365","Microsoft 365 Copilot"],
-    ["notebooklm","Notebook","Gemini Notebook"], ["huggingface","Hugging Face"],
+    ["notebooklm","Notebook","Gemini Notebook"],
     ["mistral","Mistral Vibe"], ["firefly","Firefly","Adobe Firefly"],
     ["grok","Grok"], ["meta","Meta AI"], ["elevenlabs","ElevenLabs"], ["gamma","Gamma"]
   ];
@@ -32,7 +32,7 @@
   const choices = new Map();
   for (const button of guide?.querySelectorAll("#jj-ais button") || []) {
     const id = button.querySelector("img")?.src.split("/").pop().split(".")[0];
-    if (!id || !/^[a-z0-9-]+$/.test(id)) continue;
+    if (!id || id === "huggingface" || !/^[a-z0-9-]+$/.test(id)) continue;
     const name = button.querySelector("span")?.firstChild?.textContent || id;
     if (!entries.has(id)) entries.set(id, {short: name, name});
     choices.set(id, button);

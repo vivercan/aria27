@@ -38,6 +38,14 @@ describe("Timón Face: portadas individuales", () => {
     expect(b).toContain("archivos PDF");
     expect(illustration("noticia:c","<script>alert(1)</script>")).not.toContain("<script>");
   });
+  it("ninguna ilustración de la biblioteca incluye el rótulo editorial sobre el arte",()=>{
+    const skills=JSON.parse(file("biblioteca.json")) as Array<{id:string,name:string,desc:string,author:string}>;
+    for(const row of skills) {
+      expect(illustration("skill:"+row.id,row.name+" · "+row.desc,row.author)).not.toMatch(/ilustración editorial/i);
+    }
+    expect(file("timon-unified.css")).not.toMatch(/content:\s*["']Ilustración editorial/i);
+    expect(file("reader-covers.js")).toContain("Ilustración editorial"); // Conserva crédito original.
+  });
   it("carga los recursos antes de renderizar en todas las vistas",()=>{
     for(const page of ["index.html","noticias.html","herramientas.html","ficha.html"]){
       const html=file(page);

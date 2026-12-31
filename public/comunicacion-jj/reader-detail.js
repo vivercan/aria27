@@ -46,6 +46,7 @@
      else{
        const image=visual.querySelector("img"),figure=make("figure","detail-art");
        while(visual.firstChild)figure.append(visual.firstChild);
+       if(visual.dataset.coverCredit)figure.append(make("figcaption",null,visual.dataset.coverCredit));
        visual.replaceWith(figure);
        if(image)image.loading="eager";
        if(image&&/https?:\/\//i.test(image.alt))image.alt="Imagen de la fuente";
