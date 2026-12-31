@@ -180,3 +180,87 @@ html body header.jj-practice-head nav a:focus-visible{outline:2px solid white;ou
 @media(forced-colors:active){
   html body header #jj-mast #jj-shortcuts a{border:1px solid ButtonText}
 }
+
+/* Navegación de teléfono. Los estilos de escritorio siguen siendo autónomos. */
+#jj-phone-tools,#jj-phone-nav,#jj-phone-menu:not([open]){display:none!important}
+@media(max-width:700px){
+  html:has(#jj-phone-nav){scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));scroll-padding-top:10px}
+  html body:has(#jj-phone-nav){padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
+  html body header.jj-phone-head{position:static!important;display:block!important;background:#102441!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important}
+  html body header.jj-phone-head>:not(#jj-mast),html body header.jj-phone-head #jj-mast .jj-mast-actions:is(#jj-actions,.jj-mast-actions){display:none!important}
+  html body header.jj-phone-head #jj-mast{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"wordmark actions" "guides guides";gap:5px 4px!important;background:#102441;padding:5px max(8px,env(safe-area-inset-left)) 8px max(8px,env(safe-area-inset-right))!important}
+  html body header.jj-phone-head #jj-mast :is(a.timon-brand[class],a.brand[class]){display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:2px!important;padding:0!important;min-height:45px!important;line-height:1.1!important;margin:0!important;width:100%!important}
+  html body header.jj-phone-head #jj-mast :is(.timon-wordmark,.brand:not(.timon-brand)){font-size:clamp(18px,5.8vw,25px)!important;letter-spacing:-.045em!important}
+  html body header.jj-phone-head #jj-mast a.brand[class]:not(.timon-brand){display:block!important;white-space:normal!important;padding-top:4px!important}
+  html body header.jj-phone-head #jj-mast :is(.timon-slogan,.brand small){display:block!important;font:500 12px/1.15 system-ui,sans-serif!important;letter-spacing:0!important;margin:0!important;color:white!important}
+  html body #jj-phone-tools{grid-area:actions;display:flex!important;gap:6px;align-items:center}
+  html body #jj-phone-tools :is(button,a){display:flex!important;align-items:center;justify-content:center;min-width:44px!important;min-height:44px!important;width:auto;height:auto;background:#173961!important;color:white!important;border:1px solid #88a6c8!important;border-radius:10px!important;padding:0 9px!important;font:700 14px/1 system-ui,sans-serif!important;margin:0!important}
+  html body #jj-phone-tools :last-child:is(button,a){background:#bafa32!important;color:#092349!important;border-color:#bafa32!important}
+  html body header.jj-phone-head #jj-mast #jj-shortcuts{grid-template-columns:repeat(7,minmax(0,1fr));width:100%;border-radius:9px;gap:1px}
+  html body header.jj-phone-head #jj-mast #jj-shortcuts a{min-height:44px;padding:2px!important}
+  html body header.jj-phone-head #jj-mast #jj-shortcuts a span{display:none!important}
+  html body header.jj-phone-head #jj-mast #jj-shortcuts img{width:25px;height:25px}
+  html body #jj-phone-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed!important;inset:auto 0 0!important;z-index:300;box-sizing:border-box;width:100%;margin:0!important;gap:0!important;background:#fff!important;border:0;border-top:1px solid #b4c4da;box-shadow:0 -3px 12px #0b245012;padding:2px 2px calc(2px + env(safe-area-inset-bottom,0px))!important}
+  html body #jj-phone-nav :is(a,button){display:flex!important;align-items:center;justify-content:center;flex-direction:column;min-width:0;min-height:55px!important;margin:0!important;border:0!important;border-radius:9px!important;font:650 clamp(12px,3.25vw,14px)/1.2 system-ui,sans-serif!important;padding:3px 0!important;gap:3px;background:white!important;color:#17375a!important;text-decoration:none!important;text-transform:none;letter-spacing:normal!important;box-shadow:none!important;cursor:pointer}
+  html body #jj-phone-nav :is([aria-current],.current){background:#e4edff!important;color:#103fbe!important;font-weight:800!important}
+  html body #jj-phone-nav svg{display:block;width:22px;height:22px;flex:none}
+  html body:has(dialog[open]) #jj-phone-nav{display:none!important}
+  html body #jj-phone-menu[open]{position:fixed;inset:auto 0 0;display:block;width:min(100%,540px);max-width:100%;max-height:88dvh;overflow:auto;overscroll-behavior:contain;border:0;border-radius:18px 18px 0 0;padding:0 16px calc(15px + env(safe-area-inset-bottom,0px));margin:0 auto;color:#102441;background:white;box-sizing:border-box}
+  #jj-phone-menu::backdrop{background:#061935a8}
+  #jj-phone-menu>div{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:white;padding:10px 0}
+  html body #jj-phone-menu h2{color:#102441;font:800 18px/1.15 system-ui;margin:0}
+  html body #jj-phone-menu button{background:#1438aa;color:white;font:700 15px system-ui;min-height:44px;border:none;border-radius:9px;padding:0 12px;white-space:nowrap}
+  html body #jj-phone-menu>a{display:flex;align-items:center;justify-content:space-between;min-height:49px;border-top:1px solid #cad5e3;color:#133867;font:650 16px/1.2 system-ui;text-decoration:none}
+  #jj-phone-menu>a::after{content:"→";color:#103fbe}
+  html body :is(#jj-phone-menu,#jj-phone-nav,#jj-phone-tools) :is(a,button):focus-visible{outline:3px solid #1766e4!important;outline-offset:-3px!important}
+  html body main :is(input,textarea,select):not([type=checkbox],[type=radio]),html body #jj-share input{font-size:16px!important;min-height:44px!important}
+  html body main :is(summary,a.title,button.headline),html body footer a{min-height:44px!important;box-sizing:border-box}
+  html body main :is(a.title,button.headline),html body footer a{display:inline-flex;align-items:center}
+  html body main summary{padding-block:11px!important;line-height:1.35!important}
+  html body main .reader-visual-video{font-size:12px!important}
+  html body :is(main,footer) :is(button,a,summary),html body header a{touch-action:manipulation}
+  html body:has(#jj-phone-menu[open]){overflow:hidden}
+}
+@media(max-width:355px){
+  html body #jj-phone-tools :is(button,a){padding-inline:6px!important;font-size:13px!important}
+  html body #jj-phone-tools{gap:4px}
+  html body header.jj-phone-head #jj-mast{padding-inline:3px!important}
+  html body header.jj-phone-head #jj-mast :is(.brand,.timon-brand){padding-left:4px!important}
+}
+
+@media(max-width:700px){
+  html body:has(#jj-phone-nav) header.jj-phone-head nav.signal-nav.timon-subnav,
+  html body:has(#jj-phone-nav) main#main-content nav.reader-jumps,
+  html body:has(#jj-phone-nav) nav.reader-jumps{display:none!important}
+  html body:has(#jj-phone-nav) header.jj-phone-head #jj-mast a.brand[class]:not(.timon-brand){display:block!important;white-space:nowrap!important}
+  html body:has(#jj-phone-nav) #jj-mast #jj-phone-tools :is(button,a):focus-visible{outline:2px solid white!important;outline-offset:1px!important}
+  html body:has(#jj-phone-nav) main :is(.reader-more,.read){min-height:44px!important}
+}
+
+
+@media(max-width:700px){
+  html body #jj-guide .jj-review a.jj-get::after{content:none}
+  html body #jj-guide :is(.jj-modes button,#jj-picker,form button){min-height:44px!important}
+  html body #jj-guide .jj-review :is(p,summary){font-size:16px!important;line-height:1.42!important}
+  html body:has(#jj-phone-nav) #signal-content .reader-visual-video{font-size:12px!important}
+  html body[data-signal-page=skills] #signal-content .cabecera>div:first-child>p:not(.overline){font-size:14px;line-height:1.35}
+}
+
+/* Enlaces secundarios que antes medían solamente una línea de texto. */
+html body :is(main,.programa,footer) :is(a:not([class]),a.title,a.proyecto-link,button.headline,summary){
+  min-height:26px;
+  min-width:26px;
+  box-sizing:border-box;
+}
+html body :is(main,footer) :is(th,h3,h2,p,li,.links,.panel,#capsulas) a:not([class]),
+html body footer a:not([class]){
+  display:inline-block;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+html body #main-content .issue .date label[for="day"],html body #signal-content #intereses legend{font-size:13px!important;line-height:1.4!important}
+@media(max-width:700px){
+  html body main :is(th,h3,h2,.links,.panel) a:not([class]){min-height:32px;padding-block:4px}
+  html body main :is(.dusk-tool-body h3,.news-body h2) a:not([class]){min-height:44px;display:flex;align-items:center}
+}
+
