@@ -102,7 +102,7 @@
      label.textContent="Concepto ilustrado";
      a.classList.remove("has-frame");a.dataset.coverAsset="concept:"+key;
    }
-   if(type==="herramienta"&&document.getElementById("lista")&&["local-rag","ravens","spec","xlsx","findchats","n8n-werk","spamml","trama","rowsurf","opencode","noyce","lmsafe","cohere-transcribe","openai-python-multimedia","gemini-plugins-negocios","langchain-busqueda-herramientas","skill-creator","freehand","playwright","skills","notebook","agents","flows","chatporteur","patchbay"].includes(id)){illustration();label.textContent="Ejemplo ilustrado";a.classList.add("jj-task");}else if(key==="revision:agensh:2026-12-30"){
+   if(type==="herramienta"&&document.getElementById("lista")&&["local-rag","ravens","spec","xlsx","findchats","n8n-werk","spamml","trama","rowsurf","opencode","noyce","lmsafe","cohere-transcribe","openai-python-multimedia","gemini-plugins-negocios","langchain-busqueda-herramientas","skill-creator","freehand","playwright","skills","notebook","agents","flows","chatporteur","patchbay","snapverto","norynta-audit","host-headroom","promptfoo-evaluaciones","deepseek-flash","claude-widgets","qwen-code","gpt-live-12","dify","skydive-mac","capyrun","sakana-code"].includes(id)){illustration();label.textContent="Ejemplo ilustrado";a.classList.add("jj-task");}else if(key==="revision:agensh:2026-12-30"){
      a.classList.add("jj-demo");a.dataset.coverAsset="demo:agensh";
      a.title="Ejemplo de Microsoft · github.com/microsoft/Agensh";
      image.innerHTML=`<svg viewBox="0 0 640 230" role="img" aria-label="Demostración de Microsoft. Tres agentes investigaron en paralelo y revisaron el informe en 27 minutos." xmlns="http://www.w3.org/2000/svg">
