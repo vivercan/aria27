@@ -84,10 +84,11 @@ jobs:
                 await sleep(1500);
               }
             };
-            for(const [path,digest] of files){
+            const pending=[...files];
+            await Promise.all(Array.from({length:4},async()=>{while(pending.length){const [path,digest]=pending.shift();
               if(!path.startsWith("/jj-skills/")&&!path.startsWith(dir+"descargas/"))throw Error(path);
               await check(origin+path,digest);
-            }
+            }}));
             console.log(files.size,"descargas HTTP con SHA-256 coincidente");
             for(const width of [390,768,1366]){
               const p=await browser.newPage({viewport:{width,height:850},serviceWorkers:"block"});
@@ -113,7 +114,11 @@ jobs:
                 if(!res.ok())throw Error(route);
                 await p.waitForSelector("#jj-shortcuts a");
                 if(await p.locator("#jj-shortcuts a").count()!==14)throw Error("Guías "+name);
-                if(name!=="curso.html")await p.waitForSelector("a.jj-get",{timeout:15000});
+                if(name!=="curso.html")await p.waitForSelector("a.jj-get:visible",{timeout:15000});
+                if(name==="herramientas.html"){
+                  const cards=p.locator("#lista article:visible");
+                  if(!await cards.count()||await cards.locator("a.jj-get:visible").count()!==await cards.count())throw Error("Falta acción en el catálogo");
+                }
                 if(name==="ficha.html"){
                   await p.locator(".jj-install summary").press("Enter");
                   await p.waitForSelector('.jj-install code');
