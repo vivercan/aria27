@@ -115,3 +115,13 @@ body [data-cover-asset="tema-hf-hub.webp"] .editorial-caption,body [data-cover-a
 @layer timonRows{
 body :is([data-cover-asset="tema-hf-hub.webp"],[data-cover-asset="tema-openagentcore.webp"]) .reader-visual-kicker{display:none!important}
 }
+@layer timonRows{
+#jj-guide .jj-showdown{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;border-radius:12px;overflow:hidden;margin:8px 0;background:linear-gradient(115deg,#081b35,#102f60 48%,#174ec0);color:white;padding:14px}
+#jj-guide .jj-showdown div{display:flex;align-items:center;justify-content:center;gap:14px;padding:4px;min-width:0;flex-wrap:wrap}
+#jj-guide .jj-showdown img{width:64px!important;height:64px!important;padding:9px;box-sizing:border-box;border:1px solid #bccce3;background:white;border-radius:16px;box-shadow:0 6px 0 #a2badc,0 12px 18px #031f49;transform:rotate(-7deg)}
+#jj-guide .jj-showdown div:last-child img{transform:rotate(7deg)}
+#jj-guide .jj-showdown strong{font-size:clamp(18px,2.1vw,27px);line-height:1.18;letter-spacing:-.02em;text-align:center;overflow-wrap:anywhere;color:white}
+#jj-guide .jj-showdown b{background:#bcfc39;color:#0b2344;font-size:16px;border-radius:50%;display:grid;place-items:center;width:41px;height:41px}
+#jj-guide .jj-showdown+.jj-match h3 img{display:none!important}
+@media(max-width:680px){#jj-guide .jj-showdown{padding:8px 4px}#jj-guide .jj-showdown div{flex-direction:column;gap:10px}#jj-guide .jj-showdown img{width:42px!important;height:42px!important;padding:6px;border-radius:10px;box-shadow:0 3px 0 #a2badc}#jj-guide .jj-showdown strong{font-size:15px}#jj-guide .jj-showdown b{font-size:13px;width:32px;height:32px}}
+}

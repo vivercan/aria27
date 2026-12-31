@@ -475,6 +475,7 @@ SOFTWARE.
 };
  const tasks={
   todas:["Todas las tareas",items.map(r=>r[0])],
+  contraste:["Grok y Claude · de la fuente al informe",["grok","claude"]],
   datos:["Analizar tablas",["chatgpt","mistral"]],
   fuentes:["Investigar con fuentes",["perplexity","gemini","grok"]],
   redactar:["Redactar y revisar",["claude","mistral","chatgpt","meta"]],
@@ -505,7 +506,8 @@ SOFTWARE.
    const dev=task.value==="desarrollo"||id==="huggingface";
    return (money.value==="all"||(rates[id].free&&!(id==="deepseek"&&task.value==="desarrollo"))===(money.value==="free"))&&(level.value==="all"||dev===(level.value==="dev"));
   });
-  results.innerHTML='<div class="jj-status"><strong role="status">'+(ids.length?ids.length+' '+(ids.length===1?'opción':'opciones'):'Sin coincidencias')+'</strong><button type="button" class="jj-reset">Quitar filtros</button></div><small>'+(ids.length?'31 dic 2026 · Precios según región.':'Cambia la tarea, el presupuesto o la experiencia.')+'</small><div class="jj-match '+(ids.length===2?'jj-pair':'')+'">'+ids.map(id=>{
+  const versus=ids.length===2?'<div class="jj-showdown">'+ids.map(id=>'<div>'+icon(id)+'<strong>'+items.find(row=>row[0]===id)[1]+'</strong></div>').join('<b>VS</b>')+'</div>':'';
+  results.innerHTML='<div class="jj-status"><strong role="status">'+(ids.length?ids.length+' '+(ids.length===1?'opción':'opciones'):'Sin coincidencias')+'</strong><button type="button" class="jj-reset">Quitar filtros</button></div><small>'+(ids.length?'31 dic 2026 · Precios según región.':'Cambia la tarea, el presupuesto o la experiencia.')+'</small>'+versus+'<div class="jj-match '+(ids.length===2?'jj-pair':'')+'">'+ids.map(id=>{
    const i=items.findIndex(row=>row[0]===id),r=rates[id];
    let benefit=task.value==="desarrollo"&&id==="deepseek"?"Conecta una aplicación al modelo. Esta función es de pago.":r.benefit;
    if(task.value==="imagen"&&id==="chatgpt")benefit="Boceta la escena y ajusta la imagen mediante instrucciones.";
@@ -513,6 +515,7 @@ SOFTWARE.
    if(task.value==="archivos"&&id==="claude")benefit="Contrasta los archivos que guardaste en tu proyecto.";
    if(task.value==="redactar"&&id==="chatgpt")benefit="Transforma tus notas en un informe y ajusta el tono.";
    if(task.value==="datos"&&id==="mistral")benefit="Analiza una tabla y prepara un informe.";
+   if(task.value==="contraste")benefit=id==="grok"?"Busca el anuncio original y compara la fecha con lo que viste en redes.":"Pega el anuncio y pide un resumen que separe lo confirmado de las dudas.";
    const price=money.value==="free"?"Plan gratis ↗":r.price+" ↗";
   return '<section><h3>'+icon(id)+items[i][1]+'</h3><a target="_blank" rel="noopener noreferrer" href="'+r.url+'">'+price+'</a><p class="jj-benefit">'+benefit+'</p><p><strong>Límite</strong> · '+r.limit+'</p><button type="button" data-review="'+i+'">Ver reseña →</button></section>';
   }).join("")+'</div>';
