@@ -187,18 +187,6 @@ SOFTWARE.
   "Crear un cuaderno con fuentes"
  ],
  [
-  "huggingface",
-  "Hugging Face",
-  "Probar modelos",
-  "Prueba una demostración de IA",
-  "Hugging Face reúne modelos y demostraciones creadas por la comunidad. En Spaces busca una de traducción de español a inglés y pega esta frase.",
-  "La reunión se movió al viernes a las nueve de la mañana.",
-  "agent-designer",
-  "Diseño de agentes",
-  "https://huggingface.co/learn/agents-course/es/unit0/introduction",
-  "Curso de agentes en español"
- ],
- [
   "mistral",
   "Mistral Vibe",
   "Editar textos",
@@ -321,10 +309,6 @@ SOFTWARE.
   "Debe indicar el horario y advertir que el texto no menciona el precio."
  ],
  [
-  "https://huggingface.co/spaces",
-  "Comprueba que conserve Friday y 9 a.m. Usa datos ficticios en las demostraciones públicas."
- ],
- [
   "https://chat.mistral.ai/",
   "Verifica que conserve el viernes, las cuatro de la tarde y el motivo."
  ],
@@ -400,7 +384,7 @@ SOFTWARE.
   "url": "https://api-docs.deepseek.com/quick_start/pricing",
   "limit": "Conectar el modelo a otra aplicación tiene un costo por uso.",
   "benefit": "Resuelve un problema paso a paso en el chat.",
-  "alternative": "Hugging Face para explorar otros modelos."
+  "alternative": "Claude para contrastar el razonamiento."
  },
  "perplexity": {
   "id": "perplexity",
@@ -428,15 +412,6 @@ SOFTWARE.
   "limit": "Hasta 50 fuentes por cuaderno, sin contar las notas.",
   "benefit": "Compara manuales y localiza el pasaje citado.",
   "alternative": "Claude para redactar una versión nueva."
- },
- "huggingface": {
-  "id": "huggingface",
-  "free": true,
-  "price": "Gratis · PRO 9 USD/mes",
-  "url": "https://huggingface.co/pricing",
-  "limit": "El cómputo gratuito tiene cuotas y puede haber fila.",
-  "benefit": "Explora modelos y aprende a construir agentes.",
-  "alternative": "DeepSeek para resolver un problema en el chat."
  },
  "mistral": {
   "id": "mistral",
@@ -504,7 +479,7 @@ SOFTWARE.
   voz:["Dar voz a un texto",["elevenlabs"]],
   presentar:["Crear diapositivas",["gamma"]],
   calcular:["Resolver problemas",["deepseek","chatgpt"]],
-  desarrollo:["Programar con IA",["huggingface","deepseek"]],
+  desarrollo:["Programar con IA",["deepseek","claude"]],
   imagen:["Crear una imagen",["firefly","chatgpt"]]
  };
  const toolbar=document.createElement('div');
@@ -523,7 +498,7 @@ SOFTWARE.
  const results=document.createElement("div");
  function compare(){
   const ids=tasks[task.value][1].filter(id=>{
-   const dev=task.value==="desarrollo"||id==="huggingface";
+   const dev=task.value==="desarrollo";
    return (money.value==="all"||(rates[id].free&&!(id==="deepseek"&&task.value==="desarrollo"))===(money.value==="free"))&&(level.value==="all"||dev===(level.value==="dev"));
   });
   const versus=ids.length===2?'<div class="jj-showdown">'+ids.map(id=>'<div>'+icon(id)+'<strong>'+items.find(row=>row[0]===id)[1]+'</strong></div>').join('<b>VS</b>')+'</div>':'';
@@ -537,7 +512,7 @@ SOFTWARE.
    if(task.value==="datos"&&id==="mistral")benefit="Analiza una tabla y prepara un informe.";
    if(task.value==="contraste")benefit=id==="grok"?"Busca el anuncio original y compara la fecha con lo que viste en redes.":"Pega el anuncio y pide un resumen que separe lo confirmado de las dudas.";
    const price=money.value==="free"?"Plan gratis ↗":r.price+" ↗";
-  return '<section><h3>'+icon(id)+items[i][1]+'</h3><a target="_blank" rel="noopener noreferrer" href="'+r.url+'">'+price+'</a><p class="jj-benefit">'+benefit+'</p><p><strong>Límite</strong> · '+r.limit+'</p><a class="jj-get" href="'+firstSteps[i][0]+'" target="_blank" rel="noopener noreferrer">Obtener '+items[i][1]+'</a><button type="button" data-review="'+i+'">Ver reseña →</button></section>';
+  return '<section><h3>'+icon(id)+items[i][1]+'</h3><a target="_blank" rel="noopener noreferrer" href="'+r.url+'">'+price+'</a><p class="jj-benefit">'+benefit+'</p><p><strong>Límite</strong> · '+r.limit+'</p><a class="jj-get" href="'+firstSteps[i][0]+'" target="_blank" rel="noopener noreferrer">Abrir '+items[i][1]+'</a><button type="button" data-review="'+i+'">Ver reseña →</button></section>';
   }).join("")+'</div>';
   box.scrollTop=0;
   results.querySelector(".jj-reset").onclick=()=>{for(const el of filters.querySelectorAll("select"))el.selectedIndex=0;compare();task.focus()};
@@ -583,7 +558,7 @@ SOFTWARE.
   choices.forEach((b,n)=>b.setAttribute("aria-pressed",String(i===n)));
   const traffic=i<4?"N.º "+(i+1)+" mundial por visitas":"Sin posición indicada";
   const [destination,check]=firstSteps[i];
-  review.innerHTML='<small>'+name+' · JJ27 · 31 dic 2026</small><div class="jj-do"><h2>'+heading+'</h2><p>'+copy+'</p><p class="jj-first">Copia el ejemplo y pégalo en la herramienta.</p><div class="jj-actions-start"><button type="button">Copiar ejemplo</button><a class="jj-get" href="'+destination+'" target="_blank" rel="noopener noreferrer">Obtener '+name+' ↗</a></div></div><details class="jj-example" open><summary>Ejemplo para copiar</summary><blockquote>'+example+'</blockquote><p class="jj-check"><strong>Comprueba el resultado</strong><br>'+check+'</p></details><details class="jj-terms"><summary>¿Qué es un LLM y qué es una app de IA?</summary><p>Un LLM es un modelo de lenguaje. Aprende patrones de muchos textos y los usa para generar respuestas. La app es donde escribes o hablas con él. Una misma app puede usar varios modelos, buscar en internet o crear imágenes. Verifica los datos importantes.</p><p>Una API permite que dos programas se comuniquen. Un skill reúne instrucciones para una tarea. Puedes empezar aquí sin instalar ninguno.</p></details><strong>Aprende más</strong><div class="jj-links"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+tutorial+' ↗</a><a href="skills.html?q='+encodeURIComponent(skill)+'#'+id+'">Skill · '+skill+'</a><a href="curso.html">Curso JJ27</a><a href="skills.html">Todos los skills</a><a href="directorio.html">Directorio y guías</a></div><small>'+traffic+' · <a href="https://www.similarweb.com/top-websites/ai-chatbots-and-tools/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a> · Chatbots y herramientas de IA · nov 2026. Tráfico web consultado el 31 dic 2026.</small>';
+  review.innerHTML='<small>'+name+' · JJ27 · 31 dic 2026</small><div class="jj-do"><h2>'+heading+'</h2><p>'+copy+'</p><p class="jj-first">Copia el ejemplo y pégalo en la herramienta.</p><div class="jj-actions-start"><button type="button">Copiar ejemplo</button><a class="jj-get" href="'+destination+'" target="_blank" rel="noopener noreferrer">Abrir '+name+' ↗</a></div></div><details class="jj-example" open><summary>Ejemplo para copiar</summary><blockquote>'+example+'</blockquote><p class="jj-check"><strong>Comprueba el resultado</strong><br>'+check+'</p></details><details class="jj-terms"><summary>¿Qué es un LLM y qué es una app de IA?</summary><p>Un LLM es un modelo de lenguaje. Aprende patrones de muchos textos y los usa para generar respuestas. La app es donde escribes o hablas con él. Una misma app puede usar varios modelos, buscar en internet o crear imágenes. Verifica los datos importantes.</p><p>Una API permite que dos programas se comuniquen. Un skill reúne instrucciones para una tarea. Puedes empezar aquí sin instalar ninguno.</p></details><strong>Aprende más</strong><div class="jj-links"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+tutorial+' ↗</a><a href="skills.html?q='+encodeURIComponent(skill)+'#'+id+'">Skill · '+skill+'</a><a href="curso.html">Curso JJ27</a><a href="skills.html">Todos los skills</a><a href="directorio.html">Directorio y guías</a></div><small>'+traffic+' · <a href="https://www.similarweb.com/top-websites/ai-chatbots-and-tools/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a> · Chatbots y herramientas de IA · nov 2026. Tráfico web consultado el 31 dic 2026.</small>';
   const product=items[i][0],rate=rates[product];
   const tracked=approvedLink(product);
   if(tracked){

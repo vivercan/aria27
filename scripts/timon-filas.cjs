@@ -20,7 +20,8 @@ async function checkGuide(page,width) {
   await guide.waitFor({state:'visible'});
   await mode(1);
   const cards = guide.locator('.jj-match section');
-  assert.equal(await cards.count(),14);
+  assert.equal(await cards.count(),13);
+  assert.equal(await cards.locator('img[src*="huggingface"]').count(),0);
   assert.equal(await guide.locator('.jj-review').isVisible(),false);
   for(const [task,money,level,count] of [['desarrollo','free','dev',1],['desarrollo','free','start',0],['equipo','paid','start',1],['imagen','free','start',2]]){
     await guide.locator('#jj-task').selectOption(task);
@@ -37,7 +38,7 @@ async function checkGuide(page,width) {
   assert.equal(await guide.locator('.jj-growth a').count(),7);
   await mode(0);
   const ids=new Set(),sources=new Set();
-  for(let i=0;i<14;i++){
+  for(let i=0;i<13;i++){
     if(await guide.locator('#jj-picker').isVisible())await guide.locator('#jj-picker').click();
     await guide.locator('.jj-options button').nth(i).click();
     assert.ok((await guide.locator('.jj-actions-start a').getAttribute('href')).startsWith('https://'));
@@ -57,8 +58,8 @@ async function checkGuide(page,width) {
     ids.add(await img.getAttribute('src'));
     assert.ok(await guide.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
   }
-  assert.equal(ids.size,14);
-  assert.equal(sources.size,14);
+  assert.equal(ids.size,13);
+  assert.equal(sources.size,13);
   const destinations=await guide.locator("a").evaluateAll(links=>links.map(a=>a.href));
   for(const href of destinations){
     const url=new URL(href);

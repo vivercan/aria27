@@ -122,7 +122,8 @@
      if(cover.source)a.title=cover.label+" · "+cover.source;
      img.addEventListener("error",illustration,{once:true});
    }else illustration();
-   a.append(label);
+   a.dataset.coverCredit=cover?.credit||"Timón Face · arte editorial";
+   if(!/ilustraci[oó]n editorial|concepto ilustrado|ejemplo ilustrado/i.test(label.textContent))a.append(label);
    if(hasVideo)a.append(el("span","reader-visual-video","▶ Hay vídeo en la ficha"));
    return a;
  }

@@ -131,7 +131,7 @@ html body header.jj-practice-head nav a:focus-visible{outline:2px solid white;ou
   html body header #jj-mast :is(.brand,.timon-brand){display:flex!important;align-items:center;gap:8px}
   html body header #jj-mast .jj-mast-actions#jj-actions{grid-template-columns:repeat(4,minmax(0,1fr));width:444px}
   html body header #jj-mast .jj-mast-actions:not(#jj-actions){grid-template-columns:repeat(2,1fr);width:222px}
-  html body header #jj-mast #jj-shortcuts{grid-template-columns:repeat(14,minmax(0,1fr))}
+  html body header #jj-mast #jj-shortcuts{grid-template-columns:repeat(13,minmax(0,1fr))}
   html body header #jj-mast #jj-shortcuts a{flex-direction:column;text-align:center;gap:3px;padding-block:6px}
   html body header #jj-mast #jj-shortcuts img{width:24px;height:24px}
 }
@@ -264,3 +264,22 @@ html body #main-content .issue .date label[for="day"],html body #signal-content 
   html body main :is(.dusk-tool-body h3,.news-body h2) a:not([class]){min-height:44px;display:flex;align-items:center}
 }
 
+
+/* Secciones de IA: chips individuales, con fondo marino y logo contrastado. */
+html body header #jj-mast #jj-shortcuts{display:flex!important;flex-wrap:wrap;align-content:center;justify-content:flex-start;background:transparent!important;border-radius:0;gap:5px!important;overflow:visible}
+html body header #jj-mast #jj-shortcuts a{display:inline-flex!important;flex:0 0 auto;flex-direction:row;justify-content:center;align-items:center;text-align:left;gap:6px!important;padding:5px 9px!important;min-height:36px;background:#203e61!important;color:#fff!important;border:1px solid #6885aa;border-radius:8px;white-space:nowrap}
+html body header #jj-mast #jj-shortcuts img{width:24px;height:24px;object-fit:contain;padding:2px;box-sizing:border-box;background:white;border-radius:4px}
+html body header #jj-mast #jj-shortcuts a span{display:inline!important;font-size:13px!important}
+html body header #jj-mast #jj-shortcuts a:is(:focus-visible,:hover){background:#335986!important;color:#fff!important;outline:2px solid #d9ff78!important;outline-offset:1px!important}
+@media(max-width:1220px){html body header #jj-mast #jj-shortcuts{justify-content:center}}
+@media(max-width:700px){
+ html body header.jj-phone-head #jj-mast #jj-shortcuts{display:flex!important;justify-content:center;gap:4px!important;border-radius:0;min-width:0}
+ html body header.jj-phone-head #jj-mast #jj-shortcuts a{min-width:44px;min-height:44px;padding:5px!important}
+ html body header.jj-phone-head #jj-mast #jj-shortcuts a span{display:none!important}
+ html body header.jj-phone-head #jj-mast #jj-shortcuts img{width:27px;height:27px}
+}
+
+@media(max-width:350px){
+ html body header.jj-phone-head #jj-mast #jj-shortcuts{gap:3px!important}
+ html body header.jj-phone-head #jj-mast #jj-shortcuts a{min-width:40px;width:40px;min-height:44px;padding:4px!important}
+}
