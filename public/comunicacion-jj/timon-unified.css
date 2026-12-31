@@ -533,6 +533,9 @@ html body :is(#inicio,#signal-content) #lista .grid article .dusk-tool-body .acc
 html body :is(#inicio,#signal-content) #lista .grid article .dusk-tool-body .acciones .reader-more{grid-column:1!important;grid-row:1!important}
 html body :is(#inicio,#signal-content) #lista .grid article .dusk-tool-body .acciones a:not(.reader-more){grid-column:1/-1!important;grid-row:2!important;font-size:14px!important;line-height:1.22!important}
 }
+html body #lista .grid article a.jj-task .unique-image,html body #lista .grid article a.jj-task .unique-image svg{width:100%!important;height:100%!important;background:#092347!important;display:block!important}
+html body #lista .grid article a.jj-task .reader-visual-kicker{display:none!important}
+
 /* Curso, ficha individual y lector */
 html body #signal-content .aula #temario .modulo{
  display:grid!important;grid-template-columns:25px 39px minmax(0,1fr)!important;
