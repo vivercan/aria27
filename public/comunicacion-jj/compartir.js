@@ -510,8 +510,8 @@ SOFTWARE.
    if(task.value==="archivos"&&id==="claude")benefit="Contrasta los archivos que guardaste en tu proyecto.";
    if(task.value==="redactar"&&id==="chatgpt")benefit="Transforma tus notas en un informe y ajusta el tono.";
    if(task.value==="datos"&&id==="mistral")benefit="Analiza una tabla y prepara un informe.";
-   const price=money.value==="free"?"Qué incluye gratis ↗":r.price+" ↗";
-  return '<section><h3>'+icon(id)+items[i][1]+'</h3><a target="_blank" rel="noopener noreferrer" href="'+r.url+'">'+price+'</a><p class="jj-benefit">'+benefit+'</p><p><strong>Límite</strong> · '+r.limit+'</p><button type="button" data-review="'+i+'">Reseña y tutorial →</button></section>';
+   const price=money.value==="free"?"Plan gratis ↗":r.price+" ↗";
+  return '<section><h3>'+icon(id)+items[i][1]+'</h3><a target="_blank" rel="noopener noreferrer" href="'+r.url+'">'+price+'</a><p class="jj-benefit">'+benefit+'</p><p><strong>Límite</strong> · '+r.limit+'</p><button type="button" data-review="'+i+'">Ver reseña →</button></section>';
   }).join("")+'</div>';
   box.scrollTop=0;
   results.querySelector(".jj-reset").onclick=()=>{for(const el of filters.querySelectorAll("select"))el.selectedIndex=0;compare();task.focus()};
