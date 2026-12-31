@@ -53,7 +53,7 @@
  if($("#lista"))fold("Filtrar por categoría",[$("#filtros")]);
  if($("#feed"))fold("Filtrar por tema",[$("#filters")]);
  if($("#semanas"))fold("Mes y editor",[$("#mes")?.parentElement,$("#editor")?.parentElement]);
- const sync=()=>{for(const box of wraps)box.open=!small.matches&&!box.classList.contains("jj-tools")};
+ const sync=()=>{for(const box of wraps)box.open=!small.matches&&!box.classList.contains("jj-tools")&&!box.querySelector("#avance")};
  sync();small.addEventListener("change",sync);
  if(!$("#signal-desk")){const nav=$("header nav");if(nav)nav.before($("#jj-actions"))}
 })();
