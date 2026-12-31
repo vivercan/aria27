@@ -115,7 +115,7 @@ function ficha(h) {
     '<article id="herr-'+esc(h.id)+'">'+audiovisual(h)+'<div class="dusk-tool-body"><div class="datos"><small>' +
     esc(h.tipo) +
     "</small><span>" +
-    esc(h.editor) + " · Incorporada: "+esc(fecha(h.incorporada)) +
+    esc(h.editor) + (vista==="novedades"?" · Incorporada: "+esc(fecha(h.incorporada)):"") +
     "</span></div><h3>" +
     esc(h.nombre) +
     "</h3><p>" +
@@ -212,8 +212,7 @@ function render() {
     rows.length +
     " de " +
     items.length +
-    " herramientas · Última incorporación: " +
-    fecha(h.incorporada) +
+    " herramientas" +
     (aviso ? " · " + aviso : "");
   const groups = new Map();
   for (const x of rows) {

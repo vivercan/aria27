@@ -101,3 +101,10 @@
   #detail-main #detail-content .detail-heading .detail-lead{font-size:15px!important}
  }
 }
+@layer timonRows {
+body #signal-content .signal-news-controls label.signal-query #news-query{margin-inline-start:8px!important;min-width:0!important;flex:1 1 0!important}
+@media(max-width:640px){
+body #inicio div#hallazgos[aria-label="Vistas"]{display:grid!important;grid-template-columns:1fr 1fr!important;gap:4px!important}
+body #inicio div#hallazgos[aria-label="Vistas"]>*{display:flex!important;justify-content:center!important;align-items:center!important;font-size:14px!important;min-height:38px!important;padding:4px!important;width:auto!important;white-space:normal!important}
+}
+}

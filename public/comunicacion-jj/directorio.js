@@ -2,7 +2,7 @@ const cats=["","Crear imágenes","Editar imágenes","Generar video","Modelos de 
 const el=id=>document.getElementById(id),form=el('busqueda'),list=el('lista'),clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const opt=(id,v,t)=>el(id).add(new Option(t,v));
 cats.slice(1).forEach((c,i)=>opt('cat',i+1,c));
-const license=x=>x.terms||(!x.license||x.license==='NOASSERTION'?'Por revisar':x.license.toUpperCase());
+const license=x=>(x.terms==="Apache-2.0"?"APACHE-2.0":x.terms)||(!x.license||x.license==='NOASSERTION'?'Por revisar':x.license.toUpperCase());
 const risk=x=>license(x).includes('NC-')?'La licencia excluye el uso comercial.':['MIT','APACHE-2.0','BSD-3-CLAUSE','BSD-2-CLAUSE','ISC'].includes(license(x))?'Permisiva para el código. Conserva los avisos y consulta las condiciones de distribución.':license(x).includes('GPL')?'Revisa las obligaciones sobre código fuente y distribución antes de integrar cambios.':'Consulta los términos de la versión concreta antes de vender o redistribuir.';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const card=x=>{
