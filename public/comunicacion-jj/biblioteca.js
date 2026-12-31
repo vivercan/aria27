@@ -29,7 +29,7 @@ function card(h, index) {
   const stars=h.votes==null?"Sin cifra individual":h.votes.toLocaleString("es-MX");
   const tests=checks.length?passes+" de "+checks.length:"Pendiente";
   const title=e(h.name), author=e(h.author);
-  const poster=m.imagen ? '<img loading="'+(index<6?'eager':'lazy')+'" decoding="async" src="medios/'+e(m.imagen)+'" alt="" width="120" height="68">' : '<span class="skill-concept" data-visual="'+id+'" aria-hidden="true">'+window.TimonIllustration("skill:"+h.id,h.name+" · "+h.desc,h.author)+'</span>';
+  const poster=id==="constraint-driven-development" ? '<img src="medios/control-pruebas.svg" alt="Tarifas: una de dos pruebas ejecutadas antes de corregir y dos de dos después" width="720" height="320">' : m.imagen ? '<img loading="'+(index<6?'eager':'lazy')+'" decoding="async" src="medios/'+e(m.imagen)+'" alt="" width="120" height="68">' : '<span class="skill-concept" data-visual="'+id+'" aria-hidden="true">'+window.TimonIllustration("skill:"+h.id,h.name+" · "+h.desc,h.author)+'</span>';
   const localVideos=(m.clips||[]).map(([slug,label])=>'<button data-clip="'+e(slug)+'" aria-pressed="false">'+e(label)+'</button>').join("");
   const extras=(m.tutoriales||[]).filter(v=>/^[\w-]{11}$/.test(v[0])).map(([key,label])=>'<button data-canal="'+e(key)+'" aria-pressed="false">'+e(label)+'</button>').join("");
   const img=localVideos||extras?'<button type="button" class="signal-mini skill-mini" data-preview aria-label="Reproducir video de '+title+'" aria-expanded="false">'+poster+'<span class="signal-mini-play" aria-hidden="true">▶ Ver video</span></button>':'<button type="button" class="jj-zoom" aria-label="Ampliar imagen de '+title+'">'+poster+'</button>';
@@ -40,7 +40,7 @@ function card(h, index) {
   const demand=activity(h);
   const signal=demand?'<p><a href="'+e(demand.source)+'" target="_blank" rel="noopener">'+demand.count+' descargas en 7 días · cambio '+(demand.delta>=0?'+':'')+demand.delta+' · corte '+e(demand.end)+'</a></p>':'';
   const evidence=signal+'<p><strong>'+e(h.platforms.join(" · "))+'</strong><br>Versión o revisión '+e(version)+'</p>'+(h.external?'<p>'+e(h.distribution)+'</p><p>Revisión documental · '+e(h.rating)+'/10. '+e(h.review)+'</p>':'');
-  return `<article class="skill-card" id="${id}"><div class="skill-row"><div class="skill-identity">${img}<div><span class="byline">${author}</span><h3>${title}</h3><time class="skill-date" datetime="${e(h.date)}">${h.external?"Revisión de origen":checks.length?"Prueba":"Incorporación"} · ${e(dateLabel(h.date))}</time></div></div><div class="skill-use"><p>${e(m.uso||h.desc)}</p></div>${h.external?`<div class="doc-score">${e(h.license)} · Documentación ${e(h.rating)}/10${checks.length?` · ${passes}/${checks.length} controles`:""}</div>`:`<div class="metrics"><div><b>${e(stars)}</b><span>Estrellas en GitHub</span></div><div><b>${e(tests)}</b><span>Criterios cumplidos</span></div></div>`}${action}<button class="share-one" type="button" data-jj-share>Compartir skill ↗</button></div><div class="skill-links"><details><summary>Uso y evidencia</summary><div class="detalle">${evidence}<p>${e(h.desc)}</p><blockquote>${e(h.task)}</blockquote><p>${e(h.how)}</p><p><strong>${checks.length?"Prueba del":"Incorporación del"} ${e(dateLabel(h.date))}</strong><br>${e(m.alcance||h.scope)}</p><ul>${checks.map(([label,ok])=>'<li><b>'+(ok?'Cumplió':'No cumplió')+'</b> · '+e(label)+'</li>').join("")}</ul><p>Licencia: ${e(h.licencia||"Consulta el paquete")} ${h.fechaInstantanea?"· Versión verificada: "+e(dateLabel(h.fechaInstantanea)):""}</p><a href="${e(h.source)}" target="_blank" rel="noopener">Fuente de esta versión</a></div></details>${films}</div></article>`;
+  return `<article class="skill-card" id="${id}"><div class="skill-row"><div class="skill-identity">${img}<div><span class="byline">${author}</span><h3>${title}</h3><time class="skill-date" datetime="${e(h.date)}">${h.external?"Revisión de origen":checks.length?"Prueba":"Incorporación"} · ${e(dateLabel(h.date))}</time></div></div><div class="skill-use"><p>${e(m.uso||h.desc)}</p></div>${h.external?`<div class="doc-score">${e(h.license)} · Documentación ${e(h.rating)}/10${checks.length?` · ${passes}/${checks.length} controles`:""}</div>`:`<div class="metrics"><div><b>${e(stars)}</b><span>Estrellas en GitHub</span></div><div><b>${e(tests)}</b><span>Criterios cumplidos</span></div></div>`}${action}<button class="share-one" type="button" data-jj-share>Compartir skill ↗</button></div><div class="skill-links"><details><summary>Uso y evidencia</summary><div class="detalle">${evidence}${m.uso&&m.uso!==h.desc?`<p>${e(h.desc)}</p>`:""}<blockquote>${e(h.task)}</blockquote><p>${e(h.how)}</p><p><strong>${checks.length?"Prueba del":"Incorporación del"} ${e(dateLabel(id==="constraint-driven-development"?"2026-12-31":h.date))}</strong><br>${e(m.alcance||h.scope)}</p><ul>${checks.map(([label,ok])=>'<li><b>'+(ok?'Cumplió':'No cumplió')+'</b> · '+e(label)+'</li>').join("")}</ul><p>Licencia: ${e(h.licencia||"Consulta el paquete")} ${h.fechaInstantanea?"· Versión verificada: "+e(dateLabel(h.fechaInstantanea)):""}</p><a href="${e(h.source)}" target="_blank" rel="noopener">Fuente de esta versión</a></div></details>${films}</div></article>`;
 }
 function render(){
   const byVotes=order==="votes";
@@ -116,6 +116,25 @@ async function init(){
   const category=document.querySelector("#skill-categoria");
   [...new Set(library.map(r=>r.categoria).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es")).forEach(c=>category.add(new Option(c,c)));
   document.querySelector("#skill-buscar").value=new URLSearchParams(location.search).get("q")||"";
+  const fields=["skill-buscar","skill-categoria","plataforma","desde","nota","solozip"];
+  const saved=history.state?.libraryView;
+  window.addEventListener("pagehide",()=>{
+    const values=fields.map(id=>document.getElementById(id).value);
+    const opened=Array.from(list.querySelectorAll(".skill-links>details:first-child[open]"),el=>el.closest("article").id);
+    history.replaceState({...history.state,libraryView:{values,opened,limit,order,showAll,y:scrollY}},"");
+  });
+  if(saved && performance.getEntriesByType("navigation")[0]?.type==="back_forward"){
+    fields.forEach((id,i)=>{document.getElementById(id).value=saved.values[i]});
+    ({limit,order,showAll}=saved);
+    render();
+    for(const id of saved.opened){
+      const detail=document.getElementById(id)?.querySelector(".skill-links>details");
+      if(detail)detail.open=true;
+    }
+    await document.fonts.ready;
+    requestAnimationFrame(()=>scrollTo({top:saved.y,behavior:"instant"}));
+    return;
+  }
   const position=library.findIndex(r=>r.id===location.hash.slice(1));
   if(position>=0){document.querySelector("#skill-buscar").value=library[position].name;showAll=true;}
   render();
