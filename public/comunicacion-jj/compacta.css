@@ -108,3 +108,7 @@ body #inicio div#hallazgos[aria-label="Vistas"]{display:grid!important;grid-temp
 body #inicio div#hallazgos[aria-label="Vistas"]>*{display:flex!important;justify-content:center!important;align-items:center!important;font-size:14px!important;min-height:38px!important;padding:4px!important;width:auto!important;white-space:normal!important}
 }
 }
+@layer timonRows{
+body [data-cover-asset="tema-agensh.webp"] img.reader-frame{object-fit:cover!important;object-position:center 47%!important;width:100%!important;height:100%!important;max-width:none!important}
+body [data-cover-asset="tema-hf-hub.webp"] .editorial-caption,body [data-cover-asset="tema-openagentcore.webp"] .editorial-caption{font-size:14px!important}
+}
