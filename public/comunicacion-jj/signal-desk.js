@@ -42,6 +42,14 @@
    more.hidden=rows.length<=shown;more.textContent="Ver las "+rows.length+" publicaciones aquí";
  }
  more.addEventListener("click",()=>{shown=filterStories().length;renderStories(true)});
+ // El HTML inicial también usa portadas únicas, aunque no llegue la fuente remota.
+ for(const card of stories.querySelectorAll(".desk-story[data-story]")){
+   const old=card.querySelector(":scope > .reader-visual"),title=card.querySelector("h3")?.textContent?.trim();
+   if(!old||!title)continue;
+   const cover=SignalReader.visual(card.dataset.story,title,card.querySelector(".desk-meta span")?.textContent,old.dataset.video,SignalReader.href("noticia",card.dataset.story));
+   if(validAsset(old.dataset.video))cover.dataset.video=old.dataset.video;
+   old.replaceWith(cover);
+ }
  // La copia indexable también reproduce sus cápsulas cuando la red tarda.
  for(const a of stories.querySelectorAll("[data-video]"))if(validAsset(a.dataset.video))a.addEventListener("click",e=>playCover(e,{mp4:a.dataset.video,pic:a.querySelector("img")?.getAttribute("src"),title:a.closest("article").querySelector("h3")?.textContent}));
  async function loadNews(){
@@ -66,6 +74,12 @@
    }
    $("desk-tool-count").textContent=total;$("desk-tool-status").textContent=count===total?total+" herramientas · Listado completo":count+" de "+total+" herramientas";
    toolList.scrollTop=0;
+ }
+ for(const card of toolList.querySelectorAll(".desk-tool[data-tool]")){
+   const old=card.querySelector(":scope > .reader-visual"),title=card.querySelector(".desk-tool-name")?.textContent?.trim();
+   if(!old||!title)continue;
+   const cover=SignalReader.visual(card.dataset.tool,title,card.dataset.kind,old.dataset.video,SignalReader.href("herramienta",card.dataset.tool),null,null,title);
+   old.replaceWith(cover);
  }
  toolQuery.addEventListener("input",filterTools);type.addEventListener("change",filterTools);filterTools();
  function tool(h,m){

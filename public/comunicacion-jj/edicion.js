@@ -55,7 +55,7 @@ const practical={
 };
 function row(item,day){
  const r=el("article",null,"row"),m=day<="2026-12-27"?(media[item.id]||{}):{},copy=el("div",null,"copy"),target=SignalReader.href("revision",item.id,day);
- r.append(SignalReader.visual(item.id,item.titulo,item.categoria,asset(m.mp4)?m.mp4:false,target,m.imagenFuente?m.imagen:null,m.credito));
+ r.append(SignalReader.visual(item.id,item.titulo,item.categoria,asset(m.mp4)?m.mp4:false,target,m.imagenFuente?m.imagen:null,m.credito,item.nombre));
  const title=link(item.titulo,target);title.className="title";
  const meta=el("div",null,"entry-meta"), badge=el("span",item.nivel+" · "+(niveles[item.nivel]||""),"entry-level");badge.dataset.level=item.nivel;meta.append(el("span",item.nombre+" · "+item.categoria,"entry-name"),badge);
  copy.append(title,meta,el("p",(day==="2026-12-27"?practical[item.id]:null)||item.resuelve||item.breve,"sub"));
