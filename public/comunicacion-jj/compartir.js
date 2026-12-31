@@ -271,6 +271,26 @@ SOFTWARE.
   "Guía de Gamma"
  ]
 ];
+ // Solo el editor puede habilitar un enlace emitido y comprobado en el panel de JJ.
+ // Copiar la URL completa y el identificador público exacto. Nunca poner claves de API.
+ const partners=new Map([
+  ["elevenlabs",{href:"",referralId:"",hosts:["try.elevenlabs.io","elevenlabs.io"]}],
+  ["gamma",{href:"",referralId:"",hosts:["gamma.app"]}]
+ ]);
+ function approvedLink(product){
+  const entry=partners.get(product);
+  if(!entry?.href||!entry.referralId?.trim())return;
+  try{
+   const url=new URL(entry.href);
+   if(url.protocol!=="https:"||url.username||url.password||url.port||url.hash||!entry.hosts.includes(url.hostname))return;
+   const id=entry.referralId;
+   if(!/^[A-Za-z0-9._~-]+$/.test(id))return;
+   const path=url.pathname.split("/").filter(Boolean);
+   const fields=[...url.searchParams];
+   if(fields.some(([key,value])=>/redirect|return|dest|target|url|next/i.test(key)||/[:/\\]/.test(value)))return;
+   if((path.length===1&&path[0]===id)||fields.some(([key,value])=>/^(ref|via|from|ps_partner_key|partner|aff|partner_key)$/i.test(key)&&value===id&&url.searchParams.getAll(key).length===1))return url.href;
+  }catch{/* Un enlace incompleto conserva el acceso oficial. */}
+ }
  const firstSteps=[
  [
   "https://chatgpt.com/",
@@ -563,13 +583,19 @@ SOFTWARE.
   choices.forEach((b,n)=>b.setAttribute("aria-pressed",String(i===n)));
   const traffic=i<4?"N.º "+(i+1)+" mundial por visitas":"Sin posición indicada";
   const [destination,check]=firstSteps[i];
-  const productId=items[i][0];
-  // Solo enlaces emitidos y aprobados por el programa. No admitir sustituciones por URL.
-  const partners=new Map();
-  const affiliate=partners.get(productId);
-  const direct=affiliate?.href||destination;
-  review.innerHTML='<small>'+name+' · JJ27 · 31 dic 2026</small><div class="jj-do"><h2>'+heading+'</h2><p>'+copy+'</p><p class="jj-first">Copia el ejemplo y pégalo en la herramienta.</p>'+(affiliate?'<p>'+affiliate.notice+'</p>':'')+'<div class="jj-actions-start"><button type="button">Copiar ejemplo</button><a href="'+direct+'" target="_blank" rel="noopener '+(affiliate?'sponsored':'')+'">Abrir '+name+' ↗</a></div></div><details class="jj-example" open><summary>Ejemplo para copiar</summary><blockquote>'+example+'</blockquote><p class="jj-check"><strong>Comprueba el resultado</strong><br>'+check+'</p></details><details class="jj-terms"><summary>¿Qué es un LLM y qué es una app de IA?</summary><p>Un LLM es un modelo de lenguaje. Aprende patrones de muchos textos y los usa para generar respuestas. La app es donde escribes o hablas con él. Una misma app puede usar varios modelos, buscar en internet o crear imágenes. Verifica los datos importantes.</p><p>Una API permite que dos programas se comuniquen. Un skill reúne instrucciones para una tarea. Puedes empezar aquí sin instalar ninguno.</p></details><strong>Aprende más</strong><div class="jj-links"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+tutorial+' ↗</a><a href="skills.html?q='+encodeURIComponent(skill)+'#'+id+'">Skill · '+skill+'</a><a href="curso.html">Curso JJ27</a><a href="skills.html">Todos los skills</a><a href="directorio.html">Directorio y guías</a></div><small>'+traffic+' · <a href="https://www.similarweb.com/top-websites/ai-chatbots-and-tools/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a> · Chatbots y herramientas de IA · nov 2026. Tráfico web consultado el 31 dic 2026.</small>';
+  review.innerHTML='<small>'+name+' · JJ27 · 31 dic 2026</small><div class="jj-do"><h2>'+heading+'</h2><p>'+copy+'</p><p class="jj-first">Copia el ejemplo y pégalo en la herramienta.</p><div class="jj-actions-start"><button type="button">Copiar ejemplo</button><a href="'+destination+'" target="_blank" rel="noopener noreferrer">Abrir '+name+' ↗</a></div></div><details class="jj-example" open><summary>Ejemplo para copiar</summary><blockquote>'+example+'</blockquote><p class="jj-check"><strong>Comprueba el resultado</strong><br>'+check+'</p></details><details class="jj-terms"><summary>¿Qué es un LLM y qué es una app de IA?</summary><p>Un LLM es un modelo de lenguaje. Aprende patrones de muchos textos y los usa para generar respuestas. La app es donde escribes o hablas con él. Una misma app puede usar varios modelos, buscar en internet o crear imágenes. Verifica los datos importantes.</p><p>Una API permite que dos programas se comuniquen. Un skill reúne instrucciones para una tarea. Puedes empezar aquí sin instalar ninguno.</p></details><strong>Aprende más</strong><div class="jj-links"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+tutorial+' ↗</a><a href="skills.html?q='+encodeURIComponent(skill)+'#'+id+'">Skill · '+skill+'</a><a href="curso.html">Curso JJ27</a><a href="skills.html">Todos los skills</a><a href="directorio.html">Directorio y guías</a></div><small>'+traffic+' · <a href="https://www.similarweb.com/top-websites/ai-chatbots-and-tools/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a> · Chatbots y herramientas de IA · nov 2026. Tráfico web consultado el 31 dic 2026.</small>';
   const product=items[i][0],rate=rates[product];
+  const tracked=approvedLink(product);
+  if(tracked){
+   const action=review.querySelector(".jj-actions-start a");
+   const notice=document.createElement("p");
+   notice.id="jj-commission";
+   notice.textContent="Enlace de afiliado. Si contratas "+name+" desde este botón, JJ27 puede recibir una comisión.";
+   action.parentElement.before(notice);
+   action.href=tracked;
+   action.rel="noopener sponsored";
+   action.setAttribute("aria-describedby",notice.id);
+  }
   const info=document.createElement("div");info.className="jj-plan";
   const link="https://aria.jjcrm27.com/comunicacion-jj?guia="+product;
   info.innerHTML='<a href="'+rate.url+'" target="_blank" rel="noopener noreferrer">'+rate.price+' ↗</a><p>'+rate.limit+' <strong>Alternativa</strong> · '+rate.alternative+'</p><a href="https://wa.me/?text='+encodeURIComponent(name+" · Guía de IA de Timón Face "+link)+'" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>';
