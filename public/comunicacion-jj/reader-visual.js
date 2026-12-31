@@ -102,7 +102,18 @@
      label.textContent="Concepto ilustrado";
      a.classList.remove("has-frame");a.dataset.coverAsset="concept:"+key;
    }
-   if(cover&&imagePath(cover.path)){
+   if(type==="herramienta"&&document.getElementById("lista")&&["local-rag","ravens","spec","xlsx","findchats","n8n-werk","spamml","trama","rowsurf","opencode","noyce","lmsafe","cohere-transcribe","openai-python-multimedia","gemini-plugins-negocios","langchain-busqueda-herramientas","skill-creator","freehand","playwright","skills","notebook","agents","flows","chatporteur","patchbay","snapverto","norynta-audit","host-headroom","promptfoo-evaluaciones","deepseek-flash","claude-widgets","qwen-code","gpt-live-12","dify","skydive-mac","capyrun","sakana-code"].includes(id)){illustration();label.textContent="Ejemplo ilustrado";a.classList.add("jj-task");}else if(key==="revision:agensh:2026-12-30"){
+     a.classList.add("jj-demo");a.dataset.coverAsset="demo:agensh";
+     a.title="Ejemplo de Microsoft · github.com/microsoft/Agensh";
+     image.innerHTML=`<svg viewBox="0 0 640 230" role="img" aria-label="Demostración de Microsoft. Tres agentes investigaron en paralelo y revisaron el informe en 27 minutos." xmlns="http://www.w3.org/2000/svg">
+     <rect width="640" height="230" fill="#082146"/>
+     <g font-family="Segoe UI, sans-serif" font-weight="700" fill="white">
+     <text x="28" y="42" font-size="30">3 agentes. Un informe.</text><text x="608" y="42" text-anchor="end" fill="#c3ff37" font-size="30">27 min</text>
+     <path d="M323 87 H360 Q380 87 380 108 V169 Q380 185 405 185 H450 M323 136 H450 M323 185 H360 Q393 185 393 155 V103 Q393 87 416 87 H450" fill="none" stroke="#bbff32" stroke-width="4"/>
+     ${["Modelos y agentes","Chips y energía","Leyes y empleo"].map((t,i)=>'<g transform="translate(25 '+(67+49*i)+')"><rect width="298" height="40" rx="6" fill="#194bc7"/><text x="12" y="28" font-size="23">0'+(i+1)+'   '+t+'</text></g>').join("")}
+     <rect x="445" y="67" rx="8" width="167" height="138" fill="#fff"/><g fill="#082146" font-size="24" text-anchor="middle"><text x="528" y="108">Revisión</text><text x="528" y="137">cruzada</text><path d="M500 164l17 15 36-27" fill="none" stroke="#1343bf" stroke-width="9"/></g></g></svg>`;
+     label.textContent="Ejemplo de Microsoft";
+   }else if(cover&&imagePath(cover.path)){
      const img=el("img","reader-frame");img.src=cover.path;img.loading="lazy";img.decoding="async";img.width=720;img.height=320;img.alt=cover.credit||cover.label;
      image.append(img);a.classList.add("has-frame");a.dataset.coverAsset=cover.path;
      label.textContent=cover.label;

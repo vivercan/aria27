@@ -6,13 +6,32 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const fecha=(s,opts)=>new Intl.DateTimeFormat("es-MX",{timeZone:"UTC",...opts}).format(new Date(s+"T12:00:00Z"));
 let archivo=[],limit=8,showAll=true, recursos={}, catalogo=[];
 const safePath=s=>typeof s==="string"&&/^(?:fuentes|medios|demos-catalogo)\/[\w.-]+$/.test(s);
+const portadas={
+  "https://github.com/huggingface/huggingface_hub/releases/tag/v2.9.0": "fuentes/hub-xet-290.svg",
+  "https://huggingface.co/blog/LingYu-Robotics/lingyu-real-world-robotics-dataset-v110-47-tasks": "fuentes/timon-unica-8976507e0f4463.webp",
+  "https://discuss.huggingface.co/t/taskguard-verify-what-ai-coding-agents-actually-complete/195141": "fuentes/timon-unica-d49f5ee91d29f9.webp",
+  "https://github.com/microsoft/Agensh/releases/tag/v1.6": "fuentes/timon-unica-40e0403e994ec5.webp",
+  "https://github.com/zhayujie/CowAgent/releases/tag/2.3.2": "fuentes/timon-unica-97f9472cbeaf21.webp",
+  "https://github.com/modelscope/ms-agent/releases/tag/v1.7.1": "fuentes/timon-unica-64c85585111691.webp",
+  "https://github.com/huggingface/diffusers/releases/tag/v0.44.0": "fuentes/timon-unica-6d85a848c10064.webp",
+  "https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.29.1": "fuentes/timon-unica-01f4325840d24d.webp",
+  "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2": "fuentes/timon-unica-a401bd739367ad.webp",
+  "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6": "medios/claude-56-proporcion.webp",
+  "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/": "medios/muse-editar-fotograma.webp",
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/": "medios/duplex-prueba-cita.webp",
+  "https://pixverse.ai/en/blog/pixverse-unveils-v7": "medios/pixverse-v7-guion-por-segundos.webp",
+  "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/": "fuentes/timon-unica-befa3d5f9168d8.webp",
+  "https://huggingface.co/blog/diffusersjs": "fuentes/timon-unica-d5029d2afb080f.webp",
+  "https://sakana.ai/sakana-code-release/": "fuentes/timon-unica-5d3bb7acb1721c.webp",
+  "https://claude.com/changelog/home-screen-widgets-from-claude": "medios/claude-widget-pedidos.webp"
+};
 function article(x){
   const id="archivo:"+x.nombre+":"+x.fecha+":"+(x.version||"");
-  const visual=window.TimonIllustration(id,x.nombre+" · "+x.uso,x.editor);
+  const visual=portadas[x.url]?'<img loading="lazy" width="640" height="284" alt="" src="'+esc(portadas[x.url])+'">':window.TimonIllustration(id,x.nombre+" · "+x.uso,x.editor);
   const name=norm(x.nombre.split(" · ")[0]);
   const h=catalogo.find(h=>norm(h.nombre)===name),m=h&&recursos[h.id];
   const ficha=h?'<a class="archive-current" href="herramientas.html#herr-'+encodeURIComponent(h.id)+'">'+(m&&safePath(m.mp4)?"Ficha actual y video →":"Ficha actual →")+'</a>':"";
-  return `<article class="archive-media"><span class="archive-concept" aria-hidden="true">${visual}</span><div><time datetime="${esc(x.fecha)}">${esc(fecha(x.fecha,{day:"numeric",month:"short",year:"numeric"}))} · ${esc(x.editor)}${x.version?" · "+esc(x.version):""}</time><h3>${esc(x.nombre)}</h3><p>${esc(x.uso)}</p><a href="${esc(x.url)}" target="_blank" rel="noopener">Fuente del lanzamiento ↗</a> ${ficha}</div></article>`;
+  return `<article class="archive-media"><span class="archive-concept" aria-hidden="true">${visual}</span><div><time datetime="${esc(x.fecha)}">${esc(fecha(x.fecha,{day:"numeric",month:"short",year:"numeric"}))} · ${esc(x.editor)}${x.version?" · "+esc(x.version):""}</time><h3>${esc(x.nombre)}</h3><details class="jj-use"><summary>¿Para qué sirve?</summary><p>${esc(x.uso)}</p></details><a href="${esc(x.url)}" target="_blank" rel="noopener">Fuente del lanzamiento ↗</a> ${ficha}</div></article>`;
 }
 function render(){
   const terms=claves(norm(elem("consulta").value)).trim().split(/\s+/).filter(Boolean);

@@ -168,7 +168,7 @@ function render() {
   $("#portada").hidden = vista !== "catalogo";
   $("#heading").textContent =
     vista === "catalogo"
-      ? "Archivo de herramientas"
+      ? "Catálogo de herramientas"
       : vista === "novedades"
         ? "Lanzamientos verificados"
         : "Para mí";

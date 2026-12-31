@@ -3,8 +3,24 @@ const list = document.querySelector("#skills");
 const orderButtons = [...document.querySelectorAll("[data-order]")];
 const e = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const score = item => item.checks.length ? item.checks.filter(check=>check[1]).length/item.checks.length : -1;
+// Mérito sin posiciones reservadas. Dos semanas completas de la misma fuente.
+function activity(row){
+ const d=row.demand;
+ if(!d||!/^https:\/\//.test(d.source)||d.unit!=="downloads"||d.days!==7||![d.current,d.previous].every(n=>Number.isSafeInteger(n)&&n>=0))return null;
+ const age=Date.now()-Date.parse(d.end);
+ if(!Number.isFinite(age)||age<0||age>8*86400000)return null;
+ const delta=d.current-d.previous;
+ return {count:d.current,delta,growth:delta>=10?delta/Math.max(20,d.previous):0,source:d.source,end:d.end};
+}
+function merit(row){
+ const a=activity(row);
+ const tests=score(row);
+ const verified=tests>=0?55*tests*Math.min(1,row.checks.length/3):0;
+ const docs=row.rating?row.rating:0;
+ return verified+docs+(a?Math.min(20,5*Math.log10(1+a.count))+Math.min(15,10*a.growth):0);
+}
 const dateLabel = value => new Intl.DateTimeFormat("es-MX",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(value+"T12:00:00Z"));
-let library = [], order = "utilidad", limit = 16, showAll = true;
+let library = [], order = "utilidad", limit = 16, showAll = false;
 const claves = s => s.replace(/\bcotiz\w*/g,"cotiz").replace(/\b(?:ventas?|vender)\b/g,"venta").replace(/\b(curso|agente|tarifa|folio|factura|reunion|presentacion)(?:es|s)?\b/g,"$1");
 const norm = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function card(h, index) {
@@ -16,16 +32,26 @@ function card(h, index) {
   const poster=m.imagen ? '<img loading="'+(index<6?'eager':'lazy')+'" decoding="async" src="medios/'+e(m.imagen)+'" alt="" width="120" height="68">' : '<span class="skill-concept" data-visual="'+id+'" aria-hidden="true">'+window.TimonIllustration("skill:"+h.id,h.name+" · "+h.desc,h.author)+'</span>';
   const localVideos=(m.clips||[]).map(([slug,label])=>'<button data-clip="'+e(slug)+'" aria-pressed="false">'+e(label)+'</button>').join("");
   const extras=(m.tutoriales||[]).filter(v=>/^[\w-]{11}$/.test(v[0])).map(([key,label])=>'<button data-canal="'+e(key)+'" aria-pressed="false">'+e(label)+'</button>').join("");
-  const img=localVideos||extras?'<button type="button" class="signal-mini skill-mini" data-preview aria-label="Reproducir video de '+title+'" aria-expanded="false">'+poster+'<span class="signal-mini-play" aria-hidden="true">▶</span></button>':poster;
+  const img=localVideos||extras?'<button type="button" class="signal-mini skill-mini" data-preview aria-label="Reproducir video de '+title+'" aria-expanded="false">'+poster+'<span class="signal-mini-play" aria-hidden="true">▶ Ver video</span></button>':'<button type="button" class="jj-zoom" aria-label="Ampliar imagen de '+title+'">'+poster+'</button>';
   const films=localVideos||extras?'<details class="media-panel"><summary>Ver videos <span>('+((m.clips||[]).length+(m.tutoriales||[]).length)+')</span></summary><div class="video-options">'+localVideos+extras+'</div><div class="viewer"></div></details>':'';
-  return `<article class="skill-card" id="${id}"><div class="skill-row"><div class="skill-identity">${img}<div><span class="byline">${author}</span><h3>${title}</h3><time class="skill-date" datetime="${e(h.date)}">${checks.length?"Prueba":"Incorporación"} · ${e(dateLabel(h.date))}</time></div></div><div class="skill-use"><p>${e(m.uso||h.desc)}</p></div><div class="metrics"><div><b>${e(stars)}</b><span>Estrellas en GitHub</span></div><div><b>${e(tests)}</b><span>Criterios cumplidos</span></div></div><a class="download" download href="descargas/${id}.zip" aria-label="Descargar ZIP de ${title}"><span aria-hidden="true">↓</span> Descargar ZIP</a></div><div class="skill-links"><details><summary>Uso y evidencia</summary><div class="detalle"><p>${e(h.desc)}</p><blockquote>${e(h.task)}</blockquote><p>${e(h.how)}</p><p><strong>${checks.length?"Prueba del":"Incorporación del"} ${e(dateLabel(h.date))}</strong><br>${e(m.alcance||h.scope)}</p><ul>${checks.map(([label,ok])=>'<li><b>'+(ok?'Cumplió':'No cumplió')+'</b> · '+e(label)+'</li>').join("")}</ul><p>Licencia: ${e(h.licencia||"Consulta el paquete")} ${h.fechaInstantanea?"· Versión verificada: "+e(dateLabel(h.fechaInstantanea)):""}</p><a href="${e(h.source)}" target="_blank" rel="noopener">Fuente de esta versión</a></div></details>${films}</div></article>`;
+  const url=h.external?h.download:"descargas/"+h.id+".zip";
+  const action=url?'<a class="download" download href="'+e(url)+'" aria-label="Descargar ZIP de '+title+'">↓ Descargar ZIP</a>':'<a class="download" href="'+e(h.source)+'" target="_blank" rel="noopener">Abrir fuente oficial ↗</a>';
+  const version=h.version||h.source.match(/\b[0-9a-f]{40}\b/i)?.[0]?.slice(0,10)||h.fechaInstantanea||"Sin versión declarada";
+  const demand=activity(h);
+  const signal=demand?'<p><a href="'+e(demand.source)+'" target="_blank" rel="noopener">'+demand.count+' descargas en 7 días · cambio '+(demand.delta>=0?'+':'')+demand.delta+' · corte '+e(demand.end)+'</a></p>':'';
+  const evidence=signal+'<p><strong>'+e(h.platforms.join(" · "))+'</strong><br>Versión o revisión '+e(version)+'</p>'+(h.external?'<p>'+e(h.distribution)+'</p><p>Revisión documental · '+e(h.rating)+'/10. '+e(h.review)+'</p>':'');
+  return `<article class="skill-card" id="${id}"><div class="skill-row"><div class="skill-identity">${img}<div><span class="byline">${author}</span><h3>${title}</h3><time class="skill-date" datetime="${e(h.date)}">${h.external?"Revisión de origen":checks.length?"Prueba":"Incorporación"} · ${e(dateLabel(h.date))}</time></div></div><div class="skill-use"><p>${e(m.uso||h.desc)}</p></div>${h.external?`<div class="doc-score">${e(h.license)} · Documentación ${e(h.rating)}/10${checks.length?` · ${passes}/${checks.length} controles`:""}</div>`:`<div class="metrics"><div><b>${e(stars)}</b><span>Estrellas en GitHub</span></div><div><b>${e(tests)}</b><span>Criterios cumplidos</span></div></div>`}${action}<button class="share-one" type="button" data-jj-share>Compartir skill ↗</button></div><div class="skill-links"><details><summary>Uso y evidencia</summary><div class="detalle">${evidence}<p>${e(h.desc)}</p><blockquote>${e(h.task)}</blockquote><p>${e(h.how)}</p><p><strong>${checks.length?"Prueba del":"Incorporación del"} ${e(dateLabel(h.date))}</strong><br>${e(m.alcance||h.scope)}</p><ul>${checks.map(([label,ok])=>'<li><b>'+(ok?'Cumplió':'No cumplió')+'</b> · '+e(label)+'</li>').join("")}</ul><p>Licencia: ${e(h.licencia||"Consulta el paquete")} ${h.fechaInstantanea?"· Versión verificada: "+e(dateLabel(h.fechaInstantanea)):""}</p><a href="${e(h.source)}" target="_blank" rel="noopener">Fuente de esta versión</a></div></details>${films}</div></article>`;
 }
 function render(){
   const byVotes=order==="votes";
   const terms=claves(norm(document.querySelector("#skill-buscar").value.trim())).split(/\s+/).filter(Boolean);
   const cat=document.querySelector("#skill-categoria").value;
-  const rows=library.filter(row=>(!cat || row.categoria===cat) && terms.every(t=>claves(norm([row.name,row.author,row.desc,row.task,row.categoria].join(" "))).includes(t)));
+  const val=id=>document.getElementById(id).value;
+  const rows=library.filter(row=>(!val("plataforma")||row.platforms.includes(val("plataforma")))&&(!val("desde")||row.date>=val("desde"))&&(!val("nota")||row.rating>=Number(val("nota")))&&(!val("solozip")||!row.external||row.download)&&(!cat || row.categoria===cat) && terms.every(t=>claves(norm([row.name,row.author,row.desc,row.task,row.categoria,row.tags||"",row.platforms,row.purpose,row.license].join(" "))).includes(t)));
+  if(order==="utilidad")rows.sort((a,b)=>merit(b)-merit(a)||b.date.localeCompare(a.date)||a.name.localeCompare(b.name,"es"));
+  if(order==="fecha")rows.sort((a,b)=>b.date.localeCompare(a.date));
   if(order==="votes" || order==="checks") rows.sort((a,b)=>(byVotes?(b.votes??-1)-(a.votes??-1):score(b)-score(a))||a.name.localeCompare(b.name,"es"));
+
   const visible=showAll?rows.length:Math.min(limit,rows.length);
   list.innerHTML=rows.slice(0,visible).map(card).join("") || "<p>Prueba con otra palabra o con todos los usos.</p>";
   document.querySelector("#skill-total").textContent=rows.length+" de "+library.length+" skills · "+visible+" visibles";
@@ -34,7 +60,7 @@ function render(){
   allButton.hidden=!showAll&&rows.length<=16;
   allButton.setAttribute("aria-pressed",String(showAll));
   allButton.textContent=showAll?"Mostrar menos":"Ver toda la biblioteca";
-  document.querySelector("#criterio").textContent=order==="utilidad"?"Selección por aplicación práctica en ventas, operación, datos, formación y desarrollo. Cada ZIP incluye su fuente y licencia.":byVotes?"Estrellas públicas de GitHub cuando el repositorio corresponde a un solo skill.":"Primero las habilidades con resultados medidos. Las demás aparecen como pendientes de prueba.";
+  document.querySelector("#criterio").textContent=order==="fecha"?"Orden por fecha de revisión o incorporación. La nota documental evalúa la evidencia disponible, no el rendimiento.":order==="utilidad"?"Primero los resultados comprobados. La nota documental se muestra por separado.":byVotes?"Estrellas públicas de GitHub cuando el repositorio corresponde a un solo skill.":"Primero las habilidades con resultados medidos. Las demás aparecen como pendientes de prueba.";
   orderButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.order===order)));
 }
 orderButtons.forEach(b=>b.addEventListener("click",()=>{order=b.dataset.order;limit=16;render();}));
@@ -65,13 +91,32 @@ document.querySelector("#skill-mas").addEventListener("click",()=>{limit+=32;ren
 document.querySelector("#skill-todos").addEventListener("click",()=>{showAll=!showAll;limit=16;render()});
 async function init(){
   const response=await fetch("biblioteca.json",{cache:"no-cache"});
-  if(!response.ok)throw Error();library=await response.json();
+  if(!response.ok)throw Error();const original=await response.json();
+  // La colección adicional es opcional. Un error nunca debe bloquear la base.
+  const seen=new Set(original.map(row=>row.id));
+  const required=["id","name","author","purpose","date","version","example","requirements","license","source","category"];
+  const payload=await fetch("diseno.json",{signal:globalThis.AbortSignal?.timeout?.(7000)}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+  const extra=Array.isArray(payload)?payload.filter(x=>{
+    if(!x||!required.every(k=>typeof x[k]==="string"&&x[k].trim())||
+      !/^[a-z0-9_-]+$/i.test(x.id)||seen.has(x.id)||!/^https:\/\//.test(x.source)||
+      !Array.isArray(x.platforms)||!x.platforms.length||!x.platforms.every(p=>typeof p==="string")||
+      (x.tags!=null&&(!Array.isArray(x.tags)||!x.tags.every(t=>typeof t==="string")))||!Number.isFinite(x.rating)||!Number.isFinite(Date.parse(x.date))||
+      (x.download!=null&&!/^\/jj-skills\/[\w-]+\.zip$/.test(x.download))||
+      (x.checks!=null&&(!Array.isArray(x.checks)||!x.checks.every(c=>Array.isArray(c)&&typeof c[0]==="string"&&typeof c[1]==="boolean"))))return false;
+    seen.add(x.id);return true;
+  }).map(({id,name,author,purpose,date,version,example,requirements,license,source,category,platforms,rating,download,checks,tags,review,distribution,commit,demand})=>({id,name,author,purpose,date,version,example,requirements,license,source,category,platforms,rating,download,checks,tags,review,distribution,commit,demand})):[];
+  library=[...extra.map(x=>({...x,external:true,desc:x.purpose,task:x.example,how:x.requirements,categoria:x.category,licencia:x.license,scope:"Evaluación de la revisión indicada.",checks:x.checks||[]})),...original.map(x=>({...x,platforms:[/Claude/.test(x.how)?"Claude":"Agentes con SKILL.md"]}))];
+  const select=document.getElementById("plataforma");
+  [...new Set(library.flatMap(r=>r.platforms))].sort().forEach(v=>select.add(new Option(v,v)));
+  for(const id of ["plataforma","desde","nota","solozip"])document.getElementById(id).onchange=()=>{limit=16;render()};
+  document.getElementById("limpiar").onclick=()=>{history.replaceState(null,"",location.pathname);for(const el of document.querySelectorAll("#skill-buscar,.searchbar input,.searchbar select"))el.value="";limit=16;render()};
+  document.querySelectorAll("[data-term]").forEach(b=>b.onclick=()=>{document.getElementById("limpiar").click();document.getElementById("skill-buscar").value=b.dataset.term;render()});
   const category=document.querySelector("#skill-categoria");
   [...new Set(library.map(r=>r.categoria).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es")).forEach(c=>category.add(new Option(c,c)));
   document.querySelector("#skill-buscar").value=new URLSearchParams(location.search).get("q")||"";
   const position=library.findIndex(r=>r.id===location.hash.slice(1));
-  if(position>=limit)limit=position+1;
+  if(position>=0){document.querySelector("#skill-buscar").value=library[position].name;showAll=true;}
   render();
-  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({block:"center"});
 }
 init().catch(()=>{list.textContent="No se pudo cargar la biblioteca. Actualiza la página para volver a intentarlo.";});

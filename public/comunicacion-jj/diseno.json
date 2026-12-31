@@ -1,0 +1,726 @@
+[
+  {
+    "id": "hallmark",
+    "name": "Hallmark",
+    "author": "Nutlope",
+    "purpose": "Distingue una publicación de una plantilla mediante composición, tipografía y material visual propio.",
+    "date": "2026-11-11",
+    "version": "2.0.0",
+    "platforms": [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "OpenCode"
+    ],
+    "example": "Rediseña la biblioteca con una muestra grande del resultado y conserva el historial.",
+    "requirements": "Node 18+. Para medir el render, Chrome y puppeteer-core. Instalación oficial con npx skills add nutlope/hallmark.",
+    "license": "MIT",
+    "source": "https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark",
+    "download": "/jj-skills/hallmark.zip",
+    "distribution": "Paquete MIT completo. Se verificaron los 187 archivos contra el commit original. Acredita las fotos que elijas.",
+    "category": "Dirección de arte",
+    "tags": [
+      "antiplantilla",
+      "anti-slop",
+      "diseño",
+      "web",
+      "portadas",
+      "tipografía",
+      "imágenes",
+      "estética",
+      "IA",
+      "hallmark"
+    ],
+    "rating": 10,
+    "review": "Exige revisar la composición y el resultado en navegador. En las dos muestras de control, el analizador estático detectó 10 fallas en el ejemplo defectuoso y cero en el corregido. Índice documental sobre 10. Versión 2, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 2.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/Nutlope/hallmark/commit/04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+    "checks": [
+      [
+        "Identificó las diez fallas de la muestra de control.",
+        true
+      ],
+      [
+        "Aceptó la muestra corregida sin alertas.",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "impeccable",
+    "name": "Impeccable",
+    "author": "Paul Bakaus",
+    "purpose": "Separa crítica visual, accesibilidad, rendimiento y adaptación móvil por gravedad.",
+    "date": "2026-12-29",
+    "version": "4.13.22",
+    "platforms": [
+      "Codex",
+      "Claude Code",
+      "Cursor"
+    ],
+    "example": "Ordena los defectos de la ficha móvil y repara primero los que impiden descargar.",
+    "requirements": "Node 18.19+ para la CLI. Revisa los permisos antes de instalar extensiones. Las herramientas bajo demanda pueden descargar un motor externo.",
+    "license": "Apache-2.0",
+    "source": "https://github.com/pbakaus/impeccable/tree/98b3a9d307d5e2477bac5fba66b557c8728bf3ad/.claude/skills/impeccable",
+    "download": "/jj-skills/impeccable.zip",
+    "distribution": "Archivos originales de la carpeta del skill con licencia incluida. Se verificaron los contenidos por hash.",
+    "category": "Auditoría",
+    "tags": [
+      "contraste",
+      "accesibilidad",
+      "audit",
+      "tipografía",
+      "densidad",
+      "anti-slop",
+      "hallmarks",
+      "impeccable"
+    ],
+    "rating": 10,
+    "review": "Su clasificación de bloqueos facilita priorizar correcciones en varias vistas. Hay que comprobarlas en navegador. Índice documental sobre 10. Versión 2, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 2.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/pbakaus/impeccable/commit/98b3a9d307d5e2477bac5fba66b557c8728bf3ad"
+  },
+  {
+    "id": "taste-skill",
+    "name": "Taste Skill",
+    "author": "Leonxlnx",
+    "purpose": "Traduce un encargo en decisiones sobre ritmo, textos, espacios y comportamiento móvil.",
+    "date": "2026-12-25",
+    "version": "2.6.0",
+    "platforms": [
+      "Codex",
+      "Claude Code",
+      "Cursor"
+    ],
+    "example": "Distingue una noticia de un tutorial por su estructura y prueba ambos a 390 px.",
+    "requirements": "Agente compatible. Para las utilidades opcionales revisa las instrucciones de Node y navegador.",
+    "license": "MIT",
+    "source": "https://github.com/Leonxlnx/taste-skill/tree/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill",
+    "download": null,
+    "distribution": "Instalación desde el original. ZIP sin validar, sin copia local.",
+    "category": "Dirección de arte",
+    "tags": [
+      "design-taste-frontend",
+      "anti-slop",
+      "composición",
+      "móvil",
+      "diseño",
+      "design-taste-frontend"
+    ],
+    "rating": 8,
+    "review": "Incluye guías breves y revisión adaptable. La versión completa incluye automatizaciones opcionales. Índice documental sobre 10. Versión 2, licencia 2, ZIP 0, extensión de la guía 2 y actividad del repositorio 2.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/Leonxlnx/taste-skill/commit/033b4aa63209158a6a8dd90c8a20bc2e782efbca"
+  },
+  {
+    "id": "web-design-guidelines",
+    "name": "Web Interface Guidelines",
+    "author": "Vercel",
+    "purpose": "Busca problemas de foco, controles, formularios y navegación en el código.",
+    "date": "2026-12-11",
+    "version": "1.1.0",
+    "platforms": [
+      "Codex",
+      "Claude Code",
+      "Cursor"
+    ],
+    "example": "Revisa si el buscador conserva el foco al borrar un filtro.",
+    "requirements": "Archivos de interfaz y acceso a la guía de Vercel.",
+    "license": "MIT",
+    "source": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines",
+    "download": null,
+    "distribution": "Instalación desde el original. ZIP sin validar, sin copia local.",
+    "category": "Auditoría",
+    "tags": [
+      "accesibilidad",
+      "usabilidad",
+      "revisión",
+      "formularios",
+      "teclado",
+      "web-design-guidelines"
+    ],
+    "rating": 7,
+    "review": "Fácil de usar en una revisión de código. La fuente externa de reglas puede cambiar. Índice documental sobre 10. Versión 2, licencia 2, ZIP 0, extensión de la guía 1 y actividad del repositorio 2.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/vercel-labs/agent-skills/commit/18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+    "id": "design-md",
+    "name": "Stitch · Design MD",
+    "author": "Google Labs",
+    "purpose": "Convierte las pantallas de Google Stitch en una guía escrita de colores, tipos, espacios y componentes.",
+    "date": "2026-12-22",
+    "version": "rev. 5f0a59a4b5",
+    "platforms": [
+      "Gemini CLI",
+      "Codex",
+      "Claude Code"
+    ],
+    "example": "Extrae el sistema visual de la portada para aplicarlo en el archivo.",
+    "requirements": "Proyecto en Stitch y acceso a su servidor MCP.",
+    "license": "Apache-2.0",
+    "source": "https://github.com/google-labs-code/stitch-skills/tree/5f0a59a4b58fd4e1eac60b95447bfb8005412902/plugins/stitch-utilities/skills/design-md",
+    "download": "/jj-skills/design-md.zip",
+    "distribution": "Selección de archivos originales con licencia incluida.",
+    "category": "Sistema visual",
+    "tags": [
+      "tokens",
+      "tipografía",
+      "consistencia",
+      "identidad",
+      "paleta",
+      "design-md"
+    ],
+    "rating": 9,
+    "review": "Sirve para compartir la identidad entre vistas. Depende de un proyecto de Stitch. Índice documental sobre 10. Versión 1, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 2.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/google-labs-code/stitch-skills/commit/5f0a59a4b58fd4e1eac60b95447bfb8005412902"
+  },
+  {
+    "id": "enhance-prompt",
+    "name": "Stitch · Enhance Prompt",
+    "author": "Google Labs",
+    "purpose": "Da precisión a una idea de pantalla antes de pedirle a Stitch que la diseñe.",
+    "date": "2026-12-22",
+    "version": "rev. 5f0a59a4b5",
+    "platforms": [
+      "Gemini CLI",
+      "Codex",
+      "Claude Code"
+    ],
+    "example": "Especifica una portada de noticias compacta, sin carrusel y con titulares de dos líneas.",
+    "requirements": "Una descripción inicial. Stitch para generar la pantalla.",
+    "license": "Apache-2.0",
+    "source": "https://github.com/google-labs-code/stitch-skills/tree/5f0a59a4b58fd4e1eac60b95447bfb8005412902/plugins/stitch-utilities/skills/enhance-prompt",
+    "download": "/jj-skills/enhance-prompt.zip",
+    "distribution": "Selección de archivos originales con licencia incluida.",
+    "category": "Dirección de arte",
+    "tags": [
+      "prompt",
+      "diseño",
+      "instrucciones",
+      "boceto",
+      "enhance-prompt"
+    ],
+    "rating": 9,
+    "review": "Útil para precisar un encargo. La validación posterior se hace por separado. Índice documental sobre 10. Versión 1, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 2.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/google-labs-code/stitch-skills/commit/5f0a59a4b58fd4e1eac60b95447bfb8005412902"
+  },
+  {
+    "id": "extract-design-md",
+    "name": "Stitch · Extract Design MD",
+    "author": "Google Labs",
+    "purpose": "Lee el código de una interfaz y documenta las reglas visuales que ya existen.",
+    "date": "2026-12-22",
+    "version": "rev. 5f0a59a4b5",
+    "platforms": [
+      "Gemini CLI",
+      "Codex",
+      "Claude Code"
+    ],
+    "example": "Identifica colores duplicados y tamaños de texto distintos para una misma función.",
+    "requirements": "Archivos fuente del sitio. Node y Chrome para la extracción opcional de una URL.",
+    "license": "Apache-2.0",
+    "source": "https://github.com/google-labs-code/stitch-skills/tree/5f0a59a4b58fd4e1eac60b95447bfb8005412902/plugins/stitch-design/skills/extract-design-md",
+    "download": "/jj-skills/extract-design-md.zip",
+    "distribution": "Selección de archivos originales con licencia incluida.",
+    "category": "Sistema visual",
+    "tags": [
+      "tokens",
+      "estilos",
+      "paleta",
+      "react",
+      "vue",
+      "angular",
+      "css",
+      "stitch::extract-design-md"
+    ],
+    "rating": 9,
+    "review": "Tiene ejemplos para cinco entornos y permite trabajar desde código local. Índice documental sobre 10. Versión 1, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 2.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/google-labs-code/stitch-skills/commit/5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+    "checks": [
+      [
+        "Superó las 15 pruebas automatizadas de Stitch para extracción.",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "react-components",
+    "name": "Stitch · React Components",
+    "author": "Google Labs",
+    "purpose": "Convierte pantallas de Stitch en componentes reutilizables para React y Vite.",
+    "date": "2026-12-22",
+    "version": "rev. 5f0a59a4b5",
+    "platforms": [
+      "Gemini CLI",
+      "Codex",
+      "Claude Code"
+    ],
+    "example": "Crea la ficha de un modelo y reutiliza la cabecera de la revista.",
+    "requirements": "Stitch MCP, Node, Vite y React.",
+    "license": "Apache-2.0",
+    "source": "https://github.com/google-labs-code/stitch-skills/tree/5f0a59a4b58fd4e1eac60b95447bfb8005412902/plugins/stitch-build/skills/react-components",
+    "download": "/jj-skills/react-components.zip",
+    "distribution": "Archivos originales de la carpeta del skill con licencia incluida. Se verificaron los contenidos por hash.",
+    "category": "Desarrollo",
+    "tags": [
+      "frontend",
+      "componentes",
+      "código",
+      "reutilizar",
+      "stitch::react-components"
+    ],
+    "rating": 9,
+    "review": "Aprovecha los diseños existentes en Stitch. Conviene revisar datos y navegación tras la conversión. Índice documental sobre 10. Versión 1, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 2.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/google-labs-code/stitch-skills/commit/5f0a59a4b58fd4e1eac60b95447bfb8005412902"
+  },
+  {
+    "id": "frontend-design",
+    "name": "Frontend Design",
+    "author": "Anthropic",
+    "purpose": "Ayuda a escoger una idea visual y sostenerla con tipografía, ritmo y composición.",
+    "date": "2026-12-22",
+    "version": "rev. 719bc4d770",
+    "platforms": [
+      "Claude Code",
+      "Claude"
+    ],
+    "example": "Diseña el inicio como primera plana y reserva la cuadrícula para el archivo.",
+    "requirements": "Agente compatible y contexto del proyecto.",
+    "license": "Apache-2.0",
+    "source": "https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design",
+    "download": "/jj-skills/frontend-design.zip",
+    "distribution": "Selección de archivos originales con licencia incluida.",
+    "category": "Dirección de arte",
+    "tags": [
+      "anthropic",
+      "anti-slop",
+      "diseño",
+      "web",
+      "estética",
+      "IA",
+      "tipografía",
+      "frontend-design"
+    ],
+    "rating": 9,
+    "review": "Guía breve y autónoma para decidir una dirección. Las mediciones de contraste se hacen aparte. Índice documental sobre 10. Versión 1, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 2.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/anthropics/skills/commit/719bc4d770751e89b8937629f83a2f87bcdef070"
+  },
+  {
+    "id": "huggingface-gradio",
+    "name": "Gradio",
+    "author": "Hugging Face",
+    "purpose": "Crea una interfaz en Python para que el lector pruebe una función de IA.",
+    "date": "2026-12-30",
+    "version": "rev. a59341a672",
+    "platforms": [
+      "Codex",
+      "Claude Code",
+      "Cursor"
+    ],
+    "example": "Muestra el mismo texto resumido por dos modelos, con entradas y resultados visibles.",
+    "requirements": "Python y Gradio. El acceso a modelos depende de cada demo.",
+    "license": "Apache-2.0",
+    "source": "https://github.com/huggingface/skills/tree/a59341a672191f53d63157755606af3c3c3b2194/skills/huggingface-gradio",
+    "download": "/jj-skills/huggingface-gradio.zip",
+    "distribution": "Selección de archivos originales con licencia incluida.",
+    "category": "Demostración",
+    "tags": [
+      "hugging",
+      "face",
+      "espacios",
+      "spaces",
+      "demos",
+      "modelos",
+      "comparador",
+      "huggingface-gradio"
+    ],
+    "rating": 9,
+    "review": "Trae ejemplos y firmas de componentes. Hace falta configurar cada modelo por separado. Índice documental sobre 10. Versión 1, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 2.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/huggingface/skills/commit/a59341a672191f53d63157755606af3c3c3b2194"
+  },
+  {
+    "id": "ui-ux-pro-max",
+    "name": "UI UX Pro Max",
+    "author": "Next Level Builder",
+    "purpose": "Permite consultar patrones de interfaz, paletas, combinaciones tipográficas y criterios de usabilidad.",
+    "date": "2026-12-29",
+    "version": "rev. c5bf3c9af7",
+    "platforms": [
+      "Codex",
+      "Claude Code",
+      "Cursor"
+    ],
+    "example": "Busca combinaciones legibles para titulares y metadatos en una revista móvil.",
+    "requirements": "Python 3 para buscar en los datos locales.",
+    "license": "MIT",
+    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6/.claude/skills/ui-ux-pro-max",
+    "download": null,
+    "distribution": "Instalación desde el original. ZIP sin validar, sin copia local.",
+    "category": "Sistema visual",
+    "tags": [
+      "diseño",
+      "UX",
+      "interfaz",
+      "fuentes",
+      "accesibilidad",
+      "paleta",
+      "ui-ux-pro-max"
+    ],
+    "rating": 7,
+    "review": "El catálogo facilita comparar opciones. Una paleta sugerida necesita medición con el texto real. Índice documental sobre 10. Versión 1, licencia 2, ZIP 0, extensión de la guía 2 y actividad del repositorio 2.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/commit/c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6"
+  },
+  {
+    "id": "design-taste",
+    "name": "DesignTaste",
+    "author": "Ethan Rogers",
+    "purpose": "Parte de referencias visuales reales y permite comparar alternativas de rediseño.",
+    "date": "2026-12-16",
+    "version": "rev. 8938908d9c",
+    "platforms": [
+      "Codex",
+      "Claude Code",
+      "Cursor"
+    ],
+    "example": "Compara tres tratamientos de la misma ficha en escritorio y móvil antes de elegir uno.",
+    "requirements": "Node y Playwright para extraer estilos. Algunas funciones requieren MCP.",
+    "license": "MIT",
+    "source": "https://github.com/ethanplusai/designtaste/tree/8938908d9c365a6ed0301319986b61dc117fab0b/skills/design-taste",
+    "download": "/jj-skills/design-taste.zip",
+    "distribution": "Archivos originales de la carpeta del skill con licencia incluida. Se verificaron los contenidos por hash.",
+    "category": "Dirección de arte",
+    "tags": [
+      "moodboard",
+      "inspiración",
+      "galería",
+      "tipografía",
+      "referencias",
+      "design-taste"
+    ],
+    "rating": 9,
+    "review": "En la prueba detectó el color incorrecto, aceptó el correcto y rechazó referencias repetidas. Separa inspiración de contenido y conserva colores existentes. Las imágenes ajenas requieren permisos propios. Índice documental sobre 10. Versión 1, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 2.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/ethanplusai/designtaste/commit/8938908d9c365a6ed0301319986b61dc117fab0b",
+    "checks": [
+      [
+        "Detectó un color erróneo.",
+        true
+      ],
+      [
+        "Aceptó el color esperado.",
+        true
+      ],
+      [
+        "Rechazó referencias repetidas.",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "accessibility",
+    "name": "Accesibilidad",
+    "author": "Addy Osmani",
+    "purpose": "Comprueba contraste, teclado, nombres accesibles y comportamiento del foco.",
+    "date": "2026-08-24",
+    "version": "2.0",
+    "platforms": [
+      "Claude Code",
+      "Codex"
+    ],
+    "example": "Abre una ficha con el teclado, ciérrala y comprueba que el foco vuelva al enlace.",
+    "requirements": "Sitio o código fuente. Chrome DevTools para las mediciones en vivo.",
+    "license": "MIT",
+    "source": "https://github.com/addyosmani/web-quality-skills/tree/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills/accessibility",
+    "download": "/jj-skills/web-quality-skills.zip",
+    "distribution": "Paquete conjunto de seis skills con licencia MIT.",
+    "category": "Auditoría",
+    "tags": [
+      "WCAG",
+      "a11y",
+      "lector",
+      "pantalla",
+      "contraste",
+      "accessibility"
+    ],
+    "rating": 9,
+    "review": "Incluye patrones de teclado y criterios WCAG. La prueba con lector de pantalla sigue siendo necesaria. Índice documental sobre 10. Versión 2, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 1.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/addyosmani/web-quality-skills/commit/afa8da942115f2961fdbfa80807ea0b232ff6c00"
+  },
+  {
+    "id": "core-web-vitals",
+    "name": "Core Web Vitals",
+    "author": "Addy Osmani",
+    "purpose": "Distingue la carga del contenido, la respuesta a las acciones y los saltos de pantalla.",
+    "date": "2026-08-24",
+    "version": "2.0",
+    "platforms": [
+      "Claude Code",
+      "Codex"
+    ],
+    "example": "Encuentra por qué se mueve una noticia al cargar la foto.",
+    "requirements": "Sitio o código fuente. Chrome DevTools para las mediciones en vivo.",
+    "license": "MIT",
+    "source": "https://github.com/addyosmani/web-quality-skills/tree/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills/core-web-vitals",
+    "download": "/jj-skills/web-quality-skills.zip",
+    "distribution": "Paquete conjunto de seis skills con licencia MIT.",
+    "category": "Auditoría",
+    "tags": [
+      "rendimiento",
+      "CLS",
+      "LCP",
+      "INP",
+      "velocidad",
+      "core-web-vitals"
+    ],
+    "rating": 9,
+    "review": "Distingue datos reales de trazas de laboratorio y explica cada métrica. Índice documental sobre 10. Versión 2, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 1.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/addyosmani/web-quality-skills/commit/afa8da942115f2961fdbfa80807ea0b232ff6c00"
+  },
+  {
+    "id": "performance",
+    "name": "Rendimiento web",
+    "author": "Addy Osmani",
+    "purpose": "Detecta qué recursos retrasan la lectura y cuáles se pueden diferir.",
+    "date": "2026-08-24",
+    "version": "2.0",
+    "platforms": [
+      "Claude Code",
+      "Codex"
+    ],
+    "example": "Compara la carga de la imagen principal antes y después de optimizar su tamaño.",
+    "requirements": "Sitio o código fuente. Chrome DevTools para las mediciones en vivo.",
+    "license": "MIT",
+    "source": "https://github.com/addyosmani/web-quality-skills/tree/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills/performance",
+    "download": "/jj-skills/web-quality-skills.zip",
+    "distribution": "Paquete conjunto de seis skills con licencia MIT.",
+    "category": "Auditoría",
+    "tags": [
+      "optimización",
+      "velocidad",
+      "imágenes",
+      "carga",
+      "performance"
+    ],
+    "rating": 9,
+    "review": "Trae un proceso de medición repetible y referencias para datos de usuarios. Índice documental sobre 10. Versión 2, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 1.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/addyosmani/web-quality-skills/commit/afa8da942115f2961fdbfa80807ea0b232ff6c00"
+  },
+  {
+    "id": "seo",
+    "name": "SEO editorial",
+    "author": "Addy Osmani",
+    "purpose": "Revisa títulos, descripciones, enlaces rastreables y datos estructurados.",
+    "date": "2026-08-24",
+    "version": "2.0",
+    "platforms": [
+      "Claude Code",
+      "Codex"
+    ],
+    "example": "Comprueba que cada noticia tenga URL propia y comparta su título correcto.",
+    "requirements": "Sitio o código fuente. Chrome DevTools para las mediciones en vivo.",
+    "license": "MIT",
+    "source": "https://github.com/addyosmani/web-quality-skills/tree/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills/seo",
+    "download": "/jj-skills/web-quality-skills.zip",
+    "distribution": "Paquete conjunto de seis skills con licencia MIT.",
+    "category": "Auditoría",
+    "tags": [
+      "google",
+      "tráfico",
+      "buscadores",
+      "noticias",
+      "indexación",
+      "seo"
+    ],
+    "rating": 9,
+    "review": "Permite revisar HTML y datos estructurados. La indexación depende de cada buscador. Índice documental sobre 10. Versión 2, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 1.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/addyosmani/web-quality-skills/commit/afa8da942115f2961fdbfa80807ea0b232ff6c00"
+  },
+  {
+    "id": "web-quality-audit",
+    "name": "Auditoría web",
+    "author": "Addy Osmani",
+    "purpose": "Ordena hallazgos de accesibilidad, carga y posicionamiento según la evidencia disponible.",
+    "date": "2026-08-24",
+    "version": "2.0",
+    "platforms": [
+      "Claude Code",
+      "Codex"
+    ],
+    "example": "Separa los defectos reproducibles de las hipótesis en una ficha con video.",
+    "requirements": "Sitio o código fuente. Chrome DevTools para las mediciones en vivo.",
+    "license": "MIT",
+    "source": "https://github.com/addyosmani/web-quality-skills/tree/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills/web-quality-audit",
+    "download": "/jj-skills/web-quality-skills.zip",
+    "distribution": "Paquete conjunto de seis skills con licencia MIT.",
+    "category": "Auditoría",
+    "tags": [
+      "calidad",
+      "auditoría",
+      "lighthouse",
+      "QA",
+      "web-quality-audit"
+    ],
+    "rating": 9,
+    "review": "Integra las especialidades del paquete y distingue las mediciones pendientes. Índice documental sobre 10. Versión 2, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 1.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/addyosmani/web-quality-skills/commit/afa8da942115f2961fdbfa80807ea0b232ff6c00"
+  },
+  {
+    "id": "best-practices",
+    "name": "Buenas prácticas web",
+    "author": "Addy Osmani",
+    "purpose": "Revisa compatibilidad, errores de consola y prácticas del navegador.",
+    "date": "2026-08-24",
+    "version": "2.0",
+    "platforms": [
+      "Claude Code",
+      "Codex"
+    ],
+    "example": "Busca errores de recursos al abrir una noticia desde el historial.",
+    "requirements": "Sitio o código fuente. Chrome DevTools para las mediciones en vivo.",
+    "license": "MIT",
+    "source": "https://github.com/addyosmani/web-quality-skills/tree/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills/best-practices",
+    "download": "/jj-skills/web-quality-skills.zip",
+    "distribution": "Paquete conjunto de seis skills con licencia MIT.",
+    "category": "Auditoría",
+    "tags": [
+      "compatibilidad",
+      "errores",
+      "navegador",
+      "QA",
+      "best-practices"
+    ],
+    "rating": 9,
+    "review": "Complementa el recorrido manual con controles técnicos. Índice documental sobre 10. Versión 2, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 1.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/addyosmani/web-quality-skills/commit/afa8da942115f2961fdbfa80807ea0b232ff6c00"
+  },
+  {
+    "id": "frontend-app-builder",
+    "name": "Frontend App Builder",
+    "author": "OpenAI",
+    "purpose": "Construye interfaces que integran recursos gráficos y componentes funcionales.",
+    "date": "2026-12-23",
+    "version": "plugin 0.1.2",
+    "platforms": [
+      "Codex"
+    ],
+    "example": "Construye un lector con imagen editorial y navegación atrás.",
+    "requirements": "Codex con Build Web Apps y acceso al proyecto.",
+    "license": "MIT",
+    "source": "https://github.com/openai/plugins/tree/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3/plugins/build-web-apps/skills/frontend-app-builder",
+    "download": null,
+    "distribution": "Instalación desde el original. ZIP sin validar, sin copia local.",
+    "category": "Desarrollo",
+    "tags": [
+      "interfaz",
+      "imágenes",
+      "diseño",
+      "frontend",
+      "frontend-app-builder"
+    ],
+    "rating": 8,
+    "review": "Asocia los recursos visuales con el desarrollo de la pantalla. Índice documental sobre 10. Versión 2, licencia 2, ZIP 0, extensión de la guía 2 y actividad del repositorio 2.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/openai/plugins/commit/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3"
+  },
+  {
+    "id": "frontend-testing-debugging",
+    "name": "Frontend Testing & Debugging",
+    "author": "OpenAI",
+    "purpose": "Reproduce problemas visuales y comprueba la corrección en el navegador.",
+    "date": "2026-12-23",
+    "version": "plugin 0.1.2",
+    "platforms": [
+      "Codex"
+    ],
+    "example": "Repite la búsqueda tras volver desde una ficha y detecta si se perdió el filtro.",
+    "requirements": "Codex con Build Web Apps y acceso al proyecto.",
+    "license": "MIT",
+    "source": "https://github.com/openai/plugins/tree/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3/plugins/build-web-apps/skills/frontend-testing-debugging",
+    "download": null,
+    "distribution": "Instalación desde el original. ZIP sin validar, sin copia local.",
+    "category": "Auditoría",
+    "tags": [
+      "navegador",
+      "pruebas",
+      "regresiones",
+      "debug",
+      "frontend-testing-debugging"
+    ],
+    "rating": 8,
+    "review": "Resulta útil para reproducir fallas interactivas. Hace falta acceso a la página. Índice documental sobre 10. Versión 2, licencia 2, ZIP 0, extensión de la guía 2 y actividad del repositorio 2.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/openai/plugins/commit/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3"
+  },
+  {
+    "id": "ideate",
+    "name": "Product Design · Ideate",
+    "author": "OpenAI",
+    "purpose": "Explora tratamientos visuales distintos para una misma necesidad antes de implementar.",
+    "date": "2026-12-23",
+    "version": "plugin 0.1.52",
+    "platforms": [
+      "Codex"
+    ],
+    "example": "Compara una portada tipográfica, una fotográfica y una de datos.",
+    "requirements": "Codex con Product Design y acceso a los recursos del proyecto.",
+    "license": "Propietaria",
+    "source": "https://github.com/openai/plugins/tree/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3/plugins/product-design/skills/ideate",
+    "download": null,
+    "distribution": "Solo acceso oficial. Sin permiso de redistribución.",
+    "category": "Dirección de arte",
+    "tags": [
+      "conceptos",
+      "bocetos",
+      "ideación",
+      "imágenes",
+      "ideate"
+    ],
+    "rating": 7,
+    "review": "Facilita comparar composiciones antes de programar. La decisión sigue siendo editorial. Índice documental sobre 10. Versión 2, licencia 1, ZIP 0, extensión de la guía 2 y actividad del repositorio 2.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/openai/plugins/commit/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3"
+  },
+  {
+    "id": "audit",
+    "name": "Product Design · Audit",
+    "author": "OpenAI",
+    "purpose": "Relaciona cada fricción de un recorrido con la pantalla donde ocurre.",
+    "date": "2026-12-23",
+    "version": "plugin 0.1.52",
+    "platforms": [
+      "Codex"
+    ],
+    "example": "Evalúa desde buscar Hallmark hasta confirmar que se descargó el paquete correcto.",
+    "requirements": "Codex con Product Design y acceso a los recursos del proyecto.",
+    "license": "Propietaria",
+    "source": "https://github.com/openai/plugins/tree/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3/plugins/product-design/skills/audit",
+    "download": null,
+    "distribution": "Solo acceso oficial. Sin permiso de redistribución.",
+    "category": "Auditoría",
+    "tags": [
+      "flujo",
+      "recorrido",
+      "capturas",
+      "UX",
+      "audit"
+    ],
+    "rating": 7,
+    "review": "Combina evidencia de pantalla y recorrido. Los permisos de la herramienta limitan su distribución. Índice documental sobre 10. Versión 2, licencia 1, ZIP 0, extensión de la guía 2 y actividad del repositorio 2.",
+    "dateLabel": "Fecha del commit de referencia",
+    "commit": "https://github.com/openai/plugins/commit/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3"
+  }
+]

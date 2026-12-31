@@ -32,7 +32,7 @@ function latestGroups(days){const seen=new Set();return [...days].sort((a,b)=>b.
 function mergeDays(saved,remote){const dates=new Map();for(const day of [...remote,...saved]){const previous=dates.get(day.fecha);const items=new Map((previous?.entradas||[]).map(i=>[i.id,i]));for(const item of day.entradas)items.set(item.id,item);dates.set(day.fecha,{...previous,...day,entradas:[...items.values()]});}return [...dates.values()].sort((a,b)=>b.fecha.localeCompare(a.fecha));}
 function restoreView(){const url=new URL(location.href);const requested=url.searchParams.get("edicion");date=requested==="todas"?"all":editions.some(d=>d.fecha===requested)?requested:"current";pendingDate=!feedResolved&&/^\d{4}-\d{2}-\d{2}$/.test(requested||"")&&!editions.some(d=>d.fecha===requested)?requested:null;if(date!=="all"&&date!=="current")lastDay=date;archive=date==="all"||url.searchParams.get("vista")!=="recomendadas";const level=url.searchParams.get("nivel")||"";byId("level").value=archive&&Object.hasOwn(niveles,level)?level:"";options();render();}
 function options(){
- const day=byId("day");day.replaceChildren(new Option("Últimas revisiones por herramienta","current"),new Option("Historial completo · todas las revisiones","all"),...editions.map(d=>new Option(fmt(d.fecha),d.fecha)));day.value=date;
+ const day=byId("day");day.replaceChildren(new Option("Últimas revisiones","current"),new Option("Historial completo · todas las revisiones","all"),...editions.map(d=>new Option(fmt(d.fecha),d.fecha)));day.value=date;
 }
 function openItem(item,day){
   const box=byId("story"),m=media[item.id]||{};box.replaceChildren(el("p",fmt(day)+" · "+item.categoria,"eyebrow"),el("h2",item.titulo),el("p",item.nombre+" · "+item.resuelve));
@@ -69,7 +69,7 @@ function render(){
  const groups=current?latestGroups(editions):allDays?editions:(day?[day]:[editions[0]]);
  const all=groups.flatMap(d=>d.entradas), featured=groups.flatMap(d=>picked(d.entradas));
  const level=byId("level").value, showArchive=allDays||archive;
- document.querySelector("h1").textContent=current?"Descubre las herramientas de IA":allDays?"Historial completo de revisiones":date===editions[0].fecha?"Herramientas de IA de la última edición":"Herramientas de IA de esta edición";
+ document.querySelector("h1").textContent=current?"Herramientas para probar hoy":allDays?"Historial completo de revisiones":date===editions[0].fecha?"Herramientas de IA de la última edición":"Herramientas de IA de esta edición";
  byId("reviewed").textContent=all.length;byId("reviewed-label").textContent=current?"herramientas":"revisiones";byId("chosen").textContent=featured.length;
  byId("edition-count").textContent=current?" · "+editions.reduce((n,d)=>n+d.entradas.length,0)+" revisiones en el historial":allDays?groups.length+" ediciones":"";
  byId("edition-count").hidden=!grouped;
@@ -100,7 +100,7 @@ function render(){
  if(!count)fragment.append(el("p",showArchive?"Sin entradas en este nivel. Selecciona Todos para volver al listado completo.":"Ninguna herramienta entró a la portada en esta edición.","empty-list"));
  root.replaceChildren(fragment);
  byId("visible-count").textContent=showArchive?count+" de "+all.length+(current?" herramientas":" revisiones"):"";
- byId("visible-count").hidden=!showArchive;
+ byId("visible-count").hidden=!showArchive||count===all.length;
 }
 async function json(path){const r=await fetch(path,{cache:"no-cache",signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();return r.json();}
 function search(){
@@ -108,6 +108,7 @@ function search(){
  const entries=editions.flatMap(d=>d.entradas.map(i=>({title:i.nombre,body:[i.titulo,i.resuelve,i.categoria,i.nivel,i.limite,i.prueba,d.fecha].join(" "),label:"Edición · "+d.fecha,url:SignalReader.href("revision",i.id,d.fecha)})));
  const all=[...entries,...news,...library,...weekly,{title:"Crear un curso con IA",body:"Formación capacitación guion video evaluación",label:"Curso guiado",url:"curso.html"}];
  const hits=all.filter(i=>words.every(w=>norm(i.title+" "+i.body+" "+i.label).includes(w)));
+
  byId("match").textContent=hits.length+" coincidencias"+(!searchLoaded?" · cargando biblioteca e historial…":partial?" · índice parcial":"");
  byId("hits").replaceChildren(...hits.map(i=>{const node=el("article",null,"row"),copy=el("div",null,"copy"),t=i.open?el("button",i.title,"title"):link(i.title,i.url);if(i.open)t.onclick=i.open;copy.append(t,el("p",i.label,"sub"));node.append(copy);return node;}));byId("next").hidden=true;
 }
@@ -123,8 +124,8 @@ async function newsIndex() {
 }
 function loadIndexes() {
  if (indexes) return indexes;
- indexes = Promise.allSettled([json("biblioteca.json"), json("historial.json"), newsIndex()]).then(([b,h,n]) => {
-   if (b.status === "fulfilled") library = b.value.map(i => ({title:i.name, body:[i.desc,i.task,i.categoria].join(" "), label:"Skill descargable", url:"skills.html#"+encodeURIComponent(i.id)}));
+ indexes = Promise.allSettled([Promise.all([json("biblioteca.json"),json("diseno.json").catch(()=>[])]).then(([old,added])=>[...added.map(x=>({...x,desc:x.purpose,task:x.example,categoria:[x.category,...x.tags,...x.platforms].join(" ")})),...old]), json("historial.json"), newsIndex()]).then(([b,h,n]) => {
+   if (b.status === "fulfilled") library = b.value.map(i => ({title:i.name, body:[i.desc,i.task,i.categoria].join(" "), label:i.download===null?"Skill · fuente oficial":"Skill descargable", url:"skills.html#"+encodeURIComponent(i.id)}));
    if (h.status === "fulfilled") weekly = h.value.flatMap(w => w.entradas.map(i => ({title:i.nombre, body:i.uso+" "+i.editor, label:"Archivo semanal · "+i.fecha, url:"archivo.html?q="+encodeURIComponent(i.nombre)})));
    if (n.status === "fulfilled") news = n.value;
    partial = [b,h,n].some(result => result.status === "rejected");
