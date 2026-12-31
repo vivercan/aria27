@@ -841,3 +841,31 @@ html body #jj-guide[data-mode="1"] :is(#jj-picker,.jj-options,.jj-review),html b
 #jj-guide .jj-status+small{font-size:13px}
 }
 }
+
+@layer timonRows{html body dialog#jj-guide{scroll-padding-top:120px}#jj-guide .jj-top button{scroll-margin-top:0}}
+
+@layer timonRows{
+#jj-guide .jj-growth a{display:grid;grid-template-columns:172px minmax(50px,1fr) 85px;gap:12px}
+#jj-guide .jj-growth b{text-align:right}
+#jj-guide .jj-meter{display:block;position:relative;height:12px;background:#edf2fb;border-radius:3px}
+#jj-guide .jj-meter::before{content:"";position:absolute;left:50%;height:18px;top:-3px;border-left:1px solid #546680}
+#jj-guide .jj-meter i{position:absolute;top:0;height:12px;background:#164acb;border-radius:2px}
+#jj-guide .jj-rank{display:flex;align-items:center;gap:3px}
+@media(max-width:570px){
+#jj-guide .jj-growth a{grid-template-columns:1fr 75px;gap:2px;padding:5px 0}
+#jj-guide .jj-meter{grid-row:2;grid-column:1/-1}
+#jj-guide .jj-match section p{margin:0}
+}
+@media(max-width:360px){
+#jj-guide .jj-extra{padding:8px 10px}
+#jj-guide .jj-extra p{font-size:15px}
+#jj-guide .jj-match section{gap:5px;padding:9px}
+#jj-guide .jj-extra h2{margin:3px 0}
+#jj-guide .jj-review .jj-links{margin:0}
+#jj-guide .jj-review .jj-plan{padding:5px 0}
+#jj-guide .jj-review .jj-plan p{margin:3px 0}
+#jj-guide .jj-review .jj-links a{min-height:33px}
+#jj-guide .jj-status{margin:6px 0}
+#jj-guide .jj-filters select{min-height:37px}
+}
+}

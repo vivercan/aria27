@@ -243,7 +243,7 @@ SOFTWARE.
   "price": "Gratis · Plus 20 USD/mes",
   "url": "https://chatgpt.com/pricing/",
   "limit": "El plan gratis limita las cargas de archivos.",
-  "benefit": "Detecta variaciones en tablas y explica los cálculos.",
+  "benefit": "Compara tablas y explica los cálculos.",
   "alternative": "Claude para redactar el informe."
  },
  "gemini": {
@@ -357,7 +357,7 @@ SOFTWARE.
    const dev=["deepseek","huggingface"].includes(id);
    return (money.value==="all"||rates[id].free===(money.value==="free"))&&(level.value==="all"||dev===(level.value==="dev"));
   });
-  results.innerHTML='<div class="jj-status"><strong role="status">'+(ids.length?ids.length+' '+(ids.length===1?'opción':'opciones'):'Sin coincidencias')+'</strong><button type="button" class="jj-reset">Quitar filtros</button></div><small>'+(ids.length?'Precios al 31 dic 2026 · Varían por país e impuestos.':'Cambia la tarea, el presupuesto o la experiencia.')+'</small><div class="jj-match">'+ids.map(id=>{
+  results.innerHTML='<div class="jj-status"><strong role="status">'+(ids.length?ids.length+' '+(ids.length===1?'opción':'opciones'):'Sin coincidencias')+'</strong><button type="button" class="jj-reset">Quitar filtros</button></div><small>'+(ids.length?'31 dic 2026 · Precios según región.':'Cambia la tarea, el presupuesto o la experiencia.')+'</small><div class="jj-match">'+ids.map(id=>{
    const i=items.findIndex(row=>row[0]===id),r=rates[id];
    let benefit=r.benefit;
    if(task.value==="imagen"&&id==="chatgpt")benefit="Boceta la escena y ajusta la imagen mediante instrucciones.";
@@ -372,11 +372,18 @@ SOFTWARE.
   results.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>{read(Number(b.dataset.review));switchMode(0);modes[0].focus()});
  }
  filters.onchange=compare;
+ box.addEventListener("focusin",event=>{
+  const target=event.target;
+  if(!box.open||mast.contains(target))return;
+  if(target.classList.contains("jj-reset")||filters.contains(target)){box.scrollTop=0;return}
+  if(target.getBoundingClientRect().top<mast.getBoundingClientRect().bottom)
+   target.scrollIntoView({block:"center",behavior:"instant"});
+ });
  function ranking(){
-  extra.innerHTML='<h2>Visitas por categoría</h2><p>Tráfico mundial de noviembre de 2026 · Consulta del 31 dic 2026. Cada puesto pertenece a su categoría. Selección editorial con puestos originales. Las visitas no miden calidad ni descargas.</p><div class="jj-match">'+[
-   ["Chatbots y herramientas de IA","ai-chatbots-and-tools",["chatgpt.com","gemini.google.com","claude.ai","chat.deepseek.com","openai.com"]],
+  extra.innerHTML='<h2>Visitas por categoría</h2><p>Mundo · Noviembre de 2026. Puestos por visitas, no por calidad.</p><div class="jj-match">'+[
+   ["Chatbots e IA","ai-chatbots-and-tools",["chatgpt.com","gemini.google.com","claude.ai","chat.deepseek.com","openai.com"]],
    ["Diseño y multimedia","computers-electronics-and-technology/graphics-multimedia-and-web-design",["canva.com",null,"lovable.app","capcut.com","remove.bg"]]
-  ].map(([title,path,list])=>'<section><h3>'+title+'</h3>'+list.map((domain,i)=>domain?'<p class="jj-rank"><strong>'+(i+1)+'</strong> '+domain+'</p>':'<p class="jj-rank"><strong>2</strong> Fuera de la selección</p>').join("")+'<a target="_blank" rel="noopener noreferrer" href="https://www.similarweb.com/top-websites/'+path+'/">Ver en Similarweb ↗</a></section>').join("")+'</div><p>Sin cambios de puesto frente a octubre · Consulta del 31 dic 2026.</p><h2>¿Quién gana visitas?</h2><p>Semrush · Variación estimada de visitas por dominio, noviembre frente a octubre de 2026. Cada enlace lleva al informe. La metodología es distinta a la de Similarweb.</p><div class="jj-growth">'+[["huggingface.co",8.45],["claude.ai",6.89],["mistral.ai",4.08],["deepseek.com",-3.53],["chatgpt.com",-6.21],["gemini.google.com",-6.23],["perplexity.ai",-7.5]].map(([domain,change])=>'<a href="https://www.semrush.com/website/'+domain+'/overview/" target="_blank" rel="noopener noreferrer">'+domain+' <b>'+(change>0?"+":"")+change+' %</b></a>').join("")+'</div>';
+  ].map(([title,path,list])=>'<section><h3>'+title+'</h3>'+list.map((domain,i)=>domain?'<p class="jj-rank"><strong>'+(i+1)+'</strong> '+domain+'</p>':'<p class="jj-rank"><strong>2</strong> Fuera de la selección</p>').join("")+'<a target="_blank" rel="noopener noreferrer" href="https://www.similarweb.com/top-websites/'+path+'/">Ver en Similarweb ↗</a></section>').join("")+'</div><p>Sin cambios de puesto frente a octubre · Consulta del 31 dic 2026.</p><h2>¿Quién gana visitas?</h2><p>Semrush · Visitas estimadas de noviembre frente a octubre de 2026. Cada barra parte de cero.</p><div class="jj-growth">'+[["huggingface.co",8.45],["claude.ai",6.89],["mistral.ai",4.08],["deepseek.com",-3.53],["chatgpt.com",-6.21],["gemini.google.com",-6.23],["perplexity.ai",-7.5]].map(([domain,change])=>'<a href="https://www.semrush.com/website/'+domain+'/overview/" target="_blank" rel="noopener noreferrer">'+domain+'<span class="jj-meter" aria-hidden="true"><i style="width:'+Math.abs(change)*5+'%;'+(change<0?'right:50%;background:#7046a8':'left:50%')+'"></i></span><b>'+(change>0?"+":"")+change+' %</b></a>').join("")+'</div>';
  }
  function switchMode(next){
   mode=next;box.dataset.mode=String(next);
