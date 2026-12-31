@@ -14,7 +14,10 @@ const sections = {
 async function checkGuide(page,width) {
   const guide = page.locator('#jj-guide');
   const mode = n => guide.locator('.jj-modes button').nth(n).click();
-  await page.locator('#jj-discover').click();
+  if(width<=700){
+    await page.locator('#jj-phone-tools').getByRole('button',{name:'Guía IA',exact:true}).click();
+  }else await page.locator('#jj-discover').click();
+  await guide.waitFor({state:'visible'});
   await mode(1);
   const cards = guide.locator('.jj-match section');
   assert.equal(await cards.count(),14);
@@ -148,7 +151,11 @@ async function measure(page, selector, label) {
           assert.match(await row.innerText(),/0\.6\.21/);
           assert.ok(await row.locator('.detalle p').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=16));
           if(width<=390)assert.ok((await row.locator('.jj-zoom').boundingBox()).width>=228);
-          await page.locator('#jj-actions a[href="lectura.html"]').click();
+          if(width<=700){
+            await page.locator('#jj-phone-nav button').click();
+            await page.locator('#jj-phone-menu a[href$="/lectura.html"]').click();
+          }else await page.locator('#jj-actions a[href="lectura.html"]').click();
+          await page.waitForURL('**/lectura.html');
           await page.goBack();
           await row.locator('details[open]').waitFor({state:'visible',timeout:8000});
           assert.equal(await page.locator('#skill-buscar').inputValue(),'pruebas omitidas');
