@@ -1,5 +1,106 @@
 [
   {
+    "fecha": "2026-12-30",
+    "entradas": [
+      {
+        "id": "agensh",
+        "nombre": "Microsoft Agensh",
+        "categoria": "Agentes",
+        "nivel": "A",
+        "titulo": "Coordina varios agentes para construir un informe de principio a fin",
+        "resuelve": "Divide un objetivo de investigación o código entre agentes, supervisa su progreso y comparte contexto sin repetir toda la tarea.",
+        "breve": "La versión 1.6 incorpora una habilidad de coordinación para informes y análisis, además de la programación.",
+        "prueba": "Sin probar Agensh. En un entorno propio, reparte un informe ficticio en tres secciones y coteja que el entregable cubra todos los requisitos.",
+        "limite": "Requiere autenticar tus propios asistentes compatibles (Claude Code, Codex o Copilot); revisa permisos y consumo de cada agente.",
+        "idioma": "Documentación en inglés; español no comprobado",
+        "region": "Sin restricción publicada confirmada",
+        "url": "https://github.com/microsoft/Agensh",
+        "fuente": "https://github.com/microsoft/Agensh/releases/tag/v1.6",
+        "lanzamiento": "2026-12-29"
+      },
+      {
+        "id": "diffusers-python",
+        "nombre": "Diffusers",
+        "categoria": "Audio y video",
+        "nivel": "B",
+        "titulo": "Edita una foto sin rehacer las zonas que no cambian",
+        "resuelve": "Usa una imagen de referencia y un modelo compatible para modificar un objeto sin rediseñar toda la escena.",
+        "breve": "Hugging Face publicó compatibilidad con edición de imágenes Ideogram 4.6 dev; busca preservar los píxeles no modificados.",
+        "prueba": "Sin probar esta versión. Usa una foto ficticia y cambia un objeto; compara las áreas que debían permanecer iguales píxel a píxel.",
+        "limite": "Requiere dependencias, memoria suficiente y revisar la licencia del modelo; no se garantiza que toda edición conserve cada detalle.",
+        "idioma": "Documentación en inglés; instrucciones en español sin verificar",
+        "region": "Sin restricción publicada confirmada",
+        "url": "https://github.com/huggingface/diffusers",
+        "fuente": "https://github.com/huggingface/diffusers/releases/tag/v0.44.0",
+        "lanzamiento": "2026-12-28"
+      },
+      {
+        "id": "hf-hub",
+        "nombre": "Hugging Face Hub",
+        "categoria": "Desarrollo",
+        "nivel": "B",
+        "titulo": "Copia archivos de modelos entre repositorios sin descargarlos y subirlos otra vez",
+        "resuelve": "Cuando el almacenamiento es compatible con Xet V2, permite reutilizar archivos grandes por su huella digital sin descargar y volver a subir el archivo completo.",
+        "breve": "La nueva versión del SDK incorpora copia de contenidos entre buckets y repositorios por hash.",
+        "prueba": "Sin probar la copia. En dos repositorios de prueba autorizados, copia un archivo ficticio y comprueba el hash antes y después.",
+        "limite": "Requiere acceso y entornos compatibles con Xet V2; no se ha medido el ahorro de tiempo en infraestructura propia.",
+        "idioma": "Documentación en inglés",
+        "region": "Depende del acceso al repositorio",
+        "url": "https://github.com/huggingface/huggingface_hub",
+        "fuente": "https://github.com/huggingface/huggingface_hub/releases/tag/v2.9.0",
+        "lanzamiento": "2026-12-30"
+      },
+      {
+        "id": "cowagent",
+        "nombre": "CowAgent",
+        "categoria": "Audio y video",
+        "nivel": "A",
+        "titulo": "Dicta una solicitud y corrige el texto antes de enviarla al agente",
+        "resuelve": "Permite preparar solicitudes habladas, revisar el texto antes de enviarlo y escuchar respuestas de voz con un proveedor compatible.",
+        "breve": "El lanzamiento incorpora dictado editable, lectura en voz y búsqueda de imágenes.",
+        "prueba": "Sin probar esta versión. Dicta 30 segundos de un ejemplo ficticio, corrige un error antes de enviar y comprueba qué texto recibió el agente.",
+        "limite": "Requiere proveedor y credenciales propias; puede generar costos de voz o modelos. No usar datos privados en una prueba.",
+        "idioma": "Español no comprobado",
+        "region": "Depende de los proveedores",
+        "url": "https://github.com/zhayujie/CowAgent",
+        "fuente": "https://github.com/zhayujie/CowAgent/releases/tag/2.3.2",
+        "lanzamiento": "2026-12-29"
+      },
+      {
+        "id": "openagentcore",
+        "nombre": "MiniMax OpenAgentCore",
+        "categoria": "Agentes",
+        "nivel": "B",
+        "titulo": "Comprueba que dos agentes no pierdan cambios al escribir en una memoria compartida",
+        "resuelve": "La versión corrige un problema de concurrencia en memoria compartida y actualiza dependencias vulnerables, relevante para tareas colaborativas.",
+        "breve": "El cambio busca conservar actualizaciones concurrentes de varios agentes.",
+        "prueba": "Sin probar esta versión. En Linux o Docker aislado, haz que dos agentes escriban datos ficticios simultáneamente y coteja que ambas entradas se conserven.",
+        "limite": "La corrección publicada no demuestra ausencia de otros fallos; revisar entorno, seguridad y permisos antes de desplegar.",
+        "idioma": "Español no comprobado",
+        "region": "Sin restricción publicada confirmada",
+        "url": "https://github.com/MiniMax-AI/OpenAgentCore",
+        "fuente": "https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.29.1",
+        "lanzamiento": "2026-12-28"
+      },
+      {
+        "id": "hermes-agent",
+        "nombre": "Hermes Agent",
+        "categoria": "Agentes",
+        "nivel": "B",
+        "titulo": "Convierte una tarea repetitiva en una agenda solo después de autorizarla",
+        "resuelve": "El agente puede sugerir convertir una tarea habitual en una agenda con autorización; la función es experimental.",
+        "breve": "La versión anuncia una propuesta de programación que solo llega a una parte de instalaciones nuevas con métricas activadas.",
+        "prueba": "Sin probar la función. En una instalación aislada elegible, crea una tarea semanal ficticia y comprueba que no se guarde sin consentimiento.",
+        "limite": "El experimento no se ofrece a todas las instalaciones. No activar métricas sin autorización ni asumir disponibilidad general.",
+        "idioma": "Español no comprobado",
+        "region": "Según elegibilidad de la instalación",
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "fuente": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2",
+        "lanzamiento": "2026-12-27"
+      }
+    ]
+  },
+  {
     "fecha": "2026-12-27",
     "entradas": [
       {

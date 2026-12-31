@@ -1,8 +1,86 @@
 [
   {
+    "desde": "2026-12-28",
+    "hasta": "2027-01-03",
+    "entradas": [
+      {
+        "nombre": "Hugging Face Hub · Copia archivos de modelos entre repositorios sin descargarlos y subirlos otra vez",
+        "fecha": "2026-12-30",
+        "uso": "La nueva versión del SDK incorpora copia de contenidos entre buckets y repositorios por hash. Requiere acceso y entornos compatibles con Xet V2; no se ha medido el ahorro de tiempo en infraestructura propia.",
+        "url": "https://github.com/huggingface/huggingface_hub/releases/tag/v2.9.0",
+        "editor": "Hugging Face",
+        "version": "2.9.0"
+      },
+      {
+        "nombre": "LingYu Robotics · Explora un conjunto de datos de robótica que incluye clasificación de paquetes",
+        "fecha": "2026-12-30",
+        "uso": "La publicación permite estudiar episodios de robótica para clasificación y otras tareas; no es un robot listo para operar. No acredita automatización real en una empresa, rendimiento de entrenamiento ni despliegue listo; revisar licencia y alcance del dataset.",
+        "url": "https://huggingface.co/blog/LingYu-Robotics/lingyu-real-world-robotics-dataset-v110-47-tasks",
+        "editor": "LingYu Robotics",
+        "version": "1.1.0"
+      },
+      {
+        "nombre": "TaskGuard · Contrasta los requisitos solicitados con lo que realmente terminó un agente",
+        "fecha": "2026-12-30",
+        "uso": "Se anunció en los foros de Hugging Face y enlaza a su repositorio GitHub; el proyecto está en desarrollo. La licencia de redistribución no quedó confirmada; no empaquetar ni publicar ZIP. Resultados prácticos todavía no acreditados.",
+        "url": "https://discuss.huggingface.co/t/taskguard-verify-what-ai-coding-agents-actually-complete/195141",
+        "editor": "bib19072011-dev",
+        "version": "Anuncio del autor"
+      },
+      {
+        "nombre": "Microsoft Agensh · Coordina varios agentes para construir un informe de principio a fin",
+        "fecha": "2026-12-29",
+        "uso": "La versión 1.6 incorpora una habilidad de coordinación para informes y análisis, además de la programación. Requiere autenticar tus propios asistentes compatibles (Claude Code, Codex o Copilot); revisa permisos y consumo de cada agente.",
+        "url": "https://github.com/microsoft/Agensh/releases/tag/v1.6",
+        "editor": "Microsoft",
+        "version": "1.6"
+      },
+      {
+        "nombre": "CowAgent · Dicta una solicitud y corrige el texto antes de enviarla al agente",
+        "fecha": "2026-12-29",
+        "uso": "El lanzamiento incorpora dictado editable, lectura en voz y búsqueda de imágenes. Requiere proveedor y credenciales propias; puede generar costos de voz o modelos. No usar datos privados en una prueba.",
+        "url": "https://github.com/zhayujie/CowAgent/releases/tag/2.3.2",
+        "editor": "zhayujie",
+        "version": "2.3.2"
+      },
+      {
+        "nombre": "ModelScope MS-Agent · Reordena pendientes y ajusta una tarea de agente mientras trabaja",
+        "fecha": "2026-12-29",
+        "uso": "La versión presenta controles de cola, dirección de la tarea activa y registro de cambios de habilidades. No demuestra seguridad absoluta; validar permisos y alcance de cada agente.",
+        "url": "https://github.com/modelscope/ms-agent/releases/tag/v1.7.1",
+        "editor": "ModelScope",
+        "version": "1.7.1"
+      },
+      {
+        "nombre": "Diffusers · Edita una foto sin rehacer las zonas que no cambian",
+        "fecha": "2026-12-28",
+        "uso": "Hugging Face publicó compatibilidad con edición de imágenes Ideogram 4.6 dev; busca preservar los píxeles no modificados. Requiere dependencias, memoria suficiente y revisar la licencia del modelo; no se garantiza que toda edición conserve cada detalle.",
+        "url": "https://github.com/huggingface/diffusers/releases/tag/v0.44.0",
+        "editor": "Hugging Face",
+        "version": "0.44.0"
+      },
+      {
+        "nombre": "MiniMax OpenAgentCore · Comprueba que dos agentes no pierdan cambios al escribir en una memoria compartida",
+        "fecha": "2026-12-28",
+        "uso": "El cambio busca conservar actualizaciones concurrentes de varios agentes. La corrección publicada no demuestra ausencia de otros fallos; revisar entorno, seguridad y permisos antes de desplegar.",
+        "url": "https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.29.1",
+        "editor": "MiniMax",
+        "version": "0.29.1"
+      }
+    ]
+  },
+  {
     "desde": "2026-12-21",
     "hasta": "2026-12-27",
     "entradas": [
+      {
+        "nombre": "Hermes Agent · Convierte una tarea repetitiva en una agenda solo después de autorizarla",
+        "fecha": "2026-12-27",
+        "uso": "La versión anuncia una propuesta de programación que solo llega a una parte de instalaciones nuevas con métricas activadas. El experimento no se ofrece a todas las instalaciones. No activar métricas sin autorización ni asumir disponibilidad general.",
+        "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2",
+        "editor": "Nous Research",
+        "version": "1.1.2"
+      },
       {
         "nombre": "Browsewright · Automatiza consultas repetidas de inventario",
         "fecha": "2026-12-26",

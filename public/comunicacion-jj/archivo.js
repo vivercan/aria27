@@ -6,8 +6,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const fecha=(s,opts)=>new Intl.DateTimeFormat("es-MX",{timeZone:"UTC",...opts}).format(new Date(s+"T12:00:00Z"));
 let archivo=[],limit=8,showAll=true, recursos={}, catalogo=[];
 const safePath=s=>typeof s==="string"&&/^(?:fuentes|medios|demos-catalogo)\/[\w.-]+$/.test(s);
-function media(x){const name=norm(x.nombre.split(" · ")[0]);const h=catalogo.find(h=>norm(h.nombre)===name);const m=h&&recursos[h.id];if(!m||!safePath(m.imagen))return "";const dest="herramientas.html#herr-"+encodeURIComponent(h.id);return `<figure class="archive-preview"><a href="${dest}" aria-label="Ficha actual de ${esc(h.nombre)}"><img loading="lazy" decoding="async" width="320" height="180" src="${esc(m.imagen)}" alt="${esc(h.nombre)}">${safePath(m.mp4)?'<span class="archive-play">▶ Ver ficha y video</span>':''}</a><figcaption class="archive-caption">Ficha actual · <a href="${esc(m.imagenFuente)}" target="_blank" rel="noopener">${esc(m.credito)}</a></figcaption></figure>`;}
-function article(x){const m=media(x);return `<article${m?' class="archive-media"':''}>${m}<div><time datetime="${esc(x.fecha)}">${esc(fecha(x.fecha,{day:"numeric",month:"short",year:"numeric"}))} · ${esc(x.editor)}${x.version?" · "+esc(x.version):""}</time><h3>${esc(x.nombre)}</h3><p>${esc(x.uso)}</p><a href="${esc(x.url)}" target="_blank" rel="noopener">Fuente del lanzamiento</a></div></article>`;}
+function article(x){
+  const id="archivo:"+x.nombre+":"+x.fecha+":"+(x.version||"");
+  const visual=window.TimonIllustration(id,x.nombre+" · "+x.uso,x.editor);
+  const name=norm(x.nombre.split(" · ")[0]);
+  const h=catalogo.find(h=>norm(h.nombre)===name),m=h&&recursos[h.id];
+  const ficha=h?'<a class="archive-current" href="herramientas.html#herr-'+encodeURIComponent(h.id)+'">'+(m&&safePath(m.mp4)?"Ficha actual y video →":"Ficha actual →")+'</a>':"";
+  return `<article class="archive-media"><span class="archive-concept" aria-hidden="true">${visual}</span><div><time datetime="${esc(x.fecha)}">${esc(fecha(x.fecha,{day:"numeric",month:"short",year:"numeric"}))} · ${esc(x.editor)}${x.version?" · "+esc(x.version):""}</time><h3>${esc(x.nombre)}</h3><p>${esc(x.uso)}</p><a href="${esc(x.url)}" target="_blank" rel="noopener">Fuente del lanzamiento ↗</a> ${ficha}</div></article>`;
+}
 function render(){
   const terms=claves(norm(elem("consulta").value)).trim().split(/\s+/).filter(Boolean);
   const groups=archivo.map(w=>({...w,entradas:w.entradas.filter(x=>{
@@ -29,7 +35,7 @@ async function init(){
   months.forEach(m=>elem("mes").add(new Option(fecha(m+"-01",{month:"long",year:"numeric"}),m)));
   [...new Set(all.map(x=>x.editor))].sort((a,b)=>a.localeCompare(b,"es")).forEach(x=>elem("editor").add(new Option(x,x)));
   elem("consulta").value=new URLSearchParams(location.search).get("q")||"";render();
-  const [c,m]=await Promise.allSettled([fetch("https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/catalogo.json",{cache:"no-cache"}).then(r=>r.json()),fetch("catalogo-medios.json",{cache:"no-cache"}).then(r=>r.json())]);if(c.status==="fulfilled"&&Array.isArray(c.value)&&m.status==="fulfilled"){catalogo=c.value.filter(h=>h&&typeof h.nombre==="string");recursos=m.value;render();}
+  const [c,m]=await Promise.allSettled([fetch("catalogo.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>fetch("https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/catalogo.json",{cache:"no-cache"}).then(r=>r.json())),fetch("catalogo-medios.json",{cache:"no-cache"}).then(r=>r.json())]);if(c.status==="fulfilled"&&Array.isArray(c.value)&&m.status==="fulfilled"){catalogo=c.value.filter(h=>h&&typeof h.nombre==="string");recursos=m.value;render();}
 }
 ["consulta","mes","editor"].forEach(id=>elem(id).addEventListener(id==="consulta"?"input":"change",()=>{limit=8;render();}));
 elem("archivo-todos").addEventListener("click",()=>{showAll=!showAll;limit=8;render();});

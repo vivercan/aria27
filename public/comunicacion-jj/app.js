@@ -120,9 +120,9 @@ function ficha(h) {
     esc(h.nombre) +
     "</h3><p>" +
     esc(h.funcion) +
-    '</p>'+fuentes(h)+'<div class="prueba"><b>Prueba sugerida por Comunicación JJ</b><p>' +
+    '</p>'+fuentes(h)+'<details class="prueba"><summary>Prueba sugerida y límites</summary><p>' +
     esc(h.prueba) +
-    "</p></div>" +
+    "</p></details>" +
     (n
       ? "<details " +
         (vista === "novedades" ? "open" : "") +
@@ -303,7 +303,7 @@ async function inicio() {
     } catch {}
   })();
   try {
-    items = await cargar(feed);
+    items = await cargar("catalogo.json").catch(()=>cargar(feed));
     try {
       localStorage.setItem("senal.catalogo-diario", JSON.stringify(items));
     } catch {}

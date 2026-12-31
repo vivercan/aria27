@@ -13,7 +13,7 @@ function card(h, index) {
   const stars=h.votes==null?"Sin cifra individual":h.votes.toLocaleString("es-MX");
   const tests=checks.length?passes+" de "+checks.length:"Pendiente";
   const title=e(h.name), author=e(h.author);
-  const poster=m.imagen ? '<img loading="'+(index<6?'eager':'lazy')+'" decoding="async" src="medios/'+e(m.imagen)+'" alt="" width="120" height="68">' : '<span class="file-mark" aria-hidden="true">ZIP</span>';
+  const poster=m.imagen ? '<img loading="'+(index<6?'eager':'lazy')+'" decoding="async" src="medios/'+e(m.imagen)+'" alt="" width="120" height="68">' : '<span class="skill-concept" data-visual="'+id+'" aria-hidden="true">'+window.TimonIllustration("skill:"+h.id,h.name+" · "+h.desc,h.author)+'</span>';
   const localVideos=(m.clips||[]).map(([slug,label])=>'<button data-clip="'+e(slug)+'" aria-pressed="false">'+e(label)+'</button>').join("");
   const extras=(m.tutoriales||[]).filter(v=>/^[\w-]{11}$/.test(v[0])).map(([key,label])=>'<button data-canal="'+e(key)+'" aria-pressed="false">'+e(label)+'</button>').join("");
   const img=localVideos||extras?'<button type="button" class="signal-mini skill-mini" data-preview aria-label="Reproducir video de '+title+'" aria-expanded="false">'+poster+'<span class="signal-mini-play" aria-hidden="true">▶</span></button>':poster;

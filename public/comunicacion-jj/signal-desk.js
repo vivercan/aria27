@@ -92,7 +92,7 @@
  }
  async function loadCatalog(){
    const url="https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/catalogo.json";
-   const [c,m]=await Promise.allSettled([fetchJSON(url),fetchJSON("catalogo-medios.json")]);
+   const [c,m]=await Promise.allSettled([fetchJSON("catalogo.json").catch(()=>fetchJSON(url)),fetchJSON("catalogo-medios.json")]);
    if(c.status!=="fulfilled"||!Array.isArray(c.value)||!c.value.length)return;
    const rows=c.value.filter(h=>h&&/^[\w-]+$/.test(h.id)&&[h.nombre,h.editor,h.tipo,h.funcion,h.prueba].every(v=>typeof v==="string")&&validHttps(h.url));
    if(rows.length!==c.value.length||new Set(rows.map(h=>h.id)).size!==rows.length)return;
