@@ -733,3 +733,26 @@ html body dialog#jj-guide{width:min(880px,95vw)!important;max-width:95vw!importa
 #jj-guide .jj-links a{font-size:15px}
 }
 }
+
+@layer timonRows{
+#jj-guide details.jj-example{padding:0!important;border:0!important;background:#eff5ff!important;margin:6px 0!important;border-radius:5px!important}
+#jj-guide .jj-example summary{cursor:pointer!important;display:list-item!important;color:#113997!important;font:700 15px/1.35 system-ui!important;background:#eff5ff!important;padding:8px 12px!important}
+#jj-guide .jj-example blockquote{margin:0!important;padding:0 12px 10px!important;border:0!important;font:400 16px/1.35 system-ui!important}
+@media(max-width:740px){
+#jj-guide .jj-options button{display:flex!important;flex-direction:column;align-items:center;text-align:center!important;gap:2px;padding:6px 2px!important}
+#jj-guide .jj-options img{width:27px;height:27px}
+#jj-guide .jj-options button span,#jj-guide .jj-options small{font-size:14px!important;line-height:1.2!important}
+#jj-guide #jj-picker small{font-size:14px}
+#jj-guide .jj-review{padding:10px 12px}
+#jj-guide .jj-review p{margin:6px 0}
+#jj-guide .jj-links a{font-size:15px!important}
+}
+@media(max-width:360px){
+html body dialog#jj-guide{width:100%!important;max-width:100%!important;max-height:99dvh!important;border-radius:6px!important}
+#jj-guide form{padding:4px 9px!important}
+#jj-guide #jj-picker{padding:5px 8px!important;margin-top:6px}
+#jj-guide .jj-review{padding:7px 10px}
+#jj-guide .jj-links a{min-height:40px}
+#jj-guide h2{font-size:20px}
+}
+}

@@ -204,7 +204,7 @@ SOFTWARE.
  bar.append(open);
  const box=document.createElement("dialog");
  box.id="jj-guide";box.setAttribute("aria-labelledby","jj-question");
- box.innerHTML='<form method="dialog"><strong id="jj-question">¿Qué IA te conviene?</strong><button autofocus>Cerrar ×</button></form><button type="button" id="jj-picker" aria-expanded="false" aria-controls="jj-ais"></button><div class="jj-options" id="jj-ais">'+items.map(([id,name,task])=>'<button type="button">'+icon(id)+'<span>'+name.replace('Microsoft 365 Copilot','Copilot 365')+'<small>'+task+'</small></span></button>').join("")+'</div><div class="jj-review" aria-live="polite"></div>';
+ box.innerHTML='<form method="dialog"><strong id="jj-question">¿Qué IA te conviene?</strong><button autofocus>Cerrar ×</button></form><button type="button" id="jj-picker" aria-expanded="false" aria-controls="jj-ais"></button><div class="jj-options" id="jj-ais">'+items.map(([id,name,task])=>'<button type="button">'+icon(id)+'<span>'+name.replace('Microsoft 365 Copilot','Copilot 365')+'<small>'+({chatgpt:"Analizar datos",gemini:"Investigar",claude:"Proyectos",deepseek:"Usar la API",perplexity:"Ver fuentes",copilot:"Reuniones",notebooklm:"Leer archivos",huggingface:"Crear agentes"}[id]||task)+'</small></span></button>').join("")+'</div><div class="jj-review" aria-live="polite"></div>';
  document.body.append(box);
  const choices=Array.from(box.querySelectorAll(".jj-options button")),review=box.querySelector(".jj-review");
  let selected=0;
@@ -221,7 +221,8 @@ SOFTWARE.
   const [,name,,heading,copy,example,id,skill,url,tutorial]=items[i];
   choices.forEach((b,n)=>b.setAttribute("aria-pressed",String(i===n)));
   const traffic=i<4?"N.º "+(i+1)+" mundial por visitas":"Sin posición indicada";
-  review.innerHTML='<small>'+name+' · JJ27 · 30 dic 2026</small><h2>'+heading+'</h2><p>'+copy+'</p><blockquote><strong>Prueba con esto</strong> '+example+'</blockquote><strong>Aprende más</strong><div class="jj-links"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+tutorial+' ↗</a><a href="skills.html?q='+encodeURIComponent(skill)+'#'+id+'">Skill · '+skill+'</a><a href="curso.html">Curso JJ27</a><a href="skills.html">Todos los skills</a></div><small>'+traffic+' · <a href="https://www.similarweb.com/top-websites/ai-chatbots-and-tools/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a> · Chatbots y herramientas de IA, nov 2026. Visitas web, no calidad. Consulta del 30 dic 2026.</small>';
+  review.innerHTML='<small>'+name+' · JJ27 · 30 dic 2026</small><h2>'+heading+'</h2><p>'+copy+'</p><details class="jj-example" open><summary>Ejemplo para probar</summary><blockquote>'+example+'</blockquote></details><strong>Aprende más</strong><div class="jj-links"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+tutorial+' ↗</a><a href="skills.html?q='+encodeURIComponent(skill)+'#'+id+'">Skill · '+skill+'</a><a href="curso.html">Curso JJ27</a><a href="skills.html">Todos los skills</a></div><small>'+traffic+' · <a href="https://www.similarweb.com/top-websites/ai-chatbots-and-tools/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a> · Chatbots y herramientas de IA, nov 2026. Visitas web, no calidad. Consulta del 30 dic 2026.</small>';
+  if(matchMedia("(max-width:360px)").matches)review.querySelector("details").open=false;
  }
  choices.forEach((b,i)=>b.onclick=()=>read(i));
  open.onclick=()=>{read(selected);box.showModal();box.scrollTop=0};
