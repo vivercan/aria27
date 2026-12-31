@@ -1,5 +1,649 @@
 [
   {
+    "id": "agensh",
+    "nombre": "Microsoft Agensh",
+    "editor": "Microsoft",
+    "tipo": "Agentes",
+    "funcion": "Divide un objetivo de investigación o código entre agentes, supervisa su progreso y comparte contexto sin repetir toda la tarea.",
+    "prueba": "Sin probar Agensh. En un entorno propio, reparte un informe ficticio en tres secciones y coteja que el entregable cubra todos los requisitos. Requiere autenticar tus propios asistentes compatibles (Claude Code, Codex o Copilot); revisa permisos y consumo de cada agente.",
+    "url": "https://github.com/microsoft/Agensh",
+    "accion": "Consultar documentación",
+    "incorporada": "2026-12-30",
+    "novedad": {
+      "fecha": "2026-12-29",
+      "version": "1.6",
+      "cambio": "La versión 1.6 incorpora una habilidad de coordinación para informes y análisis, además de la programación.",
+      "url": "https://github.com/microsoft/Agensh/releases/tag/v1.6"
+    }
+  },
+  {
+    "id": "diffusers-python",
+    "nombre": "Diffusers",
+    "editor": "Hugging Face",
+    "tipo": "Audio y video",
+    "funcion": "Usa una imagen de referencia y un modelo compatible para modificar un objeto sin rediseñar toda la escena.",
+    "prueba": "Sin probar esta versión. Usa una foto ficticia y cambia un objeto; compara las áreas que debían permanecer iguales píxel a píxel. Requiere dependencias, memoria suficiente y revisar la licencia del modelo; no se garantiza que toda edición conserve cada detalle.",
+    "url": "https://github.com/huggingface/diffusers",
+    "accion": "Consultar documentación",
+    "incorporada": "2026-12-30",
+    "novedad": {
+      "fecha": "2026-12-28",
+      "version": "0.44.0",
+      "cambio": "Hugging Face publicó compatibilidad con edición de imágenes Ideogram 4.6 dev; busca preservar los píxeles no modificados.",
+      "url": "https://github.com/huggingface/diffusers/releases/tag/v0.44.0"
+    }
+  },
+  {
+    "id": "hf-hub",
+    "nombre": "Hugging Face Hub",
+    "editor": "Hugging Face",
+    "tipo": "Desarrollo",
+    "funcion": "Cuando el almacenamiento es compatible con Xet V2, permite reutilizar archivos grandes por su huella digital sin descargar y volver a subir el archivo completo.",
+    "prueba": "Sin probar la copia. En dos repositorios de prueba autorizados, copia un archivo ficticio y comprueba el hash antes y después. Requiere acceso y entornos compatibles con Xet V2; no se ha medido el ahorro de tiempo en infraestructura propia.",
+    "url": "https://github.com/huggingface/huggingface_hub",
+    "accion": "Consultar documentación",
+    "incorporada": "2026-12-30",
+    "novedad": {
+      "fecha": "2026-12-30",
+      "version": "2.9.0",
+      "cambio": "La nueva versión del SDK incorpora copia de contenidos entre buckets y repositorios por hash.",
+      "url": "https://github.com/huggingface/huggingface_hub/releases/tag/v2.9.0"
+    }
+  },
+  {
+    "id": "cowagent",
+    "nombre": "CowAgent",
+    "editor": "zhayujie",
+    "tipo": "Audio y video",
+    "funcion": "Permite preparar solicitudes habladas, revisar el texto antes de enviarlo y escuchar respuestas de voz con un proveedor compatible.",
+    "prueba": "Sin probar esta versión. Dicta 30 segundos de un ejemplo ficticio, corrige un error antes de enviar y comprueba qué texto recibió el agente. Requiere proveedor y credenciales propias; puede generar costos de voz o modelos. No usar datos privados en una prueba.",
+    "url": "https://github.com/zhayujie/CowAgent",
+    "accion": "Consultar documentación",
+    "incorporada": "2026-12-30",
+    "novedad": {
+      "fecha": "2026-12-29",
+      "version": "2.3.2",
+      "cambio": "El lanzamiento incorpora dictado editable, lectura en voz y búsqueda de imágenes.",
+      "url": "https://github.com/zhayujie/CowAgent/releases/tag/2.3.2"
+    }
+  },
+  {
+    "id": "openagentcore",
+    "nombre": "MiniMax OpenAgentCore",
+    "editor": "MiniMax",
+    "tipo": "Agentes",
+    "funcion": "La versión corrige un problema de concurrencia en memoria compartida y actualiza dependencias vulnerables, relevante para tareas colaborativas.",
+    "prueba": "Sin probar esta versión. En Linux o Docker aislado, haz que dos agentes escriban datos ficticios simultáneamente y coteja que ambas entradas se conserven. La corrección publicada no demuestra ausencia de otros fallos; revisar entorno, seguridad y permisos antes de desplegar.",
+    "url": "https://github.com/MiniMax-AI/OpenAgentCore",
+    "accion": "Consultar documentación",
+    "incorporada": "2026-12-30",
+    "novedad": {
+      "fecha": "2026-12-28",
+      "version": "0.29.1",
+      "cambio": "El cambio busca conservar actualizaciones concurrentes de varios agentes.",
+      "url": "https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.29.1"
+    }
+  },
+  {
+    "id": "hermes-agent",
+    "nombre": "Hermes Agent",
+    "editor": "Nous Research",
+    "tipo": "Agentes",
+    "funcion": "El agente puede sugerir convertir una tarea habitual en una agenda con autorización; la función es experimental.",
+    "prueba": "Sin probar la función. En una instalación aislada elegible, crea una tarea semanal ficticia y comprueba que no se guarde sin consentimiento. El experimento no se ofrece a todas las instalaciones. No activar métricas sin autorización ni asumir disponibilidad general.",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "accion": "Consultar documentación",
+    "incorporada": "2026-12-30",
+    "novedad": {
+      "fecha": "2026-12-27",
+      "version": "1.1.2",
+      "cambio": "La versión anuncia una propuesta de programación que solo llega a una parte de instalaciones nuevas con métricas activadas.",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"
+    }
+  },
+  {
+    "id": "browsewright",
+    "nombre": "Browsewright",
+    "editor": "Yuikij",
+    "tipo": "Agentes",
+    "funcion": "Convierte consultas repetidas de páginas autorizadas en flujos Playwright reutilizables, con una API o programación periódica. Permite supervisar el navegador y tomar el control manual.",
+    "prueba": "Instala el proyecto siguiendo su documentación en un equipo local de pruebas (no el paquete PyPI homónimo). Usa una página de inventario ficticia o propia con tres referencias. Pide al agente localizar el SKU B-07, extraer existencias y devolver JSON. Revisa el resultado y la sesión antes de programar el flujo. Entrega esperada: SKU B-07 con 4 unidades.",
+    "accion": "Abrir repositorio e instrucciones de instalación",
+    "url": "https://github.com/Yuikij/browsewright",
+    "incorporada": "2026-12-27",
+    "novedad": {
+      "fecha": "2026-12-26",
+      "version": "0.12.0",
+      "cambio": "Nuevo panel bilingüe, MCP de navegador con vista en vivo y control humano, perfiles aislados y enlaces para ejecutar tareas. El 27 dic UTC salió 0.12.1 sin otra novedad sustantiva documentada.",
+      "url": "https://github.com/Yuikij/browsewright/releases/tag/v0.12.0"
+    }
+  },
+  {
+    "id": "orso",
+    "nombre": "Orso",
+    "editor": "Blaise1030",
+    "tipo": "Desarrollo",
+    "funcion": "Edita contenido Markdown y sitios compatibles alojados en GitHub con un CMS visual y, opcionalmente, un agente de código. Los cambios pasan por borrador, vista previa y revisión de diferencias antes de publicar.",
+    "prueba": "En Mac con macOS 13 o posterior, abre Orso y conecta un repositorio de prueba compatible (por ejemplo Astro con Markdown). Crea un borrador y pide al asistente cambiar únicamente una tarifa ficticia de 8500 a 8900 MXN. Revisa la diferencia y la vista previa; no fusiones hasta aprobar. Entrega esperada: un cambio revisable mediante PR, manteniendo intacta la rama publicada.",
+    "accion": "Abrir el proyecto y guía de instalación",
+    "url": "https://github.com/Blaise1030/orso",
+    "incorporada": "2026-12-27",
+    "novedad": {
+      "fecha": "2026-12-26",
+      "version": "0.1.43",
+      "cambio": "La interfaz denomina borradores a las tareas, facilita que los agentes consulten ayuda y lean artículos como Markdown, y envía una guía inicial de asistencia más corta.",
+      "url": "https://github.com/Blaise1030/orso/releases/tag/v0.1.43"
+    }
+  },
+  {
+    "id": "microsprite",
+    "nombre": "Microsprite",
+    "editor": "Mighil",
+    "tipo": "Audio y video",
+    "funcion": "Dibuja, anima y edita sprites por capas en el navegador; un agente compatible con MCP puede cambiar una capa sin modificar las demás.",
+    "prueba": "Abre el editor en español, crea un lienzo de 32 × 32 y dibuja la caja y las ruedas de un camión ficticio en capas separadas. Conecta tu asistente por MCP y autoriza la cuenta; pídele cambiar únicamente la caja a verde. Revisa que las ruedas sigan iguales y exporta a PNG o GIF.",
+    "accion": "Abrir el editor en español",
+    "url": "https://microsprite.com/es",
+    "incorporada": "2026-12-26",
+    "novedad": {
+      "fecha": "2026-12-26",
+      "version": "0.18.0",
+      "cambio": "Añade paletas nombradas y sincronizadas con la cuenta. La edición por capas con agentes llegó en 0.14.0 (23 dic) y el español en 0.16.0 (25 dic).",
+      "url": "https://microsprite.com/changelog"
+    }
+  },
+  {
+    "id": "chatporteur",
+    "nombre": "Chatporteur",
+    "editor": "blaneart",
+    "tipo": "Audio y video",
+    "funcion": "Consulta imágenes y dicta preguntas a modelos Mistral 5 locales en un Mac Apple Silicon, sin enviar el audio al proveedor de un modelo remoto.",
+    "prueba": "En un Mac compatible, instala la versión 0.3.0, descarga Nano y habilita el dictado. Arrastra una imagen de una cotización ficticia de 8,500 MXN, vigente al 30 de diciembre, y dicta una pregunta sobre importe, moneda y vigencia; contrasta cada respuesta con la imagen.",
+    "accion": "Ver versión, descarga y requisitos",
+    "url": "https://github.com/blaneart/chatporteur/releases/tag/v0.3.0",
+    "incorporada": "2026-12-26",
+    "novedad": {
+      "fecha": "2026-12-25",
+      "version": "0.3.0",
+      "cambio": "Añade imágenes, dictado local y adaptadores LoRA. También mejora el API local y la lectura de entradas largas.",
+      "url": "https://github.com/blaneart/chatporteur/releases/tag/v0.3.0"
+    }
+  },
+  {
+    "id": "local-rag",
+    "nombre": "Local RAG",
+    "editor": "Jilles van Gurp",
+    "tipo": "Plataformas",
+    "funcion": "Reúne blogs y canales públicos en un lector propio con búsqueda y resúmenes opcionales.",
+    "prueba": "Instala el lector y agrega un RSS y un canal de YouTube. Con Ollama configurado, pide tres cambios de la semana con sus enlaces y abre cada noticia para comprobarla.",
+    "accion": "Ver el repositorio y la guía",
+    "url": "https://github.com/jillesvangurp/local-rag",
+    "incorporada": "2026-12-25"
+  },
+  {
+    "id": "spamml",
+    "nombre": "Spamml",
+    "editor": "coworkinc",
+    "tipo": "Desarrollo",
+    "funcion": "Clasifica correos sospechosos en el navegador o en Node y muestra las señales que influyeron.",
+    "prueba": "Abre la demo del editor y alterna «Work email» y «Account phishing». Luego prueba con avisos ficticios en español y compara las razones de cada resultado.",
+    "accion": "Probar en el navegador",
+    "url": "https://spamml-demo.cowork.inc/",
+    "incorporada": "2026-12-25",
+    "novedad": {
+      "fecha": "2026-12-25",
+      "version": "v0.1.0",
+      "cambio": "Publica el clasificador JavaScript de correo que devuelve una etiqueta y las señales de los casos marcados.",
+      "url": "https://github.com/coworkinc/spamml/releases/tag/v0.1.0"
+    }
+  },
+  {
+    "id": "ravens",
+    "nombre": "Ravens",
+    "editor": "Minotaur Capital",
+    "tipo": "Agentes",
+    "funcion": "Pasa objetivos, decisiones y pendientes entre asistentes de IA mediante una nota recuperable.",
+    "prueba": "Pide al primer asistente que prepare un encargo con una cotización ficticia y al segundo que identifique el dato que falta.",
+    "accion": "Abrir instrucciones de la prueba",
+    "url": "https://ravens.run/try",
+    "incorporada": "2026-12-25"
+  },
+  {
+    "id": "findchats",
+    "nombre": "FindChats",
+    "editor": "Arunkumar Sri Sailapathi",
+    "tipo": "Plataformas",
+    "funcion": "Busca una frase en las exportaciones de ChatGPT, Claude y Gemini desde Chrome.",
+    "prueba": "En Chrome, importa una exportación de prueba y busca «vigencia de tarifa». Abre la coincidencia y coteja el texto con el mensaje original.",
+    "accion": "Abrir el buscador y su demo",
+    "url": "https://getfindchats.com/",
+    "incorporada": "2026-12-24"
+  },
+  {
+    "id": "trama",
+    "nombre": "Trama",
+    "editor": "marciocadev",
+    "tipo": "Desarrollo",
+    "funcion": "Revisa qué pasos propone el agente y pide un cambio puntual antes de aprobar el trabajo.",
+    "prueba": "En un proyecto de prueba, pide un filtro por fecha. Si el plan propone modificar archivos de datos, pide que filtre una copia y revisa el paso corregido.",
+    "accion": "Ver versión e instaladores",
+    "url": "https://github.com/marciocadev/trama/releases/tag/v0.5.0",
+    "incorporada": "2026-12-24",
+    "novedad": {
+      "fecha": "2026-12-24",
+      "version": "v0.5.0",
+      "cambio": "Permite pedir cambios en un paso concreto del plan de Claude Code.",
+      "url": "https://github.com/marciocadev/trama/releases/tag/v0.5.0"
+    }
+  },
+  {
+    "id": "rowsurf",
+    "nombre": "RowSurf",
+    "editor": "RowSurf",
+    "tipo": "Plataformas",
+    "funcion": "Pide al agente que añada una columna de actividad y otra con el motivo para priorizar cada empresa.",
+    "prueba": "En la app de escritorio importa un CSV con empresas ficticias y su actividad. Pide al agente que indique si podrían contratar fletes y por qué. Deja pendiente cada fila sin evidencia.",
+    "accion": "Ver la hoja de ejemplo",
+    "url": "https://www.rowsurf.com/",
+    "incorporada": "2026-12-23",
+    "novedad": {
+      "fecha": "2026-12-22",
+      "version": "v0.1.4",
+      "cambio": "Se publicaron instaladores de la hoja comercial para Windows, macOS y Linux.",
+      "url": "https://github.com/williampeterpaul/RowSurf/releases/tag/v0.1.4"
+    }
+  },
+  {
+    "id": "pintaste",
+    "nombre": "Pintaste",
+    "editor": "Mohamed Fekry",
+    "tipo": "Desarrollo",
+    "funcion": "Extrae reglas visuales de Pinterest para mantener un mismo estilo al crear pantallas.",
+    "prueba": "Con un tablero público, abre el ejemplo de Pintaste y elige un color y una regla de forma. Pide al agente que los use en una tarjeta de cotización. Revisa contraste y moneda.",
+    "accion": "Abrir el tablero de muestra",
+    "url": "https://pintaste.design/",
+    "incorporada": "2026-12-23",
+    "novedad": {
+      "fecha": "2026-12-16",
+      "version": "v0.9.0",
+      "cambio": "El tablero local puede enviar comentarios a una sesión compatible de Claude Code. Versión del 16 de diciembre, incorporada el 23.",
+      "url": "https://github.com/MohamedFekryyy/pintaste/releases/tag/v0.9.0"
+    }
+  },
+  {
+    "id": "opencode",
+    "nombre": "OpenCode",
+    "editor": "OpenCode",
+    "tipo": "Desarrollo",
+    "funcion": "Guarda el diálogo completo de una revisión de código o datos. Markdown sirve para compartirlo con otra persona y JSON para procesarlo en otra herramienta.",
+    "prueba": "Abre OpenCode Desktop o Web con un modelo configurado. Pídele revisar dos tarifas ficticias, una sin moneda. Desde Export guarda la sesión y busca esa fila en el archivo.",
+    "accion": "Abrir instalación y guía en español",
+    "url": "https://github.com/anomalyco/opencode/blob/v2.6.7/README.es.md",
+    "incorporada": "2026-12-22",
+    "novedad": {
+      "fecha": "2026-12-22",
+      "version": "v2.6.7",
+      "cambio": "Desktop y Web exportan transcripciones completas en Markdown o JSON desde el menú Export o la paleta de comandos.",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7"
+    }
+  },
+  {
+    "id": "n8n-werk",
+    "nombre": "n8n Werk",
+    "editor": "n8n Labs",
+    "tipo": "Agentes",
+    "funcion": "Dibuja un prototipo con un agente y pide cambios comentando directamente sobre el elemento que quieres corregir.",
+    "prueba": "En una Mac con Apple Silicon y macOS 12 o posterior, conecta tu proveedor de IA. Pide una pantalla de cotización con dos opciones. Sobre el importe deja el comentario «agrega moneda y vigencia» y comprueba ambas opciones.",
+    "accion": "Abrir guía e instalador para Mac",
+    "url": "https://github.com/n8n-io/werk",
+    "incorporada": "2026-12-22",
+    "novedad": {
+      "fecha": "2026-12-21",
+      "version": "v0.1.95",
+      "cambio": "n8n Labs publicó esta versión de prueba con instalador para Mac. La configuración inicial indica su carácter experimental y las condiciones de uso y telemetría.",
+      "url": "https://github.com/n8n-io/werk/releases/tag/v0.1.95"
+    }
+  },
+  {
+    "id": "noyce",
+    "nombre": "Noyce",
+    "editor": "NoyceDev",
+    "tipo": "Desarrollo",
+    "funcion": "Coordina asistentes de código en una ventana. Puedes pasar una revisión de Claude Code a Codex cuando se agota el cupo del primero.",
+    "prueba": "Con dos asistentes instalados y sus sesiones iniciadas, abre un CSV ficticio. Deja una fila sin moneda, cambia de asistente y pídele que identifique la fila pendiente sin inventar el dato.",
+    "accion": "Ver instaladores y guía",
+    "url": "https://github.com/NoyceDev/noyce",
+    "incorporada": "2026-12-21",
+    "novedad": {
+      "fecha": "2026-12-19",
+      "version": "v2.4.1",
+      "cambio": "Agrupa las sesiones activas por equipo y permite vincular un Android por Wi-Fi mediante QR.",
+      "url": "https://github.com/NoyceDev/noyce/releases/tag/v2.4.1"
+    }
+  },
+  {
+    "id": "lmsafe",
+    "nombre": "LMSafe",
+    "editor": "Nsttt",
+    "tipo": "Plataformas",
+    "funcion": "Guarda modelos y conjuntos de datos de Hugging Face en tu servidor. Un asistente compatible con MCP puede consultar qué tienes archivado.",
+    "prueba": "Necesitas Docker en Linux, espacio en disco y un token de Hugging Face. Concede solo lectura al cliente MCP y pregúntale si ya tienes un modelo concreto. Contrasta nombre y estado con el panel.",
+    "accion": "Abrir guía de instalación",
+    "url": "https://github.com/Nsttt/lmsafe",
+    "incorporada": "2026-12-21",
+    "novedad": {
+      "fecha": "2026-12-20",
+      "version": "v0.3.0",
+      "cambio": "Añade acceso MCP para asistentes y scripts, con autorización por aplicación y opción de solo lectura.",
+      "url": "https://github.com/Nsttt/lmsafe/releases/tag/v0.3.0"
+    }
+  },
+  {
+    "id": "snapverto",
+    "nombre": "SnapVerto",
+    "editor": "DevTrollo",
+    "tipo": "Documentos",
+    "funcion": "Lee y traduce texto de una etiqueta o captura en Android. Tras descargar los idiomas, puedes trabajar sin conexión. La ficha mexicana del 20 de diciembre ya ofrece quitar los anuncios de banner.",
+    "prueba": "Descarga inglés y español. Activa el modo avión y apunta a una etiqueta ficticia que diga “Deliver before Friday”. Comprueba que la traducción conserve el plazo y permita copiarlo.",
+    "accion": "Ver en Google Play México",
+    "url": "https://play.google.com/store/apps/details?id=com.devtrollo.snapverto&hl=es&gl=MX",
+    "incorporada": "2026-12-20"
+  },
+  {
+    "id": "capyrun",
+    "nombre": "CapyRun",
+    "editor": "CapyRun",
+    "tipo": "Agentes",
+    "funcion": "Convierte una instrucción en una pequeña aplicación de Mac que puedes guardar y volver a usar con otros datos. La distribución 1.1.5 está fechada el 18 de diciembre.",
+    "prueba": "En un Mac, configura una clave propia y pide un formulario que separe acuerdos, responsables y fechas. Pega dos notas ficticias, una sin fecha. Comprueba que deje ese plazo pendiente y reutiliza el formulario.",
+    "accion": "Descargar CapyRun para Mac",
+    "url": "https://capy.run/",
+    "incorporada": "2026-12-20"
+  },
+  {
+    "id": "gpt-live-12",
+    "nombre": "GPT-Live-1.2",
+    "editor": "OpenAI",
+    "tipo": "Audio y video",
+    "funcion": "Compara lo que aparece en tu pantalla mientras hablas con ChatGPT y actualiza la comparación cuando cambian las cifras.",
+    "prueba": "En ChatGPT para iOS o Android, inicia Voz y comparte una hoja ficticia. Muestra A por 12 500 MXN y B por 13 200 MXN. Pregunta cuál conviene, baja B a 12 100 MXN y comprueba que ahora gane B por 400 MXN.",
+    "accion": "Consultar acceso y guía de OpenAI",
+    "url": "https://openai.com/es-419/index/introducing-gpt-live-1-2/",
+    "incorporada": "2026-12-19",
+    "novedad": {
+      "fecha": "2026-12-18",
+      "version": "GPT-Live-1.2",
+      "cambio": "El modelo procesa cámara o pantalla compartida mientras escucha y responde.",
+      "url": "https://openai.com/es-419/index/introducing-gpt-live-1-2/"
+    }
+  },
+  {
+    "id": "patchbay",
+    "nombre": "Patchbay",
+    "editor": "Ahmed Ktata",
+    "tipo": "Agentes",
+    "funcion": "Muestra en el navegador qué sesiones locales de Claude Code o Codex están activas y cuál espera tu intervención.",
+    "prueba": "Con Node.js 20 o posterior, descarga el repositorio y ejecuta npm start en su carpeta. Abre una sesión de prueba y localiza un permiso pendiente. Contrasta la acción indicada con la que aparece en la terminal.",
+    "accion": "Abrir instrucciones del autor",
+    "url": "https://github.com/ktataa/patchbay",
+    "incorporada": "2026-12-19"
+  },
+  {
+    "id": "norynta-audit",
+    "nombre": "Norynta Agent Cost Audit",
+    "editor": "Norynta",
+    "tipo": "Agentes",
+    "funcion": "Detecta cobros por conversaciones que se reabrieron o terminaron con una persona. La demo acepta un CSV de resoluciones y muestra el importe que conviene revisar.",
+    "prueba": "Abre la demo, elige el formato de resoluciones Fin/Zendesk y carga el ejemplo. Prueba luego con dos filas ficticias: una reabierta y escalada de 4 USD y otra resuelta de 6 USD. Ejecuta la auditoría y comprueba que solo señala 4 USD.",
+    "accion": "Probar la demo pública",
+    "url": "https://norynta.github.io/agent-cost-audit/",
+    "incorporada": "2026-12-18",
+    "novedad": {
+      "fecha": "2026-12-18",
+      "version": "v0.2.0",
+      "cambio": "Añade un intermediario local para poner topes de gasto por sesión y cortar solicitudes repetidas antes de enviarlas al proveedor.",
+      "url": "https://github.com/norynta/agent-cost-audit/releases/tag/v0.2.0"
+    }
+  },
+  {
+    "id": "host-headroom",
+    "nombre": "Host Headroom",
+    "editor": "workingBen",
+    "tipo": "Desarrollo",
+    "funcion": "Estima si cabe otro agente de código en tu computadora y muestra qué procesos ocupan los recursos disponibles.",
+    "prueba": "En macOS o Linux, con Python 3.9 o posterior y la utilidad instalada, ejecuta host-headroom --html informe.html. Abre el informe, identifica el proceso que más memoria ocupa y vuelve a medir al terminar esa tarea.",
+    "accion": "Abrir instalación y guía",
+    "url": "https://github.com/workingBen/host-headroom",
+    "incorporada": "2026-12-18",
+    "novedad": {
+      "fecha": "2026-12-09",
+      "version": "v1.3.0",
+      "cambio": "Detecta navegadores de renderizado que quedaron activos tras finalizar el proceso que los abrió y muestra cuánta memoria ocupan.",
+      "url": "https://github.com/workingBen/host-headroom/releases/tag/v1.3.0"
+    }
+  },
+  {
+    "id": "gemini-live-duplex-1",
+    "nombre": "Gemini Live Duplex 1",
+    "editor": "Google DeepMind",
+    "tipo": "Audio y video",
+    "funcion": "Permite corregir una instrucción por voz mientras el asistente está hablando y comprobar qué dato conserva.",
+    "prueba": "En Google AI Studio abre Gemini Live Duplex 1 y habilita el micrófono. Pide confirmar una cita a las diez. Mientras responde, cambia la hora a las once y media y pídele que repita la hora definitiva.",
+    "accion": "Abrir la ficha de Google",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+    "incorporada": "2026-12-17",
+    "novedad": {
+      "fecha": "2026-12-16",
+      "version": "Gemini Live Duplex 1",
+      "cambio": "El modelo puede seguir escuchando y viendo la cámara mientras responde. Google lo ofrece en AI Studio y Live Interactions API.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+    }
+  },
+  {
+    "id": "muse-video-2",
+    "nombre": "Muse Video 2",
+    "editor": "Meta",
+    "tipo": "Audio y video",
+    "funcion": "Permite pedir un cambio visual en un punto concreto de un anuncio y revisar la continuidad del producto.",
+    "prueba": "En Muse abre un clip propio de una caja con etiqueta legible. Selecciona un fotograma y pide luz más cálida. Compara ese fotograma y los siguientes con el original. Revisa texto, color del empaque y encuadre.",
+    "accion": "Abrir la guía de Meta",
+    "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+    "incorporada": "2026-12-17",
+    "novedad": {
+      "fecha": "2026-12-16",
+      "version": "Muse Video 2",
+      "cambio": "Meta ofrece edición por fotograma y generación de clips individuales de hasta 30 segundos, con audio sincronizado.",
+      "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+    }
+  },
+  {
+    "id": "pixverse-v7",
+    "nombre": "PixVerse V7",
+    "editor": "PixVerse",
+    "tipo": "Audio y video",
+    "funcion": "Convierte una foto de producto y un guion con tiempos en un clip que puedes revisar plano por plano.",
+    "prueba": "En la web de PixVerse selecciona V7 y usa una foto propia de una caja. Pide un plano general a 0 s, un acercamiento al código a 2 s y un cierre a 4 s. Pausa el resultado en cada marca y comprueba las letras de la etiqueta.",
+    "accion": "Abrir PixVerse",
+    "url": "https://app.pixverse.ai/",
+    "incorporada": "2026-12-16",
+    "novedad": {
+      "fecha": "2026-12-15",
+      "version": "V7",
+      "cambio": "Admite instrucciones con marcas de tiempo en décimas de segundo y permite combinar referencias de imagen, audio y video.",
+      "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7"
+    }
+  },
+  {
+    "id": "lyria-4",
+    "nombre": "Lyria 4 en Flow Music",
+    "editor": "Google DeepMind",
+    "tipo": "Audio y video",
+    "funcion": "Prepara dos versiones de una cortinilla conservando la melodía que identifica el curso.",
+    "prueba": "Con una cuenta habilitada en Flow Music, sube cuatro notas tarareadas por ti. Pide «Conserva la melodía y el tempo; cambia solo la percusión». Alterna las dos versiones y comprueba si aún reconoces las cuatro notas.",
+    "accion": "Abrir Flow Music",
+    "url": "https://flowmusic.google/",
+    "incorporada": "2026-12-16",
+    "novedad": {
+      "fecha": "2026-12-15",
+      "version": "Lyria 4",
+      "cambio": "Permite subir audio de referencia y editar instrumentos o fragmentos de una canción por separado.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/"
+    }
+  },
+  {
+    "id": "diffusers-js",
+    "nombre": "Diffusers.js",
+    "editor": "Hugging Face",
+    "tipo": "Desarrollo",
+    "funcion": "Genera un boceto con la GPU de tu equipo y reserva espacio para el título.",
+    "prueba": "Abre la demo en un navegador con WebGPU. Elige un modelo de imagen compatible. Pide «Caja azul sobre una mesa, luz lateral, fondo neutro y espacio vacío a la derecha». Comprueba si el título cabe y si se distingue en miniatura.",
+    "accion": "Abrir demo local en el navegador",
+    "url": "https://huggingface.co/spaces/webgpu-kernels/diffusers.js",
+    "incorporada": "2026-12-16",
+    "novedad": {
+      "fecha": "2026-12-15",
+      "version": "Primera versión preliminar",
+      "cambio": "Esta biblioteca de JavaScript ejecuta modelos seleccionados de imagen, video y música en el navegador con WebGPU.",
+      "url": "https://huggingface.co/blog/diffusersjs"
+    }
+  },
+  {
+    "id": "claude-widgets",
+    "nombre": "Widgets de Claude",
+    "editor": "Anthropic",
+    "tipo": "Plataformas",
+    "funcion": "Consulta los folios pendientes en la pantalla de inicio sin abrir la hoja.",
+    "prueba": "En un teléfono compatible con Claude Pro, Max o Ultra, prepara una hoja de prueba con tres folios, dos sin precio. Conecta la hoja y pide un widget que muestre solo esos dos. Cotiza uno y compara la hoja con la siguiente actualización del widget.",
+    "accion": "Abrir guía del widget",
+    "url": "https://claude.com/resources/articles/make-widgets",
+    "incorporada": "2026-12-15",
+    "novedad": {
+      "fecha": "2026-12-14",
+      "version": "Beta pública para planes individuales compatibles",
+      "cambio": "El widget puede consultar una aplicación conectada y suele refrescarse cada 15 a 60 minutos.",
+      "url": "https://claude.com/changelog/home-screen-widgets-from-claude"
+    }
+  },
+  {
+    "id": "sakana-code",
+    "nombre": "Sakana Code",
+    "editor": "Sakana AI",
+    "tipo": "Agentes",
+    "funcion": "Compara los importes por cliente en dos hojas y rastrea cada diferencia hasta su archivo de origen.",
+    "prueba": "Con una cuenta de Sakana en macOS o Linux, guarda ventas-semana-1.csv y ventas-semana-2.csv con tres clientes ficticios y sus importes. Pide la variación por cliente y una referencia a cada fila. Comprueba un cálculo a mano.",
+    "accion": "Abrir Sakana Code",
+    "url": "https://sakana.ai/code/",
+    "incorporada": "2026-12-15",
+    "novedad": {
+      "fecha": "2026-12-15",
+      "version": "Lanzamiento con Fugu Max v2",
+      "cambio": "El agente lee archivos seleccionados y puede guardar el informe en una carpeta. Fugu Max v2 es su modelo predeterminado.",
+      "url": "https://sakana.ai/sakana-code-release/"
+    }
+  },
+  {
+    "id": "skydive-mac",
+    "nombre": "Skydive",
+    "editor": "OpenAI",
+    "tipo": "Agentes",
+    "funcion": "Pide a ChatGPT que opere la aplicación a la vista y supervisa los cambios mientras trabaja.",
+    "prueba": "En la aplicación de ChatGPT para Mac con Skydive habilitado, abre una copia de prueba con tres folios e importes. Pide que los ordene de mayor a menor y detén la tarea antes de guardar. Revisa que cada importe siga junto a su folio.",
+    "accion": "Ver cómo se usa",
+    "url": "https://help.openai.com/es-419/articles/20001745-using-skydive-on-your-mac",
+    "incorporada": "2026-12-15",
+    "novedad": {
+      "fecha": "2026-12-14",
+      "version": "Lanzamiento para macOS",
+      "cambio": "Permite operar aplicaciones del Mac con instrucciones habladas o escritas y corregir la tarea mientras se ejecuta.",
+      "url": "https://openai.com/index/meet-skydive/"
+    }
+  },
+  {
+    "id": "cohere-transcribe",
+    "nombre": "Cohere Transcribe 2",
+    "editor": "Cohere",
+    "tipo": "Audio y video",
+    "funcion": "Transcribe una llamada en español y vuelve al segundo en que se mencionó la cantidad.",
+    "prueba": "Con el modelo de la ficha y un entorno compatible, graba «Son quince… perdón, cincuenta cajas». Pide la transcripción literal con tiempos y escucha la rectificación.",
+    "accion": "Abrir proyecto",
+    "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+    "incorporada": "2026-12-14",
+    "novedad": {
+      "fecha": "2026-12-07",
+      "version": "2.0",
+      "cambio": "Añade marcas de tiempo por palabra y permite elegir una transcripción literal o limpia.",
+      "url": "https://docs.cohere.com/changelog/transcribe-2"
+    }
+  },
+  {
+    "id": "dify",
+    "nombre": "Dify",
+    "editor": "LangGenius",
+    "tipo": "Plataformas",
+    "funcion": "Limita cuántas veces un agente consulta una misma herramienta al preparar una cotización.",
+    "prueba": "En Dify 1.21.0 crea un agente con una herramienta de tarifas ficticias. Fija dos llamadas por ejecución y solicita tres consultas distintas. Revisa el registro.",
+    "accion": "Abrir proyecto",
+    "url": "https://github.com/langgenius/dify",
+    "incorporada": "2026-12-14",
+    "novedad": {
+      "fecha": "2026-12-11",
+      "version": "1.21.0",
+      "cambio": "Permite fijar un máximo de llamadas por herramienta en cada ejecución de un agente.",
+      "url": "https://github.com/langgenius/dify/releases/tag/1.21.0"
+    }
+  },
+  {
+    "id": "deepseek-flash",
+    "nombre": "DeepSeek Flash",
+    "editor": "DeepSeek",
+    "tipo": "Agentes",
+    "funcion": "Un agente puede pedir datos a dos herramientas independientes antes de redactar una propuesta.",
+    "prueba": "Con una clave de API y dos herramientas de prueba, usa deepseek-flash para pedir tarifa y cupo de una ruta. Registra cuándo empieza y termina cada consulta.",
+    "accion": "Abrir proyecto",
+    "url": "https://api-docs.deepseek.com/",
+    "incorporada": "2026-12-14",
+    "novedad": {
+      "fecha": "2026-12-14",
+      "version": "V4.1-Flash-1214",
+      "cambio": "La versión 1214 mejora las llamadas paralelas a herramientas. La API conserva el nombre deepseek-flash.",
+      "url": "https://api-docs.deepseek.com/updates/"
+    }
+  },
+  {
+    "id": "qwen-code",
+    "nombre": "Qwen Code",
+    "editor": "Qwen",
+    "tipo": "Desarrollo",
+    "funcion": "Deja que dos sesiones de código ensayen distintas reglas para importar el mismo archivo.",
+    "prueba": "En un repositorio de prueba guarda un commit inicial. Con Qwen Code 0.30.0 inicia dos sesiones secundarias con aislamiento worktree y encarga a cada una una regla de importación. Compara las diferencias.",
+    "accion": "Abrir proyecto",
+    "url": "https://github.com/QwenLM/qwen-code",
+    "incorporada": "2026-12-14",
+    "novedad": {
+      "fecha": "2026-12-13",
+      "version": "0.30.0",
+      "cambio": "Las sesiones locales secundarias pueden editar copias separadas del mismo proyecto con Git worktree.",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0"
+    }
+  },
+  {
+    "id": "ace-music",
+    "nombre": "ACE Music V1 Flash",
+    "editor": "ACE Music",
+    "tipo": "Audio y video",
+    "funcion": "Genera música a partir de una descripción y compara dos propuestas para abrir una lección.",
+    "prueba": "Instala la aplicación y los pesos compatibles con tu equipo. Pide una entrada instrumental suave y otra con percusión. Recorta ocho segundos y mézclalos con tu narración de prueba.",
+    "accion": "Abrir proyecto",
+    "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+    "incorporada": "2026-12-14",
+    "novedad": {
+      "fecha": "2026-12-14",
+      "version": "v0.2.0",
+      "cambio": "La versión 0.2.0 incorpora ajustes de inferencia para GPU Intel, incluido el uso de una sola copia de los modelos de audio en gráficos integrados.",
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.2.0"
+    }
+  },
+  {
     "id": "promptfoo-evaluaciones",
     "nombre": "Promptfoo",
     "editor": "Promptfoo",

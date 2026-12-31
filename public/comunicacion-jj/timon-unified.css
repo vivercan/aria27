@@ -1,0 +1,190 @@
+/* Timón Face · JJ27 — una sola revista clara en todos los recorridos.
+   Conserva controles y contenido: cambia la composición, no los datos. */
+:root {
+  color-scheme: light !important;
+  --tf-bg:#f6f8fb; --tf-panel:#fff; --tf-ink:#11243d; --tf-copy:#35465c;
+  --tf-muted:#52647d; --tf-line:#d6dfeb; --tf-raise:#edf1f7;
+  --tf-blue:#1d4ed8; --tf-cobalt:#2563eb; --tf-lime:#b7f335;
+  background:var(--tf-bg); color:var(--tf-ink);
+}
+body:has(header .timon-brand) {
+  color-scheme:light!important; background:var(--tf-bg)!important; color:var(--tf-ink)!important;
+  --hm-bg:#f6f8fb;--hm-panel:#fff;--hm-raised:#edf1f7;--hm-text:#11243d;--hm-copy:#35465c;--hm-muted:#52647d;--hm-line:#d6dfeb;--hm-link:#1d4ed8;--hm-accent:#2563eb;
+  --signal-bg:#f6f8fb;--signal-panel:#fff;--signal-panel-alt:#edf1f7;--signal-border:#d6dfeb;--signal-text:#11243d;--signal-sub:#52647d;--signal-link:#1d4ed8;
+  --fondo:#f6f8fb;--panel:#fff;--borde:#d6dfeb;--texto:#11243d;--sub:#52647d;--hielo:#1d4ed8;--acero:#52647d;--azul:#2563eb;--link:#1d4ed8;--negro:#f6f8fb;
+  --bg:#f6f8fb;--surface:#fff;--line:#d6dfeb;--text:#11243d;--muted:#52647d;--blue:#1d4ed8;--brand:#2563eb;--metal:#edf1f7;
+}
+body:has(header .timon-brand) > header {
+  background:#11243d!important; background-image:none!important; min-height:0!important;
+  border:0!important; border-bottom:3px solid #2563eb!important;
+  border-image:linear-gradient(90deg,#2563eb 0%,#2563eb 93%,#b7f335 93%,#b7f335 100%) 1!important;
+  box-shadow:none!important;
+}
+body:has(header .timon-brand) main {
+  max-width:1640px!important; width:100%!important; margin-inline:auto;
+  padding-inline:clamp(12px,2vw,32px)!important;
+}
+body:has(header .timon-brand) main h1 { color:var(--tf-ink)!important; text-shadow:none!important; }
+body:has(header .timon-brand) main h2,body:has(header .timon-brand) main h3 { color:var(--tf-ink); }
+body:has(header .timon-brand) main a:not(.reader-visual):not(.download):not(.video-skill):not(.reader-more):not(.button.acento):not(.link-key):not(.headline) { color:var(--tf-blue); }
+body:has(header .timon-brand) main :where(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  background:#fff!important; color:var(--tf-ink)!important; border:1px solid #c6d2e4!important;
+  box-shadow:none!important; border-radius:7px; min-height:38px;
+}
+body:has(header .timon-brand) main :where(input,textarea)::placeholder {color:#52647d!important}
+body:has(header .timon-brand) main :where(summary,label) {color:var(--tf-muted)}
+body:has(header .timon-brand) main summary {color:var(--tf-blue)!important;font-weight:700}
+body:has(header .timon-brand) main :where(:focus-visible) {outline:3px solid #2563eb!important;outline-offset:3px}
+body:has(header .timon-brand) > footer {background:transparent!important;color:var(--tf-muted)!important;border-color:var(--tf-line)!important}
+body:has(header .timon-brand) main :where(.download,.video-skill,.button.acento,.signal-all,.reader-more,.link-key) {
+  background:#1d4ed8!important; border:1px solid #1d4ed8!important; color:white!important; box-shadow:none!important; text-shadow:none!important; border-radius:7px!important;
+}
+/* Los enlaces de sección permanecen en una sola barra coherente. */
+body:not(:has(#signal-desk)):has(header .timon-brand) > header,
+body:not(:has(#signal-desk)):has(header .timon-brand) > header .signal-shell {
+  display:flex!important; flex-wrap:wrap; align-items:center!important; justify-content:space-between!important;gap:0!important;
+}
+body:not(:has(#signal-desk)):has(header .timon-brand) > header {padding:0!important}
+body:not(:has(#signal-desk)):has(header .timon-brand) > header .signal-shell {padding:0!important;max-width:none!important;width:100%!important;min-height:0!important}
+body:not(:has(#signal-desk)):has(header .timon-brand) header .timon-brand {margin:10px clamp(12px,2vw,32px)!important}
+body:not(:has(#signal-desk)):has(header .timon-brand) header nav {
+  flex:1 0 100%;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px!important;
+  padding:9px clamp(12px,2vw,32px)!important; margin:0!important; background:var(--tf-bg)!important;
+  border:0!important;box-shadow:none!important;min-width:0;max-width:none!important;
+}
+body:not(:has(#signal-desk)):has(header .timon-brand) header nav a {
+  display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:38px;
+  background:#fff!important;border:1px solid var(--tf-line)!important;border-radius:7px!important;
+  color:#263e5c!important;text-shadow:none!important;box-shadow:none;text-decoration:none;font:700 14px/1.2 system-ui,sans-serif!important;padding:7px 6px!important;white-space:normal!important;
+}
+body:not(:has(#signal-desk)):has(header .timon-brand) header nav a[aria-current="page"] {
+  color:#fff!important;background:#1d4ed8!important;border-color:#1d4ed8!important;box-shadow:inset 0 -3px var(--tf-lime)!important;
+}
+body:not(:has(#signal-desk)):has(header .timon-brand) header nav a:hover:not([aria-current]) {border-color:#2563eb!important;color:#1d4ed8!important}
+
+/* Biblioteca: tarjetas con uso, prueba y descarga; sin hero gigante. */
+body[data-signal-page="skills"] .cabecera {
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(340px,520px)!important;
+  align-items:center!important;gap:16px!important;margin:14px 0 12px!important;
+}
+body[data-signal-page="skills"] .cabecera h1 {font:800 clamp(25px,2.3vw,34px)/1.1 system-ui,sans-serif!important;white-space:normal!important}
+body[data-signal-page="skills"] .cabecera>div>p:last-child {font-size:14px!important;max-width:60ch}
+body[data-signal-page="skills"] .estreno {
+  grid-template-columns:160px minmax(0,1fr)!important;background:#fff!important;border:1px solid var(--tf-line)!important;border-radius:10px!important;
+  padding:9px!important;gap:10px!important;box-shadow:none!important;align-items:center!important;
+}
+body[data-signal-page="skills"] .estreno video,body[data-signal-page="skills"] .estreno iframe{width:100%;aspect-ratio:16/9!important;height:auto!important;max-height:120px}
+body[data-signal-page="skills"] .pie-video {gap:4px!important}
+body[data-signal-page="skills"] .pie-video strong {font-size:15px!important}
+body[data-signal-page="skills"] .pie-video span {font-size:12px!important}
+body[data-signal-page="skills"] .pie-video small,body[data-signal-page="skills"] .extracto{color:var(--tf-blue)!important;font-size:11px!important}
+body[data-signal-page="skills"] .pie-video .video-skill {min-height:29px!important;padding:4px 9px!important;font-size:12px!important}
+body[data-signal-page="skills"] .toolbar {padding:8px 0!important;gap:7px!important;border-bottom:1px solid var(--tf-line)}
+body[data-signal-page="skills"] .toolbar h2 {font-size:20px!important}
+body[data-signal-page="skills"] .toolbar .filtros {margin-left:auto}
+body[data-signal-page="skills"] .searchbar {margin:9px 0 5px!important;gap:8px}
+body[data-signal-page="skills"] #skill-total,body[data-signal-page="skills"] #criterio {font-size:12px!important;margin:5px 0!important}
+body[data-signal-page="skills"] #skills {
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;
+  border:0!important;background:transparent!important;align-items:start;
+}
+body[data-signal-page="skills"] .skill-card,body[data-signal-page="skills"] .skill-card:nth-of-type(even),body[data-signal-page="skills"] .skill-card:hover {
+  display:flex!important;flex-direction:column;min-width:0;padding:0!important;border:1px solid var(--tf-line)!important;
+  border-radius:10px!important;background:var(--tf-panel)!important;box-shadow:0 2px 5px #102c4610!important;overflow:hidden;
+}
+body[data-signal-page="skills"] .skill-card:has(details[open]) {grid-column:span 2}
+body[data-signal-page="skills"] .skill-row {display:flex!important;flex-direction:column;align-items:stretch!important;gap:7px!important;min-width:0;padding:0 12px 11px}
+body[data-signal-page="skills"] .skill-identity {display:flex!important;flex-direction:column;align-items:stretch!important;gap:7px!important;min-width:0;margin:0 -12px;padding:0}
+body[data-signal-page="skills"] .skill-identity>div:last-child {padding:0 12px}
+body[data-signal-page="skills"] .skill-identity .skill-mini,body[data-signal-page="skills"] .skill-identity>img,body[data-signal-page="skills"] .skill-identity>.skill-concept {
+  display:block!important;width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:9/4!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden;background:#11243d!important;
+}
+body[data-signal-page="skills"] .skill-identity .skill-mini img {width:100%!important;height:100%!important;aspect-ratio:unset!important;object-fit:contain!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body[data-signal-page="skills"] .skill-concept svg {display:block;width:100%;height:100%;object-fit:cover}
+body[data-signal-page="skills"] .skill-card h3 {font:800 17px/1.23 system-ui,sans-serif!important;margin:2px 0!important;overflow-wrap:anywhere}
+body[data-signal-page="skills"] .skill-card .byline,body[data-signal-page="skills"] .skill-date {font-size:11px!important;color:var(--tf-muted)!important;margin:0!important}
+body[data-signal-page="skills"] .skill-use p {font-size:13px!important;line-height:1.4!important;margin:0!important;color:var(--tf-copy)!important}
+body[data-signal-page="skills"] .metrics {display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important;padding:7px 0 0;border-top:1px solid var(--tf-line)}
+body[data-signal-page="skills"] .metrics div {display:block!important}
+body[data-signal-page="skills"] .metrics b {font-size:13px!important;color:var(--tf-ink)}
+body[data-signal-page="skills"] .metrics span {font-size:10px!important;margin-top:3px!important;color:var(--tf-muted)}
+body[data-signal-page="skills"] .skill-row .download {align-self:flex-start;min-height:34px!important;padding:6px 10px!important}
+body[data-signal-page="skills"] .skill-links {margin:0!important;padding:9px 12px;gap:8px!important;background:#f5f7fa;border-top:1px solid var(--tf-line);font-size:12px}
+body[data-signal-page="skills"] .skill-links summary {font-size:12px!important}
+body[data-signal-page="skills"] .detalle p,body[data-signal-page="skills"] .detalle li {color:var(--tf-copy)!important}
+body[data-signal-page="skills"] .detalle blockquote {background:#edf1f7!important;color:var(--tf-ink)}
+body[data-signal-page="skills"] .instalacion {padding:12px;border:1px solid var(--tf-line);border-radius:8px;background:#fff}
+/* Archivo cronológico: grupos compactos con tarjeta individual y fuente. */
+body[data-signal-page="archivo"] .cabecera {margin:12px 0!important}
+body[data-signal-page="archivo"] .finder-panel {padding:10px 12px!important;background:#fff!important}
+body[data-signal-page="archivo"] #semanas {margin-top:10px!important}
+body[data-signal-page="archivo"] .week {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px!important;padding:0!important;background:transparent!important;
+  box-shadow:none!important;border:0!important;margin:0 0 12px!important
+}
+body[data-signal-page="archivo"] .week h2 {grid-column:1/-1;background:#edf1f7!important;border-radius:6px;padding:8px 10px!important;margin:0!important;border-left:3px solid #2563eb;color:var(--tf-ink)!important}
+body[data-signal-page="archivo"] .week article,body[data-signal-page="archivo"] .week article.archive-media {
+  display:flex!important;flex-direction:column!important;gap:6px!important;padding:0!important;margin:0!important;min-width:0;
+  background:#fff!important;border:1px solid var(--tf-line)!important;border-radius:9px;overflow:hidden;
+}
+body[data-signal-page="archivo"] .week article>div {padding:9px 12px!important;min-width:0}
+body[data-signal-page="archivo"] .week article h3 {font:750 16px/1.25 system-ui,sans-serif!important;margin:3px 0 5px!important}
+body[data-signal-page="archivo"] .week article p {font-size:13px!important;line-height:1.4!important;margin:0 0 7px!important}
+body[data-signal-page="archivo"] .archive-preview,body[data-signal-page="archivo"] .archive-concept {width:100%!important;max-width:none!important;border:0!important;border-radius:0!important;aspect-ratio:9/4!important;overflow:hidden;background:#11243d}
+body[data-signal-page="archivo"] .archive-concept svg {display:block;width:100%;height:100%}
+body[data-signal-page="archivo"] .archive-preview img {object-fit:cover}
+body[data-signal-page="archivo"] .week article a {font-size:12px;font-weight:700}
+body[data-signal-page="archivo"] .week article time {font-size:11px!important}
+/* Curso: mantener progreso, lecciones, player, ejercicio y cuestionario; menos aire. */
+body[data-signal-page="curso"] .intro {padding:12px 0 9px!important}
+body[data-signal-page="curso"] .intro h1 {font-size:clamp(25px,2.5vw,35px)!important}
+body[data-signal-page="curso"] .aula {gap:10px!important}
+body[data-signal-page="curso"] .programa,body[data-signal-page="curso"] #leccion,body[data-signal-page="curso"] .seccion {background:#fff!important;border:1px solid var(--tf-line)!important;box-shadow:none!important;padding:14px!important}
+body[data-signal-page="curso"] .modulo {background:#f6f8fb!important;border:1px solid var(--tf-line)!important;color:var(--tf-ink)!important;box-shadow:none!important}
+body[data-signal-page="curso"] .modulo[aria-current=step] {background:#e5edff!important;border-color:#2563eb!important;color:#163b92!important;border-left:3px solid #2563eb!important}
+body[data-signal-page="curso"] .modulo span:first-child {color:#1d4ed8!important}
+body[data-signal-page="curso"] .player {max-width:760px!important;margin-bottom:0}
+body[data-signal-page="curso"] .lead {font-size:14px!important;color:var(--tf-copy)!important;margin-bottom:9px!important}
+body[data-signal-page="curso"] .choice,body[data-signal-page="curso"] thead,body[data-signal-page="curso"] .prompt p {background:#edf1f7!important;color:var(--tf-ink)!important;border-color:var(--tf-line)!important}
+body[data-signal-page="curso"] .feedback {color:#163b92!important}
+body[data-signal-page="curso"] .transcripcion,body[data-signal-page="curso"] .prompt,body[data-signal-page="curso"] .trabajo,body[data-signal-page="curso"] .quiz,body[data-signal-page="curso"] .seccion {margin-top:10px!important}
+body[data-signal-page="curso"] .trabajo,body[data-signal-page="curso"] .quiz{padding-top:10px!important}
+body[data-signal-page="curso"] .button,body[data-signal-page="curso"] .tutorial-button {box-shadow:none!important;text-shadow:none!important}
+body[data-signal-page="curso"] .button:not(.acento),body[data-signal-page="curso"] .tutorial-button {background:#edf1f7!important;color:var(--tf-ink)!important;border:1px solid var(--tf-line)!important}
+/* Ficha individual y lectura histórica: contraste y superficies de la revista. */
+body.reader-detail #detail-main {padding-top:12px!important}
+body.reader-detail #back {margin-bottom:9px!important}
+body.reader-detail .detail-heading {padding-bottom:12px!important}
+body.reader-detail .detail-heading h1 {font-size:clamp(24px,2.8vw,38px)!important}
+body.reader-detail .detail-lead {font-size:16px!important;color:var(--tf-copy)!important}
+body.reader-detail .detail-block {background:#fff!important;border:1px solid var(--tf-line)!important;padding:12px 15px!important}
+body.reader-detail .detail-block p,body.reader-detail .detail-block li {font-size:14px!important;line-height:1.5!important;color:var(--tf-copy)!important}
+body[data-signal-page="lectura"] .toolbar {padding:12px 0 8px!important}
+body[data-signal-page="lectura"] .item {background:#fff!important;border:1px solid var(--tf-line)!important;border-radius:9px;padding:10px!important}
+body[data-signal-page="lectura"] .summary,body[data-signal-page="lectura"] .review,body[data-signal-page="lectura"] .detail-section p,body[data-signal-page="lectura"] .detail-lede {color:var(--tf-copy)!important}
+body[data-signal-page="lectura"] .filters button {background:#fff!important;color:#263e5c!important;border:1px solid var(--tf-line)!important}
+body[data-signal-page="lectura"] .filters button[aria-pressed=true] {background:#1d4ed8!important;color:#fff!important;border-color:#1d4ed8!important}
+body[data-signal-page="lectura"] dialog,body[data-signal-page="lectura"] .detail-head {background:#fff!important;color:var(--tf-ink)!important;border-color:var(--tf-line)!important}
+body[data-signal-page="lectura"] .grid {gap:9px!important}
+/* Mantener las tarjetas de portada, noticias y catálogo compactas sin ocultar el texto. */
+body:has(#signal-desk) #entries .row>.copy,body:has(#signal-desk) #desk-stories .desk-story>.desk-story-copy,body:has(#signal-desk) #desk-tools .desk-tool>.desk-tool-copy {padding:9px 12px!important}
+body:has(#signal-desk) #entries .copy>.title,body:has(#signal-desk) #desk-stories .desk-story h3 {font-size:17px!important;line-height:1.24!important}
+body:has(#signal-desk) #entries .copy>.sub,body:has(#signal-desk) #desk-stories .desk-story-copy>p {font-size:13.5px!important;line-height:1.42!important}
+body:has(#signal-desk) #entries .row-actions,body:has(#signal-desk) #desk-stories .desk-story-links {padding-top:5px!important}
+@media(max-width:1200px){body[data-signal-page="skills"] #skills{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:900px){body[data-signal-page="skills"] #skills,body[data-signal-page="archivo"] .week{grid-template-columns:repeat(2,minmax(0,1fr))!important}body[data-signal-page="skills"] .cabecera{grid-template-columns:minmax(0,1fr) minmax(280px,420px)!important}}
+@media(max-width:760px){body[data-signal-page="skills"] .cabecera{grid-template-columns:1fr!important;gap:8px!important}body[data-signal-page="curso"] .aula{grid-template-columns:1fr!important}body:not(:has(#signal-desk)):has(header .timon-brand) header nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){body[data-signal-page="skills"] #skills,body[data-signal-page="archivo"] .week{grid-template-columns:1fr!important}body[data-signal-page="skills"] .skill-card:has(details[open]){grid-column:auto}body[data-signal-page="skills"] .estreno{grid-template-columns:112px minmax(0,1fr)!important}body[data-signal-page="skills"] .toolbar .filtros{margin-left:0}body:not(:has(#signal-desk)):has(header .timon-brand) header nav a{font-size:12px!important}}
+/* Asegurar contraste de marca en las páginas históricas con reglas antiguas más específicas. */
+body.signal-subpage:has(header .timon-brand) > header.signal-subhead {
+  background:#11243d!important;background-image:none!important;border-bottom:3px solid #2563eb!important;
+  border-image:linear-gradient(90deg,#2563eb 0%,#2563eb 93%,#b7f335 93%,#b7f335 100%) 1!important;
+}
+body[data-signal-page="noticias"] #intereses button {background:#edf1f7!important;color:#1d4ed8!important;border:1px solid var(--tf-line)!important;box-shadow:none!important}
+body[data-signal-page="herramientas"] #lista .grid article .prueba {padding:7px 9px!important;background:#f5f7fa!important;border:1px solid var(--tf-line)!important;color:var(--tf-ink)!important}
+body[data-signal-page="herramientas"] #lista .grid article .prueba summary {font-size:12px!important;color:var(--tf-blue)!important}
+body[data-signal-page="herramientas"] #lista .grid article .prueba p {font-size:13px!important;color:var(--tf-copy)!important}
+body[data-signal-page="skills"] #skill-buscar,body[data-signal-page="skills"] #skill-uso {background:#fff!important;color:var(--tf-ink)!important;border:1px solid #c6d2e4!important}
+body[data-signal-page="lectura"] .reading-concept,body[data-signal-page="lectura"] .reading-concept svg{display:block;width:100%;height:100%;object-fit:cover}
+@media(min-width:901px){body[data-signal-page="skills"] .cabecera{grid-template-columns:minmax(0,1fr) minmax(340px,46%)!important}}

@@ -8,8 +8,8 @@
  const get=async path=>{const r=await fetch(path,{signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();return r.json()};
  const remote="https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/";
  const getBoth=async name=>{
-  if(name!=="ediciones.json"){try{return await get(remote+name)}catch{return get(name)}}
-  const rs=await Promise.allSettled([get(name),get(remote+name)]), days=new Map();
+  if(name!=="ediciones.json"){try{return await get(name)}catch{return get(remote+name)}}
+  const rs=await Promise.allSettled([get(remote+name),get(name)]), days=new Map();
   for(const r of rs)if(r.status==="fulfilled"&&Array.isArray(r.value))for(const d of r.value){
     if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)||!Array.isArray(d.entradas))continue;
     const old=days.get(d.fecha), items=new Map((old?.entradas||[]).map(i=>[i.id,i]));
@@ -21,7 +21,7 @@
  const section=(title,...nodes)=>{const b=make("section","detail-block");b.append(make("h2",null,title),...nodes.filter(Boolean));return b};
  const paragraph=x=>make("p",null,x);
  function layout(title,meta,lead){
-   document.title=title+" · TIMONFX27 SIGNAL INTELLIGENCE";
+   document.title=title+" | Timón Face · JJ27";
    const heading=make("div","detail-heading");heading.append(make("p","detail-meta",meta),make("h1",null,title),make("p","detail-lead",lead));
    const body=make("div","detail-body"),aside=make("aside","detail-aside");root.replaceChildren(heading,body,aside);return {body,aside};
  }
