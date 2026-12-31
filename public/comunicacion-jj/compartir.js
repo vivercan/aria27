@@ -96,6 +96,9 @@ SOFTWARE.
 
 */
 ;(()=>{
+ const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='/comunicacion-jj/compacta.css';document.head.append(sheet);
+ const tabs=document.querySelector('#hallazgos[aria-label="Vistas"]');
+ if(tabs){const directory=document.createElement('a');directory.href='/comunicacion-jj/directorio.html';directory.textContent='Directorio y guías →';directory.style.cssText='display:inline-flex;align-items:center;padding:6px 10px;color:#1044aa;background:white;border:1px solid #748ba8;border-radius:8px;font-size:15px;font-weight:750';tabs.append(directory)}
  const bar=document.getElementById("jj-actions");
  if(!bar||document.getElementById("jj-guide"))return;
  const items=[

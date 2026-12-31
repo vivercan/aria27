@@ -46,7 +46,7 @@ function render(){
   const allButton=elem("archivo-todos");
   allButton.hidden=groups.length<=8;
   allButton.setAttribute("aria-pressed",String(showAll));
-  allButton.textContent=showAll?"Mostrar menos":"Ver todas las semanas";
+  allButton.textContent=showAll?"Ver solo 8 semanas":"Ver todas las semanas";
 }
 async function init(){
   const r=await fetch("historial.json",{cache:"no-cache"});if(!r.ok)throw Error();archivo=await r.json();

@@ -1,0 +1,103 @@
+/* Correcciones de lectura en las ocho vistas editoriales. */
+@layer timonRows {
+ body:has(.timon-brand){--tf-muted:#405675;--signal-sub:#405675;--sub:#405675}
+ body:has(.timon-brand) :is(input,select):focus-visible,body:has(.timon-brand) main :is(button,a,summary):focus-visible{outline:3px solid #2858d6!important;outline-offset:2px!important;box-shadow:0 0 0 3px white!important}
+ main .reader-visual .reader-visual-kicker{font-size:12px!important;line-height:1.25!important;letter-spacing:.025em!important;background:#082244!important;color:white!important}
+ main :is(.entry-name,.entry-level,.edition-total,.news-meta,.datos small,.skill-links,.metrics span,.byline,.skill-date,.player-info .meta,.etiqueta,.doc-score,.item .meta,.item .kind,.entry-meta,#estado,#estado-noticias,#skill-total,.ledger,.fecha,.cut,.signal-resultbar,.detalle small){font-size:13px!important;line-height:1.35!important}
+ main :is(.reader-more,.signal-all,.news-actions a,.skill-links summary,.read,.share-one,.download,.jj-foot a,.signal-news-controls button,.signal-news-controls label,.reader-side summary,.news-details summary,.datos span){font-size:14px!important;line-height:1.3!important}
+ main :is(.entry-name,.news-meta,.datos span,#estado,#estado-noticias,#skill-total,.item .meta,.player-info .meta,.cut){color:#324b69!important}
+ main :is(.reader-more,.download,.share-one,.read,.jj-foot a,.signal-all){min-height:38px!important}
+ main :is(.row,.news-card,.archive-media,.skill-card,.item){border-color:#c7d5e8!important}
+ main :is(.row,.news-card,.archive-media,.skill-card,.item):focus-within{border-color:#2858d6!important}
+ #entries .copy :is(.sub,.entry-meta),#feed .copy .summary{margin-block:4px!important}
+ #entries .copy .sub,#feed .copy .summary{font-size:15px!important;line-height:1.42!important;color:#273f5d!important}
+ #entries .row .copy,#feed .item .copy{justify-content:start!important;gap:3px!important}
+ #signal-content.news>.issue{position:static!important;clip:auto!important;clip-path:none!important;width:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;padding:7px 12px!important;margin:5px 0!important;background:linear-gradient(110deg,#082345,#1642b6)!important;color:white!important;border-left:5px solid #bafa39!important;border-radius:8px!important}
+ #signal-content.news>.issue>div{min-width:0!important;max-width:100%!important;display:flex!important;flex-wrap:wrap;align-items:center;gap:2px 16px}
+ #signal-content.news>.issue h1{order:-1;margin:0!important;font-size:clamp(21px,2vw,28px)!important;line-height:1.18!important;color:white!important}
+ #signal-content.news>.issue .eyebrow{white-space:normal!important;overflow-wrap:anywhere!important;color:#eaf2ff!important;margin:0!important;font-size:12px!important}
+ #signal-content.news .cut{margin-block:5px!important}
+ #titulares .reader-visual .reader-visual-kicker{bottom:1px!important;left:2px!important;padding:2px 4px!important}
+ @media(max-width:460px){
+  #titulares .reader-visual .reader-visual-kicker{top:1px!important;bottom:auto!important;background:#082244!important}
+  #signal-content.news>.issue .eyebrow{letter-spacing:0!important;text-transform:none!important;font-size:13px!important}
+  #signal-content.news .signal-news-controls .signal-query{display:flex!important;align-items:center;gap:7px;line-height:1.15!important;flex-wrap:nowrap!important;font-size:13px!important}
+  #signal-content.news .signal-query input{width:74%!important;min-width:0!important}
+ }
+ #titulares,#lista .grupo .grid{padding-top:0!important;margin-top:5px!important}
+ #signal-content #skills .metrics :is(small,span,b){font-size:13px!important;line-height:1.35!important}
+ #signal-content #skills .skill-links{gap:4px 15px!important}
+ #signal-content #skills .skill-links summary{padding-block:8px!important}
+ #semanas .archive-media .jj-foot{gap:5px 20px!important;align-items:center}
+ #semanas .archive-media .jj-foot a{display:inline-flex;align-items:center}
+ #semanas .archive-media .jj-foot a.archive-current{background:#eaf1ff!important;padding:6px 10px!important;border-radius:6px}
+ #signal-content .intro{padding:12px 16px!important}
+ #signal-content .intro p{margin-block:4px!important}
+ #leccion video.player{width:100%!important;aspect-ratio:16 / 9!important;height:auto!important;min-height:0!important;object-fit:contain!important}
+ #leccion .scene-copy button{line-height:1.4!important}
+ #detail-content .detail-body p,#detail-content .detail-lead{line-height:1.48!important}
+ @media(max-width:840px){
+  body:has(.timon-brand) :is(.signal-shell,header .top){padding-block:3px!important;gap:3px!important}
+  body:has(.timon-brand) header .timon-brand{min-height:33px!important;padding-block:3px!important}
+  body:has(.timon-brand) :is(nav.timon-subnav,nav.reader-jumps){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;padding:3px 6px!important;margin:0!important}
+  body:has(.timon-brand) :is(nav.timon-subnav,nav.reader-jumps) a{font-size:13px!important;min-width:0!important;min-height:36px!important;padding:3px!important;line-height:1.13!important;white-space:normal!important;text-align:center!important;text-wrap:balance}
+  #main-content .search{padding:3px 8px!important;margin:4px 0!important;gap:6px!important}
+  #main-content nav.reader-jumps{padding-inline:0!important}
+  #main-content :is(#signal-desk,.desk-main,#daily){padding-top:0!important;margin-top:2px!important}
+  #main-content #signal-desk #daily .issue{padding:7px 10px!important;gap:3px!important;margin:2px 0!important}
+  #main-content #daily .issue :is(h1,.date,div){margin-block:0!important}
+  main .jj-fold{margin-block:4px!important}
+  #inicio #hallazgos{margin:4px 0!important}
+  #inicio .seccion{padding:7px 10px!important;margin:5px 0!important;gap:5px!important}
+  #inicio .seccion h2{margin:0!important}
+  #inicio #estado{margin:4px 0!important}
+  #inicio #lista,#inicio #lista .grupo{margin-top:6px!important;padding-top:0!important}
+  #inicio #lista .grupo .fecha{margin:0!important}
+  #signal-content:has(#skills) .cabecera{padding:8px 11px!important}
+  #signal-content #skills .skill-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto 1fr auto auto!important;gap:6px!important}
+  #signal-content #skills .skill-row>*{grid-column:1/-1!important;grid-row:auto!important;min-width:0!important}
+  #signal-content #skills .skill-row :is(.download,.share-one){grid-column:auto!important;padding:6px 3px!important;height:100%!important;min-height:44px!important;white-space:normal!important}
+  #signal-content #skills .skill-row .skill-use{font-size:15px!important;line-height:1.42!important}
+  #signal-content .intro{padding:8px 12px!important;margin:4px 0!important}
+  #signal-content .intro h1{margin:0!important;font-size:21px!important;line-height:1.18!important}
+  #signal-content .aula{gap:4px!important;margin-top:2px!important}
+  #leccion .lesson-screen{gap:5px!important}
+  #leccion :is(.etiqueta,.lead,h2){margin-block:4px!important}
+  #signal-content .jj-archive-top{grid-template-columns:minmax(0,1fr)!important;margin-block:4px!important;gap:3px!important}
+  #signal-content .jj-archive-top .cabecera{padding:6px 10px!important}
+  #detail-main #detail-content{gap:7px!important}
+  #detail-main #detail-content .detail-heading{margin-block:3px!important;padding:10px 13px!important}
+  #detail-main #detail-content .detail-heading h1{line-height:1.18!important}
+  #detail-main #detail-content .detail-aside{order:1!important}
+  #detail-main #detail-content .detail-body{order:2!important}
+  #detail-main #detail-content .detail-block{margin-bottom:6px!important;padding:9px!important}
+  body[data-signal-page=lectura] main .toolbar:has(#query) .title{margin:0!important;padding:5px 10px!important}
+  #feed .day{padding-block:6px!important;margin-block:4px!important}
+ }
+ @media(min-width:680px) and (max-width:840px){
+  body:has(.timon-brand) :is(nav.timon-subnav,nav.reader-jumps){grid-template-columns:1.42fr 1.12fr .83fr 1.2fr .85fr .76fr!important}
+  #signal-content #skills{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #signal-content #skills .skill-card:has(details[open]){grid-column:1/-1}
+  #signal-content .jj-archive-top .searchbar:has(.jj-fold){grid-template-columns:minmax(0,1fr) minmax(190px,34%)!important;align-items:end!important}
+  #signal-content .jj-archive-top .searchbar label:first-child{grid-column:auto!important}
+  #signal-content .jj-archive-top .searchbar .jj-fold{grid-column:2!important;margin:0!important}
+  #signal-content .jj-archive-top .searchbar .jj-fold[open]{grid-column:1/-1!important}
+  #signal-content #skills .skill-row .skill-identity{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:8px!important}
+  #signal-content #skills .skill-row .skill-identity>div{min-width:0;overflow-wrap:anywhere}
+  #signal-content #skills .skill-row .skill-identity :is(.jj-zoom,.skill-mini){flex:0 0 37%!important;width:37%!important;max-width:37%!important}
+  #detail-main #detail-content{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important;align-items:start!important}
+  #detail-main #detail-content .detail-body{order:0!important}
+ }
+ @media(max-width:590px){
+  body:has(.timon-brand) main{padding-inline:9px!important}
+  #signal-content.news>.issue .eyebrow{font-size:11px!important}
+  #signal-content.news .signal-news-controls{margin-block:4px!important;padding:4px!important}
+  #signal-content.news #estado-noticias{margin:3px 0!important}
+  #signal-content .intro .button{margin:2px 0!important}
+  #leccion{padding:8px!important}
+  #leccion video.player{width:calc(100% + 16px)!important;max-width:none!important;margin-inline:-8px!important}
+  #detail-main #back{margin-block:3px!important}
+  #detail-main #detail-content .detail-heading h1{font-size:22px!important}
+  #detail-main #detail-content .detail-heading .detail-lead{font-size:15px!important}
+ }
+}
