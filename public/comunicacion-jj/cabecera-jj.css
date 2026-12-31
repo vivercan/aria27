@@ -167,9 +167,11 @@ html body header.jj-practice-head nav a:focus-visible{outline:2px solid white;ou
   html body header #jj-mast .jj-mast-actions :is(a,button){font-size:13px!important;min-height:38px;line-height:1.1!important;padding:3px!important;white-space:normal}
 }
 @media(max-width:630px){
+  html body header #jj-mast{padding-block:2px;gap:3px}
+  html body header.jj-practice-head nav{padding-block:2px}
   html body header #jj-mast #jj-shortcuts{grid-template-columns:repeat(7,minmax(0,1fr))}
   html body header #jj-mast #jj-shortcuts img{width:26px;height:26px}
-  html body header #jj-mast #jj-shortcuts a{min-height:40px}
+  html body header #jj-mast #jj-shortcuts a{min-height:36px;padding-block:5px}
 }
 @media(max-width:365px){
   html body header #jj-mast .jj-mast-actions#jj-actions{grid-template-columns:1fr 1.08fr .88fr 1fr}
