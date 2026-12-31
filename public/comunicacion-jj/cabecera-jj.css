@@ -246,3 +246,21 @@ html body header.jj-practice-head nav a:focus-visible{outline:2px solid white;ou
   html body[data-signal-page=skills] #signal-content .cabecera>div:first-child>p:not(.overline){font-size:14px;line-height:1.35}
 }
 
+/* Enlaces secundarios que antes medían solamente una línea de texto. */
+html body :is(main,.programa,footer) :is(a:not([class]),a.title,a.proyecto-link,button.headline,summary){
+  min-height:26px;
+  min-width:26px;
+  box-sizing:border-box;
+}
+html body :is(main,footer) :is(th,h3,h2,p,li,.links,.panel,#capsulas) a:not([class]),
+html body footer a:not([class]){
+  display:inline-block;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+html body #main-content .issue .date label[for="day"],html body #signal-content #intereses legend{font-size:13px!important;line-height:1.4!important}
+@media(max-width:700px){
+  html body main :is(th,h3,h2,.links,.panel) a:not([class]){min-height:32px;padding-block:4px}
+  html body main :is(.dusk-tool-body h3,.news-body h2) a:not([class]){min-height:44px;display:flex;align-items:center}
+}
+
