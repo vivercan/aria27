@@ -3,8 +3,24 @@ const list = document.querySelector("#skills");
 const orderButtons = [...document.querySelectorAll("[data-order]")];
 const e = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const score = item => item.checks.length ? item.checks.filter(check=>check[1]).length/item.checks.length : -1;
+// Mérito sin posiciones reservadas. Dos semanas completas de la misma fuente.
+function activity(row){
+ const d=row.demand;
+ if(!d||!/^https:\/\//.test(d.source)||d.unit!=="downloads"||d.days!==7||![d.current,d.previous].every(n=>Number.isSafeInteger(n)&&n>=0))return null;
+ const age=Date.now()-Date.parse(d.end);
+ if(!Number.isFinite(age)||age<0||age>8*86400000)return null;
+ const delta=d.current-d.previous;
+ return {count:d.current,delta,growth:delta>=10?delta/Math.max(20,d.previous):0,source:d.source,end:d.end};
+}
+function merit(row){
+ const a=activity(row);
+ const tests=score(row);
+ const verified=tests>=0?55*tests*Math.min(1,row.checks.length/3):0;
+ const docs=row.rating?row.rating:0;
+ return verified+docs+(a?Math.min(20,5*Math.log10(1+a.count))+Math.min(15,10*a.growth):0);
+}
 const dateLabel = value => new Intl.DateTimeFormat("es-MX",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(value+"T12:00:00Z"));
-let library = [], order = "fecha", limit = 16, showAll = false;
+let library = [], order = "utilidad", limit = 16, showAll = false;
 const claves = s => s.replace(/\bcotiz\w*/g,"cotiz").replace(/\b(?:ventas?|vender)\b/g,"venta").replace(/\b(curso|agente|tarifa|folio|factura|reunion|presentacion)(?:es|s)?\b/g,"$1");
 const norm = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function card(h, index) {
@@ -21,8 +37,10 @@ function card(h, index) {
   const url=h.external?h.download:"descargas/"+h.id+".zip";
   const action=url?'<a class="download" download href="'+e(url)+'" aria-label="Descargar ZIP de '+title+'">↓ Descargar ZIP</a>':'<a class="download" href="'+e(h.source)+'" target="_blank" rel="noopener">Abrir fuente oficial ↗</a>';
   const version=h.version||h.source.match(/\b[0-9a-f]{40}\b/i)?.[0]?.slice(0,10)||h.fechaInstantanea||"Sin versión declarada";
-  const evidence='<p><strong>'+e(h.platforms.join(" · "))+'</strong><br>Versión o revisión '+e(version)+'</p>'+(h.external?'<p>'+e(h.distribution)+'</p><p>Revisión documental · '+e(h.rating)+'/10. '+e(h.review)+'</p>':'');
-  return `<article class="skill-card" id="${id}"><div class="skill-row"><div class="skill-identity">${img}<div><span class="byline">${author}</span><h3>${title}</h3><time class="skill-date" datetime="${e(h.date)}">${h.external?"Revisión de origen":checks.length?"Prueba":"Incorporación"} · ${e(dateLabel(h.date))}</time></div></div><div class="skill-use"><p>${e(m.uso||h.desc)}</p></div>${h.external?`<div class="doc-score">${e(h.license)} · Revisión documental ${e(h.rating)}/10</div>`:`<div class="metrics"><div><b>${e(stars)}</b><span>Estrellas en GitHub</span></div><div><b>${e(tests)}</b><span>Criterios cumplidos</span></div></div>`}${action}<button class="share-one" type="button" data-jj-share>Compartir skill ↗</button></div><div class="skill-links"><details><summary>Uso y evidencia</summary><div class="detalle">${evidence}<p>${e(h.desc)}</p><blockquote>${e(h.task)}</blockquote><p>${e(h.how)}</p><p><strong>${checks.length?"Prueba del":"Incorporación del"} ${e(dateLabel(h.date))}</strong><br>${e(m.alcance||h.scope)}</p><ul>${checks.map(([label,ok])=>'<li><b>'+(ok?'Cumplió':'No cumplió')+'</b> · '+e(label)+'</li>').join("")}</ul><p>Licencia: ${e(h.licencia||"Consulta el paquete")} ${h.fechaInstantanea?"· Versión verificada: "+e(dateLabel(h.fechaInstantanea)):""}</p><a href="${e(h.source)}" target="_blank" rel="noopener">Fuente de esta versión</a></div></details>${films}</div></article>`;
+  const demand=activity(h);
+  const signal=demand?'<p><a href="'+e(demand.source)+'" target="_blank" rel="noopener">'+demand.count+' descargas en 7 días · cambio '+(demand.delta>=0?'+':'')+demand.delta+' · corte '+e(demand.end)+'</a></p>':'';
+  const evidence=signal+'<p><strong>'+e(h.platforms.join(" · "))+'</strong><br>Versión o revisión '+e(version)+'</p>'+(h.external?'<p>'+e(h.distribution)+'</p><p>Revisión documental · '+e(h.rating)+'/10. '+e(h.review)+'</p>':'');
+  return `<article class="skill-card" id="${id}"><div class="skill-row"><div class="skill-identity">${img}<div><span class="byline">${author}</span><h3>${title}</h3><time class="skill-date" datetime="${e(h.date)}">${h.external?"Revisión de origen":checks.length?"Prueba":"Incorporación"} · ${e(dateLabel(h.date))}</time></div></div><div class="skill-use"><p>${e(m.uso||h.desc)}</p></div>${h.external?`<div class="doc-score">${e(h.license)} · Documentación ${e(h.rating)}/10${checks.length?` · ${passes}/${checks.length} controles`:""}</div>`:`<div class="metrics"><div><b>${e(stars)}</b><span>Estrellas en GitHub</span></div><div><b>${e(tests)}</b><span>Criterios cumplidos</span></div></div>`}${action}<button class="share-one" type="button" data-jj-share>Compartir skill ↗</button></div><div class="skill-links"><details><summary>Uso y evidencia</summary><div class="detalle">${evidence}<p>${e(h.desc)}</p><blockquote>${e(h.task)}</blockquote><p>${e(h.how)}</p><p><strong>${checks.length?"Prueba del":"Incorporación del"} ${e(dateLabel(h.date))}</strong><br>${e(m.alcance||h.scope)}</p><ul>${checks.map(([label,ok])=>'<li><b>'+(ok?'Cumplió':'No cumplió')+'</b> · '+e(label)+'</li>').join("")}</ul><p>Licencia: ${e(h.licencia||"Consulta el paquete")} ${h.fechaInstantanea?"· Versión verificada: "+e(dateLabel(h.fechaInstantanea)):""}</p><a href="${e(h.source)}" target="_blank" rel="noopener">Fuente de esta versión</a></div></details>${films}</div></article>`;
 }
 function render(){
   const byVotes=order==="votes";
@@ -30,9 +48,10 @@ function render(){
   const cat=document.querySelector("#skill-categoria").value;
   const val=id=>document.getElementById(id).value;
   const rows=library.filter(row=>(!val("plataforma")||row.platforms.includes(val("plataforma")))&&(!val("desde")||row.date>=val("desde"))&&(!val("nota")||row.rating>=Number(val("nota")))&&(!val("solozip")||!row.external||row.download)&&(!cat || row.categoria===cat) && terms.every(t=>claves(norm([row.name,row.author,row.desc,row.task,row.categoria,row.tags||"",row.platforms,row.purpose,row.license].join(" "))).includes(t)));
+  if(order==="utilidad")rows.sort((a,b)=>merit(b)-merit(a)||b.date.localeCompare(a.date)||a.name.localeCompare(b.name,"es"));
   if(order==="fecha")rows.sort((a,b)=>b.date.localeCompare(a.date));
   if(order==="votes" || order==="checks") rows.sort((a,b)=>(byVotes?(b.votes??-1)-(a.votes??-1):score(b)-score(a))||a.name.localeCompare(b.name,"es"));
-  if(terms.length)rows.sort((a,b)=>Number(norm(b.name)===terms.join(" "))-Number(norm(a.name)===terms.join(" ")));
+
   const visible=showAll?rows.length:Math.min(limit,rows.length);
   list.innerHTML=rows.slice(0,visible).map(card).join("") || "<p>Prueba con otra palabra o con todos los usos.</p>";
   document.querySelector("#skill-total").textContent=rows.length+" de "+library.length+" skills · "+visible+" visibles";
@@ -41,7 +60,7 @@ function render(){
   allButton.hidden=!showAll&&rows.length<=16;
   allButton.setAttribute("aria-pressed",String(showAll));
   allButton.textContent=showAll?"Mostrar menos":"Ver toda la biblioteca";
-  document.querySelector("#criterio").textContent=order==="fecha"?"Orden por fecha de revisión o incorporación. La nota documental evalúa la evidencia disponible, no el rendimiento.":order==="utilidad"?"Selección por aplicación práctica en ventas, operación, datos, formación y desarrollo. Consulta el alcance en cada ficha.":byVotes?"Estrellas públicas de GitHub cuando el repositorio corresponde a un solo skill.":"Primero las habilidades con resultados medidos. Las demás aparecen como pendientes de prueba.";
+  document.querySelector("#criterio").textContent=order==="fecha"?"Orden por fecha de revisión o incorporación. La nota documental evalúa la evidencia disponible, no el rendimiento.":order==="utilidad"?"Primero los resultados comprobados. La nota documental se muestra por separado.":byVotes?"Estrellas públicas de GitHub cuando el repositorio corresponde a un solo skill.":"Primero las habilidades con resultados medidos. Las demás aparecen como pendientes de prueba.";
   orderButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.order===order)));
 }
 orderButtons.forEach(b=>b.addEventListener("click",()=>{order=b.dataset.order;limit=16;render();}));
@@ -74,18 +93,18 @@ async function init(){
   const response=await fetch("biblioteca.json",{cache:"no-cache"});
   if(!response.ok)throw Error();const original=await response.json();
   const extra=await fetch("diseno.json").then(r=>r.json()).catch(()=>[]);
-  library=[...extra.map(x=>({...x,external:true,desc:x.purpose,task:x.example,how:x.requirements,categoria:x.category,licencia:x.license,scope:x.review,checks:[]})),...original.map(x=>({...x,platforms:[/Claude/.test(x.how)?"Claude":"Agentes con SKILL.md"]}))];
+  library=[...extra.map(x=>({...x,external:true,desc:x.purpose,task:x.example,how:x.requirements,categoria:x.category,licencia:x.license,scope:"Evaluación de la revisión indicada.",checks:x.checks||[]})),...original.map(x=>({...x,platforms:[/Claude/.test(x.how)?"Claude":"Agentes con SKILL.md"]}))];
   const select=document.getElementById("plataforma");
   [...new Set(library.flatMap(r=>r.platforms))].sort().forEach(v=>select.add(new Option(v,v)));
   for(const id of ["plataforma","desde","nota","solozip"])document.getElementById(id).onchange=()=>{limit=16;render()};
-  document.getElementById("limpiar").onclick=()=>{for(const el of document.querySelectorAll(".searchbar input,.searchbar select"))el.value="";limit=16;render()};
+  document.getElementById("limpiar").onclick=()=>{history.replaceState(null,"",location.pathname);for(const el of document.querySelectorAll("#skill-buscar,.searchbar input,.searchbar select"))el.value="";limit=16;render()};
   document.querySelectorAll("[data-term]").forEach(b=>b.onclick=()=>{document.getElementById("limpiar").click();document.getElementById("skill-buscar").value=b.dataset.term;render()});
   const category=document.querySelector("#skill-categoria");
   [...new Set(library.map(r=>r.categoria).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es")).forEach(c=>category.add(new Option(c,c)));
   document.querySelector("#skill-buscar").value=new URLSearchParams(location.search).get("q")||"";
   const position=library.findIndex(r=>r.id===location.hash.slice(1));
-  if(position>=0){document.querySelector("#skill-buscar").value=library[position].name;showAll=false;}
+  if(position>=0){document.querySelector("#skill-buscar").value=library[position].name;showAll=true;}
   render();
-  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({block:"center"});
 }
 init().catch(()=>{list.textContent="No se pudo cargar la biblioteca. Actualiza la página para volver a intentarlo.";});

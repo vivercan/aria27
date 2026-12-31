@@ -34,7 +34,17 @@
     "rating": 10,
     "review": "Exige revisar la composición y el resultado en navegador. En las dos muestras de control, el analizador estático detectó 10 fallas en el ejemplo defectuoso y cero en el corregido. Índice documental sobre 10. Versión 2, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 2.",
     "dateLabel": "Fecha del commit de referencia",
-    "commit": "https://github.com/Nutlope/hallmark/commit/04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
+    "commit": "https://github.com/Nutlope/hallmark/commit/04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+    "checks": [
+      [
+        "Identificó las diez fallas de la muestra de control.",
+        true
+      ],
+      [
+        "Aceptó la muestra corregida sin alertas.",
+        true
+      ]
+    ]
   },
   {
     "id": "impeccable",
@@ -229,7 +239,13 @@
     "rating": 9,
     "review": "Tiene ejemplos para cinco entornos y permite trabajar desde código local. Índice documental sobre 10. Versión 1, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 2.",
     "dateLabel": "Fecha del commit de referencia",
-    "commit": "https://github.com/google-labs-code/stitch-skills/commit/5f0a59a4b58fd4e1eac60b95447bfb8005412902"
+    "commit": "https://github.com/google-labs-code/stitch-skills/commit/5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+    "checks": [
+      [
+        "Superó las 15 pruebas automatizadas de Stitch para extracción.",
+        true
+      ]
+    ]
   },
   {
     "id": "react-components",
@@ -392,7 +408,21 @@
     "rating": 9,
     "review": "En la prueba detectó el color incorrecto, aceptó el correcto y rechazó referencias repetidas. Separa inspiración de contenido y conserva colores existentes. Las imágenes ajenas requieren permisos propios. Índice documental sobre 10. Versión 1, licencia 2, ZIP 2, extensión de la guía 2 y actividad del repositorio 2.",
     "dateLabel": "Fecha del commit de referencia",
-    "commit": "https://github.com/ethanplusai/designtaste/commit/8938908d9c365a6ed0301319986b61dc117fab0b"
+    "commit": "https://github.com/ethanplusai/designtaste/commit/8938908d9c365a6ed0301319986b61dc117fab0b",
+    "checks": [
+      [
+        "Detectó un color erróneo.",
+        true
+      ],
+      [
+        "Aceptó el color esperado.",
+        true
+      ],
+      [
+        "Rechazó referencias repetidas.",
+        true
+      ]
+    ]
   },
   {
     "id": "accessibility",

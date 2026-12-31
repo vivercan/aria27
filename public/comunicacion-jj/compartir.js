@@ -4,7 +4,7 @@
  const get=id=>document.getElementById(id);
  function canonical(){
   const current=new URL(location.href),out=new URL(base+current.pathname.slice('/comunicacion-jj'.length).replace(/^\/(index.html)?$/,''));
-  for(const key of ["seccion","edicion","tipo","id","fecha","leer"]){
+  for(const key of ["seccion","edicion","vista","nivel","tipo","id","fecha","leer"]){
    const value=current.searchParams.get(key);
    if(value&&/^[a-zA-Z0-9_-]+$/.test(value))out.searchParams.set(key,value);
   }
@@ -29,4 +29,30 @@
   if(btn.dataset.readId){url.search="";url.searchParams.set("leer",btn.dataset.readId)}
   show(url,article?.querySelector("h3")?.textContent||btn.dataset.readTitle||document.querySelector("#detail-content h1")?.textContent||document.title.split("|")[0].trim())
  });
+})();
+// Agrupar los controles en pantallas estrechas sin perder su estado.
+(()=>{
+ const small=matchMedia("(max-width: 840px)");
+ const wraps=[];
+ function fold(label,nodes){
+  nodes=nodes.filter(Boolean);if(!nodes.length)return;
+  const box=document.createElement("details"),sum=document.createElement("summary");
+  box.className="jj-fold";sum.textContent=label;box.append(sum);nodes[0].before(box);box.append(...nodes);wraps.push(box);
+ }
+ const $=s=>document.querySelector(s);
+ if($("#skills")){
+  const row=$(".searchbar"),search=$("#skill-buscar").parentElement;
+  $(".toolbar").before(search);search.classList.add("solo-search");
+  fold("Ordenar y filtrar",[$(".toolbar"),row,$(".quick")]);
+  fold("Ver demostración en video",[$("#avance")]);
+ }
+ if($("#daily"))fold("Historial, recomendaciones y nivel",[$(".ledger"),$("#filter")]);
+ if($("#intereses"))fold("Elegir mis temas",[$("#intereses")]);
+ if($("#temario"))fold("Programa y avance",[$(".programa")]);
+ if($("#lista"))fold("Filtrar por categoría",[$("#filtros")]);
+ if($("#feed"))fold("Filtrar por tema",[$("#filters")]);
+ if($("#semanas"))fold("Mes y editor",[$("#mes")?.parentElement,$("#editor")?.parentElement]);
+ const sync=()=>{for(const box of wraps)box.open=!small.matches};
+ sync();small.addEventListener("change",sync);
+ if(!$("#signal-desk")){const nav=$("header nav");if(nav)nav.before($("#jj-actions"))}
 })();

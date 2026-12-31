@@ -47,11 +47,14 @@
    const title=a.querySelector("h2").textContent.trim(),intro=a.querySelector(".news-intro p,p")?.textContent?.trim()||"",meta=[a.querySelector(".news-meta span")?.textContent?.trim(),a.querySelector(".news-meta time")?.textContent?.trim()].filter(Boolean).join(" · "),fig=a.querySelector(".news-visual"),v=fig?.querySelector("video")||a.querySelector("video"),img=fig?.querySelector("img"),m={mp4:v?.querySelector("source")?.getAttribute("src")||v?.getAttribute("src"),imagen:v?.getAttribute("poster")||img?.getAttribute("src"),subtitulos:v?.querySelector("track")?.getAttribute("src"),credito:fig?.querySelector("figcaption")?.textContent?.trim(),imagenFuente:fig?.querySelector("figcaption a")?.getAttribute("href")};
    const {body,aside}=layout(title,meta,intro);$("back").href="noticias.html#"+id;
    const full=a.querySelector(".news-full");
-   if(full&&full.textContent.trim()){const detail=clean(full);body.append(section("Qué significa y cómo aprovecharlo",detail))}
+   if(full&&full.textContent.trim()){const detail=clean(full);
+   const first=detail.querySelector("p");if(first&&intro&&first.textContent.trim().endsWith(intro)&&detail.querySelectorAll("p").length>1)first.remove();
+
+   body.append(section("Qué significa y cómo aprovecharlo",detail))}
    else body.append(section("Qué se sabe",paragraph("La publicación disponible contiene el resumen anterior. No hay una prueba independiente adicional documentada.")));
    const c=clip(m);if(c)aside.append(c);else aside.append(section("Uso ilustrativo",SignalReader.visual(id,title,meta,false,location.href)));
    const e=evidence(m);if(e)aside.append(e);
-   body.append(sources([...a.querySelectorAll("a[href^='https://']")].map(x=>[x.textContent.trim()||"Fuente de la información",x.getAttribute("href")])));
+   const shown=new Set([...body.querySelectorAll("a[href]")].map(a=>a.href));const links=[...a.querySelectorAll("a[href^='https://']")].filter(x=>!shown.has(x.href));if(links.length)body.append(sources(links.map(x=>[x.textContent.trim()||"Fuente de la información",x.getAttribute("href")])));
   }else if(type==="revision"||type==="herramienta"){
    const [rows,media]=await Promise.all([getBoth(type==="revision"?"ediciones.json":"catalogo.json"),get("catalogo-medios.json").catch(()=>({}))]);
    let item,day;if(type==="revision"){day=rows.find(d=>d.fecha===date);item=day?.entradas.find(x=>x.id===id)}else item=rows.find(x=>x.id===id);if(!item)throw Error();
