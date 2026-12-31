@@ -67,7 +67,7 @@ const html=(...args)=>button(...args)?.outerHTML||"";
 function place(parent,...args){const a=button(...args);if(a&&parent)parent.prepend(a)}
 window.JJAccess=Object.freeze({button,html,place});
 document.addEventListener("DOMContentLoaded",()=>{
- for(const a of document.querySelectorAll(".jj-options a[rel~=sponsored]"))a.textContent=a.textContent.replace(/^Abrir /,"Obtener ");
+ for(const a of document.querySelectorAll(".jj-options a[rel~=sponsored]"))a.textContent=a.textContent.replace(/^Obtener /,"Abrir ");
  for(const card of document.querySelectorAll(".news-card[id]")){
   const bar=card.querySelector(".reader-local-actions");
   if(bar&&!bar.querySelector(".jj-get"))place(bar,card.querySelector(".news-source")?.href,card.id,card.querySelector("h2")?.textContent);
@@ -89,12 +89,12 @@ document.addEventListener("DOMContentLoaded",()=>{
   }
  }
  const main=document.querySelector(".hero a.btn[href^=https]");
- if(main){main.textContent="Obtener";main.classList.add("jj-get")}
+ if(main){main.textContent=/^(github\.com|pypi\.org)$/.test(main.hostname)?"Ver instalación":"Abrir herramienta";main.classList.add("jj-get")}
  for(const panel of document.querySelectorAll(".panel")){
   if(!panel.querySelector("h2")?.textContent.includes("Fuentes y recursos"))continue;
   for(const a of panel.querySelectorAll("a[href^=https]")){
    if(!a.matches("[rel~=sponsored]")&&/^(github\.com|huggingface\.co)$/.test(a.hostname)&&!/(?:\/blog\/|\/issues\/|\/discussions\/)/.test(a.pathname)){
-    a.textContent="Obtener · "+a.textContent.replace(/^(github\.com|huggingface\.co) · /,"").replace(/\s*↗\s*$/,"");a.classList.add("jj-get");
+    a.textContent="Fuente oficial · "+a.textContent.replace(/^(github\.com|huggingface\.co) · /,"").replace(/\s*↗\s*$/,"");a.classList.add("jj-get","jj-source");
    }
   }
  }

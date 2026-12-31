@@ -116,13 +116,14 @@ jobs:
                 if(await p.locator("#jj-shortcuts a").count()!==13)throw Error("Guías "+name);
                 if(await p.locator('#jj-shortcuts a[href*="huggingface"]').count())throw Error("Hugging Face en cabecera");
                 if(name==="index.html"){
-                  await p.waitForSelector("#entries a.jj-get:visible",{timeout:25000});
+                  await p.waitForFunction(()=>[...document.querySelectorAll("#entries a.jj-get")].some(a=>a.getClientRects().length&&getComputedStyle(a).visibility==="visible"),{},{timeout:25000});
+                  const visibleBefore=await p.evaluate(()=>[...document.querySelectorAll("#entries a.jj-get")].filter(a=>a.getClientRects().length&&getComputedStyle(a).visibility==="visible").length);
                   await p.evaluate(()=>document.getElementById("jj-discover").click());
                   if(await p.locator("#jj-ais button").count()!==13||await p.locator('#jj-ais img[src*="huggingface"]').count())throw Error("Selector de guías");
                   await p.locator("#jj-guide .jj-modes button").nth(1).click();
                   if(await p.locator('#jj-guide .jj-match img[src*="huggingface"]:visible').count())throw Error("Comparador");
                   await p.evaluate(()=>document.getElementById("jj-guide").close());
-                  await p.waitForSelector("#entries a.jj-get:visible",{timeout:25000});
+                  await p.waitForFunction(n=>!document.querySelector("#jj-guide").open&&[...document.querySelectorAll("#entries a.jj-get")].filter(a=>a.getClientRects().length&&getComputedStyle(a).visibility==="visible").length===n,visibleBefore,{timeout:25000});
                 }
                 if(await p.locator(".reader-visual-kicker:visible").filter({hasText:"Ilustración editorial"}).count())throw Error("Rótulo editorial superpuesto");
 
@@ -140,7 +141,7 @@ jobs:
                     await p.tap("#jj-close");
                   }
                 }else if(await p.locator("#jj-phone-nav:visible").count())throw Error("Menú móvil en escritorio");
-                if(name!=="curso.html")await p.waitForSelector("a.jj-get:visible",{timeout:15000});
+                if(name!=="curso.html"&&name!=="index.html")await p.waitForSelector("a.jj-get:visible",{timeout:15000});
                 if(name==="herramientas.html"){
                   const cards=p.locator("#lista article:visible");
                   if(!await cards.count()||await cards.locator("a.jj-get:visible").count()!==await cards.count())throw Error("Falta acción en el catálogo");
@@ -158,6 +159,18 @@ jobs:
                 }
                 if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Overflow "+name+" "+width);
                 await p.screenshot({path:"evidencia/despues/"+width+"-"+name+".jpg",quality:84});
+                if(await p.locator('a.jj-get[href^="https:"]').filter({hasText:/^Obtener\b/}).count())throw Error("CTA externo ambiguo "+name);
+                if(name==="index.html"){
+                  const fallback=await p.evaluate(()=>{
+                    const a=document.querySelector("#entries .reader-visual.has-frame");
+                    const img=a?.querySelector("img");
+                    if(!a||!img)return null;
+                    img.dispatchEvent(new Event("error"));
+                    return {concept:a.dataset.coverAsset,credit:a.dataset.coverCredit,label:!!a.querySelector(".reader-visual-kicker"),svg:!!a.querySelector("svg")};
+                  });
+                  if(!fallback?.concept.startsWith("concept:")||fallback.credit!=="Timón Face · arte editorial"||fallback.label||!fallback.svg)throw Error("Fallback de imagen "+name);
+                }
+
               }
               if(width<=430){
                 await p.goto(origin+dir+"noticias.html",{waitUntil:"domcontentloaded"});

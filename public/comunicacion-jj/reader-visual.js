@@ -99,8 +99,11 @@
      image.replaceChildren();
      a.classList.remove("unique-caption");a.querySelector(".editorial-caption")?.remove();
      image.innerHTML=window.TimonIllustration(key,title,company);
-     label.textContent="Concepto ilustrado";
+     label.textContent="Concepto ilustrado";label.remove();
      a.classList.remove("has-frame");a.dataset.coverAsset="concept:"+key;
+     a.dataset.coverCredit="Timón Face · arte editorial";a.removeAttribute("title");
+     const figure=image.closest("figure.detail-art");
+     if(figure){figure.querySelector(".editorial-caption")?.remove();const caption=figure.querySelector("figcaption");if(caption)caption.textContent=a.dataset.coverCredit;const heading=figure.closest("section")?.querySelector("h2");if(heading)heading.textContent="Imagen de la ficha";}
    }
    if(type==="herramienta"&&document.getElementById("lista")&&["local-rag","ravens","spec","xlsx","findchats","n8n-werk","spamml","trama","rowsurf","opencode","noyce","lmsafe","cohere-transcribe","openai-python-multimedia","gemini-plugins-negocios","langchain-busqueda-herramientas","skill-creator","freehand","playwright","skills","notebook","agents","flows","chatporteur","patchbay","snapverto","norynta-audit","host-headroom","promptfoo-evaluaciones","deepseek-flash","claude-widgets","qwen-code","gpt-live-12","dify","skydive-mac","capyrun","sakana-code"].includes(id)){illustration();label.textContent="Ejemplo ilustrado";a.classList.add("jj-task");}else if(key==="revision:agensh:2026-12-30"&&!imagePath(cover?.path)){
      a.classList.add("jj-demo");a.dataset.coverAsset="demo:agensh";
@@ -122,7 +125,7 @@
      if(cover.source)a.title=cover.label+" · "+cover.source;
      img.addEventListener("error",illustration,{once:true});
    }else illustration();
-   a.dataset.coverCredit=cover?.credit||"Timón Face · arte editorial";
+   if(!a.dataset.coverCredit)a.dataset.coverCredit=cover?.credit||"Timón Face · arte editorial";
    if(!/ilustraci[oó]n editorial|concepto ilustrado|ejemplo ilustrado/i.test(label.textContent))a.append(label);
    if(hasVideo)a.append(el("span","reader-visual-video","▶ Hay vídeo en la ficha"));
    return a;
