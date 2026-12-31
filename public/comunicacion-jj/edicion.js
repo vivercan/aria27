@@ -32,7 +32,7 @@ function latestGroups(days){const seen=new Set();return [...days].sort((a,b)=>b.
 function mergeDays(saved,remote){const dates=new Map();for(const day of [...remote,...saved]){const previous=dates.get(day.fecha);const items=new Map((previous?.entradas||[]).map(i=>[i.id,i]));for(const item of day.entradas)items.set(item.id,item);dates.set(day.fecha,{...previous,...day,entradas:[...items.values()]});}return [...dates.values()].sort((a,b)=>b.fecha.localeCompare(a.fecha));}
 function restoreView(){const url=new URL(location.href);const requested=url.searchParams.get("edicion");date=requested==="todas"?"all":editions.some(d=>d.fecha===requested)?requested:"current";pendingDate=!feedResolved&&/^\d{4}-\d{2}-\d{2}$/.test(requested||"")&&!editions.some(d=>d.fecha===requested)?requested:null;if(date!=="all"&&date!=="current")lastDay=date;archive=date==="all"||url.searchParams.get("vista")!=="recomendadas";const level=url.searchParams.get("nivel")||"";byId("level").value=archive&&Object.hasOwn(niveles,level)?level:"";options();render();}
 function options(){
- const day=byId("day");day.replaceChildren(new Option("Últimas revisiones por herramienta","current"),new Option("Historial completo · todas las revisiones","all"),...editions.map(d=>new Option(fmt(d.fecha),d.fecha)));day.value=date;
+ const day=byId("day");day.replaceChildren(new Option("Últimas revisiones","current"),new Option("Historial completo · todas las revisiones","all"),...editions.map(d=>new Option(fmt(d.fecha),d.fecha)));day.value=date;
 }
 function openItem(item,day){
   const box=byId("story"),m=media[item.id]||{};box.replaceChildren(el("p",fmt(day)+" · "+item.categoria,"eyebrow"),el("h2",item.titulo),el("p",item.nombre+" · "+item.resuelve));

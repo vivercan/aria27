@@ -44,6 +44,7 @@
   const row=$(".searchbar"),search=$("#skill-buscar").parentElement;
   $(".toolbar").before(search);search.classList.add("solo-search");
   fold("Ordenar y filtrar",[$(".toolbar"),row,$(".quick")]);
+  wraps[0].classList.add("jj-tools");
   fold("Ver demostración en video",[$("#avance")]);
  }
  if($("#daily"))fold("Historial, recomendaciones y nivel",[$(".ledger"),$("#filter")]);
@@ -52,7 +53,21 @@
  if($("#lista"))fold("Filtrar por categoría",[$("#filtros")]);
  if($("#feed"))fold("Filtrar por tema",[$("#filters")]);
  if($("#semanas"))fold("Mes y editor",[$("#mes")?.parentElement,$("#editor")?.parentElement]);
- const sync=()=>{for(const box of wraps)box.open=!small.matches};
+ const sync=()=>{for(const box of wraps)box.open=!small.matches&&!box.classList.contains("jj-tools")};
  sync();small.addEventListener("change",sync);
  if(!$("#signal-desk")){const nav=$("header nav");if(nav)nav.before($("#jj-actions"))}
 })();
+if(document.querySelector("#skills")){
+ const dialog=document.createElement("dialog");
+ dialog.id="jj-picture";
+ dialog.innerHTML='<form method="dialog"><strong></strong><button>Cerrar ×</button></form><div></div><p></p>';
+ document.body.append(dialog);
+ document.addEventListener("click",event=>{
+  const btn=event.target.closest(".jj-zoom");if(!btn)return;
+  const row=btn.closest("article");
+  dialog.querySelector("strong").textContent=row.querySelector("h3").textContent;
+  dialog.querySelector("div").replaceChildren(btn.firstElementChild.cloneNode(true));
+  dialog.querySelector("p").textContent=row.querySelector(".skill-use").textContent;
+  dialog.showModal();
+ });
+}

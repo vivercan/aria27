@@ -21,6 +21,9 @@
  const section=(title,...nodes)=>{const b=make("section","detail-block");b.append(make("h2",null,title),...nodes.filter(Boolean));return b};
  const paragraph=x=>make("p",null,x);
  function layout(title,meta,lead){
+   const origin={noticia:"noticias.html",revision:"/comunicacion-jj",herramienta:"herramientas.html"}[type];
+   const active=document.querySelector('header nav a[href="'+origin+'"]');
+   if(active){active.setAttribute("aria-current","page");$("back").textContent="← Volver a "+active.textContent.trim();}
    document.title=title+" | Timón Face · JJ27";
    const heading=make("div","detail-heading");heading.append(make("p","detail-meta",meta),make("h1",null,title),make("p","detail-lead",lead));
    const body=make("div","detail-body"),aside=make("aside","detail-aside");root.replaceChildren(heading,body,aside);return {body,aside};
@@ -32,7 +35,35 @@
   return section(m.titulo||"Vídeo en español",v);
  }
  function evidence(m){if(!isAsset(m?.imagen))return null;const f=make("figure"),img=make("img");img.src=m.imagen;img.alt=m.credito||"Imagen documental del editor";img.loading="lazy";f.append(img);const c=make("figcaption");c.append(https(m.imagenFuente)?link(m.credito||"Imagen del editor",m.imagenFuente):document.createTextNode(m.credito||"Imagen documental"));f.append(c);return section("Imagen de la fuente",f)}
- function sources(arr){const b=section("Fuentes originales (opcional)");b.classList.add("detail-sources");const seen=new Set();for(const [label,url] of arr)if(https(url)&&!seen.has(url)){seen.add(url);b.append(link(label,url))}return b}
+ function sources(arr){const b=section("Fuentes y documentación");b.classList.add("detail-sources");const seen=new Set();for(const [label,url] of arr)if(https(url)&&!seen.has(url)){seen.add(url);b.append(link(label,url))}return b}
+ function organize(){
+   const body=root.querySelector(".detail-body"),aside=root.querySelector(".detail-aside");
+   if(!body||!aside)return;
+   const source=body.querySelector(".detail-sources");
+   const visual=aside.querySelector(".reader-visual"),proof=aside.querySelector("figure img");
+   if(visual){
+     if(proof)visual.closest("section").remove();
+     else{
+       const image=visual.querySelector("img"),figure=make("figure","detail-art");
+       while(visual.firstChild)figure.append(visual.firstChild);
+       visual.replaceWith(figure);
+       if(image)image.loading="eager";
+       figure.closest("section").querySelector("h2").textContent=image?.alt||"Ilustración editorial";
+     }
+   }
+   for(const image of aside.querySelectorAll("figure img")){
+     const expand=link("","");expand.href=image.getAttribute("src");expand.className="detail-zoom";
+     expand.target="_blank";expand.rel="noopener";expand.setAttribute("aria-label","Abrir imagen a tamaño completo en otra pestaña");
+     image.before(expand);expand.append(image,make("span",null,"Ampliar ↗"));
+   }
+   if(source?.querySelector("a"))aside.append(source);
+   else source?.remove();
+   if(/\bhash\b/i.test(body.textContent)){
+     const text=paragraph("Un hash es una huella digital del archivo. Si la huella cambia al copiarlo, el contenido también cambió.");
+     const gloss=section("¿Qué es un hash?",text);gloss.classList.add("detail-gloss");
+     body.append(gloss);
+   }
+ }
  function clean(node){
   // Conserva la explicación original, no ejecuta códigos importados.
   const c=node.cloneNode(true);c.querySelectorAll("script,iframe,object,embed,form,style").forEach(x=>x.remove());
@@ -71,5 +102,6 @@
    const c=clip(m);if(c)aside.append(c);else aside.append(section("Uso ilustrativo",SignalReader.visual(id,m.titulo||title,item.tipo||item.categoria,false,location.href)));const e=evidence(m);if(e)aside.append(e);
    const arr=[["Fuente oficial",item.url],["Anuncio oficial",item.novedad?.url||item.fuente],["Evidencia del editor",m.evidenciaUrl],["Crédito de imagen",m.imagenFuente]];if(/^[\w-]{11}$/.test(m.youtube||""))arr.push([m.tituloTutorial||"Vídeo del autor","https://www.youtube.com/watch?v="+m.youtube]);body.append(sources(arr));
   }else throw Error();
+  organize();
  }catch{root.replaceChildren(paragraph("No se pudo cargar esta ficha. Puedes volver al listado y consultar el contenido original en español."));}
 })();
