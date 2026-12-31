@@ -194,6 +194,30 @@ SOFTWARE.
   "Diseño de agentes",
   "https://huggingface.co/learn/agents-course/es/unit0/introduction",
   "Curso de agentes en español"
+ ],
+ [
+  "mistral",
+  "Mistral Vibe",
+  "Editar un documento",
+  "De archivo a borrador",
+  "Adjunta un documento y trabaja el borrador en Canvas. Revisa que conserve las cifras.",
+  "Convierte estas notas en una propuesta. Marca los importes que requieren confirmación.",
+  "copy-editing",
+  "Edición de textos comerciales",
+  "https://docs.mistral.ai/vibe/work/web/files-and-canvas",
+  "Usar archivos y Canvas · inglés"
+ ],
+ [
+  "firefly",
+  "Adobe Firefly",
+  "Crear imágenes",
+  "Una portada para tu idea",
+  "Describe la escena y deja libre el área del titular. Revisa detalles antes de publicar.",
+  "Fotografía de una libreta azul frente a un muelle de carga al amanecer. Deja aire arriba.",
+  "cinematic-shot-prompting",
+  "Diseño de tomas",
+  "https://helpx.adobe.com/es/firefly/web/work-with-images/generate-images/generate-images-from-text-descriptions.html",
+  "Crear imágenes desde texto"
  ]
 ];
  const icon=id=>'<img width="26" height="26" alt="" src="/comunicacion-jj/guia-ia/'+id+'.svg">';
@@ -203,9 +227,168 @@ SOFTWARE.
  bar.append(open);
  const box=document.createElement("dialog");
  box.id="jj-guide";box.setAttribute("aria-labelledby","jj-question");
- box.innerHTML='<form method="dialog"><strong id="jj-question">¿Qué IA te conviene?</strong><button autofocus>Cerrar ×</button></form><button type="button" id="jj-picker" aria-expanded="false" aria-controls="jj-ais"></button><div class="jj-options" id="jj-ais">'+items.map(([id,name,task])=>'<button type="button">'+icon(id)+'<span>'+name.replace('Microsoft 365 Copilot','Copilot 365')+'<small>'+({chatgpt:"Analizar datos",gemini:"Investigar",claude:"Proyectos",deepseek:"Usar la API",perplexity:"Ver fuentes",copilot:"Reuniones",notebooklm:"Leer archivos",huggingface:"Crear agentes"}[id]||task)+'</small></span></button>').join("")+'</div><div class="jj-review" aria-live="polite"></div>';
+ box.innerHTML='<form method="dialog"><strong id="jj-question">¿Qué IA te conviene?</strong><button autofocus>Cerrar ×</button></form><button type="button" id="jj-picker" aria-expanded="false" aria-controls="jj-ais"></button><div class="jj-options" id="jj-ais">'+items.map(([id,name,task])=>'<button type="button">'+icon(id)+'<span>'+name.replace('Microsoft 365 Copilot','Copilot 365')+'<small>'+({chatgpt:"Analizar datos",gemini:"Investigar",claude:"Proyectos",deepseek:"Usar la API",perplexity:"Ver fuentes",copilot:"Reuniones",notebooklm:"Leer archivos",huggingface:"Crear agentes",mistral:"Editar archivos",firefly:"Crear imágenes"}[id]||task)+'</small></span></button>').join("")+'</div><div class="jj-review" aria-live="polite"></div>';
  document.body.append(box);
  const choices=Array.from(box.querySelectorAll(".jj-options button")),review=box.querySelector(".jj-review");
+ if(/^\/comunicacion-jj\/?$/.test(location.pathname)){
+  const listing=document.createElement("script");
+  listing.type="application/ld+json";
+  listing.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList",name:"Guía de IA de Timón Face",itemListOrder:"https://schema.org/ItemListUnordered",itemListElement:items.map(([id,name,,heading,description],i)=>({"@type":"ListItem",position:i+1,item:{"@type":"WebApplication",name,description:heading+". "+description,url:"https://aria.jjcrm27.com/comunicacion-jj?guia="+id}}))});
+  document.head.append(listing);
+ }
+ const rates={
+ "chatgpt": {
+  "id": "chatgpt",
+  "free": true,
+  "price": "Gratis · Plus 20 USD/mes",
+  "url": "https://chatgpt.com/pricing/",
+  "limit": "El plan gratis limita las cargas de archivos.",
+  "benefit": "Detecta variaciones en tablas y explica los cálculos.",
+  "alternative": "Claude para redactar el informe."
+ },
+ "gemini": {
+  "id": "gemini",
+  "free": true,
+  "price": "Gratis · AI Plus 4.99 USD/mes en EE. UU.",
+  "url": "https://gemini.google/subscriptions/",
+  "limit": "La capacidad de investigación depende del plan.",
+  "benefit": "Arma un informe de mercado a partir de una pregunta.",
+  "alternative": "Perplexity para rastrear un dato puntual."
+ },
+ "claude": {
+  "id": "claude",
+  "free": true,
+  "price": "Gratis · Pro 20 USD/mes",
+  "url": "https://claude.com/pricing",
+  "limit": "Hay cuotas por semana y por periodos de cinco horas.",
+  "benefit": "Conserva el estilo de tus propuestas en un proyecto.",
+  "alternative": "Gemini Notebook para contrastar documentos."
+ },
+ "deepseek": {
+  "id": "deepseek",
+  "free": false,
+  "price": "API Flash 0.15–0.30 USD por millón de tokens de entrada sin caché",
+  "url": "https://api-docs.deepseek.com/quick_start/pricing",
+  "limit": "La salida se cobra aparte y el precio varía por horario.",
+  "benefit": "Convierte texto en datos estructurados para tu aplicación.",
+  "alternative": "Hugging Face para explorar otros modelos."
+ },
+ "perplexity": {
+  "id": "perplexity",
+  "free": true,
+  "price": "Gratis · Pro 17 USD/mes con pago anual",
+  "url": "https://www.perplexity.ai/es-MX/hub/pricing",
+  "limit": "El plan gratis limita el uso diario y los modelos.",
+  "benefit": "Encuentra la fuente que respalda una cifra.",
+  "alternative": "Gemini para una investigación amplia."
+ },
+ "copilot": {
+  "id": "copilot",
+  "free": false,
+  "price": "Empresa Estándar con Copilot 28.20 USD/usuario al mes",
+  "url": "https://www.microsoft.com/es-mx/microsoft-365/business/microsoft-365-business-standard-with-copilot",
+  "limit": "Requiere licencia y acceso a los archivos del equipo.",
+  "benefit": "Resume acuerdos dentro de Microsoft 365.",
+  "alternative": "Claude si ya tienes las notas."
+ },
+ "notebooklm": {
+  "id": "notebooklm",
+  "free": true,
+  "price": "Gratis con cuenta de Gmail",
+  "url": "https://support.google.com/gemininotebook/answer/16213268?hl=es",
+  "limit": "Hasta 50 fuentes por cuaderno, sin contar las notas.",
+  "benefit": "Compara manuales y localiza el pasaje citado.",
+  "alternative": "Claude para redactar una versión nueva."
+ },
+ "huggingface": {
+  "id": "huggingface",
+  "free": true,
+  "price": "Gratis · PRO 9 USD/mes",
+  "url": "https://huggingface.co/pricing",
+  "limit": "El cómputo gratuito tiene cuotas y puede haber fila.",
+  "benefit": "Explora modelos y aprende a construir agentes.",
+  "alternative": "DeepSeek para integrar una API."
+ },
+ "mistral": {
+  "id": "mistral",
+  "free": true,
+  "price": "Gratis · Pro 14.99 USD/mes antes de impuestos",
+  "url": "https://mistral.ai/pricing",
+  "limit": "El plan gratis limita búsquedas y sesiones de código.",
+  "benefit": "Trabaja con un archivo y edita el resultado en Canvas.",
+  "alternative": "Claude para trabajar con archivos y código."
+ },
+ "firefly": {
+  "id": "firefly",
+  "free": true,
+  "price": "Gratis · Standard 199 MXN/mes sin IVA",
+  "url": "https://www.adobe.com/mx/products/firefly/plans.html",
+  "limit": "El acceso gratuito a los modelos es limitado.",
+  "benefit": "Genera imágenes a partir de una descripción.",
+  "alternative": "ChatGPT para bocetar conceptos visuales."
+ }
+};
+ const tasks={
+  todas:["Todas las tareas",items.map(r=>r[0])],
+  datos:["Analizar tablas",["chatgpt","mistral"]],
+  fuentes:["Investigar con fuentes",["perplexity","gemini"]],
+  redactar:["Redactar y revisar",["claude","mistral","chatgpt"]],
+  archivos:["Consultar documentos",["notebooklm","mistral","claude"]],
+  equipo:["Preparar una reunión",["copilot","claude"]],
+  desarrollo:["Agentes y API",["huggingface","deepseek"]],
+  imagen:["Crear una imagen",["firefly","chatgpt"]]
+ };
+ const toolbar=document.createElement('div');
+ toolbar.className="jj-modes";
+ toolbar.innerHTML='<button type="button">Reseñas</button><button type="button">Comparar</button><button type="button">Ranking</button>';
+ const mast=document.createElement('div');mast.className='jj-top';
+ box.prepend(mast);mast.append(box.querySelector('form'),toolbar);
+ const extra=document.createElement('div');
+ extra.className="jj-extra";box.append(extra);
+ const modes=[...toolbar.querySelectorAll('button')];
+ let mode=0;
+ const filters=document.createElement("div");
+ filters.className="jj-filters";
+ filters.innerHTML='<label>¿Qué quieres hacer?<select id="jj-task">'+Object.entries(tasks).map(([id,[title]])=>'<option value="'+id+'">'+title+'</option>').join("")+'</select></label><label>Presupuesto<select id="jj-money"><option value="all">Todos</option><option value="free">Plan gratis</option><option value="paid">Solo pago</option></select></label><label>Experiencia<select id="jj-level"><option value="all">Todos</option><option value="start">Sin programar</option><option value="dev">Desarrollo</option></select></label>';
+ const [task,money,level]=filters.querySelectorAll("select");
+ const results=document.createElement("div");
+ function compare(){
+  const ids=tasks[task.value][1].filter(id=>{
+   const dev=["deepseek","huggingface"].includes(id);
+   return (money.value==="all"||rates[id].free===(money.value==="free"))&&(level.value==="all"||dev===(level.value==="dev"));
+  });
+  results.innerHTML='<div class="jj-status"><strong role="status">'+(ids.length?ids.length+' '+(ids.length===1?'opción':'opciones'):'Sin coincidencias')+'</strong><button type="button" class="jj-reset">Quitar filtros</button></div><small>'+(ids.length?'Precios al 31 dic 2026 · Varían por país e impuestos.':'Cambia la tarea, el presupuesto o la experiencia.')+'</small><div class="jj-match">'+ids.map(id=>{
+   const i=items.findIndex(row=>row[0]===id),r=rates[id];
+   let benefit=r.benefit;
+   if(task.value==="imagen"&&id==="chatgpt")benefit="Boceta la escena y ajusta la imagen mediante instrucciones.";
+   if(task.value==="equipo"&&id==="claude")benefit="Prepara una minuta a partir de notas que tú aportes.";
+   if(task.value==="archivos"&&id==="claude")benefit="Contrasta los archivos que guardaste en tu proyecto.";
+   if(task.value==="redactar"&&id==="chatgpt")benefit="Transforma tus notas en un informe y ajusta el tono.";
+   if(task.value==="datos"&&id==="mistral")benefit="Consulta un CSV y prepara un informe en Canvas.";
+   return '<section><h3>'+icon(id)+items[i][1]+'</h3><a target="_blank" rel="noopener noreferrer" href="'+r.url+'">'+r.price+' ↗</a><p>'+benefit+'</p><p><strong>Límite</strong> · '+r.limit+'</p><button type="button" data-review="'+i+'">Reseña y tutorial →</button></section>';
+  }).join("")+'</div>';
+  box.scrollTop=0;
+  results.querySelector(".jj-reset").onclick=()=>{for(const el of filters.querySelectorAll("select"))el.selectedIndex=0;compare();task.focus()};
+  results.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>{read(Number(b.dataset.review));switchMode(0);modes[0].focus()});
+ }
+ filters.onchange=compare;
+ function ranking(){
+  extra.innerHTML='<h2>Visitas por categoría</h2><p>Tráfico mundial de noviembre de 2026 · Consulta del 31 dic 2026. Cada puesto pertenece a su categoría. Selección editorial con puestos originales. Las visitas no miden calidad ni descargas.</p><div class="jj-match">'+[
+   ["Chatbots y herramientas de IA","ai-chatbots-and-tools",["chatgpt.com","gemini.google.com","claude.ai","chat.deepseek.com","openai.com"]],
+   ["Diseño y multimedia","computers-electronics-and-technology/graphics-multimedia-and-web-design",["canva.com",null,"lovable.app","capcut.com","remove.bg"]]
+  ].map(([title,path,list])=>'<section><h3>'+title+'</h3>'+list.map((domain,i)=>domain?'<p class="jj-rank"><strong>'+(i+1)+'</strong> '+domain+'</p>':'<p class="jj-rank"><strong>2</strong> Fuera de la selección</p>').join("")+'<a target="_blank" rel="noopener noreferrer" href="https://www.similarweb.com/top-websites/'+path+'/">Ver en Similarweb ↗</a></section>').join("")+'</div><p>Sin cambios de puesto frente a octubre · Consulta del 31 dic 2026.</p><h2>¿Quién gana visitas?</h2><p>Semrush · Variación estimada de visitas por dominio, noviembre frente a octubre de 2026. Cada enlace lleva al informe. La metodología es distinta a la de Similarweb.</p><div class="jj-growth">'+[["huggingface.co",8.45],["claude.ai",6.89],["mistral.ai",4.08],["deepseek.com",-3.53],["chatgpt.com",-6.21],["gemini.google.com",-6.23],["perplexity.ai",-7.5]].map(([domain,change])=>'<a href="https://www.semrush.com/website/'+domain+'/overview/" target="_blank" rel="noopener noreferrer">'+domain+' <b>'+(change>0?"+":"")+change+' %</b></a>').join("")+'</div>';
+ }
+ function switchMode(next){
+  mode=next;box.dataset.mode=String(next);
+  modes.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===next)));
+  extra.replaceChildren();
+  if(next===1){extra.append(filters,results);compare()}
+  if(next===2)ranking();
+  box.scrollTop=0;
+ }
+ modes.forEach((b,i)=>b.onclick=()=>switchMode(i));
+ switchMode(0);
+
  let selected=0;
  const picker=box.querySelector("#jj-picker");
  picker.onclick=()=>{
@@ -220,16 +403,25 @@ SOFTWARE.
   const [,name,,heading,copy,example,id,skill,url,tutorial]=items[i];
   choices.forEach((b,n)=>b.setAttribute("aria-pressed",String(i===n)));
   const traffic=i<4?"N.º "+(i+1)+" mundial por visitas":"Sin posición indicada";
-  review.innerHTML='<small>'+name+' · JJ27 · 30 dic 2026</small><h2>'+heading+'</h2><p>'+copy+'</p><details class="jj-example" open><summary>Ejemplo para probar</summary><blockquote>'+example+'</blockquote></details><strong>Aprende más</strong><div class="jj-links"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+tutorial+' ↗</a><a href="skills.html?q='+encodeURIComponent(skill)+'#'+id+'">Skill · '+skill+'</a><a href="curso.html">Curso JJ27</a><a href="skills.html">Todos los skills</a></div><small>'+traffic+' · <a href="https://www.similarweb.com/top-websites/ai-chatbots-and-tools/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a> · Chatbots y herramientas de IA · nov 2026. Tráfico web consultado el 30 dic 2026.</small>';
+  review.innerHTML='<small>'+name+' · JJ27 · 31 dic 2026</small><h2>'+heading+'</h2><p>'+copy+'</p><details class="jj-example" open><summary>Ejemplo para probar</summary><blockquote>'+example+'</blockquote></details><strong>Aprende más</strong><div class="jj-links"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+tutorial+' ↗</a><a href="skills.html?q='+encodeURIComponent(skill)+'#'+id+'">Skill · '+skill+'</a><a href="curso.html">Curso JJ27</a><a href="skills.html">Todos los skills</a></div><small>'+traffic+' · <a href="https://www.similarweb.com/top-websites/ai-chatbots-and-tools/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a> · Chatbots y herramientas de IA · nov 2026. Tráfico web consultado el 31 dic 2026.</small>';
+  const product=items[i][0],rate=rates[product];
+  const info=document.createElement("div");info.className="jj-plan";
+  const link="https://aria.jjcrm27.com/comunicacion-jj?guia="+product;
+  info.innerHTML='<a href="'+rate.url+'" target="_blank" rel="noopener noreferrer">'+rate.price+' ↗</a><p>'+rate.limit+' <strong>Alternativa</strong> · '+rate.alternative+'</p><a href="https://wa.me/?text='+encodeURIComponent(name+" · Guía de IA de Timón Face "+link)+'" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>';
+  const share=info.querySelector("a:last-child");
+  share.className="jj-send";share.setAttribute("aria-label","Compartir reseña por WhatsApp");
+  review.querySelector("small").prepend(share);
+  review.querySelector(".jj-links").after(info);
   if(matchMedia("(max-width:360px)").matches)review.querySelector("details").open=false;
  }
  choices.forEach((b,i)=>b.onclick=()=>read(i));
- open.onclick=()=>{read(selected);box.showModal();box.scrollTop=0};
+ open.onclick=()=>{switchMode(0);read(selected);box.showModal();box.scrollTop=0};
  review.addEventListener("click",event=>{
   if(event.target.closest('a:not([target])'))history.replaceState({...history.state,jjGuide:selected},"");
  });
  window.addEventListener("pageshow",()=>{
-  const i=history.state?.jjGuide;
+  const direct=items.findIndex(r=>r[0]===new URLSearchParams(location.search).get("guia"));
+  const i=history.state?.jjGuide??direct;
   if(Number.isInteger(i)&&items[i]){
    history.replaceState({...history.state,jjGuide:null},"");
    read(i);if(!box.open)box.showModal();

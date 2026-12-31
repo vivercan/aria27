@@ -11,6 +11,52 @@ const sections = {
   skills: '#skills', archivo: '#semanas .week', lectura: '#feed .grid'
 };
 
+async function checkGuide(page,width) {
+  const guide = page.locator('#jj-guide');
+  const mode = n => guide.locator('.jj-modes button').nth(n).click();
+  await page.locator('#jj-discover').click();
+  await mode(1);
+  const cards = guide.locator('.jj-match section');
+  assert.equal(await cards.count(),10);
+  assert.equal(await guide.locator('.jj-review').isVisible(),false);
+  for(const [task,money,level,count] of [['desarrollo','free','dev',1],['desarrollo','free','start',0],['equipo','paid','start',1],['imagen','free','start',2]]){
+    await guide.locator('#jj-task').selectOption(task);
+    await guide.locator('#jj-money').selectOption(money);
+    await guide.locator('#jj-level').selectOption(level);
+    assert.equal(await cards.count(),count,[width,task,money,level].join(' '));
+    assert.ok(await guide.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  }
+  await cards.first().locator('button').click();
+  assert.match(await guide.locator('.jj-review').innerText(),/Adobe Firefly/);
+  assert.match(await guide.locator('.jj-send').last().getAttribute('href'),/guia%3Dfirefly/);
+  await mode(2);
+  assert.equal(await guide.locator('.jj-rank').count(),10);
+  assert.equal(await guide.locator('.jj-growth a').count(),7);
+  await mode(0);
+  const ids=new Set(),sources=new Set();
+  for(let i=0;i<10;i++){
+    if(await guide.locator('#jj-picker').isVisible())await guide.locator('#jj-picker').click();
+    await guide.locator('.jj-options button').nth(i).click();
+    const link=await guide.locator('.jj-links a').first().getAttribute('href');
+    assert.equal(new URL(link).protocol,'https:');
+    sources.add(link);
+    const img=guide.locator('.jj-options img').nth(i);
+    await img.evaluate(el=>el.decode());
+    ids.add(await img.getAttribute('src'));
+    assert.ok(await guide.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  }
+  assert.equal(ids.size,10);
+  assert.equal(sources.size,10);
+  const destinations=await guide.locator("a").evaluateAll(links=>links.map(a=>a.href));
+  for(const href of destinations){
+    const url=new URL(href);
+    if(url.hostname==='localhost')assert.ok(fs.existsSync(path.resolve(root,'.'+url.pathname)),href);
+    else assert.equal(url.protocol,'https:');
+  }
+  await page.keyboard.press('Escape');
+  assert.equal(await guide.isVisible(),false);
+}
+
 async function measure(page, selector, label) {
   const result = await page.evaluate(selector => {
     const holes = [];
@@ -55,7 +101,22 @@ async function measure(page, selector, label) {
         await page.evaluate(() => document.fonts.ready);
         const label = name + ' ' + width;
         count += await measure(page, selector, label);
+        if(name==='index'||name==='noticias'){
+          const duplicates=await page.evaluate(selector=>{
+            const seen=new Set(),bad=[];
+            for(const card of document.querySelectorAll(selector+' article')){
+              const cover=card.querySelector('.reader-visual');
+              const src=cover?.querySelector('img')?.getAttribute('src')||cover?.querySelector('video')?.getAttribute('poster')||cover?.querySelector("svg")?.outerHTML;
+              if(!src||src.startsWith('data:'))continue;
+              if(seen.has(src))bad.push(src);
+              seen.add(src);
+            }
+            return bad;
+          },name==='index'?'#entries':'#titulares');
+          assert.deepEqual(duplicates,[],label+' imágenes repetidas: '+duplicates.slice(0,3));
+        }
         if (name === 'index') {
+          await checkGuide(page,width);
           for (const value of ['A','B','C','D']) {
             await page.locator('#level').evaluate((el, v) => {
               el.value = v;
