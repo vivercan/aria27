@@ -100,7 +100,7 @@ function render(){
  if(!count)fragment.append(el("p",showArchive?"Sin entradas en este nivel. Selecciona Todos para volver al listado completo.":"Ninguna herramienta entró a la portada en esta edición.","empty-list"));
  root.replaceChildren(fragment);
  byId("visible-count").textContent=showArchive?count+" de "+all.length+(current?" herramientas":" revisiones"):"";
- byId("visible-count").hidden=!showArchive;
+ byId("visible-count").hidden=!showArchive||count===all.length;
 }
 async function json(path){const r=await fetch(path,{cache:"no-cache",signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();return r.json();}
 function search(){

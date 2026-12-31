@@ -384,3 +384,38 @@ html body #signal-desk #daily #entries .edition-group .row .copy .row-actions{ma
 html body #signal-desk #daily #entries .edition-group .row .copy .sub{margin:5px 0!important}
 html body #signal-content #skills .skill-row .skill-identity .skill-concept{flex-basis:45%!important;max-width:45%!important}
 }
+
+html body[data-signal-page="lectura"] main .toolbar #day{max-width:100%!important;width:100%!important;min-width:0!important}
+@media(min-width:521px) and (max-width:1049px){
+html body #signal-desk #daily #entries .edition-group .row .copy .row-actions{margin-top:auto!important;padding-top:7px!important}
+html body #signal-desk #daily #entries .edition-group:first-child .row:first-of-type a.reader-visual{aspect-ratio:2.25!important}
+}
+@media(max-width:380px){
+html body[data-signal-page="lectura"] main .toolbar #day{grid-column:1/-1!important}
+html body[data-signal-page="lectura"] main .toolbar #mode{grid-column:1/-1!important}
+}
+
+@media(max-width:840px){
+html body #signal-content #temario .modulo{display:grid!important;grid-template-columns:26px 76px minmax(0,1fr)!important;min-width:0!important;width:100%!important;min-height:56px!important;padding:6px!important;gap:6px!important;text-align:left;box-sizing:border-box}
+html body #signal-content #temario .modulo .course-mini,html body #signal-content #temario .modulo .course-mini img{width:76px!important;height:43px!important;min-width:0!important;max-width:76px!important;margin:0!important}
+html body #signal-content #temario .modulo>span:last-child{white-space:normal!important;overflow-wrap:anywhere}
+html body #signal-content .aula{grid-template-columns:minmax(0,1fr)!important}
+}
+
+@media(max-width:840px){
+html body #signal-content .aula #temario .modulo>span:last-child{grid-column:3!important;grid-row:1!important;align-self:center!important;font-size:15px!important}
+html body #signal-content .aula #temario .modulo>.course-mini{grid-column:2!important;grid-row:1!important}
+html body.reader-detail #detail-content{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+html body.reader-detail #detail-content .detail-heading{order:0!important}
+html body.reader-detail #detail-content .detail-body{order:1!important}
+html body.reader-detail #detail-content .detail-aside{order:2!important}
+html body[data-signal-page=lectura]:not(.compact) #feed .item .cover img{object-fit:cover!important}
+html body #signal-desk #daily #entries .row .copy .sub{height:auto!important;flex:0 1 auto!important}
+}
+@media(min-width:841px){
+html body #signal-content .aula #leccion video{width:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;aspect-ratio:16/9}
+html body[data-signal-page=skills] #signal-content .toolbar{margin-block:5px!important;padding:0!important}
+html body #signal-content .quick{margin:5px 0!important}
+html body #signal-content #skill-total{display:inline-block;margin:5px 14px 5px 0!important}
+html body #signal-content .metodo{display:inline-block;vertical-align:top}
+}
