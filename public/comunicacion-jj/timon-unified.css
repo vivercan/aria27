@@ -519,6 +519,9 @@ html body[data-signal-page=lectura]:not(.compact) main #feed article.item .cover
 html body input:is(#q,#news-query,#buscar):is(#q,#news-query,#buscar):is(#q,#news-query,#buscar){border:1px solid #526889!important}
 @media(max-width:360px){html body #signal-desk #daily #entries .edition-group .row .copy .title{font-size:17px!important;line-height:1.2!important}}
 
+html body :is(#inicio,#signal-content) #lista .grid article .dusk-tool-body .acciones{margin-top:auto!important;padding-top:5px!important}
+html body :is(#inicio,#signal-content) #lista .grid article .dusk-tool-body .prueba{margin-top:6px!important}
+
 /* Curso, ficha individual y lector */
 html body #signal-content .aula #temario .modulo{
  display:grid!important;grid-template-columns:25px 39px minmax(0,1fr)!important;
