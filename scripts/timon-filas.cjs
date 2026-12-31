@@ -17,7 +17,7 @@ async function checkGuide(page,width) {
   await page.locator('#jj-discover').click();
   await mode(1);
   const cards = guide.locator('.jj-match section');
-  assert.equal(await cards.count(),10);
+  assert.equal(await cards.count(),14);
   assert.equal(await guide.locator('.jj-review').isVisible(),false);
   for(const [task,money,level,count] of [['desarrollo','free','dev',1],['desarrollo','free','start',0],['equipo','paid','start',1],['imagen','free','start',2]]){
     await guide.locator('#jj-task').selectOption(task);
@@ -34,9 +34,18 @@ async function checkGuide(page,width) {
   assert.equal(await guide.locator('.jj-growth a').count(),7);
   await mode(0);
   const ids=new Set(),sources=new Set();
-  for(let i=0;i<10;i++){
+  for(let i=0;i<14;i++){
     if(await guide.locator('#jj-picker').isVisible())await guide.locator('#jj-picker').click();
     await guide.locator('.jj-options button').nth(i).click();
+    assert.ok((await guide.locator('.jj-actions-start a').getAttribute('href')).startsWith('https://'));
+    assert.ok((await guide.locator('.jj-check').innerText()).length>40);
+    await guide.locator('.jj-actions-start button').click();
+    const feedback = guide.locator('.jj-actions-start button');
+    await feedback.filter({hasText:/Copiado|seleccionado/}).waitFor({state:'visible',timeout:5000});
+    assert.match(await feedback.innerText(),/Copiado|seleccionado/);
+    if((await feedback.innerText()).includes('seleccionado')){
+      assert.equal(await page.evaluate(()=>window.getSelection().toString()),await guide.locator('.jj-example blockquote').innerText());
+    }
     const link=await guide.locator('.jj-links a').first().getAttribute('href');
     assert.equal(new URL(link).protocol,'https:');
     sources.add(link);
@@ -45,8 +54,8 @@ async function checkGuide(page,width) {
     ids.add(await img.getAttribute('src'));
     assert.ok(await guide.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
   }
-  assert.equal(ids.size,10);
-  assert.equal(sources.size,10);
+  assert.equal(ids.size,14);
+  assert.equal(sources.size,14);
   const destinations=await guide.locator("a").evaluateAll(links=>links.map(a=>a.href));
   for(const href of destinations){
     const url=new URL(href);
@@ -144,6 +153,15 @@ async function measure(page, selector, label) {
           await row.locator('details[open]').waitFor({state:'visible',timeout:8000});
           assert.equal(await page.locator('#skill-buscar').inputValue(),'pruebas omitidas');
           assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+        }
+        if(name==='archivo'){
+          const query=page.locator('#consulta');
+          await query.fill('zzsinresultadoszz');
+          assert.equal(await page.locator('#total').innerText(),'Sin resultados');
+          assert.equal(await page.locator('#archivo-todos').isVisible(),false);
+          await query.fill('robotica');
+          assert.doesNotMatch(await page.locator('#total').innerText(),/\b1 (novedades|semanas)\b/);
+          await query.fill('');
         }
         if (name === 'index') {
           await checkGuide(page,width);

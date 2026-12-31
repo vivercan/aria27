@@ -102,10 +102,10 @@ SOFTWARE.
  [
   "chatgpt",
   "ChatGPT",
-  "Analizar una tabla",
-  "Ventas por periodo",
-  "Compara dos periodos de ventas. Pide el cálculo y verifica el total en tu hoja original.",
-  "En este CSV, ¿qué tres clientes variaron más? Separa precio y volumen. Muestra la fórmula.",
+  "Calcular ventas",
+  "¿Cuánto crecieron tus ventas?",
+  "ChatGPT es un asistente al que le escribes como en un chat. Puede explicar una cuenta paso a paso, redactar un correo o ayudarte a estudiar.",
+  "En mayo vendí 80 cajas y en junio 100. ¿Cuántas más vendí y cuánto crecí en porcentaje? Explícamelo paso a paso.",
   "report-builder",
   "Diseño de reportes",
   "https://help.openai.com/es-419/articles/8437071-data-analysis-with-chatgpt",
@@ -114,10 +114,10 @@ SOFTWARE.
  [
   "gemini",
   "Gemini",
-  "Investigar un mercado",
-  "Investiga un mercado",
-  "Revisa el plan y abre las fuentes antes de citar cifras en una reunión.",
-  "Compara tres transportistas. ¿Quién publica cobertura y tarifas?",
+  "Aprender un tema",
+  "¿Qué significa LLM?",
+  "Gemini es el asistente de Google. Pídele una explicación a tu nivel y luego una pregunta para saber si la entendiste.",
+  "Explícame qué es un modelo de lenguaje con un ejemplo de la vida diaria. Después hazme una pregunta y espera mi respuesta.",
   "account-research",
   "Investigación de cuentas",
   "https://support.google.com/gemini/answer/15719111?hl=es-ES",
@@ -126,10 +126,10 @@ SOFTWARE.
  [
   "claude",
   "Claude",
-  "Mantener un proyecto",
-  "Propuestas en equipo",
-  "Reúne tus plantillas en un proyecto. Retira las condiciones vencidas.",
-  "Usa la plantilla vigente. Deja en blanco las tarifas sin confirmar.",
+  "Escribir mejor",
+  "Convierte una nota en un correo",
+  "Claude es un asistente de escritura. Dale las ideas en bruto y dile quién va a leerlas y qué tono buscas.",
+  "Escribe un correo amable de tres líneas. El pedido llega el jueves. Pide confirmar quién lo recibirá. No prometas una hora.",
   "status-report",
   "Informe de estatus",
   "https://support.claude.com/es/articles/9519177-como-puedo-crear-y-gestionar-proyectos",
@@ -138,10 +138,10 @@ SOFTWARE.
  [
   "deepseek",
   "DeepSeek",
-  "Conectar una aplicación",
-  "Prueba una API",
-  "Valida el formato con datos ficticios. La API puede generar cargos.",
-  "Extrae destino y hora de «viernes en Querétaro». Marca lo que falte.",
+  "Resolver problemas",
+  "¿Cuántos viajes necesitas?",
+  "DeepSeek es un chat que te ayuda a razonar. Sirve para dividir un problema en pasos sin programar.",
+  "Necesito mover 35 cajas. En cada viaje caben 12. ¿Cuántos viajes necesito y cuántas cajas van en cada uno?",
   "skill-creator",
   "Skill Creator",
   "https://api-docs.deepseek.com/",
@@ -150,10 +150,10 @@ SOFTWARE.
  [
   "perplexity",
   "Perplexity",
-  "Encontrar fuentes",
-  "Verifica una cifra",
-  "Rastrea el dato hasta su fuente. Comprueba la fecha y la unidad.",
-  "Busca la última cifra de exportaciones de México. Enlaza la tabla de INEGI.",
+  "Verificar un dato",
+  "Encuentra el origen de una cifra",
+  "Perplexity es un buscador que responde con enlaces. Úsalo cuando necesites comprobar quién publicó un dato.",
+  "¿Cuántos habitantes tenía México en el Censo de 2020? Dame el enlace directo al INEGI y el año de la medición.",
   "search-strategy",
   "Estrategia de búsqueda de evidencia",
   "https://www.perplexity.ai/es-MX/hub/blog/getting-started-with-perplexity",
@@ -162,10 +162,10 @@ SOFTWARE.
  [
   "copilot",
   "Microsoft 365 Copilot",
-  "Preparar una reunión",
-  "Acuerdos de reunión",
-  "Resume notas en Microsoft 365. El acceso depende de tu licencia y permisos.",
-  "Separa acuerdos, fechas y responsables. Indica lo pendiente.",
+  "Ordenar acuerdos",
+  "¿Quién quedó de hacer qué?",
+  "Copilot te ayuda a trabajar con notas y documentos de Microsoft 365. Para esta prueba basta pegar dos acuerdos en el chat.",
+  "Haz una tabla con responsable, tarea y fecha. Ana entrega el informe el martes. Luis revisa el presupuesto sin fecha acordada.",
   "call-summary",
   "Resumen de llamada",
   "https://support.microsoft.com/es-es/microsoft-365-copilot/copilot-tutorial-start-using-copilot",
@@ -174,10 +174,10 @@ SOFTWARE.
  [
   "notebooklm",
   "Gemini Notebook",
-  "Consultar documentos",
-  "Compara manuales",
-  "Antes NotebookLM. Contrasta las citas con la versión vigente del manual.",
-  "¿Qué cambió en las entregas? Cita el apartado de cada manual.",
+  "Estudiar notas",
+  "Pregúntale a tus propios apuntes",
+  "Gemini Notebook organiza material de estudio. Crea un cuaderno, añade el ejemplo como fuente de texto y pregunta «¿Cuándo abre y cuánto cuesta entrar?»",
+  "El museo abre de martes a domingo de 10 a 17 horas. Los lunes permanece cerrado.",
   "research-summarizer",
   "Resumen de investigación",
   "https://support.google.com/gemininotebook/answer/16206563?hl=es",
@@ -186,10 +186,10 @@ SOFTWARE.
  [
   "huggingface",
   "Hugging Face",
-  "Aprender sobre agentes",
-  "Aprende a usar agentes",
-  "El curso enseña a evaluar agentes. Para practicar conviene saber Python.",
-  "¿Cómo probarías un agente de inventario si el producto no existe?",
+  "Probar modelos",
+  "Prueba una demostración de IA",
+  "Hugging Face reúne modelos y demostraciones creadas por la comunidad. En Spaces busca una de traducción de español a inglés y pega esta frase.",
+  "La reunión se movió al viernes a las nueve de la mañana.",
   "agent-designer",
   "Diseño de agentes",
   "https://huggingface.co/learn/agents-course/es/unit0/introduction",
@@ -198,10 +198,10 @@ SOFTWARE.
  [
   "mistral",
   "Mistral Vibe",
-  "Editar un documento",
-  "De archivo a borrador",
-  "Adjunta un documento y trabaja el borrador en Canvas. Revisa que conserve las cifras.",
-  "Convierte estas notas en una propuesta. Marca los importes que requieren confirmación.",
+  "Editar textos",
+  "Acorta un aviso sin perder detalles",
+  "Mistral Vibe permite conversar y editar borradores. Es útil cuando necesitas quitar palabras sin cambiar el sentido.",
+  "Reduce a menos de 12 palabras este aviso. Por mantenimiento, el viernes la tienda cerrará a las cuatro de la tarde.",
   "copy-editing",
   "Edición de textos comerciales",
   "https://docs.mistral.ai/vibe/work/web/files-and-canvas",
@@ -211,13 +211,119 @@ SOFTWARE.
   "firefly",
   "Adobe Firefly",
   "Crear imágenes",
-  "Una portada para tu idea",
-  "Describe la escena y deja libre el área del titular. Revisa detalles antes de publicar.",
-  "Fotografía de una libreta azul frente a un muelle de carga al amanecer. Deja aire arriba.",
+  "Diseña la foto de un anuncio",
+  "Firefly genera imágenes a partir de palabras. Abre Texto a imagen, pega la descripción y pulsa Generar.",
+  "Fotografía de producto de una taza azul marino sobre fondo blanco, luz de ventana lateral, espacio libre a la izquierda, sin letras.",
   "cinematic-shot-prompting",
   "Diseño de tomas",
   "https://helpx.adobe.com/es/firefly/web/work-with-images/generate-images/generate-images-from-text-descriptions.html",
   "Crear imágenes desde texto"
+ ],
+ [
+  "grok",
+  "Grok",
+  "Seguir noticias",
+  "¿Es noticia o rumor?",
+  "Grok es un asistente de xAI. Pídele que busque la publicación original antes de compartir una noticia que viste en redes.",
+  "Busca un anuncio reciente de la NASA sobre la Luna. Indica fecha, enlace oficial y qué queda por confirmar.",
+  "search-strategy",
+  "Estrategia de búsqueda",
+  "https://help.x.com/es/using-x/about-grok",
+  "Guía de Grok"
+ ],
+ [
+  "meta",
+  "Meta AI",
+  "Enviar mensajes",
+  "Cambia una cita por WhatsApp",
+  "Meta AI es un asistente para consultas cotidianas. Puedes usarlo en la web o en WhatsApp si aparece en tu cuenta.",
+  "Escribe dos mensajes de menos de 30 palabras para mover una cita del lunes al martes a las cinco de la tarde. Uno formal y otro cercano.",
+  "copy-editing",
+  "Edición de textos",
+  "https://about.fb.com/ltam/news/2024/07/meta-ai-es-ahora-multilingue-mas-creativa-e-inteligente/",
+  "Guía de Meta AI"
+ ],
+ [
+  "elevenlabs",
+  "ElevenLabs",
+  "Dar voz a un texto",
+  "Escucha cómo suena tu anuncio",
+  "ElevenLabs convierte texto en voz. Elige una voz en español y genera el audio con el anuncio de ejemplo.",
+  "Este sábado abrimos de nueve a dos. Te esperamos en el local doce.",
+  "copy-editing",
+  "Edición de guiones",
+  "https://elevenlabs.io/docs/es/eleven-creative/playground/text-to-speech",
+  "Guía de ElevenLabs"
+ ],
+ [
+  "gamma",
+  "Gamma",
+  "Hacer diapositivas",
+  "Crea tu primera presentación",
+  "Gamma transforma tus notas en diapositivas. En Crear con IA elige Presentación y pega este ejemplo.",
+  "Crea tres diapositivas. En mayo vendimos 80 cajas, en junio 100 y la meta de julio es 110. Muestra el avance y lo que falta.",
+  "frontend-slides",
+  "Presentaciones",
+  "https://help.gamma.app/es/articles/7838093-como-creo-una-nueva-presentacion-documento-o-pagina-web-en-gamma",
+  "Guía de Gamma"
+ ]
+];
+ const firstSteps=[
+ [
+  "https://chatgpt.com/",
+  "Son 20 cajas más. Al dividir 20 entre las 80 del inicio obtienes 25 %."
+ ],
+ [
+  "https://gemini.google.com/app",
+  "Debe explicar que aprende patrones del lenguaje y puede equivocarse aunque suene seguro."
+ ],
+ [
+  "https://claude.ai/new",
+  "Debe mencionar el jueves y pedir un nombre sin inventar un horario."
+ ],
+ [
+  "https://chat.deepseek.com/",
+  "Tres viajes con 12, 12 y 11 cajas. Comprueba que sumen 35."
+ ],
+ [
+  "https://www.perplexity.ai/",
+  "Abre el enlace del INEGI. Busca el total nacional de 2020 y compáralo con la respuesta."
+ ],
+ [
+  "https://m365.cloud.microsoft/chat",
+  "La tabla debe dejar pendiente la fecha de Luis. Si tu empresa requiere licencia, prueba con Claude."
+ ],
+ [
+  "https://notebook.google.com/",
+  "Debe indicar el horario y advertir que el texto no menciona el precio."
+ ],
+ [
+  "https://huggingface.co/spaces",
+  "Comprueba que conserve Friday y 9 a.m. Usa datos ficticios en las demostraciones públicas."
+ ],
+ [
+  "https://chat.mistral.ai/",
+  "Verifica que conserve el viernes, las cuatro de la tarde y el motivo."
+ ],
+ [
+  "https://firefly.adobe.com/",
+  "La taza debe quedar a la derecha para que puedas añadir tu titular a la izquierda."
+ ],
+ [
+  "https://grok.com/",
+  "Abre nasa.gov y revisa la fecha. Descarta cualquier afirmación que el anuncio no respalde."
+ ],
+ [
+  "https://www.meta.ai/",
+  "Los dos deben pedir confirmación del martes a las cinco. Elige uno antes de enviarlo."
+ ],
+ [
+  "https://elevenlabs.io/es/text-to-speech",
+  "Escucha la hora y el número del local. Para un anuncio comercial necesitas una licencia adecuada."
+ ],
+ [
+  "https://gamma.app/es",
+  "Revisa que el aumento sea del 25 % y que falten 10 cajas para alcanzar la meta."
  ]
 ];
  const icon=id=>'<img width="26" height="26" alt="" src="/comunicacion-jj/guia-ia/'+id+'.svg">';
@@ -227,7 +333,7 @@ SOFTWARE.
  bar.append(open);
  const box=document.createElement("dialog");
  box.id="jj-guide";box.setAttribute("aria-labelledby","jj-question");
- box.innerHTML='<form method="dialog"><strong id="jj-question">¿Qué IA te conviene?</strong><button autofocus>Cerrar ×</button></form><button type="button" id="jj-picker" aria-expanded="false" aria-controls="jj-ais"></button><div class="jj-options" id="jj-ais">'+items.map(([id,name,task])=>'<button type="button">'+icon(id)+'<span>'+name.replace('Microsoft 365 Copilot','Copilot 365')+'<small>'+({chatgpt:"Analizar datos",gemini:"Investigar",claude:"Proyectos",deepseek:"Usar la API",perplexity:"Ver fuentes",copilot:"Reuniones",notebooklm:"Leer archivos",huggingface:"Crear agentes",mistral:"Editar archivos",firefly:"Crear imágenes"}[id]||task)+'</small></span></button>').join("")+'</div><div class="jj-review" aria-live="polite"></div>';
+ box.innerHTML='<form method="dialog"><strong id="jj-question">¿Qué IA te conviene?</strong><button autofocus>Cerrar ×</button></form><button type="button" id="jj-picker" aria-expanded="false" aria-controls="jj-ais"></button><div class="jj-options" id="jj-ais">'+items.map(([id,name,task])=>'<button type="button">'+icon(id)+'<span>'+name.replace('Microsoft 365 Copilot','Copilot 365')+'<small>'+task+'</small></span></button>').join("")+'</div><div class="jj-review" aria-live="polite"></div>';
  document.body.append(box);
  const choices=Array.from(box.querySelectorAll(".jj-options button")),review=box.querySelector(".jj-review");
  if(/^\/comunicacion-jj\/?$/.test(location.pathname)){
@@ -266,11 +372,11 @@ SOFTWARE.
  },
  "deepseek": {
   "id": "deepseek",
-  "free": false,
-  "price": "API Flash 0.15–0.30 USD por millón de tokens de entrada sin caché",
+  "free": true,
+  "price": "Chat gratis · Conexión para programadores de pago",
   "url": "https://api-docs.deepseek.com/quick_start/pricing",
-  "limit": "La salida se cobra aparte y el precio varía por horario.",
-  "benefit": "Convierte texto en datos estructurados para tu aplicación.",
+  "limit": "Conectar el modelo a otra aplicación tiene un costo por uso.",
+  "benefit": "Resuelve un problema paso a paso en el chat.",
   "alternative": "Hugging Face para explorar otros modelos."
  },
  "perplexity": {
@@ -307,7 +413,7 @@ SOFTWARE.
   "url": "https://huggingface.co/pricing",
   "limit": "El cómputo gratuito tiene cuotas y puede haber fila.",
   "benefit": "Explora modelos y aprende a construir agentes.",
-  "alternative": "DeepSeek para integrar una API."
+  "alternative": "DeepSeek para resolver un problema en el chat."
  },
  "mistral": {
   "id": "mistral",
@@ -326,16 +432,55 @@ SOFTWARE.
   "limit": "El acceso gratuito a los modelos es limitado.",
   "benefit": "Genera imágenes a partir de una descripción.",
   "alternative": "ChatGPT para bocetar conceptos visuales."
+ },
+ "grok": {
+  "id": "grok",
+  "free": true,
+  "price": "Gratis con límites",
+  "url": "https://x.ai/pricing",
+  "limit": "El uso disponible varía según el plan.",
+  "benefit": "¿Es noticia o rumor?",
+  "alternative": "Perplexity para buscar fuentes."
+ },
+ "meta": {
+  "id": "meta",
+  "free": true,
+  "price": "Chat gratuito",
+  "url": "https://about.fb.com/ltam/news/2026/09/presentamos-meta-one-un-servicio-de-suscripcion-con-mas-funciones-e-ia-para-crear-conectar-y-destacar/",
+  "limit": "Las funciones dependen del país y de la cuenta.",
+  "benefit": "Cambia una cita por WhatsApp",
+  "alternative": "Claude para un correo más largo."
+ },
+ "elevenlabs": {
+  "id": "elevenlabs",
+  "free": true,
+  "price": "Gratis para uso personal",
+  "url": "https://elevenlabs.io/es/pricing",
+  "limit": "El plan gratuito tiene créditos limitados y excluye el uso comercial.",
+  "benefit": "Escucha cómo suena tu anuncio",
+  "alternative": "Graba tu propia voz con el teléfono."
+ },
+ "gamma": {
+  "id": "gamma",
+  "free": true,
+  "price": "Gratis con créditos iniciales",
+  "url": "https://gamma.app/es/pricing",
+  "limit": "Hasta 10 tarjetas por instrucción en el plan gratuito.",
+  "benefit": "Crea tu primera presentación",
+  "alternative": "ChatGPT para preparar el guion."
  }
 };
  const tasks={
   todas:["Todas las tareas",items.map(r=>r[0])],
   datos:["Analizar tablas",["chatgpt","mistral"]],
-  fuentes:["Investigar con fuentes",["perplexity","gemini"]],
-  redactar:["Redactar y revisar",["claude","mistral","chatgpt"]],
+  fuentes:["Investigar con fuentes",["perplexity","gemini","grok"]],
+  redactar:["Redactar y revisar",["claude","mistral","chatgpt","meta"]],
   archivos:["Consultar documentos",["notebooklm","mistral","claude"]],
   equipo:["Preparar una reunión",["copilot","claude"]],
-  desarrollo:["Agentes y API",["huggingface","deepseek"]],
+  voz:["Dar voz a un texto",["elevenlabs"]],
+  presentar:["Crear diapositivas",["gamma"]],
+  calcular:["Resolver problemas",["deepseek","chatgpt"]],
+  desarrollo:["Programar con IA",["huggingface","deepseek"]],
   imagen:["Crear una imagen",["firefly","chatgpt"]]
  };
  const toolbar=document.createElement('div');
@@ -354,18 +499,19 @@ SOFTWARE.
  const results=document.createElement("div");
  function compare(){
   const ids=tasks[task.value][1].filter(id=>{
-   const dev=["deepseek","huggingface"].includes(id);
-   return (money.value==="all"||rates[id].free===(money.value==="free"))&&(level.value==="all"||dev===(level.value==="dev"));
+   const dev=task.value==="desarrollo"||id==="huggingface";
+   return (money.value==="all"||(rates[id].free&&!(id==="deepseek"&&task.value==="desarrollo"))===(money.value==="free"))&&(level.value==="all"||dev===(level.value==="dev"));
   });
-  results.innerHTML='<div class="jj-status"><strong role="status">'+(ids.length?ids.length+' '+(ids.length===1?'opción':'opciones'):'Sin coincidencias')+'</strong><button type="button" class="jj-reset">Quitar filtros</button></div><small>'+(ids.length?'31 dic 2026 · Precios según región.':'Cambia la tarea, el presupuesto o la experiencia.')+'</small><div class="jj-match">'+ids.map(id=>{
+  results.innerHTML='<div class="jj-status"><strong role="status">'+(ids.length?ids.length+' '+(ids.length===1?'opción':'opciones'):'Sin coincidencias')+'</strong><button type="button" class="jj-reset">Quitar filtros</button></div><small>'+(ids.length?'31 dic 2026 · Precios según región.':'Cambia la tarea, el presupuesto o la experiencia.')+'</small><div class="jj-match '+(ids.length===2?'jj-pair':'')+'">'+ids.map(id=>{
    const i=items.findIndex(row=>row[0]===id),r=rates[id];
-   let benefit=r.benefit;
+   let benefit=task.value==="desarrollo"&&id==="deepseek"?"Conecta una aplicación al modelo. Esta función es de pago.":r.benefit;
    if(task.value==="imagen"&&id==="chatgpt")benefit="Boceta la escena y ajusta la imagen mediante instrucciones.";
    if(task.value==="equipo"&&id==="claude")benefit="Prepara una minuta a partir de notas que tú aportes.";
    if(task.value==="archivos"&&id==="claude")benefit="Contrasta los archivos que guardaste en tu proyecto.";
    if(task.value==="redactar"&&id==="chatgpt")benefit="Transforma tus notas en un informe y ajusta el tono.";
-   if(task.value==="datos"&&id==="mistral")benefit="Consulta un CSV y prepara un informe en Canvas.";
-   return '<section><h3>'+icon(id)+items[i][1]+'</h3><a target="_blank" rel="noopener noreferrer" href="'+r.url+'">'+r.price+' ↗</a><p>'+benefit+'</p><p><strong>Límite</strong> · '+r.limit+'</p><button type="button" data-review="'+i+'">Reseña y tutorial →</button></section>';
+   if(task.value==="datos"&&id==="mistral")benefit="Analiza una tabla y prepara un informe.";
+   const price=money.value==="free"?"Plan gratis ↗":r.price+" ↗";
+  return '<section><h3>'+icon(id)+items[i][1]+'</h3><a target="_blank" rel="noopener noreferrer" href="'+r.url+'">'+price+'</a><p class="jj-benefit">'+benefit+'</p><p><strong>Límite</strong> · '+r.limit+'</p><button type="button" data-review="'+i+'">Ver reseña →</button></section>';
   }).join("")+'</div>';
   box.scrollTop=0;
   results.querySelector(".jj-reset").onclick=()=>{for(const el of filters.querySelectorAll("select"))el.selectedIndex=0;compare();task.focus()};
@@ -383,7 +529,7 @@ SOFTWARE.
   extra.innerHTML='<h2>Visitas por categoría</h2><p>Mundo · Noviembre de 2026. Puestos por visitas, no por calidad.</p><div class="jj-match">'+[
    ["Chatbots e IA","ai-chatbots-and-tools",["chatgpt.com","gemini.google.com","claude.ai","chat.deepseek.com","openai.com"]],
    ["Diseño y multimedia","computers-electronics-and-technology/graphics-multimedia-and-web-design",["canva.com",null,"lovable.app","capcut.com","remove.bg"]]
-  ].map(([title,path,list])=>'<section><h3>'+title+'</h3>'+list.map((domain,i)=>domain?'<p class="jj-rank"><strong>'+(i+1)+'</strong> '+domain+'</p>':'<p class="jj-rank"><strong>2</strong> Fuera de la selección</p>').join("")+'<a target="_blank" rel="noopener noreferrer" href="https://www.similarweb.com/top-websites/'+path+'/">Ver en Similarweb ↗</a></section>').join("")+'</div><p>Sin cambios de puesto frente a octubre · Consulta del 31 dic 2026.</p><h2>¿Quién gana visitas?</h2><p>Semrush · Visitas estimadas de noviembre frente a octubre de 2026. Cada barra parte de cero.</p><div class="jj-growth">'+[["huggingface.co",8.45],["claude.ai",6.89],["mistral.ai",4.08],["deepseek.com",-3.53],["chatgpt.com",-6.21],["gemini.google.com",-6.23],["perplexity.ai",-7.5]].map(([domain,change])=>'<a href="https://www.semrush.com/website/'+domain+'/overview/" target="_blank" rel="noopener noreferrer">'+domain+'<span class="jj-meter" aria-hidden="true"><i style="width:'+Math.abs(change)*5+'%;'+(change<0?'right:50%;background:#7046a8':'left:50%')+'"></i></span><b>'+(change>0?"+":"")+change+' %</b></a>').join("")+'</div>';
+  ].map(([title,path,list])=>'<section><h3>'+title+'</h3>'+list.map((domain,i)=>domain?'<p class="jj-rank"><strong>'+(i+1)+'</strong> '+domain+'</p>':'<p class="jj-rank"><strong>2</strong> Omitido por contenido para adultos</p>').join("")+'<a target="_blank" rel="noopener noreferrer" href="https://www.similarweb.com/top-websites/'+path+'/">Ver en Similarweb ↗</a></section>').join("")+'</div><p>Sin cambios de puesto frente a octubre · Consulta del 31 dic 2026.</p><h2 class="jj-change">¿Quién gana visitas?</h2><p>Semrush · Visitas estimadas de noviembre frente a octubre de 2026. Cada barra parte de cero.</p><div class="jj-axis"><span>← Bajan</span><span>0</span><span>Suben →</span></div><div class="jj-growth">'+[["huggingface.co",8.45],["claude.ai",6.89],["mistral.ai",4.08],["deepseek.com",-3.53],["chatgpt.com",-6.21],["gemini.google.com",-6.23],["perplexity.ai",-7.5]].map(([domain,change])=>'<a href="https://www.semrush.com/website/'+domain+'/overview/" target="_blank" rel="noopener noreferrer">'+domain+'<span class="jj-meter" aria-hidden="true"><i style="width:'+Math.abs(change)*5+'%;'+(change<0?'right:50%;background:#7046a8':'left:50%')+'"></i></span><b>'+(change>0?"+":"")+change+' %</b></a>').join("")+'</div>';
  }
  function switchMode(next){
   mode=next;box.dataset.mode=String(next);
@@ -410,7 +556,13 @@ SOFTWARE.
   const [,name,,heading,copy,example,id,skill,url,tutorial]=items[i];
   choices.forEach((b,n)=>b.setAttribute("aria-pressed",String(i===n)));
   const traffic=i<4?"N.º "+(i+1)+" mundial por visitas":"Sin posición indicada";
-  review.innerHTML='<small>'+name+' · JJ27 · 31 dic 2026</small><h2>'+heading+'</h2><p>'+copy+'</p><details class="jj-example" open><summary>Ejemplo para probar</summary><blockquote>'+example+'</blockquote></details><strong>Aprende más</strong><div class="jj-links"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+tutorial+' ↗</a><a href="skills.html?q='+encodeURIComponent(skill)+'#'+id+'">Skill · '+skill+'</a><a href="curso.html">Curso JJ27</a><a href="skills.html">Todos los skills</a></div><small>'+traffic+' · <a href="https://www.similarweb.com/top-websites/ai-chatbots-and-tools/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a> · Chatbots y herramientas de IA · nov 2026. Tráfico web consultado el 31 dic 2026.</small>';
+  const [destination,check]=firstSteps[i];
+  const productId=items[i][0];
+  // Solo enlaces emitidos y aprobados por el programa. No admitir sustituciones por URL.
+  const partners=new Map();
+  const affiliate=partners.get(productId);
+  const direct=affiliate?.href||destination;
+  review.innerHTML='<small>'+name+' · JJ27 · 31 dic 2026</small><div class="jj-do"><h2>'+heading+'</h2><p>'+copy+'</p><p class="jj-first">Copia el ejemplo y pégalo en la herramienta.</p>'+(affiliate?'<p>'+affiliate.notice+'</p>':'')+'<div class="jj-actions-start"><button type="button">Copiar ejemplo</button><a href="'+direct+'" target="_blank" rel="noopener '+(affiliate?'sponsored':'')+'">Abrir '+name+' ↗</a></div></div><details class="jj-example" open><summary>Ejemplo para copiar</summary><blockquote>'+example+'</blockquote><p class="jj-check"><strong>Comprueba el resultado</strong><br>'+check+'</p></details><details class="jj-terms"><summary>¿Qué es un LLM y qué es una app de IA?</summary><p>Un LLM es un modelo de lenguaje. Aprende patrones de muchos textos y los usa para generar respuestas. La app es donde escribes o hablas con él. Una misma app puede usar varios modelos, buscar en internet o crear imágenes. Verifica los datos importantes.</p><p>Una API permite que dos programas se comuniquen. Un skill reúne instrucciones para una tarea. Puedes empezar aquí sin instalar ninguno.</p></details><strong>Aprende más</strong><div class="jj-links"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+tutorial+' ↗</a><a href="skills.html?q='+encodeURIComponent(skill)+'#'+id+'">Skill · '+skill+'</a><a href="curso.html">Curso JJ27</a><a href="skills.html">Todos los skills</a></div><small>'+traffic+' · <a href="https://www.similarweb.com/top-websites/ai-chatbots-and-tools/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a> · Chatbots y herramientas de IA · nov 2026. Tráfico web consultado el 31 dic 2026.</small>';
   const product=items[i][0],rate=rates[product];
   const info=document.createElement("div");info.className="jj-plan";
   const link="https://aria.jjcrm27.com/comunicacion-jj?guia="+product;
@@ -419,8 +571,24 @@ SOFTWARE.
   share.className="jj-send";share.setAttribute("aria-label","Compartir reseña por WhatsApp");
   review.querySelector("small").prepend(share);
   review.querySelector(".jj-links").after(info);
-  if(matchMedia("(max-width:360px)").matches)review.querySelector("details").open=false;
+  const copyButton=review.querySelector(".jj-actions-start button");
+  copyButton.onclick=async()=>{
+   review.querySelector(".jj-example").open=true;
+   try{await navigator.clipboard.writeText(example);copyButton.textContent="Copiado ✓"}
+   catch{
+    const range=document.createRange();range.selectNodeContents(review.querySelector("blockquote"));
+    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+    copyButton.textContent="Copia el texto seleccionado";
+   }
+  };
  }
+ box.addEventListener('close',()=>{
+  const current=new URL(location.href);
+  if(current.searchParams.has("guia")){
+   current.searchParams.delete("guia");
+   history.replaceState({...history.state,jjGuide:null},"",current);
+  }
+ });
  choices.forEach((b,i)=>b.onclick=()=>read(i));
  open.onclick=()=>{switchMode(0);read(selected);box.showModal();box.scrollTop=0};
  review.addEventListener("click",event=>{
