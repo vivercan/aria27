@@ -590,7 +590,7 @@ SOFTWARE.
    const action=review.querySelector(".jj-actions-start a");
    const notice=document.createElement("p");
    notice.id="jj-commission";
-   notice.textContent="Enlace de afiliado. Si contratas "+name+" desde este botón, JJ27 puede recibir una comisión.";
+   notice.textContent=(product==="gamma"?"#GammaPartner · ":"")+"Enlace de afiliado. Si contratas "+name+" desde este botón, JJ27 puede recibir una comisión.";
    action.parentElement.before(notice);
    action.href=tracked;
    action.rel="noopener sponsored";
