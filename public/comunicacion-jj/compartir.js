@@ -207,12 +207,25 @@ SOFTWARE.
  box.innerHTML='<form method="dialog"><strong id="jj-question">¿Qué IA te conviene?</strong><button autofocus>Cerrar ×</button></form><div class="jj-options">'+items.map(([id,name,task])=>'<button type="button">'+icon(id)+'<span>'+name+'<small>'+task+'</small></span></button>').join("")+'</div><div class="jj-review" aria-live="polite"></div>';
  document.body.append(box);
  const choices=Array.from(box.querySelectorAll(".jj-options button")),review=box.querySelector(".jj-review");
+ let selected=0;
  function read(i){
+  selected=i;
   const [,name,,heading,copy,example,id,skill,url,tutorial]=items[i];
   choices.forEach((b,n)=>b.setAttribute("aria-pressed",String(i===n)));
   const traffic=i<4?"N.º "+(i+1)+" mundial por visitas en su categoría":"Sin posición indicada";
   review.innerHTML='<small>'+name+' · Reseña de JJ27 · 30 dic 2026</small><h2>'+heading+'</h2><p>'+copy+'</p><blockquote><strong>Prueba con esto</strong> '+example+'</blockquote><strong>Aprende más</strong><div class="jj-links"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+tutorial+' ↗</a><a href="skills.html?q='+encodeURIComponent(skill)+'#'+id+'">Skill · '+skill+'</a><a href="curso.html">Curso JJ27</a><a href="skills.html">Todos los skills</a></div><small>'+traffic+' · <a href="https://www.similarweb.com/top-websites/ai-chatbots-and-tools/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a> · Chatbots y herramientas de IA · noviembre de 2026. El tráfico web no mide calidad. Consulta del 30 dic 2026.</small>';
  }
  choices.forEach((b,i)=>b.onclick=()=>read(i));
- open.onclick=()=>{read(0);box.showModal();box.scrollTop=0};
+ open.onclick=()=>{read(selected);box.showModal();box.scrollTop=0};
+ review.addEventListener("click",event=>{
+  if(event.target.closest('a:not([target])'))history.replaceState({...history.state,jjGuide:selected},"");
+ });
+ window.addEventListener("pageshow",()=>{
+  const i=history.state?.jjGuide;
+  if(Number.isInteger(i)&&items[i]){
+   history.replaceState({...history.state,jjGuide:null},"");
+   read(i);if(!box.open)box.showModal();
+   choices[i].focus({preventScroll:true});box.scrollTop=0;
+  }
+ });
 })();

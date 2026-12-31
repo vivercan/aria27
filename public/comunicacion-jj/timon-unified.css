@@ -687,23 +687,29 @@ html body #jj-actions #jj-discover{background:white!important;color:#082857!impo
 html body dialog#jj-guide{width:min(880px,95vw)!important;max-width:95vw!important;max-height:92dvh!important;margin:auto!important;padding:0!important;border:0!important;border-radius:14px!important;color:#0a2547!important;background:#fff!important;overflow:auto!important;overscroll-behavior:contain;font:16px/1.42 system-ui!important}
 #jj-guide::backdrop{background:#02142ccc}
 #jj-guide form{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#08254e;color:#fff;padding:12px 20px;font-size:21px;position:sticky;top:0;z-index:2;margin:0}
-#jj-guide button{cursor:pointer;display:flex;align-items:center;gap:9px;text-align:left;border:1px solid #9caecc;border-radius:7px;background:white!important;color:#09274d!important;box-shadow:none!important;padding:9px;font:700 15px/1.25 system-ui;min-width:0}
+#jj-guide button{cursor:pointer;display:flex;align-items:center;gap:6px;text-align:left;border:1px solid #9caecc;border-radius:7px;background:white!important;color:#09274d!important;box-shadow:none!important;padding:8px 6px;font:700 15px/1.25 system-ui;min-width:0}
 #jj-guide button[aria-pressed=true],#jj-guide button:hover{border-color:#1645ca!important;box-shadow:inset 0 -4px #1645ca!important;background:#eaf1ff!important}
 #jj-guide :focus-visible{outline:3px solid #124cca;outline-offset:2px}
 #jj-guide form button:focus-visible{outline-color:#bafa39}
-#jj-guide .jj-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:16px 20px;background:#f0f4fb}
+#jj-guide .jj-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px;background:#f0f4fb}
 #jj-guide img,#jj-guide b{flex:none;width:26px;height:26px;border-radius:4px;background:white;font-size:13px;line-height:26px}
-#jj-guide button span{color:#09274d!important}
+#jj-guide button span{font:750 15px/1.22 system-ui!important;color:#09274d!important}
 #jj-guide small{display:block;font:500 14px/1.4 system-ui;color:#314964!important}
 #jj-guide .jj-review{padding:18px 22px}
+#jj-guide .jj-links a{display:inline-flex;align-items:center;min-height:36px}
 #jj-guide h2{font:800 26px/1.12 system-ui;margin:6px 0;color:#092347}
 #jj-guide p,#jj-guide blockquote{font:inherit;margin:10px 0;color:inherit}
 #jj-guide blockquote{padding:12px 16px;border-left:4px solid #1747cd;background:#eff5ff}
 #jj-guide a{color:#103da9!important;text-decoration:underline!important;text-underline-offset:3px;font-weight:650}
 #jj-guide .jj-links{display:flex;gap:8px 18px;flex-wrap:wrap;margin:6px 0 14px}
+@media(min-width:741px) and (max-width:875px){#jj-guide .jj-options button span{font-size:14px!important}#jj-guide .jj-options small{font-size:13px!important}}
 @media(max-width:740px){
 #jj-guide .jj-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:9px}
-#jj-guide .jj-options small{display:none}
+#jj-guide .jj-options small{display:block;font-size:12px!important;line-height:1.2}
+#jj-guide .jj-options button span{font-weight:750!important;font-size:13px!important;line-height:1.2}
+#jj-guide .jj-options img,#jj-guide .jj-options b{width:21px;height:21px;font-size:11px}
+#jj-guide .jj-links{display:grid;gap:2px}
+#jj-guide .jj-links a{min-height:44px;display:flex;align-items:center}
 #jj-guide button{padding:7px 5px;font-size:13px;gap:5px}
 #jj-guide form{padding:9px;font-size:17px}
 #jj-guide .jj-review{padding:12px;font-size:15px}
