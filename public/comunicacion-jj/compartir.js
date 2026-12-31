@@ -53,7 +53,7 @@
  if($("#lista"))fold("Filtrar por categoría",[$("#filtros")]);
  if($("#feed"))fold("Filtrar por tema",[$("#filters")]);
  if($("#semanas"))fold("Mes y editor",[$("#mes")?.parentElement,$("#editor")?.parentElement]);
- const sync=()=>{for(const box of wraps)box.open=!small.matches&&!box.classList.contains("jj-tools")};
+ const sync=()=>{for(const box of wraps)box.open=!small.matches&&!box.classList.contains("jj-tools")&&!box.querySelector("#avance")};
  sync();small.addEventListener("change",sync);
  if(!$("#signal-desk")){const nav=$("header nav");if(nav)nav.before($("#jj-actions"))}
 })();
@@ -96,6 +96,9 @@ SOFTWARE.
 
 */
 ;(()=>{
+ const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='/comunicacion-jj/compacta.css';document.head.append(sheet);
+ const tabs=document.querySelector('#hallazgos[aria-label="Vistas"]');
+ if(tabs){const directory=document.createElement('a');directory.href='/comunicacion-jj/directorio.html';directory.textContent='Directorio y guías →';directory.style.cssText='display:inline-flex;align-items:center;padding:6px 10px;color:#1044aa;background:white;border:1px solid #748ba8;border-radius:8px;font-size:15px;font-weight:750';tabs.append(directory)}
  const bar=document.getElementById("jj-actions");
  if(!bar||document.getElementById("jj-guide"))return;
  const items=[
@@ -268,6 +271,26 @@ SOFTWARE.
   "Guía de Gamma"
  ]
 ];
+ // Solo el editor puede habilitar un enlace emitido y comprobado en el panel de JJ.
+ // Copiar la URL completa y el identificador público exacto. Nunca poner claves de API.
+ const partners=new Map([
+  ["elevenlabs",{href:"",referralId:"",hosts:["try.elevenlabs.io","elevenlabs.io"]}],
+  ["gamma",{href:"",referralId:"",hosts:["gamma.app"]}]
+ ]);
+ function approvedLink(product){
+  const entry=partners.get(product);
+  if(!entry?.href||!entry.referralId?.trim())return;
+  try{
+   const url=new URL(entry.href);
+   if(url.protocol!=="https:"||url.username||url.password||url.port||url.hash||!entry.hosts.includes(url.hostname))return;
+   const id=entry.referralId;
+   if(!/^[A-Za-z0-9._~-]+$/.test(id))return;
+   const path=url.pathname.split("/").filter(Boolean);
+   const fields=[...url.searchParams];
+   if(fields.some(([key,value])=>/redirect|return|dest|target|url|next/i.test(key)||/[:/\\]/.test(value)))return;
+   if((path.length===1&&path[0]===id)||fields.some(([key,value])=>/^(ref|via|from|ps_partner_key|partner|aff|partner_key)$/i.test(key)&&value===id&&url.searchParams.getAll(key).length===1))return url.href;
+  }catch{/* Un enlace incompleto conserva el acceso oficial. */}
+ }
  const firstSteps=[
  [
   "https://chatgpt.com/",
@@ -472,6 +495,7 @@ SOFTWARE.
 };
  const tasks={
   todas:["Todas las tareas",items.map(r=>r[0])],
+  contraste:["Grok vs. Claude",["grok","claude"]],
   datos:["Analizar tablas",["chatgpt","mistral"]],
   fuentes:["Investigar con fuentes",["perplexity","gemini","grok"]],
   redactar:["Redactar y revisar",["claude","mistral","chatgpt","meta"]],
@@ -502,7 +526,8 @@ SOFTWARE.
    const dev=task.value==="desarrollo"||id==="huggingface";
    return (money.value==="all"||(rates[id].free&&!(id==="deepseek"&&task.value==="desarrollo"))===(money.value==="free"))&&(level.value==="all"||dev===(level.value==="dev"));
   });
-  results.innerHTML='<div class="jj-status"><strong role="status">'+(ids.length?ids.length+' '+(ids.length===1?'opción':'opciones'):'Sin coincidencias')+'</strong><button type="button" class="jj-reset">Quitar filtros</button></div><small>'+(ids.length?'31 dic 2026 · Precios según región.':'Cambia la tarea, el presupuesto o la experiencia.')+'</small><div class="jj-match '+(ids.length===2?'jj-pair':'')+'">'+ids.map(id=>{
+  const versus=ids.length===2?'<div class="jj-showdown">'+ids.map(id=>'<div>'+icon(id)+'<strong>'+items.find(row=>row[0]===id)[1]+'</strong></div>').join('<b>VS</b>')+'</div>':'';
+  results.innerHTML='<div class="jj-status"><strong role="status">'+(ids.length?ids.length+' '+(ids.length===1?'opción':'opciones'):'Sin coincidencias')+'</strong><button type="button" class="jj-reset">Quitar filtros</button></div><small>'+(ids.length?'31 dic 2026 · Precios según región.':'Cambia la tarea, el presupuesto o la experiencia.')+'</small>'+versus+'<div class="jj-match '+(ids.length===2?'jj-pair':'')+'">'+ids.map(id=>{
    const i=items.findIndex(row=>row[0]===id),r=rates[id];
    let benefit=task.value==="desarrollo"&&id==="deepseek"?"Conecta una aplicación al modelo. Esta función es de pago.":r.benefit;
    if(task.value==="imagen"&&id==="chatgpt")benefit="Boceta la escena y ajusta la imagen mediante instrucciones.";
@@ -510,7 +535,8 @@ SOFTWARE.
    if(task.value==="archivos"&&id==="claude")benefit="Contrasta los archivos que guardaste en tu proyecto.";
    if(task.value==="redactar"&&id==="chatgpt")benefit="Transforma tus notas en un informe y ajusta el tono.";
    if(task.value==="datos"&&id==="mistral")benefit="Analiza una tabla y prepara un informe.";
-   const price=money.value==="free"?"Plan gratis ↗":r.price+" ↗";
+   if(task.value==="contraste")benefit=id==="grok"?"Busca el anuncio original y compara la fecha con lo que viste en redes.":"Pega el anuncio y pide un resumen que separe lo confirmado de las dudas.";
+   const price=money.value==="free"?"Plan gratis ↗":r.price+" ↗";
   return '<section><h3>'+icon(id)+items[i][1]+'</h3><a target="_blank" rel="noopener noreferrer" href="'+r.url+'">'+price+'</a><p class="jj-benefit">'+benefit+'</p><p><strong>Límite</strong> · '+r.limit+'</p><button type="button" data-review="'+i+'">Ver reseña →</button></section>';
   }).join("")+'</div>';
   box.scrollTop=0;
@@ -557,13 +583,19 @@ SOFTWARE.
   choices.forEach((b,n)=>b.setAttribute("aria-pressed",String(i===n)));
   const traffic=i<4?"N.º "+(i+1)+" mundial por visitas":"Sin posición indicada";
   const [destination,check]=firstSteps[i];
-  const productId=items[i][0];
-  // Solo enlaces emitidos y aprobados por el programa. No admitir sustituciones por URL.
-  const partners=new Map();
-  const affiliate=partners.get(productId);
-  const direct=affiliate?.href||destination;
-  review.innerHTML='<small>'+name+' · JJ27 · 31 dic 2026</small><div class="jj-do"><h2>'+heading+'</h2><p>'+copy+'</p><p class="jj-first">Copia el ejemplo y pégalo en la herramienta.</p>'+(affiliate?'<p>'+affiliate.notice+'</p>':'')+'<div class="jj-actions-start"><button type="button">Copiar ejemplo</button><a href="'+direct+'" target="_blank" rel="noopener '+(affiliate?'sponsored':'')+'">Abrir '+name+' ↗</a></div></div><details class="jj-example" open><summary>Ejemplo para copiar</summary><blockquote>'+example+'</blockquote><p class="jj-check"><strong>Comprueba el resultado</strong><br>'+check+'</p></details><details class="jj-terms"><summary>¿Qué es un LLM y qué es una app de IA?</summary><p>Un LLM es un modelo de lenguaje. Aprende patrones de muchos textos y los usa para generar respuestas. La app es donde escribes o hablas con él. Una misma app puede usar varios modelos, buscar en internet o crear imágenes. Verifica los datos importantes.</p><p>Una API permite que dos programas se comuniquen. Un skill reúne instrucciones para una tarea. Puedes empezar aquí sin instalar ninguno.</p></details><strong>Aprende más</strong><div class="jj-links"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+tutorial+' ↗</a><a href="skills.html?q='+encodeURIComponent(skill)+'#'+id+'">Skill · '+skill+'</a><a href="curso.html">Curso JJ27</a><a href="skills.html">Todos los skills</a></div><small>'+traffic+' · <a href="https://www.similarweb.com/top-websites/ai-chatbots-and-tools/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a> · Chatbots y herramientas de IA · nov 2026. Tráfico web consultado el 31 dic 2026.</small>';
+  review.innerHTML='<small>'+name+' · JJ27 · 31 dic 2026</small><div class="jj-do"><h2>'+heading+'</h2><p>'+copy+'</p><p class="jj-first">Copia el ejemplo y pégalo en la herramienta.</p><div class="jj-actions-start"><button type="button">Copiar ejemplo</button><a href="'+destination+'" target="_blank" rel="noopener noreferrer">Abrir '+name+' ↗</a></div></div><details class="jj-example" open><summary>Ejemplo para copiar</summary><blockquote>'+example+'</blockquote><p class="jj-check"><strong>Comprueba el resultado</strong><br>'+check+'</p></details><details class="jj-terms"><summary>¿Qué es un LLM y qué es una app de IA?</summary><p>Un LLM es un modelo de lenguaje. Aprende patrones de muchos textos y los usa para generar respuestas. La app es donde escribes o hablas con él. Una misma app puede usar varios modelos, buscar en internet o crear imágenes. Verifica los datos importantes.</p><p>Una API permite que dos programas se comuniquen. Un skill reúne instrucciones para una tarea. Puedes empezar aquí sin instalar ninguno.</p></details><strong>Aprende más</strong><div class="jj-links"><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+tutorial+' ↗</a><a href="skills.html?q='+encodeURIComponent(skill)+'#'+id+'">Skill · '+skill+'</a><a href="curso.html">Curso JJ27</a><a href="skills.html">Todos los skills</a><a href="directorio.html">Directorio y guías</a></div><small>'+traffic+' · <a href="https://www.similarweb.com/top-websites/ai-chatbots-and-tools/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a> · Chatbots y herramientas de IA · nov 2026. Tráfico web consultado el 31 dic 2026.</small>';
   const product=items[i][0],rate=rates[product];
+  const tracked=approvedLink(product);
+  if(tracked){
+   const action=review.querySelector(".jj-actions-start a");
+   const notice=document.createElement("p");
+   notice.id="jj-commission";
+   notice.textContent=(product==="gamma"?"#GammaPartner · ":"")+"Enlace de afiliado. Si contratas "+name+" desde este botón, JJ27 puede recibir una comisión.";
+   action.parentElement.before(notice);
+   action.href=tracked;
+   action.rel="noopener sponsored";
+   action.setAttribute("aria-describedby",notice.id);
+  }
   const info=document.createElement("div");info.className="jj-plan";
   const link="https://aria.jjcrm27.com/comunicacion-jj?guia="+product;
   info.innerHTML='<a href="'+rate.url+'" target="_blank" rel="noopener noreferrer">'+rate.price+' ↗</a><p>'+rate.limit+' <strong>Alternativa</strong> · '+rate.alternative+'</p><a href="https://wa.me/?text='+encodeURIComponent(name+" · Guía de IA de Timón Face "+link)+'" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>';

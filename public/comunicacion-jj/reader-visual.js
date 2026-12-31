@@ -82,7 +82,7 @@
    const outputs={chart:"Analizar y comparar",code:"Desarrollar o consultar",flow:"Ordenar y automatizar",audio:"Procesar sonido",video:"Generar o editar video",image:"Crear o transformar imágenes",doc:"Extraer y organizar información"};
    return [matched?.[1]||"Información",outputs[kind],kind];
  }
- const imagePath=p=>typeof p==="string"&&/^(?:fuentes|medios)\/[\w.-]+\.(?:webp|png|jpe?g|svg)$/i.test(p);
+ const imagePath=p=>["tema-openagentcore.webp","tema-hf-hub.webp","tema-agensh.webp","tema-cowagent.webp","tema-diffusers-python.webp","tema-hermes-agent.webp"].includes(p)||typeof p==="string"&&/^(?:fuentes|medios)\/[\w.-]+\.(?:webp|png|jpe?g|svg)$/i.test(p);
  const diagrams={chart:["M3 18h18","M6 16V9","M12 16V4","M18 16v-5"],code:["M9 6l-6 6 6 6","M15 6l6 6-6 6","M14 4l-4 16"],flow:["M3 4h7v6H3z","M14 14h7v6h-7z","M10 7h7v7"],doc:["M6 3h8l4 4v14H6z","M14 3v5h4","M9 12h6","M9 16h6"],audio:["M3 12h2","M7 8v8","M11 4v16","M15 7v10","M19 10v4"],image:["M3 4h18v16H3z","M5 17l5-6 4 4 3-3 3 5","M16 8h.01"],video:["M3 5h18v14H3z","M10 9l5 3-5 3z"]};
  function icon(kind){const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.7");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
  for(const d of diagrams[kind]||diagrams.doc){const p=document.createElementNS(svg.namespaceURI,"path");p.setAttribute("d",d);svg.append(p)}return svg;}
@@ -102,7 +102,7 @@
      label.textContent="Concepto ilustrado";
      a.classList.remove("has-frame");a.dataset.coverAsset="concept:"+key;
    }
-   if(type==="herramienta"&&document.getElementById("lista")&&["local-rag","ravens","spec","xlsx","findchats","n8n-werk","spamml","trama","rowsurf","opencode","noyce","lmsafe","cohere-transcribe","openai-python-multimedia","gemini-plugins-negocios","langchain-busqueda-herramientas","skill-creator","freehand","playwright","skills","notebook","agents","flows","chatporteur","patchbay","snapverto","norynta-audit","host-headroom","promptfoo-evaluaciones","deepseek-flash","claude-widgets","qwen-code","gpt-live-12","dify","skydive-mac","capyrun","sakana-code"].includes(id)){illustration();label.textContent="Ejemplo ilustrado";a.classList.add("jj-task");}else if(key==="revision:agensh:2026-12-30"){
+   if(type==="herramienta"&&document.getElementById("lista")&&["local-rag","ravens","spec","xlsx","findchats","n8n-werk","spamml","trama","rowsurf","opencode","noyce","lmsafe","cohere-transcribe","openai-python-multimedia","gemini-plugins-negocios","langchain-busqueda-herramientas","skill-creator","freehand","playwright","skills","notebook","agents","flows","chatporteur","patchbay","snapverto","norynta-audit","host-headroom","promptfoo-evaluaciones","deepseek-flash","claude-widgets","qwen-code","gpt-live-12","dify","skydive-mac","capyrun","sakana-code"].includes(id)){illustration();label.textContent="Ejemplo ilustrado";a.classList.add("jj-task");}else if(key==="revision:agensh:2026-12-30"&&!imagePath(cover?.path)){
      a.classList.add("jj-demo");a.dataset.coverAsset="demo:agensh";
      a.title="Ejemplo de Microsoft · github.com/microsoft/Agensh";
      image.innerHTML=`<svg viewBox="0 0 640 230" role="img" aria-label="Demostración de Microsoft. Tres agentes investigaron en paralelo y revisaron el informe en 27 minutos." xmlns="http://www.w3.org/2000/svg">

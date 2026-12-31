@@ -1,0 +1,32 @@
+name: Timon - revision mensual de fuentes
+on:
+  schedule:
+    - cron: '17 14 1 * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'public/comunicacion-jj/proyectos.json'
+      - 'scripts/revisar-timon.mjs'
+      - '.github/workflows/timon-fuentes.yml'
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/revisar-timon.mjs
+            public/comunicacion-jj/proyectos.json
+          sparse-checkout-cone-mode: false
+      - run: node scripts/revisar-timon.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: revision-timon
+          path: revision-timon.json
