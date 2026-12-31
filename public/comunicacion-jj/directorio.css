@@ -64,3 +64,9 @@ header nav a:last-child{grid-column:span 2;background:#c1ff43;color:#092349}
 .jj-options a{background:white;color:#103c9b;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:6px;margin-top:auto;text-decoration:none}
 .jj-options a:is(:focus-visible,:hover){outline:3px solid #bcfa40;outline-offset:2px;text-decoration:underline}
 @media(max-width:720px){.jj-options>div>div:only-child{display:flex;align-items:start}}
+
+.jj-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;max-width:100%}
+.jj-actions a{min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:1024px){.jj-actions{flex-direction:column}}
+.jj-options{container-type:inline-size}
+@container(min-width:646px) and (max-width:976.99px){.jj-options>div>div:nth-child(3):last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:center}.jj-options>div>div:nth-child(3):last-child a{grid-column:2;grid-row:1/3;margin:auto 0}}
