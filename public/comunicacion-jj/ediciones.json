@@ -1,5 +1,90 @@
 [
   {
+    "fecha": "2027-01-01",
+    "entradas": [
+      {
+        "id": "mineru",
+        "nombre": "MinerU",
+        "categoria": "Documentos",
+        "nivel": "A",
+        "titulo": "Recupera tablas y folios de PDF escaneados sin perder filas",
+        "resuelve": "Convierte documentos a Markdown o JSON estructurado; recupera tablas partidas y revisa números de página en escaneos girados.",
+        "breve": "La versión 4.5.8 recupera filas omitidas a partir de líneas, sombreado y posición del texto y reduce duplicaciones entre columnas.",
+        "prueba": "Sin probar esta versión. Prepara un PDF ficticio con una tabla partida, una fila final y página 089 girada. Contrasta filas, folio y sumas contra el documento original antes de exportar.",
+        "limite": "Requiere entorno Python y recursos según el motor. La licencia MinerU añade condiciones a Apache 2.0. No subas expedientes privados a demos; la extracción no garantiza exactitud.",
+        "idioma": "Reconocimiento multilingüe; español no probado",
+        "region": "Instalación local según compatibilidad",
+        "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.8-released",
+        "fuente": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.8-released",
+        "lanzamiento": "2026-12-30"
+      },
+      {
+        "id": "openspec",
+        "nombre": "OpenSpec",
+        "categoria": "Desarrollo",
+        "nivel": "A",
+        "titulo": "Exige que tu agente demuestre qué tareas realmente terminó",
+        "resuelve": "Separa requisitos, implementación y verificación en archivos de seguimiento para que un cambio quede auditable.",
+        "breve": "OpenSpec 2.5.0 registra los archivos que contienen las tareas, y las habilidades Apply y Verify consultan ese seguimiento.",
+        "prueba": "Sin probar esta versión. En un proyecto ficticio define tres criterios: búsqueda, filtro y descarga. Deja la descarga sin implementar y verifica que el agente no la marque como cerrada sin evidencia.",
+        "limite": "Requiere un entorno y agente compatibles; actualiza las habilidades según la documentación. Una casilla marcada no es una prueba funcional. Revisa permisos y costos del agente.",
+        "idioma": "Documentación en inglés; español no comprobado",
+        "region": "Según disponibilidad del agente",
+        "url": "https://github.com/Fission-AI/OpenSpec/releases/tag/v2.5.0",
+        "fuente": "https://github.com/Fission-AI/OpenSpec/releases/tag/v2.5.0",
+        "lanzamiento": "2026-12-29"
+      },
+      {
+        "id": "tinyasr",
+        "nombre": "TinyASR",
+        "categoria": "Audio y video",
+        "nivel": "A",
+        "titulo": "Transcribe un audio en español con un modelo de unos 31 MiB",
+        "resuelve": "Ofrece reconocimiento de voz ligero para navegador y dispositivo, mediante modelos cuantizados.",
+        "breve": "La documentación lista un modelo español de 30.7 MiB; el proyecto cambió su licencia a Apache 2.0 según la revisión del 30 de diciembre.",
+        "prueba": "Sin probar el reconocimiento. En la demostración del autor, usa una nota de voz ficticia de 20 segundos con tres cifras y compara la transcripción literal con lo pronunciado.",
+        "limite": "No se ha medido precisión con acentos mexicanos ni rendimiento en celulares; requiere descargar el modelo y revisar permisos. Verifica licencia exacta de cada versión y dependencia; no envíes audios privados.",
+        "idioma": "Español listado en la documentación",
+        "region": "Depende del navegador y dispositivo",
+        "url": "https://dkaraush.github.io/tinyasr/web/",
+        "fuente": "https://github.com/dkaraush/tinyasr/issues/80",
+        "lanzamiento": "2026-12-30"
+      },
+      {
+        "id": "agent-sprite-forge",
+        "nombre": "Agent Sprite Forge",
+        "categoria": "Skills",
+        "nivel": "B",
+        "titulo": "Crea personajes animados por cuadros para una interfaz o juego 2D",
+        "resuelve": "Un conjunto de habilidades orienta a agentes de código para generar sprites, animación, mapas y recursos visuales coherentes.",
+        "breve": "La versión 1.2.2 añade integración como plugin de Codex y corrige la ubicación de objetos en capas de mapas Godot y LDtk.",
+        "prueba": "Sin ejecutar la herramienta. En un proyecto aislado prepara un personaje original de 32×32 con cuatro cuadros de caminar; comprueba dimensiones, fondo transparente, consistencia y que las capas se mantengan.",
+        "limite": "Código MIT en el tag revisado; ZIP oficial completo pesa unos 206 MB y contiene scripts, medios y dependencias no auditados en su totalidad. No lo instales a ciegas; algunos proveedores generan cargos. No se redistribuye paquete propio.",
+        "idioma": "Documentación en inglés y otros idiomas; español no comprobado",
+        "region": "Depende del agente y proveedores",
+        "url": "https://github.com/0x0funky/agent-sprite-forge/releases/tag/v1.2.2",
+        "fuente": "https://github.com/0x0funky/agent-sprite-forge/releases/tag/v1.2.2",
+        "lanzamiento": "2026-12-31"
+      },
+      {
+        "id": "raea",
+        "nombre": "raea",
+        "categoria": "Audio y video",
+        "nivel": "B",
+        "titulo": "Acelera un render 3D local con una GPU compatible",
+        "resuelve": "Permite crear escenas y renderizarlas con ayuda de agentes; el motor usa trazado de rayos por hardware cuando es compatible.",
+        "breve": "La versión 0.3.1 añade la ruta Vulkan para GPU compatibles y mejora el tratamiento de ruido en el render.",
+        "prueba": "Sin ejecutar raea. Con una escena ficticia, mide diez cuadros idénticos antes y después de activar la aceleración; compara el tiempo y la calidad. El autor reporta 2.1→0.07 s en RTX4070 para su propia escena de una campana de vidrio.",
+        "limite": "No extrapolar ese resultado a otros equipos ni escenas. AMD/Intel aún no probados por el autor y Linux NVIDIA tiene limitaciones. Revisa licencia, requisitos y ejecutables oficiales antes de instalar; no ejecutes instaladores remotos sin revisión.",
+        "idioma": "Documentación en inglés",
+        "region": "Según equipo y GPU",
+        "url": "https://github.com/shinyobjectz/raea/releases/tag/v0.3.1",
+        "fuente": "https://github.com/shinyobjectz/raea/releases/tag/v0.3.1",
+        "lanzamiento": "2026-12-30"
+      }
+    ]
+  },
+  {
     "fecha": "2026-12-30",
     "entradas": [
       {

@@ -1,5 +1,90 @@
 [
   {
+    "id": "mineru",
+    "nombre": "MinerU",
+    "editor": "OpenDataLab",
+    "tipo": "Documentos",
+    "funcion": "Convierte documentos a Markdown o JSON estructurado; recupera tablas partidas y revisa números de página en escaneos girados.",
+    "prueba": "Sin probar esta versión. Prepara un PDF ficticio con una tabla partida, una fila final y página 089 girada. Contrasta filas, folio y sumas contra el documento original antes de exportar. Requiere entorno Python y recursos según el motor. La licencia MinerU añade condiciones a Apache 2.0. No subas expedientes privados a demos; la extracción no garantiza exactitud.",
+    "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.8-released",
+    "accion": "Ver instalación oficial",
+    "incorporada": "2027-01-01",
+    "novedad": {
+      "fecha": "2026-12-30",
+      "version": "4.5.8",
+      "cambio": "La versión 4.5.8 recupera filas omitidas a partir de líneas, sombreado y posición del texto y reduce duplicaciones entre columnas.",
+      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.8-released"
+    }
+  },
+  {
+    "id": "openspec",
+    "nombre": "OpenSpec",
+    "editor": "Fission AI",
+    "tipo": "Desarrollo",
+    "funcion": "Separa requisitos, implementación y verificación en archivos de seguimiento para que un cambio quede auditable.",
+    "prueba": "Sin probar esta versión. En un proyecto ficticio define tres criterios: búsqueda, filtro y descarga. Deja la descarga sin implementar y verifica que el agente no la marque como cerrada sin evidencia. Requiere un entorno y agente compatibles; actualiza las habilidades según la documentación. Una casilla marcada no es una prueba funcional. Revisa permisos y costos del agente.",
+    "url": "https://github.com/Fission-AI/OpenSpec/releases/tag/v2.5.0",
+    "accion": "Ver instalación oficial",
+    "incorporada": "2027-01-01",
+    "novedad": {
+      "fecha": "2026-12-29",
+      "version": "2.5.0",
+      "cambio": "OpenSpec 2.5.0 registra los archivos que contienen las tareas, y las habilidades Apply y Verify consultan ese seguimiento.",
+      "url": "https://github.com/Fission-AI/OpenSpec/releases/tag/v2.5.0"
+    }
+  },
+  {
+    "id": "tinyasr",
+    "nombre": "TinyASR",
+    "editor": "dkaraush",
+    "tipo": "Audio y video",
+    "funcion": "Ofrece reconocimiento de voz ligero para navegador y dispositivo, mediante modelos cuantizados.",
+    "prueba": "Sin probar el reconocimiento. En la demostración del autor, usa una nota de voz ficticia de 20 segundos con tres cifras y compara la transcripción literal con lo pronunciado. No se ha medido precisión con acentos mexicanos ni rendimiento en celulares; requiere descargar el modelo y revisar permisos. Verifica licencia exacta de cada versión y dependencia; no envíes audios privados.",
+    "url": "https://dkaraush.github.io/tinyasr/web/",
+    "accion": "Abrir demostración",
+    "incorporada": "2027-01-01",
+    "novedad": {
+      "fecha": "2026-12-30",
+      "version": "Licencia Apache-2.0 (revisión 30 dic)",
+      "cambio": "La documentación lista un modelo español de 30.7 MiB; el proyecto cambió su licencia a Apache 2.0 según la revisión del 30 de diciembre.",
+      "url": "https://github.com/dkaraush/tinyasr/issues/80"
+    }
+  },
+  {
+    "id": "agent-sprite-forge",
+    "nombre": "Agent Sprite Forge",
+    "editor": "0x0funky",
+    "tipo": "Skills",
+    "funcion": "Un conjunto de habilidades orienta a agentes de código para generar sprites, animación, mapas y recursos visuales coherentes.",
+    "prueba": "Sin ejecutar la herramienta. En un proyecto aislado prepara un personaje original de 32×32 con cuatro cuadros de caminar; comprueba dimensiones, fondo transparente, consistencia y que las capas se mantengan. Código MIT en el tag revisado; ZIP oficial completo pesa unos 206 MB y contiene scripts, medios y dependencias no auditados en su totalidad. No lo instales a ciegas; algunos proveedores generan cargos. No se redistribuye paquete propio.",
+    "url": "https://github.com/0x0funky/agent-sprite-forge/releases/tag/v1.2.2",
+    "accion": "Ver instalación oficial",
+    "incorporada": "2027-01-01",
+    "novedad": {
+      "fecha": "2026-12-31",
+      "version": "1.2.2",
+      "cambio": "La versión 1.2.2 añade integración como plugin de Codex y corrige la ubicación de objetos en capas de mapas Godot y LDtk.",
+      "url": "https://github.com/0x0funky/agent-sprite-forge/releases/tag/v1.2.2"
+    }
+  },
+  {
+    "id": "raea",
+    "nombre": "raea",
+    "editor": "shinyobjectz",
+    "tipo": "Audio y video",
+    "funcion": "Permite crear escenas y renderizarlas con ayuda de agentes; el motor usa trazado de rayos por hardware cuando es compatible.",
+    "prueba": "Sin ejecutar raea. Con una escena ficticia, mide diez cuadros idénticos antes y después de activar la aceleración; compara el tiempo y la calidad. El autor reporta 2.1→0.07 s en RTX4070 para su propia escena de una campana de vidrio. No extrapolar ese resultado a otros equipos ni escenas. AMD/Intel aún no probados por el autor y Linux NVIDIA tiene limitaciones. Revisa licencia, requisitos y ejecutables oficiales antes de instalar; no ejecutes instaladores remotos sin revisión.",
+    "url": "https://github.com/shinyobjectz/raea/releases/tag/v0.3.1",
+    "accion": "Ver instalación oficial",
+    "incorporada": "2027-01-01",
+    "novedad": {
+      "fecha": "2026-12-30",
+      "version": "0.3.1",
+      "cambio": "La versión 0.3.1 añade la ruta Vulkan para GPU compatibles y mejora el tratamiento de ruido en el render.",
+      "url": "https://github.com/shinyobjectz/raea/releases/tag/v0.3.1"
+    }
+  },
+  {
     "id": "agensh",
     "nombre": "Microsoft Agensh",
     "editor": "Microsoft",

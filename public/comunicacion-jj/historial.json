@@ -4,6 +4,62 @@
     "hasta": "2027-01-03",
     "entradas": [
       {
+        "nombre": "Anthropic · Seguridad · Anthropic acorta los plazos para revelar vulnerabilidades de software",
+        "fecha": "2027-01-01",
+        "uso": "La política anunciada el 16 de noviembre entra en vigor para nuevos reportes desde el 1 de enero: 30 días para fallos de gravedad alta o crítica, y 45 para los demás, en lugar del plazo anterior de 90 días.",
+        "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
+        "editor": "Anthropic",
+        "version": "Política vigente 1 de enero"
+      },
+      {
+        "nombre": "OpenClaw · OpenClaw corrige respuestas de voz y bloqueos al cambiar de modelo",
+        "fecha": "2027-01-01",
+        "uso": "La versión estable 2026.12.26, publicada el 1 de enero a las 05:54 UTC (31 dic 23:54 Centro), corrige fallos con transcripciones de notas de voz, recupera el historial de Codex en ciertas conexiones personalizadas y evita que cambios de modelo fallidos bloqueen mensajes posteriores.",
+        "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.26",
+        "editor": "OpenClaw",
+        "version": "2026.12.26"
+      },
+      {
+        "nombre": "MinerU · Selección práctica del 1 de enero",
+        "fecha": "2027-01-01",
+        "uso": "La versión 4.5.8 recupera filas omitidas a partir de líneas, sombreado y posición del texto y reduce duplicaciones entre columnas. Sin probar esta versión. Prepara un PDF ficticio con una tabla partida, una fila final y página 089 girada. Contrasta filas, folio y sumas contra el documento original antes de exportar.",
+        "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.8-released",
+        "editor": "OpenDataLab",
+        "version": "4.5.8"
+      },
+      {
+        "nombre": "OpenSpec · Selección práctica del 1 de enero",
+        "fecha": "2027-01-01",
+        "uso": "OpenSpec 2.5.0 registra los archivos que contienen las tareas, y las habilidades Apply y Verify consultan ese seguimiento. Sin probar esta versión. En un proyecto ficticio define tres criterios: búsqueda, filtro y descarga. Deja la descarga sin implementar y verifica que el agente no la marque como cerrada sin evidencia.",
+        "url": "https://github.com/Fission-AI/OpenSpec/releases/tag/v2.5.0",
+        "editor": "Fission AI",
+        "version": "2.5.0"
+      },
+      {
+        "nombre": "TinyASR · Selección práctica del 1 de enero",
+        "fecha": "2027-01-01",
+        "uso": "La documentación lista un modelo español de 30.7 MiB; el proyecto cambió su licencia a Apache 2.0 según la revisión del 30 de diciembre. Sin probar el reconocimiento. En la demostración del autor, usa una nota de voz ficticia de 20 segundos con tres cifras y compara la transcripción literal con lo pronunciado.",
+        "url": "https://dkaraush.github.io/tinyasr/web/",
+        "editor": "dkaraush",
+        "version": "Licencia Apache-2.0 (revisión 30 dic)"
+      },
+      {
+        "nombre": "Agent Sprite Forge · Selección práctica del 1 de enero",
+        "fecha": "2027-01-01",
+        "uso": "La versión 1.2.2 añade integración como plugin de Codex y corrige la ubicación de objetos en capas de mapas Godot y LDtk. Sin ejecutar la herramienta. En un proyecto aislado prepara un personaje original de 32×32 con cuatro cuadros de caminar; comprueba dimensiones, fondo transparente, consistencia y que las capas se mantengan.",
+        "url": "https://github.com/0x0funky/agent-sprite-forge/releases/tag/v1.2.2",
+        "editor": "0x0funky",
+        "version": "1.2.2"
+      },
+      {
+        "nombre": "raea · Selección práctica del 1 de enero",
+        "fecha": "2027-01-01",
+        "uso": "La versión 0.3.1 añade la ruta Vulkan para GPU compatibles y mejora el tratamiento de ruido en el render. Sin ejecutar raea. Con una escena ficticia, mide diez cuadros idénticos antes y después de activar la aceleración; compara el tiempo y la calidad. El autor reporta 2.1→0.07 s en RTX4070 para su propia escena de una campana de vidrio.",
+        "url": "https://github.com/shinyobjectz/raea/releases/tag/v0.3.1",
+        "editor": "shinyobjectz",
+        "version": "0.3.1"
+      },
+      {
         "nombre": "Gemini API · Gemini duplica tarifas de varios modelos Flash: revisa tu presupuesto de API",
         "fecha": "2027-01-01",
         "uso": "Desde el 1 de enero termina la tarifa introductoria de los Flash 3.8 y 3.6 estándar y los modelos Flash TTS 3.8 y Flash-Lite TTS 3.8. Ejemplo de texto: USD 1.50 → 3.00 por 1 M entrada y 200 mil salida, sin cargos adicionales.",
@@ -18,6 +74,14 @@
         "url": "https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/agent-pre-purchase",
         "editor": "Microsoft",
         "version": "Disponibilidad del 1 de enero"
+      },
+      {
+        "nombre": "StepSecurity · No instales un MCP solo porque su nombre parece oficial",
+        "fecha": "2026-12-31",
+        "uso": "Investigadores de StepSecurity documentaron 23 paquetes falsos que simulaban servidores MCP en dos campañas publicadas entre el 29 y el 31 de diciembre. Detectaron riesgos para carteras digitales y secretos de desarrolladores; los registros ya retiraron o aislaron los paquetes identificados al momento de su revisión.",
+        "url": "https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns",
+        "editor": "StepSecurity",
+        "version": "Informe 31 de diciembre"
       },
       {
         "nombre": "OpenClaw · OpenClaw conserva las respuestas de agentes cuando se interrumpe una tarea",
