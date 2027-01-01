@@ -4,6 +4,38 @@
     "hasta": "2027-01-03",
     "entradas": [
       {
+        "nombre": "OpenClaw · OpenClaw conserva las respuestas de agentes cuando se interrumpe una tarea",
+        "fecha": "2026-12-31",
+        "uso": "El lanzamiento del 31 de diciembre corrige entregas y tareas programadas al reiniciar, respetando límites del propietario. Prueba sugerida en entorno aislado, no realizada.",
+        "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.25",
+        "editor": "OpenClaw",
+        "version": "2026.12.25"
+      },
+      {
+        "nombre": "Qwen-Image-3.5 · Qwen-Image-3.5 permite editar por partes y crear imágenes con transparencia",
+        "fecha": "2026-12-31",
+        "uso": "Edición iterativa, hasta diez imágenes de referencia y salida RGBA. Servicio alojado con precio por entrada y salida; no se verificó la calidad.",
+        "url": "https://www.alibabacloud.com/blog/qwen-image-3-5-from-generation-to-the-100th-edit_603950",
+        "editor": "Alibaba Cloud",
+        "version": "3.5"
+      },
+      {
+        "nombre": "MiniCPM-o 5.5 · MiniCPM-o 5.5 abre sus pesos y añade una opción local para Mac",
+        "fecha": "2026-12-30",
+        "uso": "Pesos publicados el 29 y opción local para Apple Silicon anunciada el 30. Recomendación del autor: 32 GB de memoria unificada; no se probó.",
+        "url": "https://github.com/OpenBMB/CPM-o-Desktop",
+        "editor": "OpenBMB",
+        "version": "5.5"
+      },
+      {
+        "nombre": "TinyASR · TinyASR cambia a Apache 2.0: transcribe voz con modelos ligeros",
+        "fecha": "2026-12-30",
+        "uso": "El mantenedor confirma licencia Apache 2.0 para el código actualizado y los modelos. Paquete de español de 30.7 MiB según la ficha; revisar versión y atribuciones.",
+        "url": "https://github.com/dkaraush/tinyasr/issues/80",
+        "editor": "dkaraush / Telegram Messenger",
+        "version": "Cambio de licencia Apache 2.0"
+      },
+      {
         "nombre": "Hugging Face Hub · Copia archivos de modelos entre repositorios sin descargarlos y subirlos otra vez",
         "fecha": "2026-12-30",
         "uso": "La nueva versión del SDK incorpora copia de contenidos entre buckets y repositorios por hash. Requiere acceso y entornos compatibles con Xet V2; no se ha medido el ahorro de tiempo en infraestructura propia.",
@@ -26,6 +58,14 @@
         "url": "https://discuss.huggingface.co/t/taskguard-verify-what-ai-coding-agents-actually-complete/195141",
         "editor": "bib19072011-dev",
         "version": "Anuncio del autor"
+      },
+      {
+        "nombre": "OpenSpec · OpenSpec 2.5 guarda mejor el progreso de tareas pactadas con un agente",
+        "fecha": "2026-12-29",
+        "uso": "Versión 2.5.0: seguimiento de tareas en archivos y habilidades más concisas. No sustituye las pruebas del producto.",
+        "url": "https://github.com/Fission-AI/OpenSpec/releases/tag/v2.5.0",
+        "editor": "Fission AI",
+        "version": "2.5.0"
       },
       {
         "nombre": "Microsoft Agensh · Coordina varios agentes para construir un informe de principio a fin",
