@@ -67,3 +67,60 @@ html body header #jj-mast > a:has(#tf-avatar), header a:has(#tf-avatar) {
   html body header #jj-mast:has(#tf-avatar) .timon-wordmark,
   html body header #jj-mast:has(#tf-avatar) .brand:not(.timon-brand){font-size:20px!important}
 }
+
+/* SUCOA · jerarquía compartida por todas las rutas del dominio. */
+html body header #jj-mast:has(#tf-avatar) :is(.timon-wordmark,.brand:not(.timon-brand)){
+  font-size:clamp(18px,2vw,30px)!important;
+}
+@media(max-width:700px){
+  html body header #jj-mast:has(#tf-avatar) :is(.timon-wordmark,.brand:not(.timon-brand)){
+    font-size:clamp(14px,calc(9vw - 16px),23px)!important;
+  }
+}
+@media(min-width:841px){
+  html body #main-content>.search{max-width:38rem!important;margin-inline:auto!important}
+  html body #signal-content .searchbar:has(#skill-buscar)>label:first-child{max-width:26rem}
+}
+html body header #jj-mast #jj-shortcuts a img{border-radius:22%;background:#fff;object-fit:contain;padding:2px;box-sizing:border-box}
+html body header #jj-mast #jj-shortcuts a:is(:hover,:focus-visible){outline:2px solid #baff49;outline-offset:2px}
+html body #signal-content #skills .skill-row .tf-actions,.tf-content .tf-actions{
+ display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;grid-column:1/-1;grid-row:auto;
+}
+html body #signal-content #skills .skill-row .tf-actions :is(.download,.share-one,.jj-save-as),.tf-content .tf-actions>*{
+ width:auto!important;min-height:44px!important;flex:1 1 auto;align-self:stretch!important;margin:0!important;
+ padding:8px 10px!important;display:inline-flex!important;align-items:center;justify-content:center;
+}
+html body #signal-content #skills .skill-row .tf-actions .share-one{background:white!important;border:1px solid #a2b3ce!important;color:#163989!important}
+html body #signal-content #skills .skill-row .tf-skill-link{color:#122948;text-decoration:none;overflow-wrap:anywhere}
+html body #signal-content #skills .skill-row .tf-skill-link:is(:hover,:focus-visible){text-decoration:underline}
+html body #signal-content #skills .skill-card .skill-identity button:has(.tf-art){background:transparent!important;overflow:hidden}
+html body #signal-content #skills .skill-card .skill-identity img.tf-art{width:100%!important;height:auto!important;aspect-ratio:764/336;object-fit:cover!important}
+html body #skills .detalle img,.tf-content video{max-width:100%;height:auto}
+.tf-content figure{margin:1rem 0}
+.tf-content summary{cursor:pointer;padding:12px 0;color:#153eaa;font-weight:700}
+.tf-content code{white-space:normal;overflow-wrap:anywhere}
+.tf-content small{display:block;margin-block:1em;color:#415571}
+@media(min-width:841px){
+ html body #signal-content #skills .skill-row .tf-actions{grid-column:1/-1;grid-row:4}
+ html body #signal-content #skills .skill-row :is(.metrics,.doc-score){grid-column:1/-1;grid-row:3}
+}
+
+@layer timonRows {
+ @media(min-width:841px){
+  html body #signal-content label.solo-search{max-width:40rem!important;margin-inline:auto!important}
+  html body #signal-content .solo-search+.jj-tools:not([open]){max-width:40rem!important;margin-inline:auto!important}
+ }
+ html body.reader-detail #detail-main #detail-content:has(>.tf-content){
+  display:block!important;width:100%!important;max-width:56rem!important;margin-inline:auto!important;
+ }
+ #detail-content .tf-content>.tf-actions{margin-block:16px}
+ #detail-content .tf-content>img{margin-inline:auto}
+ #signal-content #skills .skill-row .tf-actions>*{height:auto!important;max-width:100%;white-space:normal!important}
+ @media(max-width:840px){
+  #signal-content #skills .skill-row .tf-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  html body #signal-content #skills .skill-row .tf-actions a.download{grid-column:1/-1!important;justify-self:stretch!important;flex:1 0 100%!important;width:100%!important;max-width:100%!important}
+  #signal-content #skills .skill-row .tf-actions>*{min-width:0!important;font-size:14px!important}
+  #signal-content #skills .skill-row .skill-identity:has(.tf-art){flex-direction:column!important;align-items:stretch!important}
+  #signal-content #skills .skill-row .skill-identity button:has(.tf-art){width:100%!important;max-width:460px!important;flex:none!important;align-self:center}
+ }
+}
