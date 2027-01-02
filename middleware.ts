@@ -4,7 +4,7 @@ import type { NextRequest } from "next/server";
 import routes from "./timon-paths.json";
 
 const official = "https://timonface.com";
-const migrate = false;
+const migrate = true;
 function magazine(request: NextRequest) {
   const u = request.nextUrl;
   const host = u.hostname.toLowerCase();
