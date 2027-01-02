@@ -106,6 +106,19 @@
     if(page&&page===here)el.setAttribute("aria-current","page");
     return el;
   }
+  // El primer destino ya es la portada. Hacer explícita su función.
+  const nav = document.querySelector("nav.reader-jumps") || header.querySelector("nav.timon-subnav, nav");
+  if (nav) {
+    let home = Array.from(nav.querySelectorAll("a")).find(a => a.getAttribute("href")===base && !a.matches(".brand,.timon-brand"));
+    if (!home) {
+      home = control("Inicio","index");
+      nav.prepend(home);
+    }
+    home.href = base;
+    home.id = "jj-home";
+    home.title = "Inicio de Timón Face · Herramientas de IA";
+    home.replaceChildren(icon(0), "Inicio");
+  }
   const dock=document.createElement("nav");
   dock.id="jj-phone-nav";dock.setAttribute("aria-label","Navegación principal");
   routes.forEach(([page,label],i)=>{const a=control(label,page);a.prepend(icon(i));dock.append(a)});

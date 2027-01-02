@@ -1,3 +1,4 @@
+const jjLicencias = {"openspec": "MIT", "agent-sprite-forge": "MIT", "agensh": "MIT", "diffusers-python": "Apache-2.0", "hf-hub": "Apache-2.0", "cowagent": "MIT", "openagentcore": "MIT", "browsewright": "MIT", "orso": "MIT", "chatporteur": "Apache-2.0", "local-rag": "MIT", "trama": "MIT", "opencode": "MIT", "n8n-werk": "Apache-2.0", "noyce": "Apache-2.0", "lmsafe": "MIT", "patchbay": "MIT", "host-headroom": "MIT", "qwen-code": "Apache-2.0", "ace-music": "Apache-2.0", "promptfoo-evaluaciones": "MIT", "openai-python-multimedia": "Apache-2.0", "langchain-busqueda-herramientas": "MIT", "docling": "MIT", "freehand": "MIT", "skills": "MIT", "agents": "MIT"};
 "use strict";
 const feed =
   "https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/catalogo.json";
@@ -113,7 +114,7 @@ function ficha(h) {
     guardada = favoritos.has(h.id);
   return (
     '<article id="herr-'+esc(h.id)+'">'+audiovisual(h)+'<div class="dusk-tool-body"><div class="datos"><small>' +
-    esc(h.tipo) +
+    esc(h.tipo) + (jjLicencias[h.id]?" · "+esc(jjLicencias[h.id]):"") +
     "</small><span>" +
     esc(h.editor) + (vista==="novedades"?" · Incorporada: "+esc(fecha(h.incorporada)):"") +
     "</span></div><h3>" +
@@ -185,7 +186,7 @@ function render() {
             .filter((h) => h.novedad)
             .sort((a, b) => b.novedad.fecha.localeCompare(a.novedad.fecha))
         : items;
-  const tipos = ["Todas", ...new Set(base.map((x) => x.tipo))];
+  const tipos = ["Todas","Código abierto", ...new Set(base.map((x) => x.tipo))];
   if (!tipos.includes(tema)) tema = "Todas";
   $("#filtros").innerHTML = tipos
     .map(
@@ -202,10 +203,10 @@ function render() {
   const q = txt($("#buscar").value.trim()),
     rows = base.filter(
       (h) =>
-        (tema === "Todas" || tema === h.tipo) &&
+        (tema === "Todas" || tema === h.tipo || (tema==="Código abierto" && Object.hasOwn(jjLicencias,h.id))) &&
         (!q ||
           txt(
-            [h.nombre, h.tipo, h.editor, h.funcion, h.prueba].join(" "),
+            [h.nombre, h.tipo, h.editor, h.funcion, h.prueba, jjLicencias[h.id]?"código abierto software libre open source "+jjLicencias[h.id]:""].join(" "),
           ).includes(q)),
     );
   $("#estado").textContent =

@@ -289,3 +289,9 @@ html body header #jj-mast #jj-shortcuts a:is(:focus-visible,:hover){background:#
  html body header #jj-mast #jj-shortcuts{display:grid!important;grid-template-columns:repeat(7,max-content);justify-content:center;align-content:center;gap:5px 6px!important}
  html body header #jj-mast #jj-shortcuts a{justify-content:flex-start;white-space:nowrap}
 }
+
+@media(min-width:701px){
+ html body nav a#jj-home{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:44px;font-weight:800;white-space:nowrap}
+ html body nav a#jj-home svg{flex:none;width:19px;height:19px}
+ html body nav a#jj-home:focus-visible{outline:3px solid #1862d9;outline-offset:2px;box-shadow:0 0 0 2px white}
+}
