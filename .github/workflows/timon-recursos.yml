@@ -2,10 +2,10 @@ name: Timón Face - descargas y navegación
 on:
   pull_request:
     branches: [main]
-    paths: ['public/comunicacion-jj/**','public/jj-skills/**','.github/workflows/timon-recursos.yml']
+    paths: ['middleware.ts','scripts/timon-build.mjs','public/comunicacion-jj/**','public/jj-skills/**','.github/workflows/timon-recursos.yml']
   push:
     branches: [main]
-    paths: ['public/comunicacion-jj/**','public/jj-skills/**']
+    paths: ['middleware.ts','scripts/timon-build.mjs','public/comunicacion-jj/**','public/jj-skills/**']
 permissions:
   contents: read
 jobs:
@@ -57,7 +57,7 @@ jobs:
           import { chromium } from "@playwright/test";
           import fs from "node:fs";
           import {createHash} from "node:crypto";
-          const local="http://127.0.0.1:8777", live="https://aria.jjcrm27.com";
+          const local="http://127.0.0.1:8777", live="https://timonface.com";
           const prod=process.env.GITHUB_EVENT_NAME==="push";
           const origin=prod?live:local, dir="/comunicacion-jj/";
           const manifest=JSON.parse(fs.readFileSync("public"+dir+"paquetes.json","utf8"));
@@ -70,7 +70,8 @@ jobs:
               const expected=sha(fs.readFileSync("public"+dir+"cabecera-jj.js"));
               for(let n=0;n<40;n++){
                 const r=await fetch(origin+dir+"cabecera-jj.js");
-                if(r.ok&&sha(Buffer.from(await r.arrayBuffer()))===expected)break;
+                const moved=await fetch("https://aria.jjcrm27.com/comunicacion-jj/curso.html",{redirect:"manual"});
+                if(r.ok&&sha(Buffer.from(await r.arrayBuffer()))===expected&&moved.status===301&&moved.headers.get("location")===live+"/cursos")break;
                 if(n===39)throw Error("El dominio aún no sirve esta revisión");
                 await sleep(10000)
               }
@@ -95,7 +96,7 @@ jobs:
               await p.route("**/*",r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
               const marker="googlef8d1a1db3f09357a.html";
               const pages=fs.readdirSync("public"+dir).filter(x=>x.endsWith(".html")&&x!==marker);
-              if(width===390)await check(origin+dir+marker,sha(fs.readFileSync("public"+dir+marker)));
+              if(width===390)await check((prod?"https://aria.jjcrm27.com":origin)+dir+marker,sha(fs.readFileSync("public"+dir+marker)));
               if(!prod){
                 const old=await browser.newPage({viewport:{width,height:width===320?568:850},isMobile:width<=430,hasTouch:width<=430,serviceWorkers:"block"});
                 const oldOrigin="http://127.0.0.1:8778";
@@ -215,9 +216,48 @@ jobs:
             }
           }finally{await browser.close()}
           JS
+      - uses: actions/cache/restore@v4
+        if: github.event_name == 'push'
+        with:
+          path: indexnow-previous.json
+          key: timon-indexnow-${{ github.sha }}
+          restore-keys: timon-indexnow-
+      - name: Notificar cambios publicados a IndexNow
+        if: github.event_name == 'push'
+        run: |
+          node scripts/timon-build.mjs
+          node --input-type=module <<'JS'
+          import {readFileSync,existsSync,writeFileSync} from 'node:fs';
+          const host="timonface.com",base="https://"+host,key="cba8e8c1212b48ce9a5cb417356d4f52";
+          async function get(url){
+            const r=await fetch(base+url,{redirect:"error"});
+            if(!r.ok)throw Error(url+" "+r.status);
+            return r.text();
+          }
+          if((await get("/"+key+".txt")).trim()!==key)throw Error("Clave no publicada");
+          const routes=JSON.parse(readFileSync("public/timon-static/routes.json"));
+          const sitemap=await get("/sitemap.xml");
+          const file="indexnow-previous.json";
+          const prev=existsSync(file)?JSON.parse(readFileSync(file)):{};
+          const {createHash}=await import("node:crypto");
+          const current=Object.fromEntries(Object.keys(routes).map(p=>[p,createHash("sha256").update(readFileSync("public/timon-static"+(p==="/"?"/index":p)+".html")).digest("hex")]));
+          const urlList=Object.keys(current).filter(p=>prev[p]!==current[p]).map(p=>base+p);
+          writeFileSync(file,JSON.stringify(current));
+          if(!urlList.length){ console.log("Sin cambios");process.exit(0); }
+          if(!urlList.length||!urlList.every(url=>sitemap.includes("<loc>"+url+"</loc>")))throw Error("Sitemap desactualizado");
+          const r=await fetch("https://api.indexnow.org/indexnow",{method:"POST",headers:{"Content-Type":"application/json; charset=utf-8"},body:JSON.stringify({host,key,urlList})});
+          console.log("IndexNow",r.status,urlList.length);
+          if(!r.ok)throw Error("IndexNow "+r.status);
+          JS
+      - uses: actions/cache/save@v4
+        if: github.event_name == 'push'
+        with:
+          path: indexnow-previous.json
+          key: timon-indexnow-${{ github.sha }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: timon-face-chrome
           path: evidencia/
           retention-days: 14
+
