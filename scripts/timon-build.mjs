@@ -112,6 +112,7 @@ function render(html,p){
  <meta property="og:site_name" content="Timón Face"><meta property="og:locale" content="es_MX"><meta property="og:type" content="${type.endsWith('Article')?'article':'website'}"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${esc(image)}"><meta name="twitter:card" content="summary_large_image">
  <link rel="icon" href="${brand}favicon.ico"><link rel="icon" type="image/svg+xml" href="${brand}favicon.svg"><link rel="apple-touch-icon" href="${brand}apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
  <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`;
+ html=html.replace(/reader-visual\.js\?v=[\w-]+/g,'reader-visual.js?v=visible-20270102');
  html=html.replace(/<base\b[^>]*>|<title>.*?<\/title>|<meta [^>]*(?:name|property)="(?:robots|description|og:[^"]+|twitter:[^"]+)"[^>]*>|<link [^>]*rel="(?:canonical|icon|apple-touch-icon|manifest)"[^>]*>|<script [^>]*application\/ld\+json[^>]*>.*?<\/script>/gis,'')
  .replace(/<meta charset="utf-8"\s*\/?>/gi,'').replace(/<head>/i,()=>'<head><meta charset="utf-8">'+head)
  .replace(/<html\b/i,()=>query?'<html data-jj-query="'+esc(query)+'"':'<html')
@@ -148,6 +149,7 @@ write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+host+'/sitemap.xml\n'+(r
 console.log('Timón Face:',Object.keys(routes).length,'URLs,',pages.length,'fichas,',recent.length,'noticias recientes');
 if (!process.argv[2]) writeFileSync("timon-paths.json", JSON.stringify(routes));
 write("cba8e8c1212b48ce9a5cb417356d4f52.txt","cba8e8c1212b48ce9a5cb417356d4f52");
+
 
 
 
