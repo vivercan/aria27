@@ -174,7 +174,15 @@ function badge(id,name,category=""){
  const brand=/^(claude|deepseek|gemini|grok|elevenlabs|gamma|chatgpt|perplexity|copilot|mistral|firefly|notebooklm)\b/i.exec(key);
  if(brand)return '<img alt="" class="jj-symbol" src="/comunicacion-jj/guia-ia/'+brand[1].toLowerCase()+'.svg">';
  const icons={"Agentes":"M4 7h16v13H4z M12 3v4 M8 12v2 M16 12v2 M9 17h6","Audio y video":"M3 9v6M7 5v14M12 2v20M17 7v10M21 10v4","Desarrollo":"m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18","Documentos":"M5 3h10l4 4v14H5zM9 11h6m-6 4h6","Plataformas":"M3 4h18v13H3zM8 21h8m-4-4v4"};
- const d=icons[category.split(" · ")[0]]||"M12 2 3 7l9 5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5";
+ const specific={
+  "skill-creator":"M12 3v6M9 6h6M3 21l12-12 4 4L7 21zM19 2v4m-2-2h4",
+  "constraint-driven-development":"M3 6l2 2 4-5M12 6h9M3 16l2 2 4-5M12 16h9",
+  "hallmark":"M3 4h18v16H3zM8 4v16M12 9h5M12 14h3",
+  "frontend-slides":"M3 3h18v13H3zM12 16v5m-4 0h8M7 12l4-4 3 2 3-4",
+  "extract-design-md":"M3 3h8v8H3zM15 3h6v8h-6zM3 15h18v6H3z"
+ };
+ const d=specific[id]||icons[category.split(" · ")[0]];
+ if(typeof d!=="string")return "";
  return '<svg class="jj-symbol" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+d+'"/></svg>';
 }
 const jjLicencias = {"openspec": "MIT", "agent-sprite-forge": "MIT", "agensh": "MIT", "diffusers-python": "Apache-2.0", "hf-hub": "Apache-2.0", "cowagent": "MIT", "openagentcore": "MIT", "browsewright": "MIT", "orso": "MIT", "chatporteur": "Apache-2.0", "local-rag": "MIT", "trama": "MIT", "opencode": "MIT", "n8n-werk": "Apache-2.0", "noyce": "Apache-2.0", "lmsafe": "MIT", "patchbay": "MIT", "host-headroom": "MIT", "qwen-code": "Apache-2.0", "ace-music": "Apache-2.0", "promptfoo-evaluaciones": "MIT", "openai-python-multimedia": "Apache-2.0", "langchain-busqueda-herramientas": "MIT", "docling": "MIT", "freehand": "MIT", "skills": "MIT", "agents": "MIT"};

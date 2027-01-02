@@ -1,0 +1,70 @@
+[
+  {
+    "pr": 231,
+    "commit": "2af5b8092f2b4fa4c37fd45eb171b482cc412e72",
+    "deployment": "dpl_J4sd9WYsewLa4j9cw8mdEEsVTmJN",
+    "readyAt": "2027-01-02T08:13:32.342Z",
+    "ids": [
+      "projectdiscovery-auditoria-agentes-20270101",
+      "mcp-servers-2110-20270101",
+      "hermes-agent-113-20270101"
+    ]
+  },
+  {
+    "pr": 224,
+    "commit": "890a86947ee4bf49b9b292380fb99647ce58a37a",
+    "deployment": "dpl_69rnRXSncn8bVXCTTgo1CFjHSFcY",
+    "readyAt": "2027-01-02T02:12:28.067Z",
+    "ids": [
+      "mochi-dictado-030-20270101",
+      "reasonboard-100-20261231",
+      "skycua-20261231",
+      "banyan-ard-10-20261231"
+    ]
+  },
+  {
+    "pr": 222,
+    "commit": "ea691b17481b76f52746a2e0c7476136f375649a",
+    "deployment": "dpl_EZ31YCPo73tjd65TsMTGDUJt4WUt",
+    "readyAt": "2027-01-01T20:14:31.911Z",
+    "ids": [
+      "prism-cierre-20270101",
+      "fastmcp-ts-1220-20270101",
+      "llamacpp-130-cache-20261231"
+    ]
+  },
+  {
+    "pr": 221,
+    "commit": "c76600b0614c27c89a5b668c1f07da401a415638",
+    "deployment": "dpl_EqYRdCCiddZBjztSSHQZ6Gddt3sy",
+    "readyAt": "2027-01-01T14:17:47.454Z",
+    "ids": [
+      "anthropic-cvd-20270101",
+      "openclaw-2026-12-26-20270101",
+      "stepsecurity-mcp-paquetes-20261231"
+    ]
+  },
+  {
+    "pr": 220,
+    "commit": "63431cfaf26d4ea631980ebe0636809e744e25de",
+    "deployment": "dpl_3MAZ4Qq68HjJKUhx176jboYdEU95",
+    "readyAt": "2027-01-01T08:12:13.775Z",
+    "ids": [
+      "gemini-api-tarifas-20270101",
+      "microsoft-prepago-20270101"
+    ]
+  },
+  {
+    "pr": 219,
+    "commit": "82e909f039974cceae945de1f0996a5ecf4cb379",
+    "deployment": "dpl_HKuMQg4zzLRm4Lt95NDfNz4Ny6WT",
+    "readyAt": "2027-01-01T02:19:05.967Z",
+    "ids": [
+      "qwen-image-35-20261231",
+      "openclaw-2026-12-25-20261231",
+      "tinyasr-apache-20261230",
+      "minicpmo-desktop-55-20261230",
+      "openspec-250-20261229"
+    ]
+  }
+]

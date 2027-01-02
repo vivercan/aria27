@@ -76,24 +76,90 @@ for(const [id,title,label,question,desc,example,skill,task,url] of assistants){
  add('herramientas',id,title,desc,[label+' · '+question,example],url,null,null,{type:'SoftwareApplication',image:host+base+'guia-ia/'+id+'.svg',extra:link('/?guia='+id,'Abrir guía de '+title)+(pkg.has(skill)?' · '+link('/skills/'+skill,task):'')});
 }
 for(const d of data('ediciones'))for(const i of d.entradas)add('revision',i.id+'-'+d.fecha,i.titulo||i.nombre,i.resuelve||i.breve,[i.breve,i.prueba,i.limite],i.url,d.fecha,'revision:'+i.id+':'+d.fecha,{query:'tipo=revision&id='+i.id+'&fecha='+d.fecha,type:'Article',category:i.categoria});
+// First production READY for each editorial cut. Source dates are independent.
+const publicationTimes=new Map();
+const cuts=JSON.parse(readFileSync(new URL('./timon-publicaciones.json',import.meta.url),'utf8'));
+function checkPublication(d){
+ if(typeof d!=='string'||!/^\d{4}-\d{2}-\d{2}T\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(d)||!iso(d)||new Date(d).toISOString()!==d.replace(/(\d\d)Z$/,(v,sec)=>d.includes('.')?v:sec+'.000Z'))throw Error('Invalid publication time '+d);
+ return d;
+}
+for(const {readyAt,ids,commit,deployment,pr} of cuts){
+ if(!Number.isInteger(pr)||!/^dpl_\w+$/.test(deployment)||!/^[a-f0-9]{40}$/.test(commit)||!Array.isArray(ids)||!ids.length)throw Error('Invalid publication evidence');
+ for(const id of ids){
+  if(publicationTimes.has(id))throw Error('Duplicate publication '+id);
+  publicationTimes.set(id,checkPublication(readyAt));
+ }
+}
+// La fecha de archivo es editorial. Usarla solo si el enlace es inequívoco.
+const archivedDates=new Map();
+for(const week of data('historial'))for(const item of week.entradas){
+ if(!safe(item.url)||!iso(item.fecha))continue;
+ archivedDates.set(item.url,archivedDates.has(item.url)?null:item.fecha);
+}
 for(const [a] of news.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/gi)){
  const id=a.match(/<article[^>]*\bid="([^"]+)"/)?.[1];
  if(!id)continue;
+ // Optional verified editorial timestamp, UTC, distinct from the original source date.
+ const explicit=a.slice(0,a.indexOf('>')).match(/\sdata-published-at="([^"]*)"/);
+ if(explicit){
+  if(publicationTimes.has(id)&&publicationTimes.get(id)!==explicit[1])throw Error('Conflicting publication '+id);
+  publicationTimes.set(id,checkPublication(explicit[1]));
+ }
+ const part=re=>clean(a.match(re)?.[1]);
+ const articleSource=part(/href="(https:[^"]+)"/);
+ const publishedAt=publicationTimes.get(id)??archivedDates.get(articleSource);
  const photo=a.match(/(?:src|poster)="((?:fuentes|medios)\/[\w.-]+\.(?:png|webp|jpg|jpeg))"/i)?.[1];
  if(photo&&!coverMap['noticia:'+id])coverMap['noticia:'+id]={path:photo};
- const part=re=>clean(a.match(re)?.[1]);
- add('noticias',id,part(/<h2[^>]*>(.*?)<\/h2>/s),part(/class="news-intro"[^>]*>(.*?)<\/div>/s),[part(/class="news-full"[^>]*>(.*?)<\/div>/s)],part(/href="(https:[^"]+)"/),part(/datetime="([^"]+)"/),'noticia:'+id,{query:'tipo=noticia&id='+id,type:'NewsArticle'});
+ add('noticias',id,part(/<h2[^>]*>(.*?)<\/h2>/s),part(/class="news-intro"[^>]*>(.*?)<\/div>/s),[part(/class="news-full"[^>]*>(.*?)<\/div>/s)],articleSource,publishedAt??part(/datetime="([^"]+)"/),'noticia:'+id,{query:'tipo=noticia&id='+id,type:'NewsArticle'});
+ publicationTimes.delete(id);
+}
+if(publicationTimes.size)throw Error('Unknown publication '+[...publicationTimes.keys()].join(','));
+// Las fichas compartidas deben funcionar incluso sin JavaScript.
+function skillEvidence(i,p,download,art){
+ const m=i.estudio||{};
+ const parts=[];
+ if(download){
+  parts.push(`<div class="tf-actions"><a class="jj-get" download href="${esc(p.zip)}">Descargar ZIP</a></div>
+  <p>Guarda el ZIP en tu equipo o elige una carpeta sincronizada de tu cuenta. Descomprime el archivo, revisa SKILL.md y la licencia antes de importarlo en una aplicación compatible.</p>
+  <details><summary>Verificar SHA-256</summary><code>${esc(p.sha256)}</code></details>`);
+ }else{
+  parts.push(link(safe(i.source),'Fuente oficial')+' · '+link('/skills#'+i.id,'Ver instalación en la biblioteca'));
+ }
+ if(i.platforms?.length)parts.push('<p><strong>Compatible con </strong>'+esc(i.platforms.join(' · '))+'</p>');
+ if(i.distribution)parts.push('<p>'+esc(i.distribution)+'</p>');
+ if(download&&/\bnpx\b/.test(i.requirements||''))parts.push('<p>El comando de la fuente puede instalar otra versión. Usa el ZIP para obtener exactamente la revisión indicada.</p>');
+ const original=i.id==='constraint-driven-development'?'control-pruebas.svg':m.imagen;
+ const example=art&&original?'<img loading="lazy" src="medios/'+esc(original)+'" alt="Ejemplo documentado de '+esc(i.name)+'">':'';
+ const proof=[i.scope,m.alcance,i.review].filter(Boolean);
+ const checks=(i.checks||[]).map(([text,ok])=>'<li><strong>'+(ok?'Cumplió':'No cumplió')+'</strong> · '+esc(text)+'</li>');
+ if(proof.length||checks.length||example){
+  parts.push('<details class="tf-proof"><summary>Alcance y evidencia'+(checks.length?' · '+checks.length+' controles':'')+'</summary>'+
+   example+[...new Set(proof)].map(text=>'<p>'+esc(text)+'</p>').join('')+(checks.length?'<ul>'+checks.join('')+'</ul>':'')+'</details>');
+ }
+ const videos=(m.clips||[]).map(([key,label])=>{
+  if(!/^[\w-]+$/.test(key)||!existsSync(join(src,'medios',key+'.mp4')))throw Error('Clip faltante '+i.id);
+  return `<figure><figcaption>${esc(label)}</figcaption><video controls playsinline preload="none" aria-label="${esc(label)}" src="medios/${key}.mp4"></video></figure>`;
+ });
+ for(const [id,label] of m.tutoriales||[]){
+  if(/^[\w-]{11}$/.test(id))videos.push('<p>'+link('https://www.youtube.com/watch?v='+id,label+' ↗')+'</p>');
+ }
+ if(videos.length)parts.push('<details class="tf-videos"><summary>Ver videos y tutoriales</summary>'+videos.join('')+'</details>');
+ if(art)parts.push('<small>Portada creada con IA para Timón Face. La evidencia de uso se presenta por separado.</small>');
+ return parts.join('');
 }
 for(const i of [...data('biblioteca'),...data('diseno')]){
  const p=pkg.get(i.id),zip=p?.zip;
  const canDownload=/^(?:descargas\/|\/jj-skills\/)[\w.-]+\.zip$/.test(zip)&&/^[a-f0-9]{64}$/i.test(p.sha256);
  let image=host+base+'medios/'+i.estudio?.imagen;
- if(!i.estudio?.imagen){
+ const art='medios/portada-'+i.id+'.webp';
+ const hasArt=existsSync(join(src,art));
+ if(hasArt)image=host+base+art;
+ else if(!i.estudio?.imagen){
   image=host+'/timon-static/skills/'+i.id+'.svg';
   const title=i.name.slice(0,48);
   write('skills/'+i.id+'.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480"><rect width="1200" height="480" fill="#132640"/><g font-family="sans-serif" x="60"><text x="60" y="115" fill="#beff42" font-size="38">TIMÓN FACE / SKILLS</text><text x="60" y="265" font-size="${Math.min(80,Math.floor(1700/title.length))}" fill="white">${esc(title)}</text><text x="60" y="385" fill="#ccdffc" font-size="32">${esc(i.author)}</text></g></svg>`);
  }
- add('skills',i.id,i.name,i.desc||i.purpose,[i.task||i.example,i.how||i.requirements,p?.licencia||i.license,p?.version&&'Versión '+p.version],i.source,i.date,null,{image,extra:canDownload?`<p><a download href="${esc(zip)}">Descargar ZIP</a></p><details><summary>Verificar SHA-256</summary><code>${esc(p.sha256)}</code></details>`:link('/skills#'+i.id,'Ver requisitos de acceso')});
+ add('skills',i.id,i.name,i.desc||i.purpose,[i.task||i.example,i.how||i.requirements,p?.licencia||i.license,p?.version&&'Versión '+p.version],i.source,i.date,null,{image,extra:skillEvidence(i,p,canDownload,hasArt)});
 }
 
 const org={'@type':'Organization','@id':host+'/#org',name,url:host+'/',logo:host+brand+'logo.png',slogan:'Inteligencia sin anestesIA'};
@@ -143,7 +209,11 @@ render(template,{path:'/404',title:'Página no encontrada',desc:'Revisa el enlac
 write('routes.json',JSON.stringify(routes));
 const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
 write('sitemap.xml',xml+'>'+Object.entries(routes).map(([path,d])=>`<url><loc>${host+path}</loc>${d?'<lastmod>'+esc(d)+'</lastmod>':''}</url>`).join('\n')+'</urlset>');
-const recent=pages.filter(i=>i.type==='NewsArticle'&&Date.now()-Date.parse(i.date)>=0&&Date.now()-Date.parse(i.date)<172800000).slice(0,1000);
+// A missing timestamp must not silently drop the next radar batch.
+// Keep the previous date-only path when there is no better publication evidence.
+const now=Date.now();
+const recent=pages.filter(i=>i.type==='NewsArticle'&&Date.parse(i.date)<=now&&now-Date.parse(i.date)<172800000)
+ .sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,1000);
 write('sitemap-news.xml',xml+' xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">'+recent.map(i=>`<url><loc>${host+i.path}</loc><news:news><news:publication><news:name>Timón Face</news:name><news:language>es</news:language></news:publication><news:publication_date>${esc(i.date)}</news:publication_date><news:title>${esc(i.title)}</news:title></news:news></url>`).join('\n')+'</urlset>');
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+host+'/sitemap.xml\n'+(recent.length?'Sitemap: '+host+'/sitemap-news.xml\n':''));
 console.log('Timón Face:',Object.keys(routes).length,'URLs,',pages.length,'fichas,',recent.length,'noticias recientes');
