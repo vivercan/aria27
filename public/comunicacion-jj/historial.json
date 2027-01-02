@@ -4,6 +4,38 @@
     "hasta": "2027-01-03",
     "entradas": [
       {
+        "nombre": "Mochi · Dicta texto en tu propio equipo sin enviar el audio a la nube",
+        "fecha": "2027-01-01",
+        "uso": "Mochi 0.3.0 convierte lo que dictas en texto para la aplicación que estés usando. La versión del 1 de enero mejora el dictado continuo, la privacidad del portapapeles y añade paquetes para Linux en vista previa.",
+        "url": "https://github.com/hatif03/mochi/releases/tag/v0.3.0",
+        "editor": "Mochi",
+        "version": "0.3.0"
+      },
+      {
+        "nombre": "reasonBoard · Convierte una decisión técnica del agente en un tablero que puedes discutir",
+        "fecha": "2027-01-01",
+        "uso": "reasonBoard convierte alternativas de arquitectura o de producto en una vista con ventajas, riesgos, comparación ponderada y diagramas. La decisión seleccionada se devuelve al agente. La versión 1.0.0 está publicada en npm.",
+        "url": "https://github.com/karin210/reasonboard",
+        "editor": "reasonBoard",
+        "version": "1.0.0"
+      },
+      {
+        "nombre": "SkyCUA · Un agente visual busca hacer clic más rápido y razonar en los pasos difíciles",
+        "fecha": "2027-01-01",
+        "uso": "SkyCUA separa acciones visuales directas de pasos que requieren razonamiento más largo. Los investigadores publicaron un preprint el 30 de diciembre y liberaron el código y los pesos de 27B el 31. En su prueba OSWorld-50, el tiempo de inferencia bajó de 307,1 a 75,9 segundos, y las tareas completadas pasaron de 57,62% a 65,62%.",
+        "url": "https://arxiv.org/abs/2612.48821",
+        "editor": "Equipo SkyCUA",
+        "version": "Preprint v1 / código 31 dic"
+      },
+      {
+        "nombre": "Banyan · Encuentra la variable de un dato público antes de pedirle al agente una cifra",
+        "fecha": "2027-01-01",
+        "uso": "Agentic Resource Discovery 1.0 y Banyan amplían la búsqueda de recursos para agentes a datos públicos. El anuncio describe más de 125 mil variables de fuentes como Banco Mundial, SEC, Eurostat y censo estadounidense: el catálogo identifica qué dato corresponde a una pregunta y cómo consultarlo en la fuente.",
+        "url": "https://huggingface.co/blog/agentic-resource-discovery",
+        "editor": "Proyecto ARD / Banyan",
+        "version": "ARD 1.0"
+      },
+      {
         "nombre": "OpenAI · Prism cierra: el 1 de enero vence el plazo para solicitar tus proyectos de LaTeX",
         "fecha": "2027-01-01",
         "uso": "OpenAI indica que Prism está fuera de servicio y fija el 1 de enero como último día para solicitar los archivos. Anuncia la eliminación de los datos a más tardar el 1 de febrero, salvo obligación legal de conservarlos.",
