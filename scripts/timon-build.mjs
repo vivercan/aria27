@@ -16,6 +16,8 @@ const news=read('noticias.html');
 write('news-source.txt',news);
 for(const script of ['compartir','obtener','cabecera-jj','edicion','signal-desk','reader-detail']){
  const js=read(script+'.js')
+ .replace('from.pathname.startsWith(base+"/")','["/noticias","/herramientas","/","/archivo","/tops","/skills"].includes(from.pathname)')
+ .replace('new URL(back.href).pathname!==from.pathname','new URL(back.href).pathname.replace("/comunicacion-jj/","/").replace(".html","")!==from.pathname')
  .replaceAll('https://aria.jjcrm27.com/comunicacion-jj',host)
  .replace(/out=new URL\(base\+current\.pathname[^\n]+;/,'out=new URL(current.pathname,base);')
  .replace('if(/^\\/comunicacion-jj\\/?$/.test(location.pathname))','if(location.pathname==="/")')
@@ -54,7 +56,7 @@ function adaptLinks(){
  }
  function scan(n){if(n.nodeType!==1)return;if(n.matches('a[href]'))fix(n);n.querySelectorAll('a[href]').forEach(fix)}
  scan(document.body);
- new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(scan))).observe(document.body,{subtree:true,childList:true});
+ new MutationObserver(records=>records.forEach(r=>r.type==="attributes"?fix(r.target):r.addedNodes.forEach(scan))).observe(document.body,{subtree:true,childList:true,attributeFilter:["href"]});
 }
 write('nav.js','('+adaptLinks.toString()+')();');
 write('list.css',`.tf-index,.tf-content{max-width:72rem;margin:1.4rem auto;padding:1.2rem;background:white;color:#152944;border-radius:12px;overflow-wrap:anywhere;line-height:1.55}.tf-index ul{padding-inline-start:1.2rem;columns:18rem}.tf-index li{break-inside:avoid;margin-bottom:.65rem}.tf-index a,.tf-content a{color:#153eaa;text-decoration:underline}.tf-index summary{cursor:pointer;font-weight:700}.tf-content img{display:block;max-width:100%;height:auto;border-radius:10px}.tf-content a[download]{display:inline-block;padding:.8rem 1rem;background:#163eb1;color:white;border-radius:8px}.tf-content h1{line-height:1.15;font-size:clamp(1.6rem,4vw,2.5rem)}`);
@@ -114,7 +116,8 @@ function render(html,p){
  .replace(/<script\b[^>]*src="(?:\/comunicacion-jj\/)?(compartir|obtener|edicion|reader-detail|signal-desk|cabecera-jj)\.js[^"]*"[^>]*><\/script>/gi,(_,s)=>s==='reader-detail'&&!query&&path!=='/ficha'?'':'<script defer src="/timon-static/'+(s==='reader-detail'?'ficha':s)+'.js"></script>')
  .replace('</head>',`<link rel="stylesheet" href="/timon-static/list.css"><link rel="stylesheet" href="${brand}brand.css"><script defer src="${brand}brand.js"></script><script defer src="/timon-static/nav.js"></script></head>`);
  if(p.body!==undefined){
- const content=`<div class="tf-content"><h1>${esc(title)}</h1>${iso(p.date)?'<time datetime="'+esc(p.date)+'">'+esc(p.date.slice(0,10))+'</time>':''}<p>${esc(desc)}</p>${p.image?'<img width="768" src="'+esc(image)+'" alt="'+esc(title)+'">':''}${p.extra||''}${p.body}</div>`;
+ if(!query && cat) html=html.replace(/<a [^>]*id="back"[^>]*>/, '<a id="back" href="/'+cat+'">');
+ const content=`<div class="tf-content"><h1>${esc(title)}</h1>${iso(p.date)?'<time datetime="'+esc(p.date)+'">'+esc(p.date.slice(0,10))+'</time>':''}<p>${esc(desc)}</p>${p.image?'<img width="768" src="'+esc(image.startsWith(host+'/')?image.slice(host.length):image)+'" alt="'+esc(title)+'">':''}${p.extra||''}${p.body}</div>`;
  html=html.replace(/(<article id="detail-content"[^>]*>).*?<\/article>/s,(_,a)=>a+content+'</article>').replace(/<noscript>.*?<\/noscript>/gs,'');
  }
  const links=pages.filter(i=>path==='/'+i.cat||path==='/archivo'&&i.cat==='revision'||path==='/agentes'&&i.category==='Agentes'||path==='/modelos'&&/\bmodelo(s)?\b/i.test(i.title+' '+i.desc));
@@ -143,3 +146,5 @@ write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+host+'/sitemap.xml\n'+(r
 console.log('Timón Face:',Object.keys(routes).length,'URLs,',pages.length,'fichas,',recent.length,'noticias recientes');
 if (!process.argv[2]) writeFileSync("timon-paths.json", JSON.stringify(routes));
 write("cba8e8c1212b48ce9a5cb417356d4f52.txt","cba8e8c1212b48ce9a5cb417356d4f52");
+
+
