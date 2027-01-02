@@ -1,5 +1,28 @@
 "use strict";
 (() => {
+ // La portada monta también el historial oculto. Cargar sus portadas al acercarse al visor.
+ const near = location.pathname === "/" && "IntersectionObserver" in window
+   ? new IntersectionObserver(entries => {
+       for (const entry of entries) {
+         if (!entry.isIntersecting) continue;
+         const img = entry.target;
+         near.unobserve(img);
+         if (img.dataset.coverSrc) {
+           img.src = img.dataset.coverSrc;
+           delete img.dataset.coverSrc;
+         }
+       }
+     }, {rootMargin: "1000px 0px"})
+   : null;
+ if (near) window.addEventListener("beforeprint", () => {
+   for (const img of document.querySelectorAll("img.reader-frame[data-cover-src]")) {
+     if (!img.getClientRects().length) continue;
+     near.unobserve(img);
+     img.loading = "eager";
+     img.src = img.dataset.coverSrc;
+     delete img.dataset.coverSrc;
+   }
+ });
  const examples={
  "skybench-agentes-20261227":["Formularios web","Comparación de agentes","chart"],
  "browsewright-20261227":["Tarea en navegador","Llamada REST repetible","flow"],
@@ -117,7 +140,7 @@
      <rect x="445" y="67" rx="8" width="167" height="138" fill="#fff"/><g fill="#082146" font-size="24" text-anchor="middle"><text x="528" y="108">Revisión</text><text x="528" y="137">cruzada</text><path d="M500 164l17 15 36-27" fill="none" stroke="#1343bf" stroke-width="9"/></g></g></svg>`;
      label.textContent="Ejemplo de Microsoft";
    }else if(cover&&imagePath(cover.path)){
-     const img=el("img","reader-frame");img.src=cover.path;img.loading="lazy";img.decoding="async";img.width=720;img.height=320;img.alt=cover.credit||cover.label;
+     const img=el("img","reader-frame");img.loading="lazy";if(near){img.dataset.coverSrc=cover.path;near.observe(img)}else img.src=cover.path;img.decoding="async";img.width=720;img.height=320;img.alt=cover.credit||cover.label;
      image.append(img);a.classList.add("has-frame");a.dataset.coverAsset=cover.path;
      label.textContent=cover.label;
      const captions={"revision:browsewright:2026-12-27":"Ejemplo ficticio · 4 unidades","revision:orso:2026-12-27":"Ejemplo Git · 8,500 → 8,900","revision:fitcheck:2026-12-27":"Modelo + caché + otros consumos","revision:miser-dlp:2026-12-27":"Ejemplo de ocultación","revision:skybench:2026-12-27":"81 ejecuciones · 21 configuraciones","revision:mimamsa-sft-v1:2026-12-27":"Ejemplo mexicano · El conjunto original usa idiomas de India"};
