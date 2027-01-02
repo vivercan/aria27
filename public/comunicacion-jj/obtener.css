@@ -69,3 +69,6 @@ html body .jj-save-panel a{display:block;color:#1241ae;min-height:44px;padding:1
 body .jj-symbol{display:inline-block!important;width:25px!important;height:25px!important;vertical-align:middle;margin-right:7px;object-fit:contain;color:#174eb3;flex:none}
 body span.jj-symbol{width:auto!important;min-width:32px;color:white!important;border-radius:3px 8px 3px 3px;padding:0 6px;font:bold 13px/25px system-ui}
 body .jj-word{background:#174da4}body .jj-pdf{background:#b71724}body .jj-excel{background:#14663d}body .jj-ppt{background:#a93816}
+
+html body button.jj-save-as{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;min-height:44px;max-width:100%;background:#fff;color:#153b86;border:1px solid #5273ac;border-radius:7px;font:700 14px/1.25 system-ui;cursor:pointer}
+html body button.jj-save-as:hover{background:#ecf3ff}

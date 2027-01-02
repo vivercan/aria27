@@ -111,10 +111,26 @@ document.addEventListener("click",e=>{
  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  const a=e.target.closest("a[href]");
  if(!a||a.relList.contains("sponsored"))return;
- if(checksums.has(a.href)&&(a.hasAttribute("download")||a.dataset.jjKind==="python")&&window.isSecureContext&&typeof window.showSaveFilePicker==="function"){
+ if(a.dataset.jjKind==="python"&&window.isSecureContext&&typeof window.showSaveFilePicker==="function"){
   e.preventDefault();save(a);
  }else if(a.dataset.jjKind)explain(a);
 });
+// Keep the native ZIP link usable even if the filesystem picker is unavailable.
+if(window.isSecureContext&&typeof window.showSaveFilePicker==="function"){
+ const decorate=root=>{
+  const links=root.matches?.("a[download]")?[root]:root.querySelectorAll?.("a[download]")||[];
+  for(const a of links){
+   if(!checksums.has(a.href)||a.dataset.jjKind||a.nextElementSibling?.classList.contains("jj-save-as"))continue;
+   const pick=node("button","jj-save-as","Guardar como…");
+   pick.type="button";
+   pick.setAttribute("aria-label","Guardar como… "+a.href.split("/").pop());
+   pick.onclick=()=>save(a);
+   a.after(pick);
+  }
+ };
+ new MutationObserver(changes=>{for(const c of changes)for(const el of c.addedNodes)if(el.nodeType===1)decorate(el)}).observe(document.documentElement,{childList:true,subtree:true});
+ decorate(document);
+}
 function button(raw,id,title,zip,full=false){
  const r=resolve(raw,id,zip);if(!r)return null;
  const route=routeFor(r);
