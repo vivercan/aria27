@@ -5,7 +5,7 @@
   "scripts": {
     "predev": "node scripts/aurora/prepare-web-media.mjs && node scripts/aurora/prepare-document-tools.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/aurora/prepare-web-media.mjs && node scripts/aurora/prepare-document-tools.mjs",
+    "prebuild": "node scripts/aurora/prepare-web-media.mjs && node scripts/aurora/prepare-document-tools.mjs && node scripts/timon-build.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
