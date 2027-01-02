@@ -36,13 +36,97 @@ function resolve(raw,id,zip){
  }
  return {url,note,source};
 }
+// Los paquetes de Python, los repositorios y los skills importables son distintos.
+const wheel="https://files.pythonhosted.org/packages/e5/b2/ed1d7fd27ce6d7538a106d30ba84528173db97a608f1a7bc04de7a63e3a4/diffusers-0.44.0-py3-none-any.whl";
+const wheelHash="7e3237c05c099b384ea444dcebe9a0b338c4c1a56c4b14c55221a36190543b1d";
+const checksums=new Map(Object.values(packageMeta).map(([file,,,sha])=>[new URL(file,document.baseURI).href,sha]));
+checksums.set(wheel,wheelHash);
+function routeFor(r){
+ if(r.zip||r.officialZip||r.source)return null;
+ const u=new URL(r.url);
+ if(u.search)return null;
+ if(/^https:\/\/(?:github\.com\/huggingface\/diffusers\/?|pypi\.org\/project\/diffusers\/?)$/i.test(r.url.split("#")[0]))
+  return {label:"Descargar Diffusers",url:wheel,kind:"python"};
+ if(u.hostname==="pypi.org")return {label:"Archivos de PyPI",url:r.url.split("#")[0]+"#files"};
+ if(u.hostname!=="github.com")return null;
+ const m=u.pathname.match(/^\/([\w.-]+\/[\w.-]+)(?:\/releases(?:\/tag\/([^/]+))?)?\/?$/);
+ if(!m)return {label:"Fuente oficial",url:r.url};
+ const ref=m[2]?"refs/tags/"+m[2]:r.sound?"5d4d89941f5294fcbc21e14a86ca0063e9e7ea5f":"HEAD";
+ return {label:"Descargar código ZIP",url:"https://github.com/"+m[1]+"/archive/"+ref+".zip",kind:r.sound?"sound":"repo"};
+}
+function panel(title,link){
+ const d=node("dialog","jj-save-panel"),close=node("button","","Cerrar ×"),heading=node("h2","",title);
+ heading.id="jj-save-title";d.setAttribute("aria-labelledby",heading.id);
+ close.type="button";close.onclick=()=>d.close();
+ d.append(close,heading);document.body.append(d);
+ d.onclose=()=>{d.remove();if(link.isConnected)link.focus({preventScroll:true})};
+ d.showModal();return d;
+}
+function external(url,label){
+ const a=node("a","",label);a.href=url;a.rel="noopener noreferrer";a.target="_blank";return a;
+}
+function explain(a){
+ const kind=a.dataset.jjKind;
+ const d=panel(kind==="python"?"Instalar Diffusers 0.44.0":kind==="sound"?"Soundboard Maker":"Código del proyecto",a);
+ if(kind==="python"){
+  d.append(node("p","","Este archivo .whl es una biblioteca para Python 3.11 o posterior. En computadora, abre la terminal en la carpeta de descarga y activa un entorno virtual."),
+   node("code","",'python -m pip install ./diffusers-0.44.0-py3-none-any.whl torch accelerate transformers'),
+   node("p","","Para comprobar la instalación, ejecuta"),
+   node("code","",'python -c "import diffusers; print(diffusers.__version__)"'),
+   node("p","","Debe mostrar 0.44.0. Para editar fotos necesitas además un modelo compatible, memoria suficiente y revisar la licencia del modelo."),
+   external("https://huggingface.co/docs/diffusers/installation","Guía de instalación"),
+   external("https://pypi.org/project/diffusers/0.44.0/#files","Paquete oficial · Apache 2.0"));
+ }else{
+  d.append(node("p","","GitHub entrega el repositorio completo en ZIP. Extrae la carpeta y consulta README y LICENSE antes de usar el código. No es un instalador ni un ZIP listo para importar."),
+   node("p","",a.title));
+  if(kind==="sound")d.append(node("p","","En Mac, con Node.js, npx, ffmpeg y uv, la instalación desde el autor usa este comando"),
+   node("code","","npx skills add andsmi/soundboard-maker"));
+  d.append(external(a.dataset.jjOrigin,"Instrucciones del autor"));
+ }
+}
+async function save(a){
+ const name=new URL(a.href).pathname.split("/").pop();
+ let file;
+ try{file=await window.showSaveFilePicker({suggestedName:name})}
+ catch(err){
+  if(err.name==="AbortError")return;
+  const plain=node("a","","");plain.href=a.href;plain.download=name;plain.click();
+  if(a.dataset.jjKind)explain(a);return;
+ }
+ try{
+  const response=await fetch(a.href,{credentials:"omit",referrerPolicy:"no-referrer"});
+  if(!response.ok)throw Error();
+  const bytes=await response.arrayBuffer();
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+  if(hash!==checksums.get(a.href))throw Error();
+  const writer=await file.createWritable();await writer.write(bytes);await writer.close();
+  if(a.dataset.jjKind)explain(a);
+ }catch{
+  const d=panel("No se pudo guardar el paquete",a);
+  d.append(node("p","","No se completó la descarga verificada. Si se creó un archivo vacío, descártalo y vuelve a intentarlo."));
+  d.append(external(a.href===wheel?"https://pypi.org/project/diffusers/0.44.0/#files":"/comunicacion-jj/paquetes.json","Consultar archivos y huellas oficiales"));
+ }
+}
+document.addEventListener("click",e=>{
+ if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const a=e.target.closest("a[href]");
+ if(!a||a.relList.contains("sponsored"))return;
+ if(checksums.has(a.href)&&(a.hasAttribute("download")||a.dataset.jjKind==="python")&&window.isSecureContext&&typeof window.showSaveFilePicker==="function"){
+  e.preventDefault();save(a);
+ }else if(a.dataset.jjKind)explain(a);
+});
 function button(raw,id,title,zip,full=false){
  const r=resolve(raw,id,zip);if(!r)return null;
- const label=r.zip?"Descargar ZIP":r.officialZip?"Descargar ZIP oficial":r.source?"Fuente oficial":r.sound?"Ver instalación":/github\.com|pypi\.org/.test(new URL(r.url).hostname)?"Ver instalación":"Abrir herramienta";
+ const route=routeFor(r);
+ const label=route?.label||(r.zip?"Descargar ZIP":r.officialZip?"Descargar ZIP oficial":r.source?"Fuente oficial":"Abrir herramienta");
  const a=node("a","jj-get"+(r.source?" jj-source":""),label);
- a.href=r.url;
+ a.href=route?.url||r.url;
+ if(route?.kind){
+  a.dataset.jjOrigin=r.url;a.dataset.jjKind=route.kind;
+  if(route.kind==="python")r.note="Paquete Python 3.11+ · Diffusers 0.44.0 (.whl) · Apache 2.0";
+ }
  if(title)a.setAttribute("aria-label",label+" · "+title);
- if(r.zip)a.download="";else {a.rel="noopener noreferrer";if(!r.officialZip)a.target="_blank"}
+ if(r.zip||route?.kind)a.download="";else {a.rel="noopener noreferrer";if(!r.officialZip)a.target="_blank"}
  if(r.note)a.title=r.note;
  if(!full)return a;
  const wrap=node("div","jj-get-group");wrap.append(a);
@@ -59,13 +143,25 @@ function button(raw,id,title,zip,full=false){
   const command="npx skills add andsmi/soundboard-maker";
   info.append(node("summary","","Cómo instalar Soundboard Maker"),node("p","","En Mac, prepara Node.js con npx, ffmpeg y uv. Revisa el repositorio antes de instalar. El autor no ha probado Linux."),node("code","",command),node("p","","Usa una grabación propia con permiso de las personas. Si trabajas en la nube, se envía el video completo. Para uso comercial pide autorización al autor."));
   const license=node("a","","PolyForm Noncommercial 1.0.0 · Revisión 5d4d899 del 25 dic 2026");
-  license.href=author+"/tree/5d4d89941f5294fcbc21e14a86ca0063e9e7ea5f";license.target="_blank";license.rel="noopener noreferrer";info.append(license);wrap.append(info);
+  license.href=author+"/tree/5d4d89941f5294fcbc21e14a86ca0063e9e7ea5f";license.target="_blank";license.rel="noopener noreferrer";const guide=external(author+"#install","Instalación del autor");guide.className="jj-get";
+  info.append(license,guide);wrap.append(info);
  }
  return wrap;
 }
 const html=(...args)=>button(...args)?.outerHTML||"";
 function place(parent,...args){const a=button(...args);if(a&&parent)parent.prepend(a)}
-window.JJAccess=Object.freeze({button,html,place});
+function badge(id,name,category=""){
+ const key=id+" "+name;
+ const formats=[[/\b(?:docx?|word)\b/i,"Word","word"],[/\bpdfs?\b/i,"PDF","pdf"],[/\b(?:xlsx?|excel)\b/i,"Excel","excel"],[/\b(?:pptx?|powerpoint)\b/i,"PPT","ppt"]];
+ const matches=formats.filter(([re])=>re.test(key));
+ if(matches.length)return matches.map(([,label,kind])=>'<span class="jj-symbol jj-'+kind+'">'+label+'</span>').join("");
+ const brand=/^(claude|deepseek|gemini|grok|elevenlabs|gamma|chatgpt|perplexity|copilot|mistral|firefly|notebooklm)\b/i.exec(key);
+ if(brand)return '<img alt="" class="jj-symbol" src="/comunicacion-jj/guia-ia/'+brand[1].toLowerCase()+'.svg">';
+ const icons={"Agentes":"M4 7h16v13H4z M12 3v4 M8 12v2 M16 12v2 M9 17h6","Audio y video":"M3 9v6M7 5v14M12 2v20M17 7v10M21 10v4","Desarrollo":"m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18","Documentos":"M5 3h10l4 4v14H5zM9 11h6m-6 4h6","Plataformas":"M3 4h18v13H3zM8 21h8m-4-4v4"};
+ const d=icons[category.split(" · ")[0]]||"M12 2 3 7l9 5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5";
+ return '<svg class="jj-symbol" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+d+'"/></svg>';
+}
+window.JJAccess=Object.freeze({button,html,place,badge});
 document.addEventListener("DOMContentLoaded",()=>{
  for(const a of document.querySelectorAll(".jj-options a[rel~=sponsored]"))a.textContent=a.textContent.replace(/^Obtener /,"Abrir ");
  for(const card of document.querySelectorAll(".news-card[id]")){
@@ -89,7 +185,10 @@ document.addEventListener("DOMContentLoaded",()=>{
   }
  }
  const main=document.querySelector(".hero a.btn[href^=https]");
- if(main){main.textContent=/^(github\.com|pypi\.org)$/.test(main.hostname)?"Ver instalación":"Abrir herramienta";main.classList.add("jj-get")}
+ if(main&&!main.matches("[rel~=sponsored],.jj-get")){
+  const action=button(main.href,"","");
+  if(action){action.classList.add(...main.classList);main.replaceWith(action)}
+ }
  for(const panel of document.querySelectorAll(".panel")){
   if(!panel.querySelector("h2")?.textContent.includes("Fuentes y recursos"))continue;
   for(const a of panel.querySelectorAll("a[href^=https]")){

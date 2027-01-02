@@ -7,7 +7,10 @@ const nextConfig: NextConfig = {
   // 11-Oct-2026: versión del build para que el celular se actualice solo al publicar cambios
   env: { NEXT_PUBLIC_BUILD: process.env.VERCEL_GIT_COMMIT_SHA || "dev" },
   async redirects() {
-    return [{ source: "/dashboard/comunicacion/senal", destination: "/comunicacion-jj", permanent: false }];
+    return [
+      { source: "/jj", destination: "/comunicacion-jj", permanent: false },
+      { source: "/timon", destination: "/comunicacion-jj", permanent: false },
+      { source: "/dashboard/comunicacion/senal", destination: "/comunicacion-jj", permanent: false }];
   },
   async rewrites() {
     return [
@@ -46,7 +49,7 @@ const nextConfig: NextConfig = {
               "img-src 'self'",
               "font-src 'self'",
               "media-src 'self'",
-              "connect-src 'self' https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/",
+              "connect-src 'self' https://files.pythonhosted.org/packages/ https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/",
               "frame-src https://www.youtube-nocookie.com",
               "frame-ancestors 'none'",
               "base-uri 'self'",

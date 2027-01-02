@@ -120,13 +120,13 @@
      const img=el("img","reader-frame");img.src=cover.path;img.loading="lazy";img.decoding="async";img.width=720;img.height=320;img.alt=cover.credit||cover.label;
      image.append(img);a.classList.add("has-frame");a.dataset.coverAsset=cover.path;
      label.textContent=cover.label;
-     const captions={"revision:browsewright:2026-12-27":"Ejemplo ficticio · 4 unidades","revision:orso:2026-12-27":"Ejemplo Git · 8,500 → 8,900","revision:fitcheck:2026-12-27":"Modelo + caché + otros consumos","revision:miser-dlp:2026-12-27":"Ejemplo de ocultación","revision:skybench:2026-12-27":"81 ejecuciones · 21 configuraciones","revision:mimamsa-sft-v1:2026-12-27":"Datos Parquet · siete idiomas"};
+     const captions={"revision:browsewright:2026-12-27":"Ejemplo ficticio · 4 unidades","revision:orso:2026-12-27":"Ejemplo Git · 8,500 → 8,900","revision:fitcheck:2026-12-27":"Modelo + caché + otros consumos","revision:miser-dlp:2026-12-27":"Ejemplo de ocultación","revision:skybench:2026-12-27":"81 ejecuciones · 21 configuraciones","revision:mimamsa-sft-v1:2026-12-27":"Ejemplo mexicano · El conjunto original usa idiomas de India"};
      if(captions[key]){a.classList.add("unique-caption");a.append(el("span","editorial-caption",captions[key]));}
      if(cover.source)a.title=cover.label+" · "+cover.source;
      img.addEventListener("error",illustration,{once:true});
    }else illustration();
    if(!a.dataset.coverCredit)a.dataset.coverCredit=cover?.credit||"Timón Face · arte editorial";
-   if(!/ilustraci[oó]n editorial|concepto ilustrado|ejemplo ilustrado/i.test(label.textContent))a.append(label);
+   if(!/ilustraci[oó]n (?:editorial|con IA)|concepto ilustrado|ejemplo ilustrado/i.test(label.textContent))a.append(label);
    if(hasVideo)a.append(el("span","reader-visual-video","▶ Hay vídeo en la ficha"));
    return a;
  }
