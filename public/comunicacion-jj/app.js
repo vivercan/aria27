@@ -1,5 +1,5 @@
-const jjLicencias = {"openspec": "MIT", "agent-sprite-forge": "MIT", "agensh": "MIT", "diffusers-python": "Apache-2.0", "hf-hub": "Apache-2.0", "cowagent": "MIT", "openagentcore": "MIT", "browsewright": "MIT", "orso": "MIT", "chatporteur": "Apache-2.0", "local-rag": "MIT", "trama": "MIT", "opencode": "MIT", "n8n-werk": "Apache-2.0", "noyce": "Apache-2.0", "lmsafe": "MIT", "patchbay": "MIT", "host-headroom": "MIT", "qwen-code": "Apache-2.0", "ace-music": "Apache-2.0", "promptfoo-evaluaciones": "MIT", "openai-python-multimedia": "Apache-2.0", "langchain-busqueda-herramientas": "MIT", "docling": "MIT", "freehand": "MIT", "skills": "MIT", "agents": "MIT"};
 "use strict";
+const jjLicencias=window.JJAccess?.licenses||{};
 const feed =
   "https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/catalogo.json";
 const $ = (s) => document.querySelector(s);
