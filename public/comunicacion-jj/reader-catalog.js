@@ -10,7 +10,7 @@
    const cover=SignalReader.visual(id,title.textContent,card.querySelector(".datos small")?.textContent,media[id]?.mp4||!!card.querySelector("[data-demo]"),target,media[id]?.imagenFuente?media[id].imagen:null,media[id]?.credito,title.textContent);
    const old=card.querySelector(":scope > .reader-visual");if(old)old.replaceWith(cover);else card.prepend(cover);
    if(!title.querySelector("a")){const a=document.createElement("a");a.href=target;a.textContent=title.textContent;title.replaceChildren(a)}
-   if(!title.querySelector(".jj-symbol"))title.insertAdjacentHTML("afterbegin",JJAccess.badge(id,title.textContent,card.querySelector(".datos small")?.textContent));
+   if(!title.querySelector(".jj-symbol"))title.insertAdjacentHTML("afterbegin",JJAccess.badge?.(id,title.textContent,card.querySelector(".datos small")?.textContent)||"");
    const actions=card.querySelector(".acciones");
    if(actions&&!actions.querySelector(".reader-more")){const more=document.createElement("a");more.href=target;more.className="reader-more";more.textContent="Cómo usarla →";actions.prepend(more)}
   }

@@ -177,7 +177,8 @@ function badge(id,name,category=""){
  const d=icons[category.split(" · ")[0]]||"M12 2 3 7l9 5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5";
  return '<svg class="jj-symbol" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+d+'"/></svg>';
 }
-window.JJAccess=Object.freeze({button,html,place,badge});
+const jjLicencias = {"openspec": "MIT", "agent-sprite-forge": "MIT", "agensh": "MIT", "diffusers-python": "Apache-2.0", "hf-hub": "Apache-2.0", "cowagent": "MIT", "openagentcore": "MIT", "browsewright": "MIT", "orso": "MIT", "chatporteur": "Apache-2.0", "local-rag": "MIT", "trama": "MIT", "opencode": "MIT", "n8n-werk": "Apache-2.0", "noyce": "Apache-2.0", "lmsafe": "MIT", "patchbay": "MIT", "host-headroom": "MIT", "qwen-code": "Apache-2.0", "ace-music": "Apache-2.0", "promptfoo-evaluaciones": "MIT", "openai-python-multimedia": "Apache-2.0", "langchain-busqueda-herramientas": "MIT", "docling": "MIT", "freehand": "MIT", "skills": "MIT", "agents": "MIT"};
+window.JJAccess=Object.freeze({button,html,place,badge,licenses:Object.freeze(jjLicencias)});
 document.addEventListener("DOMContentLoaded",()=>{
  for(const a of document.querySelectorAll(".jj-options a[rel~=sponsored]"))a.textContent=a.textContent.replace(/^Obtener /,"Abrir ");
  for(const card of document.querySelectorAll(".news-card[id]")){

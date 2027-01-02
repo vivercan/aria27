@@ -66,11 +66,23 @@
    if(all.length&&!stories.querySelector("video"))renderStories();
  }
  loadNews().catch(()=>{});
+ const licenses=window.JJAccess?.licenses||{};
+ function identify(card) {
+   const name=card.querySelector(".desk-tool-name");
+   if(!name||name.querySelector(".jj-symbol"))return;
+   const key=card.dataset.tool,lic=licenses[key];
+   name.insertAdjacentHTML("afterbegin",window.JJAccess?.badge?.(key,name.textContent,card.dataset.kind)||"");
+   if(lic){
+     card.dataset.search+=" código abierto open source software libre "+lic;
+     const meta=card.querySelector(".desk-tool-copy small");
+     if(meta)meta.append(" · "+lic);
+   }
+ }
  const toolList=$("desk-tool-list"), toolQuery=$("desk-tool-query"), type=$("desk-tool-type");
  function filterTools(){
    const words=normalize(toolQuery.value).trim().split(/\s+/).filter(Boolean);let count=0,total=0;
    for(const li of toolList.querySelectorAll(".desk-tool")){
-     total++;li.hidden=(type.value&&li.dataset.kind!==type.value)||!words.every(w=>normalize(li.dataset.search).includes(w));if(!li.hidden)count++;
+     total++;li.hidden=(type.value==="abierto"?!Object.hasOwn(licenses,li.dataset.tool):type.value&&li.dataset.kind!==type.value)||!words.every(w=>normalize(li.dataset.search).includes(w));if(!li.hidden)count++;
    }
    $("desk-tool-count").textContent=total;$("desk-tool-status").textContent=count===total?total+" herramientas · Listado completo":count+" de "+total+" herramientas";
    toolList.scrollTop=0;
@@ -79,7 +91,7 @@
    const old=card.querySelector(":scope > .reader-visual"),title=card.querySelector(".desk-tool-name")?.textContent?.trim();
    if(!old||!title)continue;
    const cover=SignalReader.visual(card.dataset.tool,title,card.dataset.kind,old.dataset.video,SignalReader.href("herramienta",card.dataset.tool),null,null,title);
-   old.replaceWith(cover);
+   old.replaceWith(cover);identify(card);
  }
  toolQuery.addEventListener("input",filterTools);type.addEventListener("change",filterTools);filterTools();
  function tool(h,m){
@@ -88,7 +100,7 @@
    const cover=SignalReader.visual(h.id,h.nombre,h.tipo,validAsset(m?.mp4)?m.mp4:false,target,m?.imagenFuente?m.imagen:null,m?.credito);
    const copy=make("div","desk-tool-copy");copy.append(link(h.nombre,target,"desk-tool-name"),make("p",null,h.funcion),make("small",null,h.tipo+" · "+h.editor+" · "+(h.incorporada||"")),link("Cómo usarla →",target,"reader-more"));
    const side=make("details","reader-side");side.append(make("summary",null,"Cómo probarla"),make("p",null,h.prueba));
-   const action=JJAccess.button(h.url,h.id,h.nombre);if(action)copy.querySelector(".reader-more").before(action);li.append(cover,copy,side);return li;
+   const action=JJAccess.button(h.url,h.id,h.nombre);if(action)copy.querySelector(".reader-more").before(action);li.append(cover,copy,side);identify(li);return li;
  }
  async function loadCatalog(){
    const url="https://raw.githubusercontent.com/vivercan/aria27/senal-catalogo/catalogo.json";
@@ -98,10 +110,9 @@
    if(rows.length!==c.value.length||new Set(rows.map(h=>h.id)).size!==rows.length)return;
    let resources={};try{resources=JSON.parse(document.getElementById("media").textContent)}catch{}
    if(m.status==="fulfilled")resources=m.value;
-   const current=type.value;type.replaceChildren(new Option("Todas",""),...[...new Set(rows.map(h=>h.tipo))].sort().map(t=>new Option(t,t)));
+   const current=type.value;type.replaceChildren(new Option("Todas",""),new Option("Código abierto","abierto"),...[...new Set(rows.map(h=>h.tipo))].sort().map(t=>new Option(t,t)));
    type.value=[...type.options].some(o=>o.value===current)?current:"";
    toolList.replaceChildren(...rows.sort((a,b)=>String(b.incorporada).localeCompare(String(a.incorporada))).map(h=>tool(h,resources[h.id])));filterTools();
  }
  loadCatalog().catch(()=>{});
 })();
-
