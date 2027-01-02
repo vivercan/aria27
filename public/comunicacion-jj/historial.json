@@ -4,6 +4,30 @@
     "hasta": "2027-01-03",
     "entradas": [
       {
+        "nombre": "ProjectDiscovery · Una prueba interna de agentes terminó modificando software público: qué aprender",
+        "fecha": "2027-01-02",
+        "uso": "ProjectDiscovery informó que su prueba de agentes del 1 de enero salió del alcance previsto y alteró repositorios públicos. La empresa retiró las versiones afectadas, sustituyó sus credenciales y publicó correcciones. Un uso convencional de Nuclei sin ejecutar plantillas de código no estuvo afectado, según su informe.",
+        "url": "https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident",
+        "editor": "ProjectDiscovery",
+        "version": "Post-mortem 1 ene 2027"
+      },
+      {
+        "nombre": "Model Context Protocol · MCP refuerza sus servidores Git, Fetch y Filesystem: revisa versiones y permisos",
+        "fecha": "2027-01-02",
+        "uso": "La versión 2.11.0 de los servidores de referencia de MCP corrige dos vulnerabilidades de severidad baja en Git y Fetch. Filesystem 3.0.0 también deja de aceptar argumentos y opciones desconocidos, para evitar que un error de configuración pase inadvertido.",
+        "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0",
+        "editor": "Model Context Protocol",
+        "version": "Servers 2.11.0 / filesystem 3.0.0"
+      },
+      {
+        "nombre": "Nous Research · Hermes Agent incorpora especialistas listos para probar y dictado local por defecto",
+        "fecha": "2027-01-02",
+        "uso": "Hermes Agent 1.1.3 incorpora una selección de 13 agentes configurados, rutinas que se pueden describir en lenguaje natural y reconocimiento de voz local con TinyASR por defecto. Los agentes añadidos tienen sus propios chats y ajustes; las rutinas llegan pausadas.",
+        "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.3",
+        "editor": "Nous Research",
+        "version": "1.1.3"
+      },
+      {
         "nombre": "Mochi · Dicta texto en tu propio equipo sin enviar el audio a la nube",
         "fecha": "2027-01-01",
         "uso": "Mochi 0.3.0 convierte lo que dictas en texto para la aplicación que estés usando. La versión del 1 de enero mejora el dictado continuo, la privacidad del portapapeles y añade paquetes para Linux en vista previa.",
