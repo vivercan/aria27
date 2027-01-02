@@ -244,10 +244,10 @@ jobs:
           const urlList=Object.keys(current).filter(p=>prev[p]!==current[p]).map(p=>base+p);
           writeFileSync(file,JSON.stringify(current));
           if(!urlList.length){ console.log("Sin cambios");process.exit(0); }
-          if(!urlList.length||!urlList.every(url=>sitemap.includes("<loc>"+url+"</loc>")))throw Error("Sitemap desactualizado");
-          const r=await fetch("https://api.indexnow.org/indexnow",{method:"POST",headers:{"Content-Type":"application/json; charset=utf-8"},body:JSON.stringify({host,key,urlList})});
+          if(!urlList.every(url=>sitemap.includes("<loc>"+url+"</loc>")))throw Error("Sitemap desactualizado");
+          const r=await fetch("https://api.indexnow.org/indexnow",{method:"POST",headers:{"Content-Type":"application/json; charset=utf-8"},body:JSON.stringify({host,key,keyLocation:base+"/"+key+".txt",urlList})});
           console.log("IndexNow",r.status,urlList.length);
-          if(!r.ok)throw Error("IndexNow "+r.status);
+          if(!r.ok)throw Error("IndexNow "+r.status+" "+(await r.text()).slice(0,250));
           JS
       - uses: actions/cache/save@v4
         if: github.event_name == 'push'

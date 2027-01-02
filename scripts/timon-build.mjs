@@ -106,7 +106,9 @@ function render(html,p){
  if(cat)trail.push([groups[cat],cat==='revision'?'/archivo':'/'+cat]);
  if(path!=='/')trail.push([title,path]);
  const schema={'@context':'https://schema.org','@graph':[org,website,{'@type':type,url,name:title,description:desc,image,headline:type.endsWith('Article')?title:undefined,author:type.endsWith('Article')?{'@id':org['@id']}:undefined,datePublished:iso(p.date),dateModified:iso(p.updated)>=iso(p.date)?p.updated:undefined,inLanguage:'es-MX',publisher:{'@id':org['@id']}},{'@type':'BreadcrumbList',itemListElement:trail.map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:host+path}))}]};
- const head=`<base href="${base}"><title>${esc(t)}</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="${noindex?'noindex,follow':'index,follow,max-image-preview:large'}">${noindex?'':'<link rel="canonical" href="'+url+'">'}
+ const icons=assistants.filter(([id])=>id!=='huggingface').map(([id])=>base+'guia-ia/'+id+'.svg');
+ const preload=[brand+'logo.png',...icons,brand+'mapache.webp'].map((href,i)=>'<link rel="preload" as="image" href="'+esc(href)+'"'+(i===0?' fetchpriority="high"':'')+'>').join('');
+ const head=`<base href="${base}">${preload}<title>${esc(t)}</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="${noindex?'noindex,follow':'index,follow,max-image-preview:large'}">${noindex?'':'<link rel="canonical" href="'+url+'">'}
  <meta property="og:site_name" content="Timón Face"><meta property="og:locale" content="es_MX"><meta property="og:type" content="${type.endsWith('Article')?'article':'website'}"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${esc(image)}"><meta name="twitter:card" content="summary_large_image">
  <link rel="icon" href="${brand}favicon.ico"><link rel="icon" type="image/svg+xml" href="${brand}favicon.svg"><link rel="apple-touch-icon" href="${brand}apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
  <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`;
@@ -146,5 +148,6 @@ write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+host+'/sitemap.xml\n'+(r
 console.log('Timón Face:',Object.keys(routes).length,'URLs,',pages.length,'fichas,',recent.length,'noticias recientes');
 if (!process.argv[2]) writeFileSync("timon-paths.json", JSON.stringify(routes));
 write("cba8e8c1212b48ce9a5cb417356d4f52.txt","cba8e8c1212b48ce9a5cb417356d4f52");
+
 
 
